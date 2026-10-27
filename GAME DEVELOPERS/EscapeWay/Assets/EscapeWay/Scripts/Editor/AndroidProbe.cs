@@ -12,10 +12,7 @@ namespace EscapeWay.Editor
             PlayerSettings.companyName = "Beyond"; PlayerSettings.productName = "Escape Way";
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.beyond.escapeway.probe");
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
-            string tools = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), ".cache/escapeway/tools/android");
-            UnityEditor.Android.AndroidExternalToolsSettings.jdkRootPath = tools + "/OpenJDK";
-            UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath = tools + "/SDK";
-            UnityEditor.Android.AndroidExternalToolsSettings.ndkRootPath = tools + "/NDK";
+            AndroidToolchain.Configure();
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;

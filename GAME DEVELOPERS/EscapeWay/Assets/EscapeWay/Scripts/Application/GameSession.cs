@@ -67,6 +67,10 @@ namespace EscapeWay.Application
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this; DontDestroyOnLoad(gameObject);
             saveDirectory = UnityEngine.Application.persistentDataPath;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            string testDirectory = System.Environment.GetEnvironmentVariable("ESCAPEWAY_TEST_DATA_DIR");
+            if (!string.IsNullOrWhiteSpace(testDirectory)) saveDirectory = System.IO.Path.GetFullPath(testDirectory);
+#endif
 #if UNITY_ANDROID && !UNITY_EDITOR
             // Android shared/FUSE storage disallows the hard link used by
             // File.Replace backups. Private app storage supports atomic replace.

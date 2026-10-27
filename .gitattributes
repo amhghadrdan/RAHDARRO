@@ -1,5 +1,7 @@
 # Keep serialized Unity data and source consistent on Windows and Linux.
 * text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
 
 # Preserve original third-party files and their recorded checksums.
 "GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt" -text

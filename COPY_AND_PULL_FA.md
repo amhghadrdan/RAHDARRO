@@ -31,6 +31,8 @@ git pull --ff-only
 
 **خود پوشه را کامل همراه پوشهٔ مخفی `.git` کپی کنید.** در Linux برای دیدن فایل‌های مخفی می‌توانید `Ctrl+H` بزنید. روی دستگاه همکار، در ریشهٔ پوشهٔ کپی‌شده وارد حساب خودش شود و سپس `git pull --ff-only` اجرا کند.
 
+پوشه‌های تولیدشدهٔ `Library`، `Temp`، `Logs`، `UserSettings` و `Builds` داخل پروژه برای انتقال سورس لازم نیستند؛ هنگام کپی از Linux به Windows آن‌ها را کنار بگذارید تا کش مخصوص دستگاه جدید ساخته شود. اگر فقط خروجی اجرایی ویندوز را می‌خواهید، کل پوشهٔ `Builds/Windows` را جداگانه منتقل کنید.
+
 پیش از ثبت commit توسط همکار، مشخصات نویسنده را در همین مخزن با مشخصات خودش تنظیم کند:
 
 ```bash
@@ -44,7 +46,9 @@ git config user.email "your-github-email@example.com"
 2. پوشهٔ `GAME DEVELOPERS/EscapeWay` را در Unity Hub باز کنید و اجازه دهید وابستگی‌ها و کش `Library` ساخته شوند.
 3. صحنهٔ `Assets/EscapeWay/Scenes/Bootstrap.unity` را اجرا کنید.
 
-کد و assetهای بازی بین ویندوز و لینوکس قابل انتقال‌اند. ابزارهای `Tools/unity.sh` و `Tools/setup_toolchain.py` مخصوص لینوکس‌اند. ابزار فعلی ساخت APK نیز در `ProjectBuilder.ConfigurePlayer` مسیر ابزارهای لینوکسی را تنظیم می‌کند و برای ساخت خودکار روی ویندوز نیاز به اصلاح دارد. در ویندوز می‌توان ابزارهای Android نصب‌شده با Unity Hub را در External Tools انتخاب و از Build Settings خود Unity استفاده کرد؛ اجرای ابزار سفارشی ساخت دوباره مسیرهای مخصوص آن را تنظیم می‌کند. اجرای واقعی پروژه روی ویندوز هنوز آزمایش نشده است.
+برای اجرای مستقیم روی ویندوز، Python 3.11 یا جدیدتر را نصب و `Run-Windows.cmd` را در ریشهٔ مخزن اجرا کنید؛ بدون Python هم می‌توانید پروژه را در Unity Hub باز و از منوی **Escape Way → Play game** استفاده کنید. فرمان‌های آزمون و ساخت Windows و Android در [راهنمای ویندوز](WINDOWS_SETUP_FA.md) آمده‌اند. ابزار Android متناسب با نصب هر دستگاه انتخاب می‌شود.
+
+روی Linux، فرمان `./run.sh` در ریشهٔ مخزن بازی را در Editor اجرا می‌کند؛ `./run.sh test`، `./run.sh playtest`، `./run.sh build-linux` و `./run.sh build` به‌ترتیب آزمون‌ها، خروجی Linux و خروجی Android را آماده می‌کنند. فرمان‌های قدیمی `Tools/unity.sh` نیز کار می‌کنند. [گزارش سازگاری](GAME%20DEVELOPERS/EscapeWay/Documentation/CrossPlatformSetup20261027/Validation_FA.md) آزمون‌های واقعی انجام‌شده را مشخص می‌کند.
 
 برای بررسی checksum بستهٔ assetهای اولیه در Linux یا Git Bash ویندوز، از ریشهٔ مخزن اجرا کنید:
 

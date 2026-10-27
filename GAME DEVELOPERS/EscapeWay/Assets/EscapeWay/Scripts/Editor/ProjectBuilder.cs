@@ -128,8 +128,9 @@ namespace EscapeWay.Editor
                 model.meshCompression = ModelImporterMeshCompression.Off; model.importNormals = ModelImporterNormals.Import;
                 model.importTangents = ModelImporterTangents.CalculateMikk; model.SaveAndReimport();
             }
-            foreach (string path in Directory.GetFiles(Root + "/Art", "*.png", SearchOption.AllDirectories))
+            foreach (string file in Directory.GetFiles(Root + "/Art", "*.png", SearchOption.AllDirectories))
             {
+                string path = file.Replace('\\', '/');
                 var texture = (TextureImporter)AssetImporter.GetAtPath(path);
                 bool portrait = path.Contains("/UI/"), normal = path.Contains("_Normal"), data = normal || path.Contains("MetallicSmoothness") || path.Contains("Occlusion");
                 texture.textureType = portrait ? TextureImporterType.Sprite : normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
@@ -140,8 +141,9 @@ namespace EscapeWay.Editor
                 platform.format = TextureImporterFormat.ASTC_6x6; platform.maxTextureSize = texture.maxTextureSize;
                 texture.SetPlatformTextureSettings(platform); texture.SaveAndReimport();
             }
-            foreach (string path in Directory.GetFiles(Root + "/Audio", "*.wav"))
+            foreach (string file in Directory.GetFiles(Root + "/Audio", "*.wav"))
             {
+                string path = file.Replace('\\', '/');
                 var importer = (AudioImporter)AssetImporter.GetAtPath(path); var settings = importer.defaultSampleSettings;
                 settings.loadType = path.Contains("Music") ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
                 settings.compressionFormat = AudioCompressionFormat.Vorbis; settings.quality = .65f;
@@ -257,15 +259,11 @@ namespace EscapeWay.Editor
             PlayerSettings.Android.optimizedFramePacing = true; PlayerSettings.Android.forceInternetPermission = false;
             PlayerSettings.stripEngineCode = true; QualitySettings.antiAliasing = 2; QualitySettings.shadowDistance = 40; QualitySettings.shadowCascades = 0;
             EditorSettings.serializationMode = SerializationMode.ForceText;
-            string tools = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".cache/escapeway/tools/android");
-            UnityEditor.Android.AndroidExternalToolsSettings.jdkRootPath = tools + "/OpenJDK";
-            UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath = tools + "/SDK";
-            UnityEditor.Android.AndroidExternalToolsSettings.ndkRootPath = tools + "/NDK";
         }
         [MenuItem("Escape Way/2. Build Android APK")]
         public static void BuildAndroid()
         {
-            ConfigurePlayer(); EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
+            ConfigurePlayer(); AndroidToolchain.Configure(); EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
             Directory.CreateDirectory("Builds/Android");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {

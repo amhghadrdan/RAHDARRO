@@ -51,6 +51,19 @@ def unzip(path, destination):
 
 
 def main():
+    if sys.platform != 'linux':
+        from unity import find_editor, editor_data
+        player = editor_data(find_editor()) / 'PlaybackEngines/AndroidPlayer'
+        suffix = '.exe' if sys.platform == 'win32' else ''
+        required = [player / 'SDK/platform-tools' / ('adb' + suffix),
+                    player / 'OpenJDK/bin' / ('java' + suffix),
+                    player / 'NDK' / ('ndk-build.cmd' if sys.platform == 'win32' else 'ndk-build')]
+        missing = [str(p) for p in required if not p.is_file()]
+        if missing:
+            raise SystemExit('Install Android Build Support, SDK & NDK Tools and OpenJDK '
+                             'for Unity 2022.3.62f1 through Unity Hub. Missing: ' + ', '.join(missing))
+        print('Unity Hub Android tools are ready:', player)
+        return
     TOOLS.mkdir(parents=True, exist_ok=True)
     if not (PLAYER / 'UnityEditor.Android.Extensions.dll').exists():
         p = archive('android.pkg', 'https://download.unity3d.com/download_unity/4af31df58517/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2022.3.62f1.pkg')

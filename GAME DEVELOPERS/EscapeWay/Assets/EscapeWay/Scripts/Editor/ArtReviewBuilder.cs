@@ -32,8 +32,9 @@ namespace EscapeWay.Editor
         {
             Directory.CreateDirectory(Art+"/Materials");Directory.CreateDirectory(Art+"/UI");Directory.CreateDirectory("Assets/EscapeWay/Prefabs/V04");
             AssetDatabase.Refresh();
-            foreach(string path in Directory.GetFiles(Art+"/Models","*.fbx"))
+            foreach(string file in Directory.GetFiles(Art+"/Models","*.fbx"))
             {
+                string path=file.Replace('\\','/');
                 var importer=(ModelImporter)AssetImporter.GetAtPath(path);bool rig=path.Contains("Rigged");
                 importer.importCameras=false;importer.importLights=false;importer.isReadable=true;
                 importer.importNormals=ModelImporterNormals.Import;importer.importTangents=ModelImporterTangents.CalculateMikk;
@@ -47,7 +48,7 @@ namespace EscapeWay.Editor
                     importer.clipAnimations=clips;importer.SaveAndReimport();
                 }
             }
-            foreach(string path in Directory.GetFiles(Art+"/Textures","*.png")) ImportTexture(path,false);
+            foreach(string path in Directory.GetFiles(Art+"/Textures","*.png")) ImportTexture(path.Replace('\\','/'),false);
             var specs=JsonUtility.FromJson<MaterialList>(File.ReadAllText("Documentation/V04Review/MaterialDefinitions.json"));
             var materials=new Dictionary<string,Material>();
             foreach(var spec in specs.materials)

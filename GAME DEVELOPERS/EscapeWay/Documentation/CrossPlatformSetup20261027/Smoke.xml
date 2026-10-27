@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.6582755">
+  <test-suite type="TestSuite" id="1000" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.658276" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1039" name="EscapeWay.PlayModeTests.dll" fullname="/home/amirhossein/Desktop/RAHDARRO-github/GAME DEVELOPERS/EscapeWay/Library/ScriptAssemblies/EscapeWay.PlayModeTests.dll" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.651363" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="85087" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1040" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.650975" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1041" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="31" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.650654" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1003" name="DesktopSmokeTests" fullname="EscapeWay.Tests.DesktopSmokeTests" classname="EscapeWay.Tests.DesktopSmokeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.647365" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="BootstrapRendersMenuAndStartsAnInteractiveMatch" fullname="EscapeWay.Tests.DesktopSmokeTests.BootstrapRendersMenuAndStartsAnInteractiveMatch" methodname="BootstrapRendersMenuAndStartsAnInteractiveMatch" classname="EscapeWay.Tests.DesktopSmokeTests" runstate="Runnable" seed="909834772" result="Passed" start-time="2026-10-27 09:00:54Z" end-time="2026-10-27 09:00:56Z" duration="1.637027" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_DESKTOP_SMOKE_SUCCESS LinuxEditor /home/amirhossein/Desktop/RAHDARRO-github/GAME DEVELOPERS/EscapeWay/Builds/Smoke
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

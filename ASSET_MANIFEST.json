@@ -2247,8 +2247,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Application/GameSession.cs",
-      "bytes": 8914,
-      "sha256": "b4e3df5d5611d099ede806785057fabd024fb88f5fe294b6cef85909c7c075b4"
+      "bytes": 9182,
+      "sha256": "b26b38996ba139565a22c28295a30fef71acc9541ef8877cdcd8d5b1efd6c35d"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Application/GameSession.cs.meta",
@@ -2357,8 +2357,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AndroidProbe.cs",
-      "bytes": 2836,
-      "sha256": "9c212e6d127a2e49d54a871a76ff531b7e0d0114315c8b47d9b05e343da9b090"
+      "bytes": 2436,
+      "sha256": "15787515bcde2142eb9f15c0cfa1da14c7c7f50d99256a7428a9f2e04746f0b4"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AndroidProbe.cs.meta",
@@ -2367,13 +2367,23 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AndroidRepositories.cs",
-      "bytes": 868,
-      "sha256": "2ee3a708ac724ea2345b8e24d960e8c2664dee69fa44fce4b03ab4021ce04018"
+      "bytes": 893,
+      "sha256": "6e361dbff7f780d7bf1c6eda637577f588057d7e163d332093b299e7d8ddd38b"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AndroidRepositories.cs.meta",
       "bytes": 243,
       "sha256": "fc75a25d0e944a0d7795e78c21f8fa817b4b25ff5ad5c169492131cda68ff76d"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/AndroidToolchain.cs",
+      "bytes": 4295,
+      "sha256": "e4aceb522c7138fe3a39a609d7100530d1373970936082ea78a880d4e96c8b35"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/AndroidToolchain.cs.meta",
+      "bytes": 243,
+      "sha256": "80cfea112485115d6447cf6355d6c4caf16d470cee8310e7e24d8a54fc9c9161"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AngleViewProposal.cs",
@@ -2387,8 +2397,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ArtReviewBuilder.cs",
-      "bytes": 16775,
-      "sha256": "f588f60bf3d6a3919c301868f9e3636c83d8fa0ebb277869cb22288239c0a4f8"
+      "bytes": 16845,
+      "sha256": "37c2f8ce098b3df1809cc4d5b0b322fdfc242591c95a37276354236ef3c69791"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ArtReviewBuilder.cs.meta",
@@ -2416,6 +2426,26 @@
       "sha256": "14d0b9946b230c60f1a025d7f9bd5dba7d7d5dff3c70b4d5ca5fb59efdaa14f8"
     },
     {
+      "path": "Assets/EscapeWay/Scripts/Editor/DesktopBuilder.cs",
+      "bytes": 3115,
+      "sha256": "cc507125180fda3e58398a520f5019b9ac5db1ba1c14bfca49a0f2b3d611ad74"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/DesktopBuilder.cs.meta",
+      "bytes": 243,
+      "sha256": "3508bd1961b9453b6d22b8c6c6a8c6d244c9145441a957e587c302fd28225695"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/EditorLaunch.cs",
+      "bytes": 1602,
+      "sha256": "4a08c24eae5155e63cca70e5eeb62c1320169b6216bc9f70e856d56307081934"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/EditorLaunch.cs.meta",
+      "bytes": 243,
+      "sha256": "1a2c4650f0a775712614a09740d3d617c937b1be5cc527fe18a4035adaadd218"
+    },
+    {
       "path": "Assets/EscapeWay/Scripts/Editor/EscapeWay.Editor.asmdef",
       "bytes": 335,
       "sha256": "48f2a1ad40a3591b9a31efda42f44dfeda1f67c580fd3f6707bec5ebbe23061b"
@@ -2437,8 +2467,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs",
-      "bytes": 21980,
-      "sha256": "012c629c802b59b374be8a49d1253b4015c4cb2e412cf9d678fb344d8e649691"
+      "bytes": 21702,
+      "sha256": "cdaa5cc854b39cd58d0730bd0d30e7f82edb97f402073edf0954733d43acc1a7"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs.meta",
@@ -3051,6 +3081,16 @@
       "sha256": "e9e47206fdcec33f31a6e788f78d131ffabaec809ffda910a6228befc8285397"
     },
     {
+      "path": "Assets/EscapeWay/Tests/Editor/AndroidToolchainTests.cs",
+      "bytes": 2975,
+      "sha256": "5ee388d3ccb582cf14afdfc6293f201bf8a162f5e4506fe30dc251e51d993dc3"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/Editor/AndroidToolchainTests.cs.meta",
+      "bytes": 243,
+      "sha256": "efb63648440798fb9f87f71eedddb4014dfb5a768f79f804375c1b124fb7c63d"
+    },
+    {
       "path": "Assets/EscapeWay/Tests/Editor/ArcadeBalanceTests.cs",
       "bytes": 7518,
       "sha256": "fb51e3afaadb39ca209b383d0fea6c9f009f233069fd57ec6dfcb3ebf6886f9f"
@@ -3112,8 +3152,8 @@
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/EscapeWay.Tests.asmdef",
-      "bytes": 228,
-      "sha256": "d98d2ab6d6c6813370d345d43521c1e79b1f6851ef47504593fbd31057ce8805"
+      "bytes": 248,
+      "sha256": "428205fab3fda57821d0176b26efbc7dcca1ee60b3a8d0ccf7f9f5e66278333f"
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/EscapeWay.Tests.asmdef.meta",
@@ -3204,6 +3244,16 @@
       "path": "Assets/EscapeWay/Tests/PlayMode/ArtReviewFlowTests.cs.meta",
       "bytes": 243,
       "sha256": "16507debbe8d6e47a5c6fa5d7de609ec09b9169cc905ab0788ddde7051b93613"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/PlayMode/DesktopSmokeTests.cs",
+      "bytes": 6592,
+      "sha256": "d47f0f53bbf66304a1f47f6823c1791ba39e16c9131193fdc525a0bd3f06752f"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/PlayMode/DesktopSmokeTests.cs.meta",
+      "bytes": 243,
+      "sha256": "1a3741dd2aaeb3c8143d9071cf8292ff431c4dbd18c8b03a64942b2e7af920db"
     },
     {
       "path": "Assets/EscapeWay/Tests/PlayMode/EscapeWay.PlayModeTests.asmdef",
@@ -4134,6 +4184,56 @@
       "path": "Documentation/ChessCameraReview/Validation.json",
       "bytes": 2275,
       "sha256": "afaef68cd50c1a02d9e5ca5024591c7c5f0b910004f6ded770737dbd9b1a4bfa"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/EditMode.xml",
+      "bytes": 152806,
+      "sha256": "203f826a215e1e06ca55842836458522e0f6b50f598f723d4312de9fbefb362c"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/LinuxBuild.txt",
+      "bytes": 84,
+      "sha256": "46a173bc20c334ac32c2dc1e3d0e7f475f90d4d96171b2bf3e3336efb8020326"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/PlayMode.xml",
+      "bytes": 61727,
+      "sha256": "2be24450945fbfd201cddd965bf0a5e61734ce1e362f65c88b8b69ef8ed3af4a"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/Smoke.xml",
+      "bytes": 3230,
+      "sha256": "23532e93b10008a0d2c7cd4c395e0065b5a94a85c702c8da7daa2477b5936c3e"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/Validation.json",
+      "bytes": 2283,
+      "sha256": "e2990d39576fa99d63e0e990f07d3a08e947d02736f40fa7e72f651eb2ecdbfb"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/Validation_FA.md",
+      "bytes": 5044,
+      "sha256": "49aa558aec5b0597654b907097bc7ee32ca82dd161f452f5b1bb2b3929e4950e"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/WindowsBuild.txt",
+      "bytes": 86,
+      "sha256": "19fa75ad2d5722e82b8bb13f253fc28d47fa83bc86b003427367d027292f11a9"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/linux-player-menu.png",
+      "bytes": 715885,
+      "sha256": "5a7df47c2e382cafa768f981876e086ec7c4e41589ef313da5fdfb49eb81f1e1"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/match.png",
+      "bytes": 178931,
+      "sha256": "7125add5877d267d3fb4601ed9510757034321fee93d06148b5900a4273314bc"
+    },
+    {
+      "path": "Documentation/CrossPlatformSetup20261027/menu.png",
+      "bytes": 872512,
+      "sha256": "5a9b2cd9e5e990a9d5e87d5bdf38d23383bec66fd7e72337b278f98fdfa704ef"
     },
     {
       "path": "Documentation/GameplayTuning20261024/AudioLevels.json",
@@ -5077,8 +5177,8 @@
     },
     {
       "path": "ProjectSettings/ProjectSettings.asset",
-      "bytes": 21513,
-      "sha256": "89c8e6971de2d9a2c894a1c2b550b88e4050269c820dc63883a9c73d30f5be39"
+      "bytes": 21695,
+      "sha256": "f5c5348d98769a3ccaee0f2d39af2a54bf78dd072f7dc1065cbf3618d91e4a8d"
     },
     {
       "path": "ProjectSettings/ProjectVersion.txt",
@@ -5122,8 +5222,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8050,
-      "sha256": "a6a429071ec5a89aafd5c9af9df99ac4f486e4aec0a10b8229cbf93dc942a66e"
+      "bytes": 9116,
+      "sha256": "6fbde178f78d81228b8cf5fcb19937c6ed64a56f65ae2486bee7dc5c98afc1f2"
     },
     {
       "path": "Tools/BotBenchmark.cs",
@@ -5132,8 +5232,8 @@
     },
     {
       "path": "Tools/benchmark_bot.sh",
-      "bytes": 885,
-      "sha256": "aba5245d6fb8c01827e10058fd2e9353c16a6d39ec27acc78c8bacbce4166a5f"
+      "bytes": 111,
+      "sha256": "439576447c36d6fbdb1a7ddb746af1b93330776d0ccb801fef11e1a7a41d574b"
     },
     {
       "path": "Tools/check_presentation_assets.py",
@@ -5257,8 +5357,8 @@
     },
     {
       "path": "Tools/setup_toolchain.py",
-      "bytes": 5688,
-      "sha256": "a44cc18269b535a4a7585b099c63c39d615cb1eccb2a2f05bf6ac9121ceca6bf"
+      "bytes": 6496,
+      "sha256": "6e721d2fb4aad03816924df2881943cbe453116fa82f156b4283a74c1b9678a1"
     },
     {
       "path": "Tools/summarize_history.py",
@@ -5266,9 +5366,24 @@
       "sha256": "07fee14b81de4d5a1ca9ae21b91d84067235de3ede9b33418775766914a4d577"
     },
     {
+      "path": "Tools/tests/test_unity_launcher.py",
+      "bytes": 4916,
+      "sha256": "c3928ddddcd5b1e5433d7250af307c0e50a362e2e248cc85ffc2e62fb424459d"
+    },
+    {
+      "path": "Tools/unity.cmd",
+      "bytes": 349,
+      "sha256": "e69b2407b3e1f014dc0d74e913465d284c84765759f796288834ae6a336397c3"
+    },
+    {
+      "path": "Tools/unity.py",
+      "bytes": 9008,
+      "sha256": "819954b3d8048557f0d15fd35a1622c7be73b72c8d9fa06a86c7549b0a180032"
+    },
+    {
       "path": "Tools/unity.sh",
-      "bytes": 2872,
-      "sha256": "2f73ead3343af85f9d877378523d91e736b0b697d6ca01314b25319c0009a9b0"
+      "bytes": 101,
+      "sha256": "9f2c421e8403f9d0d97c2e92931f835029218b029e43b2e45172ba4b061e9a1f"
     },
     {
       "path": "Tools/v04_device.py",
@@ -7578,5 +7693,10 @@
       "sha256": "fd4b827249f0716537e96c4e52bf0dd2cd2b885047dd8f677a14bd529cc781aa",
       "category": "optional_original_sources"
     }
-  ]
+  ],
+  "lastUpdatedAtUtc": "2026-10-27T09:04:44.222495+00:00",
+  "validationReport": "GAME DEVELOPERS/EscapeWay/Documentation/CrossPlatformSetup20261027/Validation.json",
+  "projectFileCount": 1077,
+  "projectBytes": 134777091,
+  "unityAssetAndSourceFileCount": 799
 }

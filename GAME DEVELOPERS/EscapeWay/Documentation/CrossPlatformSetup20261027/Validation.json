@@ -1,0 +1,75 @@
+{
+  "checkedAtUtc": "2026-10-27T09:03:09.200737+00:00",
+  "host": "Ubuntu Linux x86_64",
+  "unity": "2022.3.62f1",
+  "projectPath": "GAME DEVELOPERS/EscapeWay",
+  "sourceBaseCommit": "aa0691dce1a7bc8e72790005d05325d544ec09d0",
+  "sourceTreeSha256": "39e7d37ffa62ce008d9580232bdc39a750cb56d76664c69482ea32e6376cb664",
+  "pythonLauncherTests": {
+    "passed": 10,
+    "failed": 0,
+    "windowsPathAndCommandCasesTestedOnLinux": true
+  },
+  "unityTests": {
+    "EditMode": {
+      "passed": 245,
+      "failed": 0,
+      "durationSeconds": 2.1421933,
+      "startUtc": "2026-10-27 08:48:44Z",
+      "endUtc": "2026-10-27 08:48:47Z"
+    },
+    "PlayMode": {
+      "passed": 31,
+      "failed": 0,
+      "durationSeconds": 95.5254491,
+      "startUtc": "2026-10-27 08:58:36Z",
+      "endUtc": "2026-10-27 09:00:12Z"
+    },
+    "Smoke": {
+      "passed": 1,
+      "failed": 0,
+      "durationSeconds": 1.6582755,
+      "startUtc": "2026-10-27 09:00:54Z",
+      "endUtc": "2026-10-27 09:00:56Z"
+    }
+  },
+  "androidTargetCompilationAndToolResolution": "passed",
+  "androidApkRebuilt": false,
+  "windowsBuild": {
+    "result": "Succeeded",
+    "target": "StandaloneWindows64",
+    "backend": "Mono",
+    "format": "PE32+ AMD64",
+    "executable": "GAME DEVELOPERS/EscapeWay/Builds/Windows/EscapeWay.exe",
+    "executableSha256": "d2e1444d0c4420c5d628cccc5700b61e9f2efac0d8d4478b5e9dc50b79d5e42f",
+    "executedOnNativeWindows": false
+  },
+  "linuxBuild": {
+    "result": "Succeeded",
+    "target": "StandaloneLinux64",
+    "backend": "Mono",
+    "format": "ELF64 x86_64",
+    "executable": "GAME DEVELOPERS/EscapeWay/Builds/Linux/EscapeWay.x86_64",
+    "executableSha256": "9500a981f6ff84f27a77829f364396fe1d4f61de7420eba3c7cd2456f38cfd69",
+    "executedWithRealGraphics": true,
+    "menuReadyLogged": true,
+    "visibleWindowPixels": {
+      "width": 540,
+      "height": 922
+    },
+    "closedNormally": true,
+    "renderer": "Renderer: AMD Radeon 660M (radeonsi, rembrandt, ACO, DRM 3.64, 7.0.0-38-generic)"
+  },
+  "benchmarkSmoke": {
+    "budgetMs": 5,
+    "seeds": 1,
+    "mode": "Competitive",
+    "output": "Builds/Tools/portability-benchmark.json"
+  },
+  "screenshots": [
+    "menu.png",
+    "match.png",
+    "linux-player-menu.png"
+  ],
+  "dynamicFontCacheResetAfterTests": true
+}

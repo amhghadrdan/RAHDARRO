@@ -1,0 +1,4 @@
+Target: StandaloneWindows64
+Result: Succeeded
+Bytes: 289803106
+Time: 00:00:10.3275440

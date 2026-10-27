@@ -8,6 +8,8 @@
 
 پروژه را با **Unity 2022.3.62f1** باز کنید؛ صحنهٔ `Assets/EscapeWay/Scenes/Bootstrap.unity` را Play کنید و Game View را روی 9:16 یا 9:20 بگذارید. صحنهٔ `ArtReview` مرجع تصویری مشترک با منابع بازی است؛ `AndroidProbe` فقط آزمایش تاریخی ابزار ساخت است.
 
+روی Windows و Linux می‌توانید از منوی **Escape Way → Play game** استفاده کنید. با Python 3.11 یا جدیدتر، در ریشهٔ مخزن `Run-Windows.cmd` یا `./run.sh` بازی را اجرا می‌کند. فرمان‌های مشترک `test`، `playtest`، `smoke`، `check-android`، `build-windows`، `build-linux` و `build` از همان مسیر قابل اجرا هستند. [راهنمای Windows](../../WINDOWS_SETUP_FA.md) نصب و خروجی‌ها را توضیح می‌دهد و [گزارش سازگاری](Documentation/CrossPlatformSetup20261027/Validation_FA.md) نتایج اجرای واقعی همین نسخه را ثبت می‌کند.
+
 ```bash
 ./Tools/unity.sh open
 ./Tools/unity.sh test
@@ -21,7 +23,7 @@
 python3 Tools/package_project.py
 ```
 
-`Builds/Android/EscapeWay-0.4.6.apk` و `Builds/Android/EscapeWay-MVP.apk` خروجی توسعهٔ نسخهٔ 0.4.6، کد نسخهٔ 10 هستند: IL2CPP / ARM64، min API 26، target API 34، Built-in Render Pipeline، uGUI، TextMeshPro، RTLTMPro و Vazirmatn. ابزارها در مسیر مستقل `~/.cache/escapeway/tools/android` قرار دارند. نصب ابزار روی Linux با `python3 Tools/setup_toolchain.py` انجام می‌شود. آزمون‌های گوشی fixtureهای قابل تکرار می‌سازند؛ پیش از اجرای آن‌ها از ذخیرهٔ خصوصی برنامه نسخهٔ پشتیبان بگیرید.
+`Builds/Android/EscapeWay-0.4.6.apk` و `Builds/Android/EscapeWay-MVP.apk` مسیرهای خروجی توسعهٔ نسخهٔ 0.4.6، کد نسخهٔ 10 هستند: IL2CPP / ARM64، min API 26، target API 34، Built-in Render Pipeline، uGUI، TextMeshPro، RTLTMPro و Vazirmatn. این خروجی‌ها در گیت نیستند و با فرمان build ساخته می‌شوند. ابزار ساخت تنظیم معتبر هر دستگاه یا ابزارهای Android همراه Unity Hub را انتخاب می‌کند؛ نصب مستقل قبلی Linux در `~/.cache/escapeway/tools/android` نیز قابل استفاده است. نصب آن ابزارهای Linux با `python3 Tools/setup_toolchain.py` انجام می‌شود؛ روی Windows ماژول‌های Android را از Unity Hub نصب کنید. آزمون‌های گوشی fixtureهای قابل تکرار می‌سازند؛ پیش از اجرای آن‌ها از ذخیرهٔ خصوصی برنامه نسخهٔ پشتیبان بگیرید.
 
 آرکید حالت اصلی است: حرکت تک‌خانه‌ای یا دیوار یا بمب، تاس فقط برای شارژ، موجودی و هزینهٔ برابر برای شما و ربات. رقابتی همان حرکت و ۹ دیوار معمولی را بدون تاس و بمب دارد. ظاهر شخصیت هیچ مزیت قدرتی ندارد. زمان هر طرف در تنظیمات انتخاب می‌شود؛ بازی مجدد شروع‌کننده را معکوس می‌کند.
 
