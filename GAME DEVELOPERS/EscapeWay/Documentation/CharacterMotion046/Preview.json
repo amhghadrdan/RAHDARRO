@@ -1,0 +1,184 @@
+{
+    "shots": [
+        {
+            "file": "start-character-0-1920.png",
+            "screen": "Start",
+            "character": 0,
+            "renderedCharacter": 0,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "start-character-1-1920.png",
+            "screen": "Start",
+            "character": 1,
+            "renderedCharacter": 1,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "start-character-2-1920.png",
+            "screen": "Start",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "start-character-3-1920.png",
+            "screen": "Start",
+            "character": 3,
+            "renderedCharacter": 3,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "settings-character-0-1920.png",
+            "screen": "Settings",
+            "character": 0,
+            "renderedCharacter": 0,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "settings-character-1-1920.png",
+            "screen": "Settings",
+            "character": 1,
+            "renderedCharacter": 1,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "settings-character-2-1920.png",
+            "screen": "Settings",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "settings-character-3-1920.png",
+            "screen": "Settings",
+            "character": 3,
+            "renderedCharacter": 3,
+            "width": 1080,
+            "height": 1920,
+            "total": 0
+        },
+        {
+            "file": "victory-character-0-1920.png",
+            "screen": "Victory",
+            "character": 0,
+            "renderedCharacter": 0,
+            "width": 1080,
+            "height": 1920,
+            "total": 634
+        },
+        {
+            "file": "victory-character-1-1920.png",
+            "screen": "Victory",
+            "character": 1,
+            "renderedCharacter": 1,
+            "width": 1080,
+            "height": 1920,
+            "total": 634
+        },
+        {
+            "file": "victory-character-2-1920.png",
+            "screen": "Victory",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 1920,
+            "total": 634
+        },
+        {
+            "file": "victory-character-3-1920.png",
+            "screen": "Victory",
+            "character": 3,
+            "renderedCharacter": 3,
+            "width": 1080,
+            "height": 1920,
+            "total": 634
+        },
+        {
+            "file": "defeat-character-0-1920.png",
+            "screen": "Defeat",
+            "character": 0,
+            "renderedCharacter": 0,
+            "width": 1080,
+            "height": 1920,
+            "total": 334
+        },
+        {
+            "file": "defeat-character-1-1920.png",
+            "screen": "Defeat",
+            "character": 1,
+            "renderedCharacter": 1,
+            "width": 1080,
+            "height": 1920,
+            "total": 334
+        },
+        {
+            "file": "defeat-character-2-1920.png",
+            "screen": "Defeat",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 1920,
+            "total": 334
+        },
+        {
+            "file": "defeat-character-3-1920.png",
+            "screen": "Defeat",
+            "character": 3,
+            "renderedCharacter": 3,
+            "width": 1080,
+            "height": 1920,
+            "total": 334
+        },
+        {
+            "file": "start-character-2-2400.png",
+            "screen": "Start",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 2400,
+            "total": 0
+        },
+        {
+            "file": "settings-character-2-2400.png",
+            "screen": "Settings",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 2400,
+            "total": 0
+        },
+        {
+            "file": "victory-character-2-2400.png",
+            "screen": "Victory",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 2400,
+            "total": 634
+        },
+        {
+            "file": "defeat-character-2-2400.png",
+            "screen": "Defeat",
+            "character": 2,
+            "renderedCharacter": 2,
+            "width": 1080,
+            "height": 2400,
+            "total": 334
+        }
+    ]
+}

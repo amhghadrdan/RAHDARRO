@@ -1,0 +1,71 @@
+{
+    "source": "Real Unity render, runtime SoloBoardView + SoloMatchPresenter + ImmersiveBoardCamera",
+    "scope": "Shared-runtime visual fixtures and deterministic camera clip; not an Android performance/full-match test",
+    "shots": [
+        {
+            "file": "01-close-20x9.png",
+            "overview": false,
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 78,
+            "pickableVisibleCells": 78,
+            "visibleAnchors": 64,
+            "pickableVisibleAnchors": 64,
+            "cellWidthPixels": 121.05937194824219,
+            "characterHeightPixels": 153.67041015625,
+            "orthographicSize": 9.855685234069825
+        },
+        {
+            "file": "02-overview-20x9.png",
+            "overview": true,
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 81,
+            "pickableVisibleCells": 81,
+            "visibleAnchors": 64,
+            "pickableVisibleAnchors": 64,
+            "cellWidthPixels": 81.10969543457031,
+            "characterHeightPixels": 102.959228515625,
+            "orthographicSize": 14.709978103637696
+        },
+        {
+            "file": "03-close-16x9.png",
+            "overview": false,
+            "width": 1080,
+            "height": 1920,
+            "visibleCells": 78,
+            "pickableVisibleCells": 78,
+            "visibleAnchors": 64,
+            "pickableVisibleAnchors": 64,
+            "cellWidthPixels": 121.0593032836914,
+            "characterHeightPixels": 153.67041015625,
+            "orthographicSize": 7.884548187255859
+        },
+        {
+            "file": "04-bomb-close.png",
+            "overview": false,
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 59,
+            "pickableVisibleCells": 59,
+            "visibleAnchors": 49,
+            "pickableVisibleAnchors": 49,
+            "cellWidthPixels": 139.08872985839845,
+            "characterHeightPixels": 202.4830322265625,
+            "orthographicSize": 8.590757369995118
+        },
+        {
+            "file": "05-destruction-close.png",
+            "overview": false,
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 59,
+            "pickableVisibleCells": 59,
+            "visibleAnchors": 49,
+            "pickableVisibleAnchors": 49,
+            "cellWidthPixels": 139.08872985839845,
+            "characterHeightPixels": 202.4830322265625,
+            "orthographicSize": 8.590757369995118
+        }
+    ]
+}

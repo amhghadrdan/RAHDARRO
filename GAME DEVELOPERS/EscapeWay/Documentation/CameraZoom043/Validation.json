@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-24",
+  "project": "Escape Way / راه در رو",
+  "version": "0.4.3",
+  "versionCode": 7,
+  "status": "built_with_191_editmode_17_playmode_passed_and_6_unity_render_previews",
+  "worktree": "Pre-existing tracked and untracked changes preserved; HEAD alone does not identify the APK.",
+  "gitHead": "fc5481bb0164e668afac98f7dba8444236153abe",
+  "camera": {
+    "yawDegrees": 0,
+    "elevationDegrees": 78,
+    "minZoomScale": 0.48,
+    "defaultZoomScale": 0.75,
+    "maxZoomScale": 1,
+    "playableRegion": {
+      "x": 0.04,
+      "y": 0.34,
+      "width": 0.92,
+      "height": 0.47
+    },
+    "zoomControls": [
+      "two-finger pinch",
+      "plus/minus buttons",
+      "mouse wheel"
+    ],
+    "forwardRows": 3,
+    "overviewRestoresUserZoom": true
+  },
+  "apk": {
+    "path": "Builds/Android/EscapeWay-0.4.3.apk",
+    "bytes": 70261430,
+    "sha256": "b0ee785f2723444352c20fc0cf867164c0aa45c3a1167bc4774f93ff3dca275f",
+    "abi": "arm64-v8a",
+    "minSdk": 26,
+    "targetSdk": 34,
+    "package": "com.beyond.escapeway",
+    "alias": "Builds/Android/EscapeWay-MVP.apk",
+    "zipIntegrity": "passed"
+  },
+  "buildSummary": "Result: Succeeded\nBytes: 429183769\nTime: 00:01:45.1774499",
+  "tests": {
+    "editMode": {
+      "total": "191",
+      "passed": "191",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "1.6705108",
+      "start-time": "2026-10-24 11:06:21Z",
+      "end-time": "2026-10-24 11:06:23Z"
+    },
+    "playMode": {
+      "total": "17",
+      "passed": "17",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "59.4005981",
+      "start-time": "2026-10-24 11:06:32Z",
+      "end-time": "2026-10-24 11:07:31Z"
+    }
+  },
+  "baselineFailedTests": 3,
+  "renderPreviews": {
+    "count": 6,
+    "metadata": "Preview.json",
+    "resolutions": [
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "method": "Static Unity world-camera and UI-camera render fixtures using OpenGL; all forward-cell centers project above the pawn renderer bounds."
+  },
+  "deviceInstallPerformed": false,
+  "physicalTouchTestPerformed": false,
+  "sourceSha256": {
+    "Assets/EscapeWay/Scripts/Presentation/ImmersiveBoardCamera.cs": "87d17d2c58b1d815b3c3599077a97ff130b6d6cbd5f7f235709d681fa98344a7",
+    "Assets/EscapeWay/Scripts/Presentation/SoloBoardView.cs": "8c2ac6b94f382957ca87504729963d9da5bfb4918ba7364bc590c9f3159782f0",
+    "Assets/EscapeWay/Scripts/Presentation/SoloMatchPresenter.cs": "2369c10f511a6128f2572ae7f2b4574a498f6ba6eacd20c28cab6242416829da",
+    "Assets/EscapeWay/Scripts/Infrastructure/BoardPresentationSettings.cs": "8af252a777fe2541d8aeaa97b0118a19498f6de190622c769e8f2383a08427a1",
+    "Assets/EscapeWay/Settings/BoardPresentationImmersive.asset": "18db6d82a2820583baaf789f9a62b53bc3a18a4ded4f65dbe26caad32bd1bddc",
+    "Assets/EscapeWay/Scripts/Editor/ImmersiveReviewBuilder.cs": "9dade2e991c19653da513b50e334be611c6bb6d02713c7658dfe7d39fda5903b",
+    "Assets/EscapeWay/Scripts/Editor/StraightCameraReview.cs": "30df99ac4d6d0bd7b621acf5b28c372e35ef718444251192d677513407928f86",
+    "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs": "7d30c7bf844cd427a919b9f8cf67af11a8066744c77fb89765d272b91d431206",
+    "Assets/EscapeWay/Tests/Editor/BoardCameraTests.cs": "9c52e61a2a51234fbc6b778bdd469b907c91712d67b9f42c8c2e7bfad99e5d0c",
+    "Assets/EscapeWay/Tests/Editor/PresentationAssetTests.cs": "c8b5ad476ef6f6eb8a949e6121d8ac8a966447a6f2226f4c2618bde31f0c44a0",
+    "Assets/EscapeWay/Tests/PlayMode/MatchFlowTests.cs": "9cb9cd4561558896f38e74a90263af5b6db0ea2adeab79763b9d4ba95545c2a4",
+    "ProjectSettings/ProjectSettings.asset": "3887d39d68bc85a3870d2d184b3d894c7d49b50166234d6e1e920908f9003915"
+  }
+}

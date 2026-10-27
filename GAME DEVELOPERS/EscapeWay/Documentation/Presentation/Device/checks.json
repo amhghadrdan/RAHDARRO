@@ -1,0 +1,197 @@
+[
+  {
+    "name": "portrait initial automatic turn without ready button",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive has no dice bomb or repair controls",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "long move has no confirmation",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cancel does not spend turn or wall",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rapid duplicate touch commits one wall and auto rotates",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "overlap preview is invalid from opposite view",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rotated-view real touch moves one orthogonal cell",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "pause freezes exact time banks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "background waits for explicit resume",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "before-restore no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "restoration rebuilds owner and stays paused",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cold restore preserves resources and cannot refund clock",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "09-competitive complete match reaches goal",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive mean and p95 meet 30fps",
+    "passed": true,
+    "details": {
+      "frames": 3373,
+      "seconds": 56.829417049884796,
+      "meanFps": 59.35306352059154,
+      "p95FrameMs": 16.79276466369629,
+      "p99FrameMs": 16.83500099182129,
+      "maxFrameMs": 50.263668060302734,
+      "managedBytes": 2592768,
+      "framesOver33ms": 18,
+      "framesOver50ms": 1
+    }
+  },
+  {
+    "name": "competitive no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "rematch reverses starter and derives matching view",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "11-arcade complete match reaches goal",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "arcade mean and p95 meet 30fps",
+    "passed": true,
+    "details": {
+      "frames": 4451,
+      "seconds": 75.00543961115181,
+      "meanFps": 59.34236267496291,
+      "p95FrameMs": 16.78935432434082,
+      "p99FrameMs": 16.83358383178711,
+      "maxFrameMs": 50.24406433105469,
+      "managedBytes": 2379776,
+      "framesOver33ms": 25,
+      "framesOver50ms": 2
+    }
+  },
+  {
+    "name": "arcade-full no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "arcade charge is optional bomb not extra movement",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "front-face volume selects bomb target and keeps positive wall",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "opposite-view bomb destroys wall with equal damage",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bomb no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 0 visible with intact art fixture in both views",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "art-0 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 1 visible with intact art fixture in both views",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "art-1 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 2 visible with intact art fixture in both views",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "art-2 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 3 visible with intact art fixture in both views",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "art-3 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "automatic turn clock expiration resolves winner",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "timeout no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "16x9 oblique far-edge touch reaches winning cell",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "ratio-16x9 no runtime exceptions",
+    "passed": true,
+    "details": []
+  }
+]

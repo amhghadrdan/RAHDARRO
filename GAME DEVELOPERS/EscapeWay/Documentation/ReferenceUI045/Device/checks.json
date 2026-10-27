@@ -1,0 +1,48 @@
+[
+  {
+    "name": "0.4.5 starts with live home controls on 1080x2400",
+    "passed": true,
+    "details": [
+      1080,
+      2400
+    ]
+  },
+  {
+    "name": "home gear opens reference settings by touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "language button opens Persian selection",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "Android back closes language and keeps settings",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "home play button opens mode selection",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "mode back returns to reference home",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "menu navigation preserves match save bytes",
+    "passed": true,
+    "details": {
+      "beforeSha256": "752ca1762d9c2c97d16ae9ce979979d6b98038439cab61d617fa0b721498ab10",
+      "afterSha256": "752ca1762d9c2c97d16ae9ce979979d6b98038439cab61d617fa0b721498ab10"
+    }
+  },
+  {
+    "name": "reference-ui no runtime exceptions",
+    "passed": true,
+    "details": []
+  }
+]

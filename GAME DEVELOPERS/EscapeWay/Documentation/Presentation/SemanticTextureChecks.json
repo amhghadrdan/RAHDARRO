@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "Character_Engineer",
+    "basecolor_matches_authoritative_gltf_pixels": true,
+    "decoded_basecolor_sha256": "9234a49d955f6053dce88a9ebc06ccc40f9ae830a6e4bf5496776df820c549da",
+    "normal_mean_blue": 253.8577446937561
+  },
+  {
+    "asset": "Character_Warrior",
+    "basecolor_matches_authoritative_gltf_pixels": true,
+    "decoded_basecolor_sha256": "de28a3fc5011ab6141d22d3d71a77fe988700e9748fcc27426798ce1c93f8dab",
+    "normal_mean_blue": 252.47656083106995
+  },
+  {
+    "asset": "Character_Wizard",
+    "basecolor_matches_authoritative_gltf_pixels": true,
+    "decoded_basecolor_sha256": "6d210d7d8da8ed8e7c2291548abbc9fa46c7fa83331ba7a33b36a4f65fb341ab",
+    "normal_mean_blue": 252.11986184120178
+  },
+  {
+    "asset": "Character_King",
+    "basecolor_matches_authoritative_gltf_pixels": true,
+    "decoded_basecolor_sha256": "87a1b2488a8f1d532a93684d4a8856e2b6e70f07aa9070391929c241cf2cffde",
+    "normal_mean_blue": 251.76661086082458
+  }
+]

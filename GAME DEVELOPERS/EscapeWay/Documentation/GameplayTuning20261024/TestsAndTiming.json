@@ -1,0 +1,24 @@
+{
+  "tests": {
+    "editMode": {
+      "total": "181",
+      "passed": "181",
+      "failed": "0",
+      "duration": "1.5656921",
+      "start-time": "2026-10-24 09:44:15Z",
+      "end-time": "2026-10-24 09:44:17Z"
+    },
+    "playMode": {
+      "total": "14",
+      "passed": "14",
+      "failed": "0",
+      "duration": "57.8348976",
+      "start-time": "2026-10-24 09:44:25Z",
+      "end-time": "2026-10-24 09:45:22Z"
+    }
+  },
+  "timing": {
+    "arcadeRollSeconds": 0.449,
+    "competitiveRoundTripSeconds": 0.866
+  }
+}

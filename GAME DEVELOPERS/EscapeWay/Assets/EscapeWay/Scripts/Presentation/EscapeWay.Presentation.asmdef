@@ -1,0 +1,14 @@
+{
+  "name": "EscapeWay.Presentation",
+  "rootNamespace": "EscapeWay.Presentation",
+  "references": [
+    "EscapeWay.Domain",
+    "EscapeWay.Application",
+    "EscapeWay.Infrastructure",
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "RTLTMPro"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}

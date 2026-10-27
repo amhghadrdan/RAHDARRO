@@ -1,0 +1,122 @@
+[
+  {
+    "name": "portrait and competitive initial rules",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive has no dice bombs or repair controls",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cosmetic choices carry no competitive charge or coins",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "long move cannot produce confirmation",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cancel preview preserves turn and walls",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "duplicate confirmation commits exactly one wall and turn",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "explicit handover blocks actions and both clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "overlap preview rejected without spending",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "real board touch moves exactly one orthogonal cell",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "pause freezes exact clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "background requires deliberate resume",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive-before-restore no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "cold restore preserves board inventory turn and time bank",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "standard competitive match reaches goal result",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rematch reverses starter and resets all resources",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "arcade double six leaves optional one-cell movement",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "arcade bomb deals 50 and spends five charge plus turn",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "equal second-player bomb removes wall at zero",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "arcade no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "real time bank expiry awards opponent",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "timeout no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "16x9 far-edge touch matches winning cell",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "ratio-16x9 no runtime exceptions",
+    "passed": true,
+    "details": []
+  }
+]

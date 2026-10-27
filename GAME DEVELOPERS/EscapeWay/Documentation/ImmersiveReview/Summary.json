@@ -1,0 +1,25 @@
+{
+  "connectedToRuntime": true,
+  "defaultView": "close and pannable; full board through Overview button",
+  "newApkBuilt": false,
+  "androidFpsMeasured": false,
+  "tests": {
+    "EditMode": {
+      "passed": 133,
+      "failed": 0
+    },
+    "PlayMode": {
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "previousCellWidthPixelsAt1080": 60.55,
+  "newCellWidthPixelsAt1080": 121.06,
+  "cellWidthRatio": 2.0,
+  "clip": {
+    "seconds": 8,
+    "renderedFrames": 192,
+    "encodingFps": 24,
+    "note": "Offline Unity render sampling; encoding FPS is not measured gameplay FPS"
+  }
+}

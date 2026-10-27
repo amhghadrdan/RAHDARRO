@@ -1,0 +1,23 @@
+{
+  "before": {
+    "matches": 32,
+    "medianTurns": 33.0,
+    "meanTurns": 33.75,
+    "meanWalls": 9.84375,
+    "meanBombs": 4.6875,
+    "unfinished": 0,
+    "botWins": 31,
+    "maxDecisionMs": 104.69
+  },
+  "after": {
+    "matches": 32,
+    "medianTurns": 29.0,
+    "meanTurns": 27.75,
+    "meanWalls": 6.75,
+    "meanBombs": 4.78125,
+    "unfinished": 0,
+    "botWins": 32,
+    "maxDecisionMs": 100.749
+  },
+  "method": "16 dice seeds, both bot seats, four heuristic opponent styles, 100ms search per decision, legacy versus current Arcade economy. Runtime bot budget is 280ms. Every accepted action checks full snapshot validity. This is a regression comparison, not a human win-rate measurement."
+}

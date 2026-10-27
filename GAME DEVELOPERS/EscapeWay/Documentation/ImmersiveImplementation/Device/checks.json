@@ -1,0 +1,653 @@
+[
+  {
+    "name": "new runtime starts in close immersive view",
+    "passed": true,
+    "details": {
+      "elevation": 52.000003814697266,
+      "size": 9.477883338928223
+    }
+  },
+  {
+    "name": "overview exposes every one of 81 cell centers",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "close view makes cells substantially larger than overview",
+    "passed": true,
+    "details": {
+      "close": 9.477883338928223,
+      "overview": 14.14609432220459
+    }
+  },
+  {
+    "name": "drag pans the close camera without spending an action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "pause freezes clocks and camera",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "camera no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 0 player 0 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 0 player 1 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      }
+    }
+  },
+  {
+    "name": "character 0 two physical dice show authoritative top faces",
+    "passed": true,
+    "details": {
+      "shown": [
+        6,
+        6
+      ],
+      "faceUp": [
+        6,
+        6
+      ],
+      "ruleValues": [
+        6,
+        6
+      ]
+    }
+  },
+  {
+    "name": "character 0 rapid roll touch grants charge once",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 0 left walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 3,
+        "y": 0
+      },
+      "rendered": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      }
+    }
+  },
+  {
+    "name": "character 0 left walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        -1,
+        0
+      ],
+      "wrapper": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      },
+      "model": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 0 left walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-0-left no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 0 forward walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 4,
+        "y": 1
+      },
+      "rendered": {
+        "x": 0.0,
+        "y": 0.17000000178813934,
+        "z": -3.0
+      }
+    }
+  },
+  {
+    "name": "character 0 forward walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        0,
+        1
+      ],
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 0 forward walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-0-forward no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 1 player 0 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 1 player 1 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      }
+    }
+  },
+  {
+    "name": "character 1 two physical dice show authoritative top faces",
+    "passed": true,
+    "details": {
+      "shown": [
+        6,
+        6
+      ],
+      "faceUp": [
+        6,
+        6
+      ],
+      "ruleValues": [
+        6,
+        6
+      ]
+    }
+  },
+  {
+    "name": "character 1 rapid roll touch grants charge once",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 1 left walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 3,
+        "y": 0
+      },
+      "rendered": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      }
+    }
+  },
+  {
+    "name": "character 1 left walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        -1,
+        0
+      ],
+      "wrapper": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      },
+      "model": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 1 left walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-1-left no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 1 forward walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 4,
+        "y": 1
+      },
+      "rendered": {
+        "x": 0.0,
+        "y": 0.17000000178813934,
+        "z": -3.0
+      }
+    }
+  },
+  {
+    "name": "character 1 forward walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        0,
+        1
+      ],
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 1 forward walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-1-forward no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 2 player 0 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 2 player 1 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      }
+    }
+  },
+  {
+    "name": "character 2 two physical dice show authoritative top faces",
+    "passed": true,
+    "details": {
+      "shown": [
+        6,
+        6
+      ],
+      "faceUp": [
+        6,
+        6
+      ],
+      "ruleValues": [
+        6,
+        6
+      ]
+    }
+  },
+  {
+    "name": "character 2 rapid roll touch grants charge once",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 2 left walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 3,
+        "y": 0
+      },
+      "rendered": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      }
+    }
+  },
+  {
+    "name": "character 2 left walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        -1,
+        0
+      ],
+      "wrapper": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      },
+      "model": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 2 left walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-2-left no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 2 forward walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 4,
+        "y": 1
+      },
+      "rendered": {
+        "x": 0.0,
+        "y": 0.17000000178813934,
+        "z": -3.0
+      }
+    }
+  },
+  {
+    "name": "character 2 forward walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        0,
+        1
+      ],
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 2 forward walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-2-forward no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 3 player 0 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 3 player 1 visible body faces its goal",
+    "passed": true,
+    "details": {
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1.0
+      }
+    }
+  },
+  {
+    "name": "character 3 two physical dice show authoritative top faces",
+    "passed": true,
+    "details": {
+      "shown": [
+        6,
+        6
+      ],
+      "faceUp": [
+        6,
+        6
+      ],
+      "ruleValues": [
+        6,
+        6
+      ]
+    }
+  },
+  {
+    "name": "character 3 rapid roll touch grants charge once",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 3 left walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 3,
+        "y": 0
+      },
+      "rendered": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      }
+    }
+  },
+  {
+    "name": "character 3 left walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        -1,
+        0
+      ],
+      "wrapper": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      },
+      "model": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 3 left walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-3-left no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 3 forward walk logical and rendered positions agree",
+    "passed": true,
+    "details": {
+      "logical": {
+        "x": 4,
+        "y": 1
+      },
+      "rendered": {
+        "x": 0.0,
+        "y": 0.17000000178813934,
+        "z": -3.0
+      }
+    }
+  },
+  {
+    "name": "character 3 forward walk visible body faces actual travel direction",
+    "passed": true,
+    "details": {
+      "travel": [
+        0,
+        1
+      ],
+      "wrapper": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      },
+      "model": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "name": "character 3 forward walk repeated confirm accepts one human action",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character-3-forward no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "competitive hides physical dice and special equipment",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "golden bomb destroys the rendered target and spends five charge once",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "action camera returns to requested overview before accepting input",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bomb no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "native smoke performance meets 30 FPS / p95 33.333 ms",
+    "passed": true,
+    "details": {
+      "frames": 783,
+      "seconds": 13.353905824944377,
+      "meanFps": 58.634530620801456,
+      "p95FrameMs": 16.788158416748047,
+      "p99FrameMs": 16.83664321899414,
+      "maxFrameMs": 133.9776153564453,
+      "managedBytes": 2416640,
+      "framesOver33ms": 5,
+      "framesOver50ms": 3
+    }
+  }
+]

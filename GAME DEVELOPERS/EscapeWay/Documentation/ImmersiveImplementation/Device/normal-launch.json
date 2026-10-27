@@ -1,0 +1,9 @@
+{
+  "pid": "8029",
+  "foreground": [
+    "topResumedActivity=ActivityRecord{4a7e25e u0 com.beyond.escapeway/com.unity3d.player.UnityPlayerActivity t2694}"
+  ],
+  "fixtureIntent": false,
+  "blockingErrors": [],
+  "originalPrivateFilesPreserved": true
+}

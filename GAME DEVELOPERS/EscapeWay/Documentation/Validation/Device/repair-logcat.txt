@@ -1,0 +1,203 @@
+--------- beginning of main
+10-22 23:28:49.312  8827  8827 I eyond.escapeway: Late-enabling -Xcheck:jni
+10-22 23:28:49.327  8827  8827 I eyond.escapeway: Using generational CollectorTypeCC GC.
+10-22 23:28:49.337  8827  8827 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+10-22 23:28:49.350  8827  8827 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10272; state: ENABLED
+10-22 23:28:49.351  8827  8827 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10272; state: ENABLED
+10-22 23:28:49.366  8827  8827 D nativeloader: Configuring clns-4 for other apk /data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/lib/arm64:/data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.beyond.escapeway
+10-22 23:28:49.376  8827  8827 D nativeloader: Load libframework-connectivity-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity.jar: ok
+10-22 23:28:49.378  8827  8827 V GraphicsEnvironment: Currently set values for:
+10-22 23:28:49.378  8827  8827 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+10-22 23:28:49.379  8827  8827 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+10-22 23:28:49.379  8827  8827 V GraphicsEnvironment: ANGLE GameManagerService for com.beyond.escapeway: false
+10-22 23:28:49.379  8827  8827 V GraphicsEnvironment: com.beyond.escapeway is not listed in per-application setting
+10-22 23:28:49.379  8827  8827 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+10-22 23:28:49.425  8827  8827 D nativeloader: Load /data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/lib/arm64/libmain.so using class loader ns clns-4 (caller=/data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/base.apk): ok
+10-22 23:28:49.438  8827  8827 I IL2CPP  : JNI_OnLoad
+10-22 23:28:49.439  8827  8827 D Unity   : CommandLine:  
+10-22 23:28:49.457  8827  8827 I Unity   : onResume
+10-22 23:28:49.465  8827  8827 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10272; state: DISABLED
+10-22 23:28:49.493  8827  8843 D Unity   : SetWindow 0 0xb400007607d5c330
+10-22 23:28:49.493  8827  8843 D Unity   : SetWindow 0 0xb400007607d5c330
+10-22 23:28:49.497  8827  8827 E ion     : ioctl c0044901 failed with code -1: Invalid argument
+10-22 23:28:49.518  8827  8845 W Choreographer: Frame time is 0.211695 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.532  8827  8827 I Unity   : windowFocusChanged: true
+10-22 23:28:49.540  8827  8843 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+10-22 23:28:49.540  8827  8843 D Unity   : [UnityMemory] Configuration Parameters - Can be set up in boot.config
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-allocator-temp-initial-block-size-main=262144"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-bucket-allocator-granularity=16"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-bucket-allocator-bucket-count=8"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-bucket-allocator-block-size=4194304"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-bucket-allocator-block-count=1"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-main-allocator-block-size=16777216"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-thread-allocator-block-size=16777216"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-gfx-main-allocator-block-size=16777216"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-gfx-thread-allocator-block-size=16777216"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-cache-allocator-block-size=4194304"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-typetree-allocator-block-size=2097152"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-bucket-allocator-granularity=16"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-bucket-allocator-block-count=1"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-allocator-block-size=16777216"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-profiler-editor-allocator-block-size=1048576"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-main=4194304"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-job-temp-allocator-block-size=2097152"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-job-temp-allocator-block-size-background=1048576"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-background-worker=32768"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-job-worker=262144"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-preload-manager=262144"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-audio-worker=65536"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-cloud-worker=32768"
+10-22 23:28:49.540  8827  8843 D Unity   :     "memorysetup-temp-allocator-size-gfx=262144"
+10-22 23:28:49.552  8827  8843 D Unity   : Enabling Unity systrace
+10-22 23:28:49.554  8827  8843 I eyond.escapeway: hiddenapi: Accessing hidden method Ljava/lang/invoke/MethodHandles$Lookup;-><init>(Ljava/lang/Class;I)V (runtime_flags=0, domain=core-platform, api=unsupported) from Lbitter/jnibridge/a; (domain=app, TargetSdkVersion=34) using reflection: allowed
+10-22 23:28:49.560  8827  8843 D Unity   : [VFS] Mount /data/app/~~N0lyGRqWjswPAoNK2s9NaA==/com.beyond.escapeway-530IhoFyOinjr6h38xcJYA==/base.apk
+10-22 23:28:49.567  8827  8843 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7578mb
+10-22 23:28:49.567  8827  8843 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0xc0), 6 little (mask: 0x3f)
+10-22 23:28:49.567  8827  8843 I Unity   : ApplicationInfo com.beyond.escapeway version 0.1.0
+10-22 23:28:49.567  8827  8843 I Unity   : Built from '2022.3/staging' branch, Version '2022.3.62f1 (4af31df58517)', Build type 'Development', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+10-22 23:28:49.568  8827  8843 D Unity   : Determine if il2cpp resources need to extracted:
+10-22 23:28:49.568  8827  8845 W Choreographer: Frame time is 0.19159 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.568  8827  8843 D Unity   :     il2cpp resources are up to date, not extracting
+10-22 23:28:49.585  8827  8845 W Choreographer: Frame time is 0.126213 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.643  8827  8843 D Unity   : [EGL] Attaching window :0xb400007607d5c330
+10-22 23:28:49.643  8827  8843 D Unity   : InitializeScriptEngine OK (0x77a5012fc0)
+10-22 23:28:49.644  8827  8843 D Unity   : Found 2 interfaces on host :
+10-22 23:28:49.644  8827  8843 D Unity   :  0) 104.15.59.208
+10-22 23:28:49.644  8827  8843 D Unity   :  1) 172.18.83.86
+10-22 23:28:49.644  8827  8843 D Unity   : 
+10-22 23:28:49.645  8827  8843 D Unity   : Player connection [502546331824]  Target information:
+10-22 23:28:49.645  8827  8843 D Unity   : 
+10-22 23:28:49.645  8827  8843 D Unity   : Player connection [502546331824]  * "[IP] 104.15.59.208 [Port] 55000 [Flags] 2 [Guid] 1394722969 [EditorId] 2602363673 [Version] 1048832 [Id] AndroidPlayer(11,Daria_DM-B50104@172.18.83.86) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] راه در رو" 
+10-22 23:28:49.645  8827  8843 D Unity   : 
+10-22 23:28:49.645  8827  8843 D Unity   : Player connection [502546331824]  * "[IP] 172.18.83.86 [Port] 55000 [Flags] 2 [Guid] 1394722969 [EditorId] 2602363673 [Version] 1048832 [Id] AndroidPlayer(11,Daria_DM-B50104@172.18.83.86) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] راه در رو" 
+10-22 23:28:49.645  8827  8843 D Unity   : 
+10-22 23:28:49.645  8827  8843 D Unity   : Player connection [502546331824] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+10-22 23:28:49.645  8827  8843 D Unity   : 
+10-22 23:28:49.652  8827  8845 W Choreographer: Frame time is 0.136065 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.654  8827  8843 D Unity   : PlayerInitEngineNoGraphics OK
+10-22 23:28:49.654  8827  8843 I Unity   : Company Name: Beyond
+10-22 23:28:49.654  8827  8843 I Unity   : Product Name: راه در رو
+10-22 23:28:49.654  8827  8843 D Unity   : AndroidGraphics::Startup window =  0xb400007607d5c330
+10-22 23:28:49.654  8827  8843 D Unity   : [EGL] Attaching window :0xb400007607d5c330
+10-22 23:28:49.657  8827  8843 D libMEOW : meow new tls: 0xb400007657dbd090
+10-22 23:28:49.657  8827  8843 D libMEOW : meow reload base cfg path: na
+10-22 23:28:49.657  8827  8843 D libMEOW : meow reload overlay cfg path: na
+10-22 23:28:49.657  8827  8843 W QT      : qt_process_init() called
+10-22 23:28:49.658  8827  8843 E QT      : [QT]file does not exist
+10-22 23:28:49.658  8827  8843 W QT      : Support!!
+10-22 23:28:49.658  8827  8843 E QT      : [QT]file does not exist
+10-22 23:28:49.658  8827  8843 D libMEOW : applied 1 plugins for [com.beyond.escapeway]:
+10-22 23:28:49.658  8827  8843 D libMEOW :   plugin 1: [libMEOW_gift.so]: 0xb4000076f7d3e820
+10-22 23:28:49.658  8827  8843 D libMEOW : rebuild call chain: 0xb400007657dad080
+10-22 23:28:49.664  8827  8843 D Unity   : [EGL] Request: ES 3.2 RGB 000 0/0
+10-22 23:28:49.664  8827  8843 D Unity   : [EGL] Checking ES 3.2 support...
+10-22 23:28:49.671  8827  8843 D Unity   : [EGL] ES 3.2 support detected
+10-22 23:28:49.672  8827  8843 D Unity   : [EGL] Found: ID[5] ES 3.2 RGB 565 0/0
+10-22 23:28:49.672  8827  8843 D Unity   : GfxDevice: creating device client; threaded=1; jobified=0
+10-22 23:28:49.672  8827  8843 D Unity   : [EGL] Request: ES 3.2 RGB 000 0/0
+10-22 23:28:49.672  8827  8843 D Unity   : [EGL] Found: ID[5] ES 3.2 RGB 565 0/0
+10-22 23:28:49.672  8827  8843 D Unity   : [EGL] Request: ES 3.0 RGBA 8888 0/0
+10-22 23:28:49.672  8827  8843 D Unity   : [EGL] Found: ID[1] ES 3.0 RGBA 8888 0/0
+10-22 23:28:49.675  8827  8843 D Unity   : ANativeWindow: (1080/2400) RequestedResolution: (0/0) RenderingResolution: (0/0) EGLSurface: (1080/2400)
+10-22 23:28:49.685  8827  8845 W Choreographer: Frame time is 0.010165 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.688  8827  8843 D Unity   : Renderer: Mali-G68 MC4
+10-22 23:28:49.688  8827  8843 D Unity   : Vendor:   ARM
+10-22 23:28:49.688  8827  8843 D Unity   : Version:  OpenGL ES 3.2 v1.r32p1-01eac0.b8cf1793b1173c0bb23abcfef1974de4
+10-22 23:28:49.688  8827  8843 D Unity   : GLES:     3
+10-22 23:28:49.689  8827  8843 D Unity   :  GL_EXT_debug_marker GL_ARM_rgba8 GL_ARM_mali_shader_binary GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_EXT_read_format_bgra GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_standard_derivatives GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_EGL_sync GL_OES_texture_npot GL_OES_vertex_half_float GL_OES_required_internalformat GL_OES_vertex_array_object GL_OES_mapbuffer GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_EXT_texture_type_2_10_10_10_REV GL_OES_fbo_render_mipmap GL_OES_element_index_uint GL_EXT_shadow_samplers GL_OES_texture_compression_astc GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_hdr GL_KHR_texture_compression_astc_sliced_3d GL_EXT_texture_compression_astc_decode_mode GL_EXT_texture_compression_astc_decode_mode_rgb9e5 GL_KHR_debug GL_EXT_occlusion_query_boolean GL_EXT_disjoint_timer_query GL_EXT_blend_minmax GL_EXT_discard_framebuffer
+10-22 23:28:49.689  8827  8843 D Unity   :  GL_OES_get_program_binary GL_OES_texture_3D GL_EXT_texture_storage GL_EXT_multisampled_render_to_texture GL_EXT_multisampled_render_to_texture2 GL_OES_surfaceless_context GL_OES_texture_stencil8 GL_EXT_shader_pixel_local_storage GL_ARM_shader_framebuffer_fetch GL_ARM_shader_framebuffer_fetch_depth_stencil GL_ARM_mali_program_binary GL_EXT_sRGB GL_EXT_sRGB_write_control GL_EXT_texture_sRGB_decode GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_RG8 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_OES_texture_storage_multisample_2d_array GL_OES_shader_image_atomic GL_EXT_robustness GL_EXT_draw_buffers_indexed GL_OES_draw_buffers_indexed GL_EXT_texture_border_clamp GL_OES_texture_border_clamp GL_EXT_texture_cube_map_array GL_OES_texture_cube_map_array GL_OES_sample_variables GL_OES_sample_shading GL_OES_shader_multisample_interpolation GL_EXT_shader_io_blocks GL_OES_shader_io_blocks GL_EXT_tessellation_shader GL_OES_tessellation_shader GL_EXT_primitive_bounding_box GL_OES_primitive_bounding_
+10-22 23:28:49.689  8827  8843 D Unity   : box GL_EXT_geometry_shader GL_OES_geometry_shader GL_ANDROID_extension_pack_es31a GL_EXT_gpu_shader5 GL_OES_gpu_shader5 GL_EXT_texture_buffer GL_OES_texture_buffer GL_EXT_copy_image GL_OES_copy_image GL_EXT_shader_non_constant_global_initializers GL_EXT_color_buffer_half_float GL_EXT_unpack_subimage GL_EXT_color_buffer_float GL_EXT_float_blend GL_EXT_YUV_target GL_OVR_multiview GL_OVR_multiview2 GL_OVR_multiview_multisampled_render_to_texture GL_KHR_robustness GL_KHR_robust_buffer_access_behavior GL_EXT_draw_elements_base_vertex GL_OES_draw_elements_base_vertex GL_EXT_protected_textures GL_EXT_buffer_storage GL_EXT_external_buffer GL_EXT_EGL_image_array GL_EXT_texture_filter_anisotropic GL_OES_texture_float_linear GL_ARM_texture_unnormalized_coordinates GL_EXT_shader_framebuffer_fetch
+10-22 23:28:49.696  8827  8843 D Unity   : OPENGL LOG: Creating OpenGL ES 3.2 graphics device ; Context level  <OpenGL ES 3.2> ; Context handle 1205165856
+10-22 23:28:49.696  8827  8889 D libMEOW : meow new tls: 0xb400007657d7d050
+10-22 23:28:49.696  8827  8889 D libMEOW : applied 1 plugins for [com.beyond.escapeway]:
+10-22 23:28:49.696  8827  8889 D libMEOW :   plugin 1: [libMEOW_gift.so]: 0xb4000076f7d3e820
+10-22 23:28:49.696  8827  8889 D libMEOW : rebuild call chain: 0xb400007657e1d0f0
+10-22 23:28:49.697  8827  8843 D Unity   : [EGL] Attaching window :0xb400007607d5c330
+10-22 23:28:49.698  8827  8843 D Unity   : Requested framebuffer: resolution[1080x2400], rgba[8/8/8/8], depth+stencil[on], samples[1]
+10-22 23:28:49.698  8827  8843 D Unity   : Created framebuffer: resolution[1080x2400], rgba[8/8/8/8], depth+stencil[24/8], samples[0] 
+10-22 23:28:49.701  8827  8891 D AChoreographer: Attaching thread to JVM for AChoreographer
+10-22 23:28:49.701  8827  8843 D Unity   : [EGL] Attaching window :0xb400007607d5c330
+10-22 23:28:49.701  8827  8843 D Unity   : Initialize engine version: 2022.3.62f1 (4af31df58517)
+10-22 23:28:49.719  8827  8845 W Choreographer: Frame time is 0.058008 ms in the future!  Check that graphics HAL is generating vsync timestamps using the correct timebase.
+10-22 23:28:49.729  8827  8843 D eyond.escapeway: PlayerBase::PlayerBase()
+10-22 23:28:49.729  8827  8843 D eyond.escapeway: TrackPlayerBase::TrackPlayerBase()
+10-22 23:28:49.729  8827  8843 I libOpenSLES: Emulating old channel mask behavior (ignoring positional mask 0x3, using default mask 0x3 based on channel count of 2)
+10-22 23:28:49.733  8827  8843 I AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST successful; frameCount 0 -> 2048
+10-22 23:28:49.803  8827  8843 D Unity   : PlayerInitEngineGraphics OK
+10-22 23:28:49.807  8827  8843 D Unity   : Found 21 native sensors
+10-22 23:28:49.812  8827  8843 D Unity   : Sensor :        Accelerometer ( 1) ; 0.001200 / 0.00s ; ACCELEROMETER / MTK 
+10-22 23:28:49.814  8827  8843 D Unity   : Sensor :        Accelerometer ( 1) ; 0.001200 / 0.00s ; ACCELEROMETER / MTK 
+10-22 23:28:49.814  8827  8843 D Unity   : enabled Accelerometer sensor
+10-22 23:28:49.818  8827  8843 D Unity   : SetWindow 0 0xb400007607d5c330
+10-22 23:28:49.818  8827  8843 D Unity   : [EGL] Attaching window :0xb400007607d5c330
+10-22 23:28:49.818  8827  8843 D Unity   : ANativeWindow: (1080/2400) RequestedResolution: (0/0) RenderingResolution: (0/0) EGLSurface: (1080/2400)
+10-22 23:28:49.828  8827  8843 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+10-22 23:28:49.828  8827  8843 I MediaRouter: Skip setBluetoothA2dpOn(): types=8388615, isPlaybackActive()=true, BT route=null
+10-22 23:28:49.846  8827  8889 I mali    : [DebugProp] GPU Debug-Mechanism Disable !
+10-22 23:28:49.851  8827  8889 D hw-ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+10-22 23:28:49.854  8827  8892 D libMEOW : meow new tls: 0xb400007657e8d160
+10-22 23:28:49.854  8827  8892 D libMEOW : applied 1 plugins for [com.beyond.escapeway]:
+10-22 23:28:49.854  8827  8892 D libMEOW :   plugin 1: [libMEOW_gift.so]: 0xb4000076f7d3e820
+10-22 23:28:49.854  8827  8892 D libMEOW : rebuild call chain: 0xb400007657e7d150
+10-22 23:28:51.888  8827  8843 D Unity   : UnloadTime: 0.702154 ms
+10-22 23:28:51.962  8827  8843 D Unity   : Sensor :        Accelerometer ( 1) ; 0.001200 / 0.00s ; ACCELEROMETER / MTK 
+10-22 23:28:51.962  8827  8843 D Unity   : Choreographer available: Enabling VSYNC timing
+10-22 23:28:52.068  8827  8897 D Unity   : Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+10-22 23:28:52.126  8827  8843 D Unity   : UnloadTime: 0.058153 ms
+10-22 23:28:52.155  8827  8843 D Unity   : Unloading 3 unused Assets / (0 B). Loaded Objects now: 726.
+10-22 23:28:52.155  8827  8843 D Unity   : Memory consumption went from 39.5 MB to 39.5 MB.
+10-22 23:28:52.155  8827  8843 D Unity   : Total: 1.901231 ms (FindLiveObjects: 0.050692 ms CreateObjectMapping: 0.013539 ms MarkObjects: 1.798692 ms  DeleteObjects: 0.037769 ms)
+10-22 23:28:52.155  8827  8843 D Unity   : 
+10-22 23:28:52.164  8827  8843 I IL2CPP  : Locale en-US
+10-22 23:28:52.166  8827  8843 I Unity   : ESCAPE_MENU_READY
+10-22 23:28:53.176  8827  8827 W UnityMain: type=1400 audit(0.0:442800): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1503392 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:28:53.176  8827  8827 W UnityMain: type=1400 audit(0.0:442801): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1508347 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:28:53.185  8827  8843 I Unity   : ESCAPE_DEVICE_FIXTURE repair
+10-22 23:28:53.185  8827  8843 I Unity   : EscapeWay.Presentation.DeviceDiagnostics:PrepareScenario(String)
+10-22 23:28:53.185  8827  8843 I Unity   : EscapeWay.Presentation.<Start>d__11:MoveNext()
+10-22 23:28:53.185  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:28:53.185  8827  8843 I Unity   : 
+10-22 23:28:53.210  8827  8897 D Unity   : Unloading 12 Unused Serialized files (Serialized files now loaded: 0)
+10-22 23:28:53.215  8827  8843 D Unity   : UnloadTime: 5.258769 ms
+10-22 23:28:53.230  8827  8843 D Unity   : Unloading 3 unused Assets / (54.0 KB). Loaded Objects now: 1526.
+10-22 23:28:53.230  8827  8843 D Unity   : Memory consumption went from 42.6 MB to 42.5 MB.
+10-22 23:28:53.230  8827  8843 D Unity   : Total: 3.525923 ms (FindLiveObjects: 0.324077 ms CreateObjectMapping: 0.061846 ms MarkObjects: 2.989769 ms  DeleteObjects: 0.148538 ms)
+10-22 23:28:53.230  8827  8843 D Unity   : 
+10-22 23:28:55.357  8827  8843 I Unity   : ESCAPE_MATCH_READY
+10-22 23:28:55.357  8827  8843 I Unity   : EscapeWay.Presentation.<Countdown>d__42:MoveNext()
+10-22 23:28:55.357  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:28:55.357  8827  8843 I Unity   : 
+10-22 23:28:55.372  8827  8827 W UnityMain: type=1400 audit(0.0:442802): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1508756 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:28:56.340  8827  8827 W UnityMain: type=1400 audit(0.0:442803): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1508568 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:28:56.811  8827  8843 I Unity   : ESCAPE_STATE turn=1 phase=Acting active=0
+10-22 23:28:56.811  8827  8843 I Unity   : EscapeWay.Presentation.<AnimateEvents>d__52:MoveNext()
+10-22 23:28:56.811  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:28:56.811  8827  8843 I Unity   : 
+10-22 23:28:58.384  8827  8827 W UnityMain: type=1400 audit(0.0:442804): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510172 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:28:59.452  8827  8827 W UnityMain: type=1400 audit(0.0:442805): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510266 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:00.129  8827  8843 I Unity   : ESCAPE_STATE turn=2 phase=AwaitRoll active=1
+10-22 23:29:00.129  8827  8843 I Unity   : EscapeWay.Presentation.<AnimateEvents>d__52:MoveNext()
+10-22 23:29:00.129  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:29:00.129  8827  8843 I Unity   : 
+10-22 23:29:01.396  8827  8827 W UnityMain: type=1400 audit(0.0:442806): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510482 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:01.984  8827  8827 W UnityMain: type=1400 audit(0.0:442807): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510165 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:02.474  8827  8843 I Unity   : ESCAPE_STATE turn=2 phase=Acting active=1
+10-22 23:29:02.474  8827  8843 I Unity   : EscapeWay.Presentation.<AnimateEvents>d__52:MoveNext()
+10-22 23:29:02.474  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:29:02.474  8827  8843 I Unity   : 
+10-22 23:29:03.476  8827  8827 W UnityMain: type=1400 audit(0.0:442808): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510245 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:04.149  8827  8843 I Unity   : ESCAPE_STATE turn=3 phase=AwaitRoll active=0
+10-22 23:29:04.149  8827  8843 I Unity   : EscapeWay.Presentation.<AnimateEvents>d__52:MoveNext()
+10-22 23:29:04.149  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:29:04.149  8827  8843 I Unity   : 
+10-22 23:29:04.412  8827  8827 W UnityMain: type=1400 audit(0.0:442809): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510314 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:04.596  8827  8827 W UnityMain: type=1400 audit(0.0:442810): avc:  denied  { link } for  name="match-v1.json" dev="dm-44" ino=1510411 scontext=u:r:untrusted_app:s0:c16,c257,c512,c768 tcontext=u:object_r:app_data_file:s0:c16,c257,c512,c768 tclass=file permissive=0 app=com.beyond.escapeway
+10-22 23:29:05.087  8827  8843 I Unity   : ESCAPE_STATE turn=3 phase=Acting active=0
+10-22 23:29:05.087  8827  8843 I Unity   : EscapeWay.Presentation.<AnimateEvents>d__52:MoveNext()
+10-22 23:29:05.087  8827  8843 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+10-22 23:29:05.087  8827  8843 I Unity   :

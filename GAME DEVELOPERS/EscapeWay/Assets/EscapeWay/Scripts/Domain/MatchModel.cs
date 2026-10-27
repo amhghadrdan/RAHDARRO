@@ -1,0 +1,129 @@
+using System;
+using System.Collections.Generic;
+
+namespace EscapeWay.Domain
+{
+    public enum MatchMode { Competitive, Arcade }
+    public enum GoalRule { CrossBoard, Center }
+    public enum MatchPhase { AwaitRoll, Acting, Bomb, Finished }
+    public enum CommandKind { Roll, Move, PlaceWall, Bomb, Repair, Rebuild, EndTurn, Resign, Ready }
+    public enum WallOrientation { Horizontal, Vertical }
+
+    [Serializable]
+    public struct Cell : IEquatable<Cell>
+    {
+        public int x, y;
+        public Cell(int x, int y) { this.x = x; this.y = y; }
+        public bool IsValid => x >= 0 && x < 9 && y >= 0 && y < 9;
+        public bool Equals(Cell other) => x == other.x && y == other.y;
+        public override bool Equals(object other) => other is Cell && Equals((Cell)other);
+        public override int GetHashCode() => x + y * 9;
+        public static bool operator ==(Cell a, Cell b) => a.Equals(b);
+        public static bool operator !=(Cell a, Cell b) => !a.Equals(b);
+        public override string ToString() => x + "," + y;
+    }
+    [Serializable]
+    public sealed class MatchConfig
+    {
+        public int rulesVersion = 2;
+        public bool solo;
+        public MatchMode mode = MatchMode.Competitive;
+        public GoalRule goal = GoalRule.CrossBoard;
+        public int totalSeconds = 240;
+        public int[] characters = { 0, 0 };
+        public int initialWalls = 9;
+        // Zero keeps the original economy for existing saves; one is the faster Arcade economy.
+        public int balanceVersion;
+        // Zero preserves saved matches; one uses the illustrated time/wall/win score breakdown.
+        public int scoringVersion;
+        public int firstPlayer;
+        // Experimental Arcade values, identical for both players.
+        public int chargeLow = 1, chargeHigh = 2, chargeHighThreshold = 9;
+        public int maxCharge = 5, bombCost = 5, arcadeBombDamage = 50;
+        // Legacy fields deliberately inactive in both new rulesets.
+        public int initialCoins, repairCost = 20, rebuildCost = 30;
+        public int[] bombDamage = { 50, 50, 50, 50 };
+        public MatchConfig Copy() => new MatchConfig { rulesVersion = rulesVersion, solo = solo, mode = mode, goal = goal,
+            totalSeconds = totalSeconds, characters = (int[])characters.Clone(), initialWalls = initialWalls, balanceVersion = balanceVersion, scoringVersion = scoringVersion, firstPlayer = firstPlayer,
+            chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
+            maxCharge = maxCharge, bombCost = bombCost, arcadeBombDamage = arcadeBombDamage };
+        public MatchConfig Rematch() { var c = Copy(); c.firstPlayer = 1 - firstPlayer; return c; }
+    }
+    [Serializable]
+    public sealed class PlayerState
+    {
+        public Cell position;
+        public int wallsLeft, charge, coins;
+        public int[] wallInventory;
+        public List<Cell> recentPositions = new List<Cell>();
+        public bool maintenanceUsed;
+        public double secondsLeft;
+    }
+    [Serializable]
+    public sealed class WallState
+    {
+        public int id, owner, x, y, health = 100;
+        public WallKind kind;
+        public int shield, plantTicks, plantAppliedTurn;
+        public WallOrientation orientation;
+        public bool Alive => health > 0;
+    }
+    [Serializable]
+    public sealed class MatchTelemetry
+    {
+        public string source = "local";
+        public int actions, moves, wallsPlaced, bombs, rolls, rejectedActions, previewRejections;
+        public double decisionSeconds;
+    }
+    [Serializable]
+    public sealed class MatchState
+    {
+        public string matchId = Guid.NewGuid().ToString("N");
+        public MatchConfig config;
+        public PlayerState[] players;
+        public List<WallState> walls = new List<WallState>();
+        public MatchPhase phase;
+        public int activePlayer, turn = 1, die1, die2, stepsLeft;
+        public bool moved, handoverPending = true;
+        public long lastCommandId;
+        public int winner = -1;
+        public string finishReason = "";
+        public int[] scores = new int[2];
+        public MatchTelemetry telemetry = new MatchTelemetry();
+    }
+    [Serializable]
+    public sealed class MatchCommand
+    {
+        public long id;
+        public int player, turn;
+        public CommandKind kind;
+        public Cell target;
+        public int wallId = -1;
+        public WallOrientation orientation;
+        public WallKind wallKind;
+        public BombKind bombKind;
+    }
+    public sealed class MatchEvent
+    {
+        public string kind;
+        public int player, wallId = -1;
+        public List<Cell> path;
+        public BombKind bombKind;
+        public int healthBefore, healthAfter, shieldBefore, shieldAfter, damage;
+    }
+    public sealed class CommandResult
+    {
+        public bool accepted;
+        public string error = "";
+        public List<MatchEvent> events = new List<MatchEvent>();
+        public static CommandResult Rejected(string error) => new CommandResult { error = error };
+    }
+    public interface IDiceSource { int Next(); }
+    public sealed class RandomDice : IDiceSource
+    {
+        private readonly Random random;
+        public RandomDice() { random = new Random(); }
+        public RandomDice(int seed) { random = new Random(seed); }
+        public int Next() => random.Next(1, 7);
+    }
+}

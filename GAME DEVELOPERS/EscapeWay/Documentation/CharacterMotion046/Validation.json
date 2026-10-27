@@ -1,0 +1,47 @@
+{
+  "version": "0.4.6",
+  "versionCode": 10,
+  "reviewedAt": "2026-10-24T19:37:08.671291+03:30",
+  "tests": {
+    "EditMode": {
+      "passed": 238,
+      "failed": 0,
+      "durationSeconds": 2.0324363,
+      "xml": "EditMode.xml"
+    },
+    "PlayMode": {
+      "passed": 30,
+      "failed": 0,
+      "durationSeconds": 97.2745515,
+      "xml": "PlayMode.xml"
+    },
+    "GraphicsMotion": {
+      "passed": 4,
+      "failed": 0,
+      "durationSeconds": 16.6898168,
+      "xml": "GraphicsMotion.xml"
+    }
+  },
+  "device": {
+    "model": "DM-B50104",
+    "android": "14",
+    "width": 1080,
+    "height": 2400,
+    "version": "0.4.6"
+  },
+  "deviceChecks": {
+    "passed": 22,
+    "failed": 0,
+    "file": "Device/checks.json"
+  },
+  "previewImages": 20,
+  "apk": {
+    "file": "Builds/Android/EscapeWay-0.4.6.apk",
+    "bytes": 84490900,
+    "sha256": "d75340599f062a6ce878454758d302a6a6fa8b897cd181a24004f87c4b93df30",
+    "signatureVerified": true,
+    "buildResult": "Succeeded",
+    "architecture": "ARM64",
+    "backend": "IL2CPP"
+  }
+}

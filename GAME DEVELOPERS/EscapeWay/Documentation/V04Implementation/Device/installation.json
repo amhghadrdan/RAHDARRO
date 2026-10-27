@@ -1,0 +1,10 @@
+{
+  "package": "com.beyond.escapeway",
+  "installedApkSha256": "d14a62ed492d09058bccf0c5521562d081de4a402d626028a791147bd07a30c1",
+  "localApkSha256": "d14a62ed492d09058bccf0c5521562d081de4a402d626028a791147bd07a30c1",
+  "identical": true,
+  "version": [
+    "versionCode=4 minSdk=26 targetSdk=34",
+    "versionName=0.4.0"
+  ]
+}

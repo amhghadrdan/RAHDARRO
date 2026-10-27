@@ -1,0 +1,37 @@
+[
+  {
+    "archive": "android.pkg",
+    "bytes": 677423115,
+    "sha256": "97e41a40102c2c72680902f11183103a75ddc9a19528e0438f96c2585cd99a35"
+  },
+  {
+    "archive": "ndk.zip",
+    "bytes": 725122099,
+    "sha256": "c6e97f9c8cfe5b7be0a9e6c15af8e7a179475b7ded23e2d1c1fa0945d6fb4382"
+  },
+  {
+    "archive": "jdk.zip",
+    "bytes": 121536013,
+    "sha256": "c17a2ae6fe1b4281fb613fed32027cf93e0251795387941bd8c1fcb6c74f9db4"
+  },
+  {
+    "archive": "platform.zip",
+    "bytes": 63180079,
+    "sha256": "5323311cc3e4ad614f0b8053c72b651726f3422448cedd39e48f00737cda8ad0"
+  },
+  {
+    "archive": "buildtools.zip",
+    "bytes": 61224257,
+    "sha256": "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f"
+  },
+  {
+    "archive": "commandline.zip",
+    "bytes": 119650630,
+    "sha256": "d71f75333d79c9c6ef5c39d3456c6c58c613de30e6a751ea0dbd433e8f8b9cbf"
+  },
+  {
+    "archive": "platform-tools.zip",
+    "sha256": "b10f0e159f11aa08437f2e612c91e52616b8429e9d3b8c2d230456f0edd394e6",
+    "url": "https://redirector.gvt1.com/edgedl/android/repository/platform-tools_r32.0.0-linux.zip"
+  }
+]

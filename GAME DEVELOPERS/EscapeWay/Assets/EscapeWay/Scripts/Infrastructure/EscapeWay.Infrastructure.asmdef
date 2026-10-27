@@ -1,0 +1,10 @@
+{
+  "name": "EscapeWay.Infrastructure",
+  "rootNamespace": "EscapeWay.Infrastructure",
+  "references": [
+    "EscapeWay.Domain",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "EscapeWay.Editor",
+  "rootNamespace": "EscapeWay.Editor",
+  "references": [
+    "EscapeWay.Domain",
+    "EscapeWay.Application",
+    "EscapeWay.Infrastructure",
+    "EscapeWay.Presentation",
+    "Unity.TextMeshPro",
+    "Unity.ugui",
+    "RTLTMPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

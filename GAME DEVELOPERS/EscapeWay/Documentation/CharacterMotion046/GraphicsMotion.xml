@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.6898168">
+  <test-suite type="TestSuite" id="1000" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.689817" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1037" name="EscapeWay.PlayModeTests.dll" fullname="/home/amirhossein/Desktop/rahdarro/Library/ScriptAssemblies/EscapeWay.PlayModeTests.dll" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.682760" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="608722" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1038" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.680338" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1039" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.679847" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1029" name="MenuCharacterMotionTests" fullname="EscapeWay.Tests.MenuCharacterMotionTests" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:48Z" duration="16.678519" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1032" name="BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" fullname="EscapeWay.Tests.MenuCharacterMotionTests.BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" methodname="BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="1151107490" result="Passed" start-time="2026-10-24 15:42:32Z" end-time="2026-10-24 15:42:36Z" duration="4.535721" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1030" name="EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" fullname="EscapeWay.Tests.MenuCharacterMotionTests.EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" methodname="EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="1378445775" result="Passed" start-time="2026-10-24 15:42:36Z" end-time="2026-10-24 15:42:45Z" duration="9.051533" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1031" name="OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" fullname="EscapeWay.Tests.MenuCharacterMotionTests.OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" methodname="OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="927997682" result="Passed" start-time="2026-10-24 15:42:45Z" end-time="2026-10-24 15:42:46Z" duration="1.071540" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1033" name="RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" fullname="EscapeWay.Tests.MenuCharacterMotionTests.RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" methodname="RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="700097226" result="Passed" start-time="2026-10-24 15:42:46Z" end-time="2026-10-24 15:42:48Z" duration="2.008576" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

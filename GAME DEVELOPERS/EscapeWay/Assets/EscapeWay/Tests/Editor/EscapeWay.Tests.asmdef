@@ -1,0 +1,6 @@
+{
+  "name": "EscapeWay.Tests",
+  "references": ["EscapeWay.Domain", "EscapeWay.Infrastructure", "EscapeWay.Presentation", "Unity.TextMeshPro"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

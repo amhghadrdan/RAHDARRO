@@ -1,0 +1,12 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.beyond.escapeway/com.unity3d.player.UnityPlayerActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.beyond.escapeway/com.unity3d.player.UnityPlayerActivity
+TotalTime: 323
+WaitTime: 341
+Complete
+    versionCode=8 minSdk=26 targetSdk=34
+    versionName=0.4.4
+    lastUpdateTime=2026-10-24 15:25:36

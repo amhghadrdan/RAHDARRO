@@ -1,0 +1,70 @@
+{
+    "shots": [
+        {
+            "file": "start-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 0,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.5083595514297485,
+            "forwardCell": 0.5152774453163147
+        },
+        {
+            "file": "forward-zoom-in-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 6,
+            "zoom": 0.47999998927116396,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.5547430515289307,
+            "forwardCell": 0.565552294254303
+        },
+        {
+            "file": "overview-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 6,
+            "zoom": 1.0,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.6851919889450073,
+            "forwardCell": 0.6903803944587708
+        },
+        {
+            "file": "start-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 0,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.5138980150222778,
+            "forwardCell": 0.5202409029006958
+        },
+        {
+            "file": "forward-zoom-in-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 6,
+            "zoom": 0.47999998927116396,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.5564267039299011,
+            "forwardCell": 0.566337525844574
+        },
+        {
+            "file": "overview-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 6,
+            "zoom": 1.0,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.6760338544845581,
+            "forwardCell": 0.6807910799980164
+        }
+    ]
+}

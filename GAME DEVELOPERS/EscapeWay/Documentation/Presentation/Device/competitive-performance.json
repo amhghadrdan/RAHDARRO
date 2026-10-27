@@ -1,0 +1,11 @@
+{
+  "frames": 3373,
+  "seconds": 56.829417049884796,
+  "meanFps": 59.35306352059154,
+  "p95FrameMs": 16.79276466369629,
+  "p99FrameMs": 16.83500099182129,
+  "maxFrameMs": 50.263668060302734,
+  "managedBytes": 2592768,
+  "framesOver33ms": 18,
+  "framesOver50ms": 1
+}

@@ -1,0 +1,10 @@
+{
+  "name": "EscapeWay.Application",
+  "rootNamespace": "EscapeWay.Application",
+  "references": [
+    "EscapeWay.Domain",
+    "EscapeWay.Infrastructure"
+  ],
+  "includePlatforms": [],
+  "autoReferenced": true
+}

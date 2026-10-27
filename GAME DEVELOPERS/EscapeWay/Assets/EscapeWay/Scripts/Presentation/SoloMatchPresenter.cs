@@ -1,0 +1,306 @@
+using System.Collections;
+using System.Collections.Generic;
+using EscapeWay.Application;
+using EscapeWay.Domain;
+using EscapeWay.Infrastructure;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace EscapeWay.Presentation
+{
+    public sealed class SoloMatchPresenter : MonoBehaviour
+    {
+        public GameCatalog catalog;
+        public SoloBoardView board;
+        public bool HasModal=>modal!=null;
+        public string ModeName=>mode.ToString();
+        private enum InputMode { Move,Wall,Bomb }
+        private InputMode mode;
+        private GameSession session;
+        private RectTransform safe;
+        private GameObject modal,precision;
+        private TMP_Text title,caption,cameraHint;
+        private readonly TMP_Text[] scores=new TMP_Text[2];
+        private readonly int[] lastScore={-1,-1};
+        private readonly TMP_Text[] clocks=new TMP_Text[2],resources=new TMP_Text[2];
+        private readonly int[] lastClock={-1,-1};
+        private Button moveButton,wallButton,bombButton,confirm,overviewButton,zoomInButton,zoomOutButton,angleButton;
+        private MatchState previewState;
+        private bool pointerHeld,dragging,pointerOnDice;
+        private bool pinching,suppressSinglePointerUntilRelease;
+        private float pinchDistance;
+        private int pinchFinger0,pinchFinger1;
+        private readonly List<RaycastResult> cameraUiHits=new List<RaycastResult>();
+        private Vector2 pointerStart,pointerLast;
+        private float nextHudRefresh;
+        private WallKind wallKind;
+        private BombKind bombKind;
+        private WallOrientation orientation;
+        private Cell target;
+        private int wallId=-1,previewTurn=-1;
+        private bool selected,resultShown;
+        private MatchState State=>session!=null?session.Engine.State:previewState;
+        public void BuildLayout(MatchState snapshot=null)
+        {
+            previewState=snapshot;
+            UiKit.Catalog=catalog;UiKit.EnsureEventSystem();safe=UiKit.CreateCanvas("MatchUI");safe.parent.SetParent(transform,false);
+            var stars=safe.parent.Find("Stars");if(stars!=null)stars.gameObject.SetActive(false);
+            UiKit.ButtonAt(safe,"Pause","توقف",.86f,.918f,.985f,.985f,false,25).onClick.AddListener(Pause);
+            Card(0,.112f,.174f);Card(1,.918f,.985f);
+            UiKit.Text(safe,"Title","راه در رو",.30f,.89f,.73f,.915f,24,UiKit.Cyan);
+            title=UiKit.Text(safe,"Turn","",.51f,.846f,.98f,.884f,26,UiKit.Gold);
+            overviewButton=UiKit.ButtonAt(safe,"Overview","کل میدان",.015f,.836f,.25f,.895f,false,25);
+            overviewButton.onClick.AddListener(()=>{if(Interactive())StartCoroutine(ToggleOverview());});
+            zoomInButton=UiKit.ButtonAt(safe,"ZoomIn","+",.27f,.836f,.37f,.895f,false,34);
+            zoomOutButton=UiKit.ButtonAt(safe,"ZoomOut","−",.39f,.836f,.49f,.895f,false,34);
+            zoomInButton.onClick.AddListener(()=>ZoomCamera(.85f));
+            zoomOutButton.onClick.AddListener(()=>ZoomCamera(1/.85f));
+            angleButton=UiKit.ButtonAt(safe,"CameraAngle","زاویه 45°",.015f,.778f,.25f,.829f,false,26);
+            angleButton.onClick.AddListener(()=>{if(!CanControlCamera())return;pointerHeld=false;board.cameraRig.SetAngledView(!board.cameraRig.AngledView);Refresh();});
+            var scoreBar=UiKit.PanelAt(safe,"LiveScores",.27f,.778f,.985f,.829f,UiKit.Panel);
+            scores[0]=UiKit.Text(scoreBar.transform,"HumanScore","",.01f,.12f,.50f,.88f,26,UiKit.Cyan);
+            scores[1]=UiKit.Text(scoreBar.transform,"RobotScore","",.50f,.12f,.99f,.88f,26,UiKit.Gold);
+            caption=UiKit.Text(safe,"Caption","برای جابه‌جایی دوربین، روی زمین بکشید",.02f,.181f,.98f,.217f,25,UiKit.Gold);
+            cameraHint=UiKit.Text(safe,"CameraHint","دو انگشت برای زوم • کشیدن برای جابه‌جایی",.02f,.218f,.98f,.239f,18,UiKit.Muted);
+            moveButton=UiKit.ActionButton(safe,"Move","حرکت",catalog.visuals.characterPortraits[State.config.characters[0]],.02f,.014f,.328f,.102f);
+            bombButton=UiKit.ActionButton(safe,"Bomb","بمب",catalog.visuals.bombIcons[0],.346f,.014f,.654f,.102f);
+            wallButton=UiKit.ActionButton(safe,"Wall","دیوار",catalog.visuals.wallIcons[0],.672f,.014f,.98f,.102f);
+            moveButton.onClick.AddListener(()=>{if(!Interactive())return;if(State.phase==MatchPhase.AwaitRoll){session.Send(CommandKind.Roll);return;}CancelPreview();mode=InputMode.Move;board.LegalMoves(State);caption.text="یک خانهٔ مجاور را انتخاب کنید";});
+            bombButton.onClick.AddListener(()=>Equipment(true));wallButton.onClick.AddListener(()=>Equipment(false));
+            precision=UiKit.PanelAt(safe,"PrecisionControls",.015f,.009f,.985f,.188f,UiKit.Panel).gameObject;
+            UiKit.ButtonAt(precision.transform,"ColumnMinus","ستون −",.015f,.55f,.245f,.98f,false,24).onClick.AddListener(()=>Nudge(-1,0));
+            UiKit.ButtonAt(precision.transform,"ColumnPlus","ستون +",.255f,.55f,.485f,.98f,false,24).onClick.AddListener(()=>Nudge(1,0));
+            UiKit.ButtonAt(precision.transform,"RowMinus","ردیف −",.495f,.55f,.725f,.98f,false,24).onClick.AddListener(()=>Nudge(0,-1));
+            UiKit.ButtonAt(precision.transform,"RowPlus","ردیف +",.735f,.55f,.985f,.98f,false,24).onClick.AddListener(()=>Nudge(0,1));
+            UiKit.ButtonAt(precision.transform,"Rotate","چرخش",.015f,.03f,.315f,.49f,false,28).onClick.AddListener(()=>{if(Interactive()&&mode==InputMode.Wall){orientation=orientation==WallOrientation.Horizontal?WallOrientation.Vertical:WallOrientation.Horizontal;Preview();}});
+            UiKit.ButtonAt(precision.transform,"Cancel","لغو",.345f,.03f,.645f,.49f,false,28).onClick.AddListener(CancelPreview);
+            confirm=UiKit.ButtonAt(precision.transform,"Confirm","تأیید",.675f,.03f,.985f,.49f,true,28);confirm.onClick.AddListener(Confirm);
+            precision.SetActive(false);
+            Refresh();
+        }
+        private void Card(int player,float low,float high)
+        {
+            int character=State.config.characters[player];var panel=UiKit.PanelAt(safe,player==0?"Human":"Robot",.015f,low,player==0?.985f:.845f,high,UiKit.Panel);UiKit.Accent(panel,player==0?UiKit.Cyan:UiKit.Gold);
+            UiKit.Portrait(panel.transform,"Portrait",catalog.visuals.characterPortraits[character],.01f,.02f,.135f,.98f);
+            UiKit.Text(panel.transform,"Name",(player==0?"شما • ":"ربات • ")+catalog.characters[character].displayName,.14f,.50f,.68f,.96f,26);
+            clocks[player]=UiKit.Text(panel.transform,"Clock","",.70f,.12f,.99f,.88f,44,player==0?UiKit.Cyan:UiKit.Gold,false);
+            resources[player]=UiKit.Text(panel.transform,"Resources","",.14f,.04f,.69f,.49f,22,UiKit.Muted);
+        }
+        private void Start()
+        {
+            session=GameSession.Ensure(catalog);GameAudio.Ensure(catalog);
+            if(session.Engine==null){var c=catalog.balance.CreateConfig(MatchMode.Arcade);c.rulesVersion=3;c.solo=true;session.NewMatch(c);}
+            board=new GameObject("Arena").AddComponent<SoloBoardView>();board.transform.SetParent(transform,false);board.Build(catalog.visuals,State);
+            BuildLayout();session.Changed+=Changed;session.Busy=true;session.ClockArmed=false;Refresh();
+            if(session.RestoredSession){session.SetPaused(true);PauseDialog();}if(State.phase==MatchPhase.Finished)StartCoroutine(Finish());else StartCoroutine(Begin(!session.RestoredSession));Debug.Log("ESCAPE_V04_MATCH_READY");
+        }
+        private IEnumerator Begin(bool countdown=false)
+        {
+            string id=State.matchId;int turn=State.turn,player=State.activePlayer;
+            if(countdown&&turn==1)GameAudio.Instance?.Play("start");
+            if(countdown&&turn==1)for(int i=3;i>0;i--){caption.text="شروع در "+i;yield return Delay(MatchPacing.CountdownBeat);}
+            while(session.Paused)yield return null;
+            if(session.BeginPresentedTurn(id,turn,player)){caption.text=player==0?(State.phase==MatchPhase.AwaitRoll?"برای شارژ، تاس‌ها را لمس کنید":"نوبت شما"):"نوبت ربات";Refresh();if(player==0&&State.phase==MatchPhase.Acting)board.LegalMoves(State);}
+        }
+        private IEnumerator Delay(float duration){float t=0;while(t<duration){if(!session.Paused)t+=Time.unscaledDeltaTime;yield return null;}}
+        private bool Interactive()=>session!=null&&!session.Paused&&!session.Busy&&session.ClockArmed&&session.HumanTurn&&State.phase!=MatchPhase.Finished&&modal==null;
+        private bool CanControlCamera()=>session!=null&&session.Engine!=null&&!session.Paused&&modal==null&&State.phase!=MatchPhase.Finished&&board!=null&&board.cameraRig!=null;
+        private bool CameraGesturePoint(Vector2 point)
+        {
+            if(!CanControlCamera()||!board.cameraRig.ContainsPlayablePoint(point)||board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(point))return false;
+            if(EventSystem.current==null)return true;
+            cameraUiHits.Clear();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},cameraUiHits);
+            return cameraUiHits.Count==0;
+        }
+        private void ZoomCamera(float factor)
+        {
+            if(!CanControlCamera())return;
+            board.cameraRig.ZoomBy(factor);Refresh();
+        }
+        // Shared touch entry points keep platform input and PlayMode gesture checks on the same route.
+        public bool BeginPinch(Vector2 first,Vector2 second)
+        {
+            pointerHeld=false;dragging=false;suppressSinglePointerUntilRelease=true;pinching=false;
+            if(!CameraGesturePoint(first)||!CameraGesturePoint(second))return false;
+            pinchDistance=Vector2.Distance(first,second);pinching=pinchDistance>1;return pinching;
+        }
+        public void UpdatePinch(Vector2 first,Vector2 second)
+        {
+            if(!pinching||!CanControlCamera()){pinching=false;return;}
+            float distance=Vector2.Distance(first,second);
+            if(distance<=1)return;
+            board.cameraRig.ZoomBy(pinchDistance/distance);pinchDistance=distance;
+        }
+        public void EndPinch(){pinching=false;pointerHeld=false;}
+        private bool FindPinchTouch(int id,out Touch touch)
+        {
+            for(int i=0;i<Input.touchCount;i++){var candidate=Input.GetTouch(i);if(candidate.fingerId==id){touch=candidate;return candidate.phase!=TouchPhase.Ended&&candidate.phase!=TouchPhase.Canceled;}}
+            touch=default;return false;
+        }
+        private void Update()
+        {
+            if(session==null)return;if(Time.unscaledTime>=nextHudRefresh){Refresh();nextHudRefresh=Time.unscaledTime+.1f;}
+            if(session.BackgroundPause){session.BackgroundPause=false;if(modal==null)PauseDialog();}
+            if(Input.GetKeyDown(KeyCode.Escape)){if(modal==null)Pause();return;}
+            if(!CanControlCamera()){pointerHeld=false;pinching=false;if(Input.touchCount>0)suppressSinglePointerUntilRelease=true;return;}
+            if(Input.touchCount>1)
+            {
+                if(!pinching&&!suppressSinglePointerUntilRelease)
+                {
+                    var first=Input.GetTouch(0);var second=Input.GetTouch(1);
+                    pinchFinger0=first.fingerId;pinchFinger1=second.fingerId;
+                    BeginPinch(first.position,second.position);
+                }
+                else if(pinching)
+                {
+                    if(FindPinchTouch(pinchFinger0,out var first)&&FindPinchTouch(pinchFinger1,out var second))UpdatePinch(first.position,second.position);
+                    else EndPinch();
+                }
+                return;
+            }
+            if(pinching)EndPinch();
+            if(suppressSinglePointerUntilRelease)
+            {
+                if(Input.touchCount==0){suppressSinglePointerUntilRelease=false;pointerHeld=false;}
+                return;
+            }
+            if(Input.touchCount==0&&Mathf.Abs(Input.mouseScrollDelta.y)>.001f&&CameraGesturePoint(Input.mousePosition))
+                ZoomCamera(Mathf.Exp(-Input.mouseScrollDelta.y*.15f));
+            Vector2 p=Input.touchCount>0?Input.GetTouch(0).position:(Vector2)Input.mousePosition;
+            bool begin=Input.touchCount>0?Input.GetTouch(0).phase==TouchPhase.Began:Input.GetMouseButtonDown(0);
+            bool end=Input.touchCount>0?Input.GetTouch(0).phase==TouchPhase.Ended:Input.GetMouseButtonUp(0);
+            if(begin)
+            {
+                if(EventSystem.current!=null&&(Input.touchCount>0?EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId):EventSystem.current.IsPointerOverGameObject()))return;
+                pointerHeld=true;dragging=false;pointerStart=pointerLast=p;
+                pointerOnDice=board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(p);
+            }
+            if(!pointerHeld)return;
+            if(Input.touchCount>0&&Input.GetTouch(0).phase==TouchPhase.Canceled){pointerHeld=false;return;}
+            if(Vector2.Distance(p,pointerStart)>Mathf.Max(14,Screen.dpi*.075f))dragging=true;
+            if(dragging&&!pointerOnDice)board.cameraRig?.Pan(pointerLast,p);
+            pointerLast=p;
+            if(end){pointerHeld=false;if(!dragging)Tap(p);}
+        }
+        private IEnumerator ToggleOverview()
+        {
+            if(board.cameraRig==null)yield break;
+            var id=State.matchId;int turn=State.turn,player=State.activePlayer;
+            session.SuspendForPresentation();pointerHeld=false;Refresh();
+            board.cameraRig.SetOverview(!board.cameraRig.Overview);
+            yield return board.ReturnCamera();
+            session.BeginPresentedTurn(id,turn,player);Refresh();
+        }
+        public void Tap(Vector2 point)
+        {
+            if(!Interactive()||suppressSinglePointerUntilRelease)return;
+            if(board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(point))
+            {if(State.phase==MatchPhase.AwaitRoll)session.Send(CommandKind.Roll);return;}
+            if(State.phase!=MatchPhase.Acting)return;
+            if(mode==InputMode.Move&&board.TryCell(point,out var cell))
+            {target=cell;selected=BoardRules.CanStep(State,State.players[0].position,target);previewTurn=State.turn;board.ClearPreview();board.Mark(SoloBoardView.Position(target),selected);caption.text=selected?"حرکت یک خانه • تأیید کنید":"فقط خانهٔ مجاورِ آزاد مجاز است";ShowPrecision();}
+            else if(mode==InputMode.Wall&&board.TryAnchor(point,out var anchor)){target=anchor;Preview();}
+            else if(mode==InputMode.Bomb){wallId=board.PickWall(point);selected=wallId>=0;previewTurn=State.turn;if(selected){board.PreviewBomb(State,wallId,bombKind);var w=State.walls.Find(v=>v.id==wallId);caption.text=catalog.visuals.bombNames[(int)bombKind]+" • سلامت "+w.health+" • سپر "+w.shield+(bombKind==BombKind.Magic?" • آسیب به دیوار خودی هم ممکن است":"");}ShowPrecision();}
+        }
+        private void Nudge(int x,int y){if(mode!=InputMode.Wall||!Interactive())return;target=new Cell(Mathf.Clamp(target.x+x,0,7),Mathf.Clamp(target.y+y,0,7));Preview();}
+        private void Preview()
+        {
+            var error=session.Engine.CanPlace(target.x,target.y,orientation,wallKind);selected=error=="";previewTurn=State.turn;
+            board.PreviewWall(target,orientation,wallKind,selected);caption.text=selected?catalog.visuals.wallNames[(int)wallKind]+" • ردیف "+(target.y+1)+" / ستون "+(target.x+1):error;ShowPrecision();
+        }
+        private void ShowPrecision()
+        {
+            precision.SetActive(true);moveButton.gameObject.SetActive(false);bombButton.gameObject.SetActive(false);wallButton.gameObject.SetActive(false);
+            foreach(var name in new[]{"ColumnMinus","ColumnPlus","RowMinus","RowPlus","Rotate"})precision.transform.Find(name).gameObject.SetActive(mode==InputMode.Wall);
+            confirm.interactable=selected;
+        }
+        private void CancelPreview()
+        {mode=InputMode.Move;selected=false;wallId=-1;previewTurn=-1;precision.SetActive(false);board.ClearPreview();if(Interactive()&&State.phase==MatchPhase.Acting)board.LegalMoves(State);Refresh();}
+        private void Confirm()
+        {
+            if(!Interactive()||!selected||previewTurn!=State.turn)return;
+            var kind=mode==InputMode.Move?CommandKind.Move:mode==InputMode.Wall?CommandKind.PlaceWall:CommandKind.Bomb;
+            var result=session.Send(kind,target,wallId,orientation,wallKind,bombKind);if(!result.accepted)caption.text=result.error;
+        }
+        private void SelectWall(WallKind kind)
+        {if(!Interactive())return;wallKind=kind;mode=InputMode.Wall;target=new Cell(3,3);Preview();}
+        private void Equipment(bool bombs)
+        {
+            if(!Interactive()||State.phase!=MatchPhase.Acting)return;
+            modal=UiKit.PanelAt(safe,"Equipment",.015f,.025f,.985f,.94f,new Color(.025f,.065f,.115f,.99f)).gameObject;
+            UiKit.Text(modal.transform,"Heading",bombs?"بمب را انتخاب کنید":"دیوار را انتخاب کنید",.04f,.87f,.96f,.98f,44,UiKit.Gold);
+            int count=bombs?6:4,rows=bombs?3:2;
+            for(int i=0;i<count;i++)
+            {
+                int k=i;float x=.03f+(i%2)*.49f,top=.86f-(i/2)*(.74f/rows),bottom=top-.74f/rows+.015f;
+                string label;bool available;
+                if(bombs){var d=BombDefinition.Get((BombKind)i,State.config.balanceVersion);label=catalog.visuals.bombNames[i]+" • "+d.cost+" شارژ\n"+(d.damage+" آسیب"+(d.tickDamage>0?" + دو نوبت "+d.tickDamage:d.piercing?" نفوذی":i==(int)BombKind.Magic?" گروهی":""));available=session.Engine.CanUseBomb((BombKind)i);}
+                else{var d=WallDefinition.Get((WallKind)i);label=catalog.visuals.wallNames[i]+" × "+State.players[0].wallInventory[i]+"\nسلامت "+d.health+(d.shield>0?" + سپر ۴۰":d.resistance>0?" • دفاع ۲۰":"");available=State.players[0].wallInventory[i]>0;}
+                var b=UiKit.ActionButton(modal.transform,(bombs?"BombType":"WallType")+i,label,bombs?catalog.visuals.bombIcons[i]:catalog.visuals.wallIcons[i],x,bottom,x+.45f,top);b.interactable=available;
+                b.onClick.AddListener(()=>{Destroy(modal);modal=null;if(bombs){bombKind=(BombKind)k;mode=InputMode.Bomb;selected=false;board.ClearPreview();caption.text="دیوار هدف را لمس کنید • "+catalog.visuals.bombNames[k];ShowPrecision();}else SelectWall((WallKind)k);});
+            }
+            UiKit.ButtonAt(modal.transform,"CloseEquipment","بازگشت",.10f,.02f,.90f,.10f,false,32).onClick.AddListener(()=>{Destroy(modal);modal=null;});
+        }
+        private void Changed(CommandResult result)
+        {
+            session.Busy=true;session.ClockArmed=false;board.ClearPreview();selected=false;precision.SetActive(false);mode=InputMode.Move;Refresh();StartCoroutine(Animate(result));
+        }
+        private IEnumerator Animate(CommandResult result)
+        {
+            foreach(var e in result.events)if(e.kind!="turn"&&e.kind!="finish")yield return board.Play(e,State);
+            yield return board.ReturnCamera();
+            board.Sync(State);
+            if(State.phase==MatchPhase.Finished){yield return Finish();yield break;}
+            yield return Begin();
+        }
+        private IEnumerator Finish()
+        {
+            if(resultShown)yield break;resultShown=true;session.CancelBot();session.Busy=true;session.ClockArmed=false;
+            GameAudio.Instance?.Play(State.winner==0?"finish":"lose");yield return board.Result(State.winner);
+            board.boardCamera.enabled=false;
+            modal=ReferenceResults.Open(safe,catalog,State,()=>{session.NewMatch(State.config.Rematch());SceneManager.LoadScene("Match");},ToMenu).gameObject;
+            GamePreferences.Pulse();
+        }
+        private void Pause(){if(State.phase==MatchPhase.Finished||modal!=null)return;session.SetPaused(true);PauseDialog();}
+        private void PauseDialog()
+        {
+            modal=UiKit.Modal(safe,"بازی متوقف است","ساعت و انیمیشن‌ها متوقف‌اند.\nبرای بازگشت، ادامه را بزنید.","ادامه",()=>{modal=null;session.SetPaused(false);},"خروج",()=>{modal=null;ConfirmExit();});
+            UiKit.ButtonAt(modal.transform,"Sound","تنظیمات",.36f,.19f,.64f,.255f,false,25).onClick.AddListener(()=>ReferenceSettings.Open(safe,catalog,State.config.characters[0]));
+        }
+        private void ConfirmExit(){modal=UiKit.Modal(safe,"بازگشت به منو؟","مسابقه ذخیره می‌شود و بعداً قابل ادامه است.","ذخیره و خروج",ToMenu,"ادامه",()=>{modal=null;session.SetPaused(false);});}
+        private void ToMenu(){session.CancelBot();session.SetPaused(true);session.Save(false);StopAllCoroutines();SceneManager.LoadScene("MainMenu");}
+        private void Refresh()
+        {
+            if(title==null)return;
+            for(int i=0;i<2;i++) {
+                int score=MatchScoring.Current(State,i);
+                if(lastScore[i]!=score){lastScore[i]=score;scores[i].text=(i==0?"امتیاز شما: ":"امتیاز ربات: ")+score;}
+            }
+            for(int i=0;i<2;i++){int sec=(int)System.Math.Ceiling(State.players[i].secondsLeft);if(lastClock[i]!=sec){lastClock[i]=sec;clocks[i].text=(sec/60).ToString("00")+":"+(sec%60).ToString("00");}resources[i].text=State.players[i].wallsLeft+" دیوار"+(State.config.mode==MatchMode.Arcade?" • شارژ "+State.players[i].charge+"/5":"");}
+            title.text=(State.config.mode==MatchMode.Arcade?"آرکید":"رقابتی")+" • "+(State.activePlayer==0?"نوبت شما":"ربات در حال تصمیم‌گیری")+" • "+State.turn;
+            UiKit.Label(overviewButton,board!=null&&board.cameraRig!=null&&board.cameraRig.Overview?"نمای نزدیک":"کل میدان");
+            overviewButton.interactable=Interactive()&&board!=null&&board.cameraRig!=null;
+            bool cameraInput=CanControlCamera();
+            angleButton.interactable=cameraInput;
+            UiKit.Label(angleButton,board!=null&&board.cameraRig!=null&&board.cameraRig.AngledView?"زاویه 78°":"زاویه 45°");
+            zoomInButton.interactable=cameraInput&&board.cameraRig.ZoomScale>ImmersiveBoardCamera.MinZoomScale+.001f;
+            zoomOutButton.interactable=cameraInput&&board.cameraRig.ZoomScale<ImmersiveBoardCamera.MaxZoomScale-.001f;
+            bool actions=!precision.activeSelf;
+            cameraHint.gameObject.SetActive(actions);
+            var human=(RectTransform)safe.Find("Human");
+            human.anchorMin=new Vector2(human.anchorMin.x,actions?.112f:.195f);human.anchorMax=new Vector2(human.anchorMax.x,actions?.174f:.257f);
+            // The raised target caption shares the tray's vertical band. Keep it
+            // to the left of the physical dice so health/shield text stays readable.
+            caption.rectTransform.anchorMin=new Vector2(.02f,actions?.181f:.264f);caption.rectTransform.anchorMax=new Vector2(actions?.98f:.60f,actions?.217f:.320f);
+            moveButton.gameObject.SetActive(actions);wallButton.gameObject.SetActive(actions);bombButton.gameObject.SetActive(actions&&State.config.mode==MatchMode.Arcade);
+            bool input=Interactive();moveButton.interactable=input;wallButton.interactable=input&&State.phase==MatchPhase.Acting&&State.players[0].wallsLeft>0;bombButton.interactable=input&&session.Engine.CanBomb;
+            confirm.interactable=input&&selected;
+            UiKit.Label(moveButton,State.phase==MatchPhase.AwaitRoll?"تاس شارژ":"حرکت");
+        }
+        private void OnDestroy(){if(session!=null){session.Changed-=Changed;session.CancelBot();}}
+    }
+}

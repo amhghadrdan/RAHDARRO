@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="201" result="Passed" total="201" passed="201" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:55Z" duration="1.7963016">
+  <test-suite type="TestSuite" id="1246" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="201" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:55Z" duration="1.796302" total="201" passed="201" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1488" name="EscapeWay.Tests.dll" fullname="/home/amirhossein/Desktop/rahdarro/Library/ScriptAssemblies/EscapeWay.Tests.dll" runstate="Runnable" testcasecount="201" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:55Z" duration="1.779685" total="201" passed="201" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="228836" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1489" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="201" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:55Z" duration="1.779337" total="201" passed="201" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1490" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="201" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:55Z" duration="1.776047" total="201" passed="201" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1247" name="ArcadeBalanceTests" fullname="EscapeWay.Tests.ArcadeBalanceTests" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:54Z" duration="0.372222" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1255" name="AffordablePlantDestroysStandardWallAfterTwoSubsequentActions" fullname="EscapeWay.Tests.ArcadeBalanceTests.AffordablePlantDestroysStandardWallAfterTwoSubsequentActions" methodname="AffordablePlantDestroysStandardWallAfterTwoSubsequentActions" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="2098732601" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:53Z" duration="0.018294" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1258" name="BotDefendsImmediateGoalWithSpecialWallAfterStandardInventoryIsEmpty" fullname="EscapeWay.Tests.ArcadeBalanceTests.BotDefendsImmediateGoalWithSpecialWallAfterStandardInventoryIsEmpty" methodname="BotDefendsImmediateGoalWithSpecialWallAfterStandardInventoryIsEmpty" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="2005411121" result="Passed" start-time="2026-10-24 11:46:53Z" end-time="2026-10-24 11:46:54Z" duration="0.290792" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1248" name="CurrentCatalogUsesSixEqualWallsAndCompetitiveRetainsNine" fullname="EscapeWay.Tests.ArcadeBalanceTests.CurrentCatalogUsesSixEqualWallsAndCompetitiveRetainsNine" methodname="CurrentCatalogUsesSixEqualWallsAndCompetitiveRetainsNine" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="101816757" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.006506" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1253" name="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" fullname="EscapeWay.Tests.ArcadeBalanceTests.EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.018181" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1249" name="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Standard)" fullname="EscapeWay.Tests.ArcadeBalanceTests.EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Standard)" methodname="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="317390368" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003662" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1250" name="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Iron)" fullname="EscapeWay.Tests.ArcadeBalanceTests.EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Iron)" methodname="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="2111030982" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003803" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1251" name="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Magic)" fullname="EscapeWay.Tests.ArcadeBalanceTests.EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Magic)" methodname="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="746023573" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004220" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1252" name="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Diamond)" fullname="EscapeWay.Tests.ArcadeBalanceTests.EveryNewBombRespectsEachWallDefenseAndConsumesOneAction(Diamond)" methodname="EveryNewBombRespectsEachWallDefenseAndConsumesOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="1534738304" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004233" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1257" name="InvalidEconomyCannotDisguiseIncorrectInventory" fullname="EscapeWay.Tests.ArcadeBalanceTests.InvalidEconomyCannotDisguiseIncorrectInventory" methodname="InvalidEconomyCannotDisguiseIncorrectInventory" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="462957422" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004128" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1256" name="OldAndNewEconomiesRoundTripWithoutChangingOldSave" fullname="EscapeWay.Tests.ArcadeBalanceTests.OldAndNewEconomiesRoundTripWithoutChangingOldSave" methodname="OldAndNewEconomiesRoundTripWithoutChangingOldSave" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="839526871" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.016676" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1254" name="ThreeChargeBrickBombOpensStandardWallWithOneAction" fullname="EscapeWay.Tests.ArcadeBalanceTests.ThreeChargeBrickBombOpensStandardWallWithOneAction" methodname="ThreeChargeBrickBombOpensStandardWallWithOneAction" classname="EscapeWay.Tests.ArcadeBalanceTests" runstate="Runnable" seed="458660007" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004424" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1259" name="ArtReviewAssetTests" fullname="EscapeWay.Tests.ArtReviewAssetTests" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.364690" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1273" name="FullArenaAndCharactersStayBetweenTheTwoHudCards" fullname="EscapeWay.Tests.ArtReviewAssetTests.FullArenaAndCharactersStayBetweenTheTwoHudCards" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.281816" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1271" name="FullArenaAndCharactersStayBetweenTheTwoHudCards(1920)" fullname="EscapeWay.Tests.ArtReviewAssetTests.FullArenaAndCharactersStayBetweenTheTwoHudCards(1920)" methodname="FullArenaAndCharactersStayBetweenTheTwoHudCards" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1466664705" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.265927" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1272" name="FullArenaAndCharactersStayBetweenTheTwoHudCards(2400)" fullname="EscapeWay.Tests.ArtReviewAssetTests.FullArenaAndCharactersStayBetweenTheTwoHudCards(2400)" methodname="FullArenaAndCharactersStayBetweenTheTwoHudCards" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1560382876" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.012364" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1260" name="ReviewUsesPreparedRuntimeAssetsAndFortyDegreeCamera" fullname="EscapeWay.Tests.ArtReviewAssetTests.ReviewUsesPreparedRuntimeAssetsAndFortyDegreeCamera" methodname="ReviewUsesPreparedRuntimeAssetsAndFortyDegreeCamera" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="835945696" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004562" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1265" name="SkeletalWalkDeformsLimbsAndKeepsHatRigid" fullname="EscapeWay.Tests.ArtReviewAssetTests.SkeletalWalkDeformsLimbsAndKeepsHatRigid" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.052327" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1261" name="SkeletalWalkDeformsLimbsAndKeepsHatRigid(0)" fullname="EscapeWay.Tests.ArtReviewAssetTests.SkeletalWalkDeformsLimbsAndKeepsHatRigid(0)" methodname="SkeletalWalkDeformsLimbsAndKeepsHatRigid" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1058682390" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.016377" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1262" name="SkeletalWalkDeformsLimbsAndKeepsHatRigid(1)" fullname="EscapeWay.Tests.ArtReviewAssetTests.SkeletalWalkDeformsLimbsAndKeepsHatRigid(1)" methodname="SkeletalWalkDeformsLimbsAndKeepsHatRigid" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1146152518" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.009478" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1263" name="SkeletalWalkDeformsLimbsAndKeepsHatRigid(2)" fullname="EscapeWay.Tests.ArtReviewAssetTests.SkeletalWalkDeformsLimbsAndKeepsHatRigid(2)" methodname="SkeletalWalkDeformsLimbsAndKeepsHatRigid" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1727496032" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.011736" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1264" name="SkeletalWalkDeformsLimbsAndKeepsHatRigid(3)" fullname="EscapeWay.Tests.ArtReviewAssetTests.SkeletalWalkDeformsLimbsAndKeepsHatRigid(3)" methodname="SkeletalWalkDeformsLimbsAndKeepsHatRigid" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1825307403" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.012033" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1270" name="WallGeometryFitsFullThreeDimensionalSelectionVolume" fullname="EscapeWay.Tests.ArtReviewAssetTests.WallGeometryFitsFullThreeDimensionalSelectionVolume" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.024833" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1266" name="WallGeometryFitsFullThreeDimensionalSelectionVolume(0)" fullname="EscapeWay.Tests.ArtReviewAssetTests.WallGeometryFitsFullThreeDimensionalSelectionVolume(0)" methodname="WallGeometryFitsFullThreeDimensionalSelectionVolume" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="4191556" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.008328" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1267" name="WallGeometryFitsFullThreeDimensionalSelectionVolume(1)" fullname="EscapeWay.Tests.ArtReviewAssetTests.WallGeometryFitsFullThreeDimensionalSelectionVolume(1)" methodname="WallGeometryFitsFullThreeDimensionalSelectionVolume" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="1564008890" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.006396" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1268" name="WallGeometryFitsFullThreeDimensionalSelectionVolume(2)" fullname="EscapeWay.Tests.ArtReviewAssetTests.WallGeometryFitsFullThreeDimensionalSelectionVolume(2)" methodname="WallGeometryFitsFullThreeDimensionalSelectionVolume" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="2068467218" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004688" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1269" name="WallGeometryFitsFullThreeDimensionalSelectionVolume(3)" fullname="EscapeWay.Tests.ArtReviewAssetTests.WallGeometryFitsFullThreeDimensionalSelectionVolume(3)" methodname="WallGeometryFitsFullThreeDimensionalSelectionVolume" classname="EscapeWay.Tests.ArtReviewAssetTests" runstate="Runnable" seed="368306293" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004276" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1274" name="AssetValidationTests" fullname="EscapeWay.Tests.AssetValidationTests" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.119405" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1298" name="ArenaFittingUsesWorldAxesAndKeepsItsTopAtZero" fullname="EscapeWay.Tests.AssetValidationTests.ArenaFittingUsesWorldAxesAndKeepsItsTopAtZero" methodname="ArenaFittingUsesWorldAxesAndKeepsItsTopAtZero" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="162140038" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.006377" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1285" name="BootstrapMenuAndMatchAreTheEnabledBuildScenes" fullname="EscapeWay.Tests.AssetValidationTests.BootstrapMenuAndMatchAreTheEnabledBuildScenes" methodname="BootstrapMenuAndMatchAreTheEnabledBuildScenes" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1634238168" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003807" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1292" name="EditablePrefabsHaveNoMissingScripts" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.040546" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1286" name="EditablePrefabsHaveNoMissingScripts(&quot;Arena&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;Arena&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1755327280" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.009157" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1287" name="EditablePrefabsHaveNoMissingScripts(&quot;Pawn&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;Pawn&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="742169019" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003066" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1288" name="EditablePrefabsHaveNoMissingScripts(&quot;Wall&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;Wall&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="930238467" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002848" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1289" name="EditablePrefabsHaveNoMissingScripts(&quot;Dice&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;Dice&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1057512448" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004350" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1290" name="EditablePrefabsHaveNoMissingScripts(&quot;MainMenuUI&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;MainMenuUI&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1246936729" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.008910" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1291" name="EditablePrefabsHaveNoMissingScripts(&quot;MatchUI&quot;)" fullname="EscapeWay.Tests.AssetValidationTests.EditablePrefabsHaveNoMissingScripts(&quot;MatchUI&quot;)" methodname="EditablePrefabsHaveNoMissingScripts" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1948181332" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.010980" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1275" name="ImportedForegroundAudioRetainsPeakHeadroomAndImmediateAttack" fullname="EscapeWay.Tests.AssetValidationTests.ImportedForegroundAudioRetainsPeakHeadroomAndImmediateAttack" methodname="ImportedForegroundAudioRetainsPeakHeadroomAndImmediateAttack" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="93235390" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.020373" asserts="0">
+              <properties />
+              <output><![CDATA[ESCAPE_MIX_PEAK clip=Footsteps peak=0.620
+ESCAPE_MIX_PEAK clip=PlaceWall peak=0.640
+ESCAPE_MIX_PEAK clip=Explosion peak=0.678
+ESCAPE_MIX_PEAK clip=Start peak=0.679
+ESCAPE_MIX_PEAK clip=Win peak=0.679
+ESCAPE_MIX_PEAK clip=Lose peak=0.646
+ESCAPE_MIX_PEAK clip=Impact peak=0.654
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1284" name="ImportedMeshesStayWithinMobileTriangleBudgets" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.025013" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1277" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Engineer&quot;,30000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Engineer&quot;,30000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="874553375" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005331" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1278" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Warrior&quot;,30000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Warrior&quot;,30000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="722157658" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003444" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1279" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Wizard&quot;,30000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_Wizard&quot;,30000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="420221418" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003129" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1280" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_King&quot;,30000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Character_King&quot;,30000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="32690515" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003009" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1281" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Arena_Neon&quot;,40000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Arena_Neon&quot;,40000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="371632384" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002940" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1282" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Wall_Neon_A&quot;,3000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Wall_Neon_A&quot;,3000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="1256704308" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002881" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1283" name="ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Wall_Neon_B&quot;,3000)" fullname="EscapeWay.Tests.AssetValidationTests.ImportedMeshesStayWithinMobileTriangleBudgets(&quot;Wall_Neon_B&quot;,3000)" methodname="ImportedMeshesStayWithinMobileTriangleBudgets" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="723230134" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002978" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1297" name="PawnFittingAndFacingPreserveTheImportedUpAxis" fullname="EscapeWay.Tests.AssetValidationTests.PawnFittingAndFacingPreserveTheImportedUpAxis" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.018397" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1293" name="PawnFittingAndFacingPreserveTheImportedUpAxis(0)" fullname="EscapeWay.Tests.AssetValidationTests.PawnFittingAndFacingPreserveTheImportedUpAxis(0)" methodname="PawnFittingAndFacingPreserveTheImportedUpAxis" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="192948150" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.007983" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1294" name="PawnFittingAndFacingPreserveTheImportedUpAxis(1)" fullname="EscapeWay.Tests.AssetValidationTests.PawnFittingAndFacingPreserveTheImportedUpAxis(1)" methodname="PawnFittingAndFacingPreserveTheImportedUpAxis" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="190791888" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003314" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1295" name="PawnFittingAndFacingPreserveTheImportedUpAxis(2)" fullname="EscapeWay.Tests.AssetValidationTests.PawnFittingAndFacingPreserveTheImportedUpAxis(2)" methodname="PawnFittingAndFacingPreserveTheImportedUpAxis" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="141230372" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003107" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1296" name="PawnFittingAndFacingPreserveTheImportedUpAxis(3)" fullname="EscapeWay.Tests.AssetValidationTests.PawnFittingAndFacingPreserveTheImportedUpAxis(3)" methodname="PawnFittingAndFacingPreserveTheImportedUpAxis" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="2094319257" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002948" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1276" name="SavedCatalogHasFourCompleteCharactersAndPersianFont" fullname="EscapeWay.Tests.AssetValidationTests.SavedCatalogHasFourCompleteCharactersAndPersianFont" methodname="SavedCatalogHasFourCompleteCharactersAndPersianFont" classname="EscapeWay.Tests.AssetValidationTests" runstate="Runnable" seed="2034902969" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003244" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1299" name="BoardCameraTests" fullname="EscapeWay.Tests.BoardCameraTests" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.133064" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1317" name="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" fullname="EscapeWay.Tests.BoardCameraTests.ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.028175" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1313" name="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(0)" fullname="EscapeWay.Tests.BoardCameraTests.ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(0)" methodname="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1033863254" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.009624" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1314" name="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(1)" fullname="EscapeWay.Tests.BoardCameraTests.ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(1)" methodname="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="136607585" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004775" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1315" name="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(2)" fullname="EscapeWay.Tests.BoardCameraTests.ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(2)" methodname="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="42256308" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004790" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1316" name="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(3)" fullname="EscapeWay.Tests.BoardCameraTests.ActualPawnSilhouetteDoesNotHideTheForwardCellCenter(3)" methodname="ActualPawnSilhouetteDoesNotHideTheForwardCellCenter" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="674789326" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005080" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1310" name="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" fullname="EscapeWay.Tests.BoardCameraTests.EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.064861" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1306" name="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.5625f,False)" fullname="EscapeWay.Tests.BoardCameraTests.EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.5625f,False)" methodname="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1631789618" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.018003" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1307" name="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.45f,False)" fullname="EscapeWay.Tests.BoardCameraTests.EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.45f,False)" methodname="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1303068321" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.014885" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1308" name="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.5625f,True)" fullname="EscapeWay.Tests.BoardCameraTests.EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.5625f,True)" methodname="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="50572871" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.014671" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1309" name="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.45f,True)" fullname="EscapeWay.Tests.BoardCameraTests.EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud(0.45f,True)" methodname="EveryPawnPositionKeepsItsBodyAndThreeForwardRowsClearOfTheHud" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="525573902" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.016211" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1305" name="FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" fullname="EscapeWay.Tests.BoardCameraTests.FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" methodname="FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="613067947" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005143" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1304" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.019475" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1300" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f,False)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f,False)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="964884586" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005197" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1301" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f,False)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f,False)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1849846740" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004445" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1302" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f,True)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f,True)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="106539668" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004466" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1303" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f,True)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f,True)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="638128630" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004343" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1311" name="SwitchingAngleRetainsUserZoomPanAndOverviewSelection" fullname="EscapeWay.Tests.BoardCameraTests.SwitchingAngleRetainsUserZoomPanAndOverviewSelection" methodname="SwitchingAngleRetainsUserZoomPanAndOverviewSelection" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="2128198641" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005695" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1312" name="ZoomLimitsOverviewAndManualPanRemainIndependentOfHorizontalRotation" fullname="EscapeWay.Tests.BoardCameraTests.ZoomLimitsOverviewAndManualPanRemainIndependentOfHorizontalRotation" methodname="ZoomLimitsOverviewAndManualPanRemainIndependentOfHorizontalRotation" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1489366268" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.005025" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1318" name="EquipmentV3Tests" fullname="EscapeWay.Tests.EquipmentV3Tests" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.094109" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1334" name="CancellationAndInvalidSnapshotFieldsAreRejected" fullname="EscapeWay.Tests.EquipmentV3Tests.CancellationAndInvalidSnapshotFieldsAreRejected" methodname="CancellationAndInvalidSnapshotFieldsAreRejected" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1008357215" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.004989" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1332" name="CompetitiveRejectsAllSpecialEquipment" fullname="EscapeWay.Tests.EquipmentV3Tests.CompetitiveRejectsAllSpecialEquipment" methodname="CompetitiveRejectsAllSpecialEquipment" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1314039673" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002974" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1323" name="EveryBombAgainstEachWall" fullname="EscapeWay.Tests.EquipmentV3Tests.EveryBombAgainstEachWall" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.013126" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1319" name="EveryBombAgainstEachWall(Standard)" fullname="EscapeWay.Tests.EquipmentV3Tests.EveryBombAgainstEachWall(Standard)" methodname="EveryBombAgainstEachWall" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1103291421" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003577" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1320" name="EveryBombAgainstEachWall(Iron)" fullname="EscapeWay.Tests.EquipmentV3Tests.EveryBombAgainstEachWall(Iron)" methodname="EveryBombAgainstEachWall" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1501764724" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003005" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1321" name="EveryBombAgainstEachWall(Magic)" fullname="EscapeWay.Tests.EquipmentV3Tests.EveryBombAgainstEachWall(Magic)" methodname="EveryBombAgainstEachWall" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1254066718" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002945" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1322" name="EveryBombAgainstEachWall(Diamond)" fullname="EscapeWay.Tests.EquipmentV3Tests.EveryBombAgainstEachWall(Diamond)" methodname="EveryBombAgainstEachWall" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="625355576" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002927" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1324" name="ExactInventoryAndNoCostForRejectedOrRepeatedCommands" fullname="EscapeWay.Tests.EquipmentV3Tests.ExactInventoryAndNoCostForRejectedOrRepeatedCommands" methodname="ExactInventoryAndNoCostForRejectedOrRepeatedCommands" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="339829664" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003220" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1331" name="MagicAffectsAdjacentFriendlyButNotDistantWalls" fullname="EscapeWay.Tests.EquipmentV3Tests.MagicAffectsAdjacentFriendlyButNotDistantWalls" methodname="MagicAffectsAdjacentFriendlyButNotDistantWalls" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="1831189281" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002913" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1330" name="PlantDefenseAppliesToAllHits" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantDefenseAppliesToAllHits" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.011823" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1326" name="PlantDefenseAppliesToAllHits(Standard,30)" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantDefenseAppliesToAllHits(Standard,30)" methodname="PlantDefenseAppliesToAllHits" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="432978940" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002956" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1327" name="PlantDefenseAppliesToAllHits(Iron,80)" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantDefenseAppliesToAllHits(Iron,80)" methodname="PlantDefenseAppliesToAllHits" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="176890630" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002718" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1328" name="PlantDefenseAppliesToAllHits(Magic,50)" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantDefenseAppliesToAllHits(Magic,50)" methodname="PlantDefenseAppliesToAllHits" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="408221437" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002721" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1329" name="PlantDefenseAppliesToAllHits(Diamond,90)" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantDefenseAppliesToAllHits(Diamond,90)" methodname="PlantDefenseAppliesToAllHits" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="279988708" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002690" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1325" name="PlantTicksAtEndOfNextTwoTurnsAndRefreshDoesNotStack" fullname="EscapeWay.Tests.EquipmentV3Tests.PlantTicksAtEndOfNextTwoTurnsAndRefreshDoesNotStack" methodname="PlantTicksAtEndOfNextTwoTurnsAndRefreshDoesNotStack" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="422758632" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002985" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1335" name="RunningWorkerCancelsWithoutChangingTheLiveMatch" fullname="EscapeWay.Tests.EquipmentV3Tests.RunningWorkerCancelsWithoutChangingTheLiveMatch" methodname="RunningWorkerCancelsWithoutChangingTheLiveMatch" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="366870678" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.042654" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1333" name="SearchSnapshotIsIndependentAndBotWinsImmediateGoalWithoutLookingAtFutureDice" fullname="EscapeWay.Tests.EquipmentV3Tests.SearchSnapshotIsIndependentAndBotWinsImmediateGoalWithoutLookingAtFutureDice" methodname="SearchSnapshotIsIndependentAndBotWinsImmediateGoalWithoutLookingAtFutureDice" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="909647030" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003871" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1336" name="V3SavePreservesV2AndRoundTripsDefenseInventoryAndPlant" fullname="EscapeWay.Tests.EquipmentV3Tests.V3SavePreservesV2AndRoundTripsDefenseInventoryAndPlant" methodname="V3SavePreservesV2AndRoundTripsDefenseInventoryAndPlant" classname="EscapeWay.Tests.EquipmentV3Tests" runstate="Runnable" seed="334740177" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003776" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1337" name="MatchEngineTests" fullname="EscapeWay.Tests.MatchEngineTests" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="65" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:55Z" duration="0.214177" total="65" passed="65" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1343" name="AdjacentMovesConsumeExactlyOneTurn" fullname="EscapeWay.Tests.MatchEngineTests.AdjacentMovesConsumeExactlyOneTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.012929" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1340" name="AdjacentMovesConsumeExactlyOneTurn(4,1)" fullname="EscapeWay.Tests.MatchEngineTests.AdjacentMovesConsumeExactlyOneTurn(4,1)" methodname="AdjacentMovesConsumeExactlyOneTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1782019741" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003915" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1341" name="AdjacentMovesConsumeExactlyOneTurn(3,0)" fullname="EscapeWay.Tests.MatchEngineTests.AdjacentMovesConsumeExactlyOneTurn(3,0)" methodname="AdjacentMovesConsumeExactlyOneTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1939975138" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002783" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1342" name="AdjacentMovesConsumeExactlyOneTurn(5,0)" fullname="EscapeWay.Tests.MatchEngineTests.AdjacentMovesConsumeExactlyOneTurn(5,0)" methodname="AdjacentMovesConsumeExactlyOneTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1662410816" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002746" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1405" name="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.012006" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1401" name="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(0)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(0)" methodname="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="587453400" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003185" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1402" name="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(1)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(1)" methodname="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1177010252" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002739" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1403" name="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(2)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(2)" methodname="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1041334339" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002704" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1404" name="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(3)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeBombDamageIsEqualAndConsumesChargeAndTurn(3)" methodname="ArcadeBombDamageIsEqualAndConsumesChargeAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1463531202" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002706" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1399" name="ArcadeCannotActBeforeChargeRollOrRollTwice" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeCannotActBeforeChargeRollOrRollTwice" methodname="ArcadeCannotActBeforeChargeRollOrRollTwice" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1057105781" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002831" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1400" name="ArcadeChargeCapsAtFiveAndDoubleSixNeverForcesBomb" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeChargeCapsAtFiveAndDoubleSixNeverForcesBomb" methodname="ArcadeChargeCapsAtFiveAndDoubleSixNeverForcesBomb" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1298522821" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002819" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1398" name="ArcadeDiceOnlyAwardCharge" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeDiceOnlyAwardCharge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.012257" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1394" name="ArcadeDiceOnlyAwardCharge(1,1,1)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeDiceOnlyAwardCharge(1,1,1)" methodname="ArcadeDiceOnlyAwardCharge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="573018158" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003204" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1395" name="ArcadeDiceOnlyAwardCharge(2,6,1)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeDiceOnlyAwardCharge(2,6,1)" methodname="ArcadeDiceOnlyAwardCharge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1607119111" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002791" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1396" name="ArcadeDiceOnlyAwardCharge(3,6,2)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeDiceOnlyAwardCharge(3,6,2)" methodname="ArcadeDiceOnlyAwardCharge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1160982228" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002793" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1397" name="ArcadeDiceOnlyAwardCharge(6,6,2)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeDiceOnlyAwardCharge(6,6,2)" methodname="ArcadeDiceOnlyAwardCharge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="136316443" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002794" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1410" name="ArcadeMaintenanceRemainsDisabled" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeMaintenanceRemainsDisabled" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.006304" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1408" name="ArcadeMaintenanceRemainsDisabled(Repair)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeMaintenanceRemainsDisabled(Repair)" methodname="ArcadeMaintenanceRemainsDisabled" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1877080731" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002933" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1409" name="ArcadeMaintenanceRemainsDisabled(Rebuild)" fullname="EscapeWay.Tests.MatchEngineTests.ArcadeMaintenanceRemainsDisabled(Rebuild)" methodname="ArcadeMaintenanceRemainsDisabled" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="81637352" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002760" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1365" name="CharacterChoiceDoesNotChangeCompetitiveMechanics" fullname="EscapeWay.Tests.MatchEngineTests.CharacterChoiceDoesNotChangeCompetitiveMechanics" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.011984" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1361" name="CharacterChoiceDoesNotChangeCompetitiveMechanics(0)" fullname="EscapeWay.Tests.MatchEngineTests.CharacterChoiceDoesNotChangeCompetitiveMechanics(0)" methodname="CharacterChoiceDoesNotChangeCompetitiveMechanics" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="928786990" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002977" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1362" name="CharacterChoiceDoesNotChangeCompetitiveMechanics(1)" fullname="EscapeWay.Tests.MatchEngineTests.CharacterChoiceDoesNotChangeCompetitiveMechanics(1)" methodname="CharacterChoiceDoesNotChangeCompetitiveMechanics" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1405405173" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002732" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1363" name="CharacterChoiceDoesNotChangeCompetitiveMechanics(2)" fullname="EscapeWay.Tests.MatchEngineTests.CharacterChoiceDoesNotChangeCompetitiveMechanics(2)" methodname="CharacterChoiceDoesNotChangeCompetitiveMechanics" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="476245169" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002760" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1364" name="CharacterChoiceDoesNotChangeCompetitiveMechanics(3)" fullname="EscapeWay.Tests.MatchEngineTests.CharacterChoiceDoesNotChangeCompetitiveMechanics(3)" methodname="CharacterChoiceDoesNotChangeCompetitiveMechanics" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="873384228" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002795" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1391" name="CommittedWinCannotBeOverriddenByAnimationTime" fullname="EscapeWay.Tests.MatchEngineTests.CommittedWinCannotBeOverriddenByAnimationTime" methodname="CommittedWinCannotBeOverriddenByAnimationTime" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1095937549" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003401" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1367" name="CompetitiveAndArcadeRejectSharedCenterConfig" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveAndArcadeRejectSharedCenterConfig" methodname="CompetitiveAndArcadeRejectSharedCenterConfig" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1713568088" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003326" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1366" name="CompetitiveIgnoresExperimentalArcadeParameters" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveIgnoresExperimentalArcadeParameters" methodname="CompetitiveIgnoresExperimentalArcadeParameters" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="13079656" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002981" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1360" name="CompetitiveRejectsChanceAndEconomy" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.014919" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1355" name="CompetitiveRejectsChanceAndEconomy(Roll)" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy(Roll)" methodname="CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="2060894003" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002941" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1356" name="CompetitiveRejectsChanceAndEconomy(Bomb)" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy(Bomb)" methodname="CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1882360322" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002761" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1357" name="CompetitiveRejectsChanceAndEconomy(Repair)" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy(Repair)" methodname="CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1282394192" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002736" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1358" name="CompetitiveRejectsChanceAndEconomy(Rebuild)" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy(Rebuild)" methodname="CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="862918147" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002807" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1359" name="CompetitiveRejectsChanceAndEconomy(EndTurn)" fullname="EscapeWay.Tests.MatchEngineTests.CompetitiveRejectsChanceAndEconomy(EndTurn)" methodname="CompetitiveRejectsChanceAndEconomy" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="287094457" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.002786" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1392" name="DuplicateActionAndOldTurnAreRejected" fullname="EscapeWay.Tests.MatchEngineTests.DuplicateActionAndOldTurnAreRejected" methodname="DuplicateActionAndOldTurnAreRejected" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="459531047" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:54Z" duration="0.003314" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1388" name="EitherPlayerWinsOnAnyCellOfOppositeEdge" fullname="EscapeWay.Tests.MatchEngineTests.EitherPlayerWinsOnAnyCellOfOppositeEdge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 11:46:54Z" end-time="2026-10-24 11:46:55Z" duration="0.007661" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1386" name="EitherPlayerWinsOnAnyCellOfOppositeEdge(0)" fullname="EscapeWay.Tests.MatchEngineTests.EitherPlayerWinsOnAnyCellOfOppositeEdge(0)" methodname="EitherPlayerWinsOnAnyCellOfOppositeEdge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="793928163" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003984" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1387" name="EitherPlayerWinsOnAnyCellOfOppositeEdge(1)" fullname="EscapeWay.Tests.MatchEngineTests.EitherPlayerWinsOnAnyCellOfOppositeEdge(1)" methodname="EitherPlayerWinsOnAnyCellOfOppositeEdge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1349053753" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002832" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1385" name="ExhaustedInventoryCannotPlace" fullname="EscapeWay.Tests.MatchEngineTests.ExhaustedInventoryCannotPlace" methodname="ExhaustedInventoryCannotPlace" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1011040349" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002886" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1354" name="FirstTurnCannotReachEitherDestinationEdge" fullname="EscapeWay.Tests.MatchEngineTests.FirstTurnCannotReachEitherDestinationEdge" methodname="FirstTurnCannotReachEitherDestinationEdge" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="4229593" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002997" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1339" name="HandoverBlocksEveryGameplayActionAndClock" fullname="EscapeWay.Tests.MatchEngineTests.HandoverBlocksEveryGameplayActionAndClock" methodname="HandoverBlocksEveryGameplayActionAndClock" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="270489868" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003338" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1407" name="InsufficientChargeOrInvalidBombDoesNotConsumeTurn" fullname="EscapeWay.Tests.MatchEngineTests.InsufficientChargeOrInvalidBombDoesNotConsumeTurn" methodname="InsufficientChargeOrInvalidBombDoesNotConsumeTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="2120288893" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002931" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1352" name="InvalidMovementDoesNotConsumeResourcesOrTurn" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.025844" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1344" name="InvalidMovementDoesNotConsumeResourcesOrTurn(4,2)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(4,2)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1836378919" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003417" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1345" name="InvalidMovementDoesNotConsumeResourcesOrTurn(5,1)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(5,1)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1554998169" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002813" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1346" name="InvalidMovementDoesNotConsumeResourcesOrTurn(4,8)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(4,8)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="2075173619" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002781" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1347" name="InvalidMovementDoesNotConsumeResourcesOrTurn(4,0)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(4,0)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="493256730" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002724" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1348" name="InvalidMovementDoesNotConsumeResourcesOrTurn(-1,0)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(-1,0)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="534982335" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002721" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1349" name="InvalidMovementDoesNotConsumeResourcesOrTurn(9,0)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(9,0)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1394895920" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002705" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1350" name="InvalidMovementDoesNotConsumeResourcesOrTurn(4,-1)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(4,-1)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="762269519" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002702" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1351" name="InvalidMovementDoesNotConsumeResourcesOrTurn(4,9)" fullname="EscapeWay.Tests.MatchEngineTests.InvalidMovementDoesNotConsumeResourcesOrTurn(4,9)" methodname="InvalidMovementDoesNotConsumeResourcesOrTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1698689310" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002715" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1381" name="InvalidOrientationIsRejected" fullname="EscapeWay.Tests.MatchEngineTests.InvalidOrientationIsRejected" methodname="InvalidOrientationIsRejected" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="825860663" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002825" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1383" name="LastPathCannotBeSealed" fullname="EscapeWay.Tests.MatchEngineTests.LastPathCannotBeSealed" methodname="LastPathCannotBeSealed" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="2059221095" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004000" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1370" name="LegalWallConsumesOneWallAndTurn" fullname="EscapeWay.Tests.MatchEngineTests.LegalWallConsumesOneWallAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.006261" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1368" name="LegalWallConsumesOneWallAndTurn(Horizontal)" fullname="EscapeWay.Tests.MatchEngineTests.LegalWallConsumesOneWallAndTurn(Horizontal)" methodname="LegalWallConsumesOneWallAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="731904059" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002977" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1369" name="LegalWallConsumesOneWallAndTurn(Vertical)" fullname="EscapeWay.Tests.MatchEngineTests.LegalWallConsumesOneWallAndTurn(Vertical)" methodname="LegalWallConsumesOneWallAndTurn" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1410310653" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002725" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1389" name="OnlyActiveClockTicksAndHandoverIsFreeForBoth" fullname="EscapeWay.Tests.MatchEngineTests.OnlyActiveClockTicksAndHandoverIsFreeForBoth" methodname="OnlyActiveClockTicksAndHandoverIsFreeForBoth" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="589834917" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002858" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1353" name="PawnCollisionAndJumpAreRejected" fullname="EscapeWay.Tests.MatchEngineTests.PawnCollisionAndJumpAreRejected" methodname="PawnCollisionAndJumpAreRejected" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="920345199" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002795" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1384" name="PermanentConnectivityIgnoresOpponent" fullname="EscapeWay.Tests.MatchEngineTests.PermanentConnectivityIgnoresOpponent" methodname="PermanentConnectivityIgnoresOpponent" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1875869474" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002835" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1375" name="RejectsOverlapAndCrossingWithoutTurnLoss" fullname="EscapeWay.Tests.MatchEngineTests.RejectsOverlapAndCrossingWithoutTurnLoss" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011630" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1371" name="RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,3,3)" fullname="EscapeWay.Tests.MatchEngineTests.RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,3,3)" methodname="RejectsOverlapAndCrossingWithoutTurnLoss" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1326603248" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002880" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1372" name="RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,4,3)" fullname="EscapeWay.Tests.MatchEngineTests.RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,4,3)" methodname="RejectsOverlapAndCrossingWithoutTurnLoss" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="492779142" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002723" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1373" name="RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,2,3)" fullname="EscapeWay.Tests.MatchEngineTests.RejectsOverlapAndCrossingWithoutTurnLoss(Horizontal,2,3)" methodname="RejectsOverlapAndCrossingWithoutTurnLoss" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1083403704" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002711" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1374" name="RejectsOverlapAndCrossingWithoutTurnLoss(Vertical,3,3)" fullname="EscapeWay.Tests.MatchEngineTests.RejectsOverlapAndCrossingWithoutTurnLoss(Vertical,3,3)" methodname="RejectsOverlapAndCrossingWithoutTurnLoss" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="234975044" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002683" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1411" name="RematchCopiesRulesResetsResourcesAndReversesStarter" fullname="EscapeWay.Tests.MatchEngineTests.RematchCopiesRulesResetsResourcesAndReversesStarter" methodname="RematchCopiesRulesResetsResourcesAndReversesStarter" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1430798160" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003288" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1406" name="SecondBombRemovesWallAtZeroHealth" fullname="EscapeWay.Tests.MatchEngineTests.SecondBombRemovesWallAtZeroHealth" methodname="SecondBombRemovesWallAtZeroHealth" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1297237687" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002826" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1413" name="SeededWallTrialsPreserveBothPaths" fullname="EscapeWay.Tests.MatchEngineTests.SeededWallTrialsPreserveBothPaths" methodname="SeededWallTrialsPreserveBothPaths" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="932210789" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.009678" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1412" name="SnapshotRejectsMalformedStateAndLegacyRules" fullname="EscapeWay.Tests.MatchEngineTests.SnapshotRejectsMalformedStateAndLegacyRules" methodname="SnapshotRejectsMalformedStateAndLegacyRules" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1011801947" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002876" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1338" name="StartsSymmetricWithTwoMinuteBanksAndNineWalls" fullname="EscapeWay.Tests.MatchEngineTests.StartsSymmetricWithTwoMinuteBanksAndNineWalls" methodname="StartsSymmetricWithTwoMinuteBanksAndNineWalls" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1094432755" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003071" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1390" name="TimeoutBeforeCommandRejectsEvenWinningMove" fullname="EscapeWay.Tests.MatchEngineTests.TimeoutBeforeCommandRejectsEvenWinningMove" methodname="TimeoutBeforeCommandRejectsEvenWinningMove" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="508375478" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002822" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1380" name="WallAnchorBounds" fullname="EscapeWay.Tests.MatchEngineTests.WallAnchorBounds" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.012059" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1376" name="WallAnchorBounds(-1,0)" fullname="EscapeWay.Tests.MatchEngineTests.WallAnchorBounds(-1,0)" methodname="WallAnchorBounds" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="345102101" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002777" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1377" name="WallAnchorBounds(8,0)" fullname="EscapeWay.Tests.MatchEngineTests.WallAnchorBounds(8,0)" methodname="WallAnchorBounds" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1946482957" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002717" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1378" name="WallAnchorBounds(0,-1)" fullname="EscapeWay.Tests.MatchEngineTests.WallAnchorBounds(0,-1)" methodname="WallAnchorBounds" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1150528264" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002713" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1379" name="WallAnchorBounds(0,8)" fullname="EscapeWay.Tests.MatchEngineTests.WallAnchorBounds(0,8)" methodname="WallAnchorBounds" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="1226419660" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002948" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1382" name="WallBlocksTwoEdgesAndBothDirections" fullname="EscapeWay.Tests.MatchEngineTests.WallBlocksTwoEdgesAndBothDirections" methodname="WallBlocksTwoEdgesAndBothDirections" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="967140163" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002884" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1393" name="WrongPlayerIsRejected" fullname="EscapeWay.Tests.MatchEngineTests.WrongPlayerIsRejected" methodname="WrongPlayerIsRejected" classname="EscapeWay.Tests.MatchEngineTests" runstate="Runnable" seed="355770584" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002813" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1414" name="MatchScoringTests" fullname="EscapeWay.Tests.MatchScoringTests" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.017336" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1420" name="FinishingAwardsTheWinnerBonusAndLiveDisplayUsesTheStoredResult" fullname="EscapeWay.Tests.MatchScoringTests.FinishingAwardsTheWinnerBonusAndLiveDisplayUsesTheStoredResult" methodname="FinishingAwardsTheWinnerBonusAndLiveDisplayUsesTheStoredResult" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" seed="262888578" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003115" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1419" name="LiveScoreUsesTheExistingTimeRatioAndRoundsDown" fullname="EscapeWay.Tests.MatchScoringTests.LiveScoreUsesTheExistingTimeRatioAndRoundsDown" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.013523" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1415" name="LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,120,100)" fullname="EscapeWay.Tests.MatchScoringTests.LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,120,100)" methodname="LiveScoreUsesTheExistingTimeRatioAndRoundsDown" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" seed="1997617737" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002919" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1416" name="LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,119.99d,99)" fullname="EscapeWay.Tests.MatchScoringTests.LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,119.99d,99)" methodname="LiveScoreUsesTheExistingTimeRatioAndRoundsDown" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" seed="1131944483" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002728" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1417" name="LiveScoreUsesTheExistingTimeRatioAndRoundsDown(600,150,50)" fullname="EscapeWay.Tests.MatchScoringTests.LiveScoreUsesTheExistingTimeRatioAndRoundsDown(600,150,50)" methodname="LiveScoreUsesTheExistingTimeRatioAndRoundsDown" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" seed="2068764578" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002701" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1418" name="LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,0,0)" fullname="EscapeWay.Tests.MatchScoringTests.LiveScoreUsesTheExistingTimeRatioAndRoundsDown(240,0,0)" methodname="LiveScoreUsesTheExistingTimeRatioAndRoundsDown" classname="EscapeWay.Tests.MatchScoringTests" runstate="Runnable" seed="69723619" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.002680" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1421" name="PawnDirectionTests" fullname="EscapeWay.Tests.PawnDirectionTests" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" testcasecount="32" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.249961" total="32" passed="32" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1438" name="ActualToeGeometryFacesTheRequestedBoardDirection" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.176041" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1422" name="ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_0" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_0" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="208447237" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011808" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1423" name="ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_1" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_1" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1267530045" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.013573" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1424" name="ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_2" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_2" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="248750400" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.010469" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1425" name="ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_3" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Engineer_3" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="755482834" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.010470" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1426" name="ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_0" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_0" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1669332147" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011945" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1427" name="ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_1" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_1" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="447542389" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.010691" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1428" name="ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_2" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_2" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1452262466" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.008492" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1429" name="ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_3" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Warrior_3" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="303546205" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.012114" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1430" name="ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_0" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_0" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="199813680" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.007870" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1431" name="ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_1" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_1" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="526926353" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.008831" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1432" name="ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_2" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_2" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1131244308" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.010763" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1433" name="ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_3" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_Wizard_3" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1503305797" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.009283" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1434" name="ActualToeGeometryFacesTheRequestedBoardDirection_King_0" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_King_0" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="2081145517" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011282" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1435" name="ActualToeGeometryFacesTheRequestedBoardDirection_King_1" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_King_1" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1938310039" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.012850" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1436" name="ActualToeGeometryFacesTheRequestedBoardDirection_King_2" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_King_2" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="545945435" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.009073" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1437" name="ActualToeGeometryFacesTheRequestedBoardDirection_King_3" fullname="EscapeWay.Tests.PawnDirectionTests.ActualToeGeometryFacesTheRequestedBoardDirection_King_3" methodname="ActualToeGeometryFacesTheRequestedBoardDirection" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1098130565" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011212" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1455" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.073173" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1439" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_0" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_0" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="563899677" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.006761" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1440" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_1" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_1" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="152787762" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003804" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1441" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_2" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_2" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1039171851" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003673" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1442" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_3" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Engineer_3" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1753822335" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003627" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1443" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_0" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_0" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1787953242" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003786" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1444" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_1" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_1" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="742916050" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003643" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1445" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_2" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_2" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="21160863" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003830" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1446" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_3" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Warrior_3" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="2093700994" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003748" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1447" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_0" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_0" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="962810639" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.007570" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1448" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_1" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_1" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="531693249" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004108" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1449" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_2" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_2" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="688537435" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003933" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1450" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_3" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_Wizard_3" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="2113161332" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004473" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1451" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_0" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_0" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="1244763743" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.005785" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1452" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_1" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_1" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="20271667" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003923" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1453" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_2" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_2" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="913448139" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004024" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1454" name="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_3" fullname="EscapeWay.Tests.PawnDirectionTests.WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece_King_3" methodname="WalkKneesFlexBackwardAndSkeletonCannotTranslateTheGamePiece" classname="EscapeWay.Tests.PawnDirectionTests" runstate="Runnable" seed="843363317" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003671" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1456" name="PhysicalDicePresentationTests" fullname="EscapeWay.Tests.PhysicalDicePresentationTests" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.031300" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1461" name="DiceUseRealBeveledMeshesAllPipFacesAndSerializedMaterialShaders" fullname="EscapeWay.Tests.PhysicalDicePresentationTests.DiceUseRealBeveledMeshesAllPipFacesAndSerializedMaterialShaders" methodname="DiceUseRealBeveledMeshesAllPipFacesAndSerializedMaterialShaders" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" seed="1953825110" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.011004" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1457" name="EveryRollCombinationSettlesWithCorrectGeometricTopFaces" fullname="EscapeWay.Tests.PhysicalDicePresentationTests.EveryRollCombinationSettlesWithCorrectGeometricTopFaces" methodname="EveryRollCombinationSettlesWithCorrectGeometricTopFaces" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" seed="1478522843" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.005833" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1459" name="PresentingAndTumblingNeverConsumesUnityRandomState" fullname="EscapeWay.Tests.PhysicalDicePresentationTests.PresentingAndTumblingNeverConsumesUnityRandomState" methodname="PresentingAndTumblingNeverConsumesUnityRandomState" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" seed="317170087" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004446" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1460" name="RestoredResultAndVisibilityDoNotChangeSelectedFaces" fullname="EscapeWay.Tests.PhysicalDicePresentationTests.RestoredResultAndVisibilityDoNotChangeSelectedFaces" methodname="RestoredResultAndVisibilityDoNotChangeSelectedFaces" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" seed="1798708978" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004736" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1458" name="TraditionalOppositeFacesAddToSeven" fullname="EscapeWay.Tests.PhysicalDicePresentationTests.TraditionalOppositeFacesAddToSeven" methodname="TraditionalOppositeFacesAddToSeven" classname="EscapeWay.Tests.PhysicalDicePresentationTests" runstate="Runnable" seed="1894707263" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004048" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1462" name="PresentationAssetTests" fullname="EscapeWay.Tests.PresentationAssetTests" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.108386" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1463" name="CameraAndArtCatalogContainApprovedPresentationAssets" fullname="EscapeWay.Tests.PresentationAssetTests.CameraAndArtCatalogContainApprovedPresentationAssets" methodname="CameraAndArtCatalogContainApprovedPresentationAssets" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="574134350" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003006" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1471" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.104647" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1464" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Engineer&quot;,2048)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Engineer&quot;,2048)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="70747344" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.026024" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1465" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Warrior&quot;,2048)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Warrior&quot;,2048)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="1721421482" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.015847" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1466" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Wizard&quot;,2048)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_Wizard&quot;,2048)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="1605603844" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.015754" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1467" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_King&quot;,2048)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Character_King&quot;,2048)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="1206402769" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.015039" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1468" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Arena_Neon&quot;,2048)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Arena_Neon&quot;,2048)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="603312148" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.016012" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1469" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Wall_Neon_A&quot;,1024)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Wall_Neon_A&quot;,1024)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="1891182265" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.007513" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1470" name="MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Wall_Neon_B&quot;,1024)" fullname="EscapeWay.Tests.PresentationAssetTests.MobileMaterialsReferenceAllFourCorrectlyImportedMaps(&quot;Wall_Neon_B&quot;,1024)" methodname="MobileMaterialsReferenceAllFourCorrectlyImportedMaps" classname="EscapeWay.Tests.PresentationAssetTests" runstate="Runnable" seed="1762733945" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.007327" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1472" name="SaveStoreTests" fullname="EscapeWay.Tests.SaveStoreTests" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.035017" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1479" name="AbruptKillChargesAutosaveGapInsteadOfRefundingTime" fullname="EscapeWay.Tests.SaveStoreTests.AbruptKillChargesAutosaveGapInsteadOfRefundingTime" methodname="AbruptKillChargesAutosaveGapInsteadOfRefundingTime" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="1401906103" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004214" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1476" name="ArcadeRollAndChargeCannotBeRepeatedAfterRestore" fullname="EscapeWay.Tests.SaveStoreTests.ArcadeRollAndChargeCannotBeRepeatedAfterRestore" methodname="ArcadeRollAndChargeCannotBeRepeatedAfterRestore" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="345884879" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003363" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1478" name="CompletedMatchHistoryIsWrittenOnceWithTelemetry" fullname="EscapeWay.Tests.SaveStoreTests.CompletedMatchHistoryIsWrittenOnceWithTelemetry" methodname="CompletedMatchHistoryIsWrittenOnceWithTelemetry" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="1323879723" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003915" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1474" name="CorruptPrimaryRecoversPreviousAtomicBackup" fullname="EscapeWay.Tests.SaveStoreTests.CorruptPrimaryRecoversPreviousAtomicBackup" methodname="CorruptPrimaryRecoversPreviousAtomicBackup" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="601354601" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004246" asserts="0">
+              <properties />
+              <output><![CDATA[EscapeWay load: JSON parse error: Invalid value.
+]]></output>
+            </test-case>
+            <test-case id="1481" name="FinishedMatchCannotBeResumed" fullname="EscapeWay.Tests.SaveStoreTests.FinishedMatchCannotBeResumed" methodname="FinishedMatchCannotBeResumed" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="628259255" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003363" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1477" name="HandoverAndDuplicateGuardSurviveRestore" fullname="EscapeWay.Tests.SaveStoreTests.HandoverAndDuplicateGuardSurviveRestore" methodname="HandoverAndDuplicateGuardSurviveRestore" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="1711598992" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003393" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1475" name="ModifiedPayloadFailsChecksumAndDoesNotResume" fullname="EscapeWay.Tests.SaveStoreTests.ModifiedPayloadFailsChecksumAndDoesNotResume" methodname="ModifiedPayloadFailsChecksumAndDoesNotResume" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="1022159591" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004016" asserts="0">
+              <properties />
+              <output><![CDATA[EscapeWay load: Save checksum mismatch
+]]></output>
+            </test-case>
+            <test-case id="1480" name="OrderlyPauseDoesNotChargeOfflineTime" fullname="EscapeWay.Tests.SaveStoreTests.OrderlyPauseDoesNotChargeOfflineTime" methodname="OrderlyPauseDoesNotChargeOfflineTime" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="1208914069" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003414" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1473" name="RoundTripPreservesBoardClockAndTurn" fullname="EscapeWay.Tests.SaveStoreTests.RoundTripPreservesBoardClockAndTurn" methodname="RoundTripPreservesBoardClockAndTurn" classname="EscapeWay.Tests.SaveStoreTests" runstate="Runnable" seed="771856836" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.003373" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1482" name="SimulationTests" fullname="EscapeWay.Tests.SimulationTests" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.031292" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1487" name="SeededMirroredMatchIsReproducible" fullname="EscapeWay.Tests.SimulationTests.SeededMirroredMatchIsReproducible" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.030754" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1483" name="SeededMirroredMatchIsReproducible(0)" fullname="EscapeWay.Tests.SimulationTests.SeededMirroredMatchIsReproducible(0)" methodname="SeededMirroredMatchIsReproducible" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" seed="457247371" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.008875" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1484" name="SeededMirroredMatchIsReproducible(1)" fullname="EscapeWay.Tests.SimulationTests.SeededMirroredMatchIsReproducible(1)" methodname="SeededMirroredMatchIsReproducible" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" seed="2032517627" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.004866" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1485" name="SeededMirroredMatchIsReproducible(2)" fullname="EscapeWay.Tests.SimulationTests.SeededMirroredMatchIsReproducible(2)" methodname="SeededMirroredMatchIsReproducible" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" seed="1831715620" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.006589" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1486" name="SeededMirroredMatchIsReproducible(3)" fullname="EscapeWay.Tests.SimulationTests.SeededMirroredMatchIsReproducible(3)" methodname="SeededMirroredMatchIsReproducible" classname="EscapeWay.Tests.SimulationTests" runstate="Runnable" seed="307287718" result="Passed" start-time="2026-10-24 11:46:55Z" end-time="2026-10-24 11:46:55Z" duration="0.006807" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

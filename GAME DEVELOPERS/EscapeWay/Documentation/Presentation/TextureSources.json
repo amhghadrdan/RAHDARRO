@@ -1,0 +1,122 @@
+{
+  "zip_sha256": "dc814c467f1de88dcd4d20f9e0755709eccd2171e7139b0b123fc9c2d5ac3da5",
+  "assets": [
+    {
+      "asset": "Character_Engineer",
+      "source": "ZIP:textures_by_model/ConstructionWorker",
+      "texture_size": 2048,
+      "source_size": [
+        4096,
+        4096
+      ],
+      "channels": {
+        "metallic": "B -> Unity R",
+        "smoothness": "1-G -> Unity A",
+        "occlusion": "R"
+      },
+      "normal": "filtered and renormalized tangent space",
+      "filename_roles": {
+        "normal.png": "BaseColor",
+        "base_color.png": "Normal",
+        "roughness_metallic_ao.png": "ORM"
+      },
+      "source_sha256": {
+        "roughness_metallic_ao.png": "480b6882cbbe8ce9d87390794a731b9ca2937e5c5c696639b59e99bdaa457a17",
+        "normal.png": "773f06e977c26a364c79855713ad4ef382b9e0ba57ade65455d12462a26edae6",
+        "base_color.png": "9b0c99a80984b1ee52e1b9bf45aa11323e915d3c70d73a894e7882dabdb7b7c2"
+      }
+    },
+    {
+      "asset": "Character_Warrior",
+      "source": "ZIP:textures_by_model/Viking",
+      "texture_size": 2048,
+      "source_size": [
+        4096,
+        4096
+      ],
+      "channels": {
+        "metallic": "B -> Unity R",
+        "smoothness": "1-G -> Unity A",
+        "occlusion": "R"
+      },
+      "normal": "filtered and renormalized tangent space",
+      "filename_roles": {
+        "normal.png": "BaseColor",
+        "base_color.png": "Normal",
+        "roughness_metallic_ao.png": "ORM"
+      },
+      "source_sha256": {
+        "roughness_metallic_ao.png": "88c5dbaec65c05540a9f4c4a918497a5d534a8c19d124abe8a16958e005140af",
+        "normal.png": "072fff21f7e8efd6834b240f05a1c14af4a5a1a1e2822bd2173007f2de2367c1",
+        "base_color.png": "f453185f4f874f39e0380fd3202ef45314ee2566bc9867b7d5db2c5da80c5ea4"
+      }
+    },
+    {
+      "asset": "Character_Wizard",
+      "source": "ZIP:textures_by_model/Wizard",
+      "texture_size": 2048,
+      "source_size": [
+        4096,
+        4096
+      ],
+      "channels": {
+        "metallic": "B -> Unity R",
+        "smoothness": "1-G -> Unity A",
+        "occlusion": "R"
+      },
+      "normal": "filtered and renormalized tangent space",
+      "filename_roles": {
+        "normal.png": "BaseColor",
+        "base_color.png": "Normal",
+        "roughness_metallic_ao.png": "ORM"
+      },
+      "source_sha256": {
+        "roughness_metallic_ao.png": "4854b28c23ae840d4339bf50cffa35bfa35572f632dec572660ff7960efb1e81",
+        "normal.png": "e4dd9db0362fa00d10e09879eedab906f1ced2a73dc0f23340c23a175f40de4c",
+        "base_color.png": "3160ac9c94c5544002721f81c157da66d465bf8e2fcd5b1b343934ab1742b5fd"
+      }
+    },
+    {
+      "asset": "Character_King",
+      "source": "ZIP:textures_by_model/King",
+      "texture_size": 2048,
+      "source_size": [
+        4096,
+        4096
+      ],
+      "channels": {
+        "metallic": "B -> Unity R",
+        "smoothness": "1-G -> Unity A",
+        "occlusion": "R"
+      },
+      "normal": "filtered and renormalized tangent space",
+      "filename_roles": {
+        "normal.png": "BaseColor",
+        "base_color.png": "Normal",
+        "roughness_metallic_ao.png": "ORM"
+      },
+      "source_sha256": {
+        "roughness_metallic_ao.png": "62e4718e7534e009d5b80b3cd4b24fb555cd4a3e9734bd393b8ec2615ef82c83",
+        "normal.png": "fe998f7fd63decf3350c8ab81e925c3af25a260b0108602fb3838c9a52b41705",
+        "base_color.png": "6a3cf8f8c3921e2e66c51a4ccba6f3eaafd0180889998fa2dc7b9849a58f8a50"
+      }
+    },
+    {
+      "asset": "Arena_Neon",
+      "source": "Arena_Neon_Source.glb",
+      "texture_size": 2048,
+      "source_size": [
+        4096,
+        4096
+      ],
+      "channels": {
+        "metallic": "B -> Unity R",
+        "smoothness": "1-G -> Unity A",
+        "occlusion": "R"
+      },
+      "normal": "filtered and renormalized tangent space"
+    }
+  ],
+  "unused_set": "Character6 preserved in extracted sources; no corresponding playable model supplied",
+  "walls": "1024px selected-to-active bake from original GLBs, performed by prepare_assets.py"
+}

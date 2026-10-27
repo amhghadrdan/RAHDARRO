@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.0622798">
+  <test-suite type="TestSuite" id="1225" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="184" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.062280" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1446" name="EscapeWay.Tests.dll" fullname="/home/amirhossein/Desktop/rahdarro/Library/ScriptAssemblies/EscapeWay.Tests.dll" runstate="Runnable" testcasecount="184" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.048180" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="136491" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1447" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="184" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.047502" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1448" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="184" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.043945" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1278" name="BoardCameraTests" fullname="EscapeWay.Tests.BoardCameraTests" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.039974" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1282" name="FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" fullname="EscapeWay.Tests.BoardCameraTests.FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" methodname="FollowingAnIdlePawnImmediatelyReframesTheForwardRoute" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="232300409" result="Failed" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.016951" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[  An idle follow must apply without waiting for an action animation
+  Expected: greater than 1.0f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at EscapeWay.Tests.BoardCameraTests.FollowingAnIdlePawnImmediatelyReframesTheForwardRoute () [0x00059] in /home/amirhossein/Desktop/rahdarro/Assets/EscapeWay/Tests/Editor/BoardCameraTests.cs:37
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1281" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.011217" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1279" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.5625f)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="1258160361" result="Failed" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.005279" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  No horizontal camera rotation is permitted
+  Expected: greater than 0.999989986f
+  But was:  0.98480773f
+]]></message>
+                  <stack-trace><![CDATA[at EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview (System.Single aspect) [0x000a1] in /home/amirhossein/Desktop/rahdarro/Assets/EscapeWay/Tests/Editor/BoardCameraTests.cs:29
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1280" name="HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f)" fullname="EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview(0.45f)" methodname="HorizontalAlignmentStaysStraightDuringActionsAndOverview" classname="EscapeWay.Tests.BoardCameraTests" runstate="Runnable" seed="466205586" result="Failed" start-time="2026-10-24 10:54:00Z" end-time="2026-10-24 10:54:00Z" duration="0.004467" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[  No horizontal camera rotation is permitted
+  Expected: greater than 0.999989986f
+  But was:  0.98480773f
+]]></message>
+                  <stack-trace><![CDATA[at EscapeWay.Tests.BoardCameraTests.HorizontalAlignmentStaysStraightDuringActionsAndOverview (System.Single aspect) [0x000a1] in /home/amirhossein/Desktop/rahdarro/Assets/EscapeWay/Tests/Editor/BoardCameraTests.cs:29
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

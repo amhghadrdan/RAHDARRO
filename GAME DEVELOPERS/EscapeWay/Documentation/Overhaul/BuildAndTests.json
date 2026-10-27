@@ -1,0 +1,21 @@
+{
+  "tests": {
+    "EditMode": {
+      "total": 98,
+      "passed": 98,
+      "failed": 0,
+      "skipped": 0
+    },
+    "PlayMode": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "device_checks_passed": 24,
+  "apk_bytes": 38639278,
+  "apk_sha256": "1edaf598986aae8bed796cb5de842c4bab69fd717fdc5bed08b31b1a75413be7",
+  "baseline_commit": "c7dff85",
+  "simulation_matches": 12000
+}

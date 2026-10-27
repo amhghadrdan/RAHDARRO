@@ -1,0 +1,140 @@
+[
+  {
+    "name": "portrait native display",
+    "passed": true,
+    "details": [
+      1080,
+      2400
+    ]
+  },
+  {
+    "name": "selected characters destination and clock reach match",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "two dice determine movement budget",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cancelled path does not move pawn",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "wall placement consumes once and changes turn",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "overlapping wall cannot be confirmed",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rapid duplicate touch creates only one wall",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "pause freezes both clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "background return requires explicit resume",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "normal-before-restart no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "cold process restart restores board and inventory",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "complete center match reaches result",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "replay resets board and resources",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "complete cross-board match reaches result",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "normal no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "double six requires bomb and disables movement",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bomb destroys target immediately and ends turn",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bomb no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "repair restores wall and consumes exactly 20 coins",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "maintenance cannot be repeated",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "repair no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "rebuild costs 30 coins without refunding a wall",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "rebuild no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "clock expiration produces correct shared result",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "timeout no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "16x9 layout accepts real board touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "ratio-16x9 no runtime exceptions",
+    "passed": true,
+    "details": []
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "models": [
+    "Character_Engineer_Source.glb",
+    "Character_Engineer_Alternate_Source.glb"
+  ],
+  "same_triangle_indices": true,
+  "attribute_comparison": {
+    "POSITION": true,
+    "NORMAL": true,
+    "TEXCOORD_0": true
+  },
+  "runtime_model": "Character_Engineer",
+  "original_sources_preserved": true
+}

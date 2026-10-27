@@ -1,0 +1,69 @@
+{
+    "source": "Unity 2022.3 real shared art, materials and lighting",
+    "status": "Visual proposal; not wired into Match or Android build",
+    "horizontalYaw": 25.0,
+    "mainElevation": 52.0,
+    "actionElevation": 45.0,
+    "shots": [
+        {
+            "file": "01-main-52-20x9.png",
+            "pose": "Idle",
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 81,
+            "selectableCells": 81,
+            "selectableAnchors": 64,
+            "elevation": 52.0,
+            "yaw": 25.0,
+            "orthographicSize": 19.134353637695314,
+            "maximumPickError": 0.000006877447049191687,
+            "allBoardCornersVisible": true,
+            "worldInsideUiFreeRegion": true
+        },
+        {
+            "file": "02-main-52-16x9.png",
+            "pose": "Idle",
+            "width": 1080,
+            "height": 1920,
+            "visibleCells": 81,
+            "selectableCells": 81,
+            "selectableAnchors": 64,
+            "elevation": 52.0,
+            "yaw": 25.0,
+            "orthographicSize": 15.842421531677246,
+            "maximumPickError": 0.000008148537745000795,
+            "allBoardCornersVisible": true,
+            "worldInsideUiFreeRegion": true
+        },
+        {
+            "file": "03-bomb-flight-45.png",
+            "pose": "Throw",
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 81,
+            "selectableCells": 81,
+            "selectableAnchors": 64,
+            "elevation": 45.0,
+            "yaw": 25.0,
+            "orthographicSize": 17.57504653930664,
+            "maximumPickError": 0.000009725893505674321,
+            "allBoardCornersVisible": true,
+            "worldInsideUiFreeRegion": true
+        },
+        {
+            "file": "04-wall-destruction-45.png",
+            "pose": "Destroy",
+            "width": 1080,
+            "height": 2400,
+            "visibleCells": 81,
+            "selectableCells": 81,
+            "selectableAnchors": 64,
+            "elevation": 45.0,
+            "yaw": 25.0,
+            "orthographicSize": 17.57504653930664,
+            "maximumPickError": 0.000009725893505674321,
+            "allBoardCornersVisible": true,
+            "worldInsideUiFreeRegion": true
+        }
+    ]
+}

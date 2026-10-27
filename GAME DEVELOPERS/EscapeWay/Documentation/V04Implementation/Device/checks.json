@@ -1,0 +1,202 @@
+[
+  {
+    "name": "solo starts facing respective goal with camera fixed to human",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "competitive hides bomb and has nine standard walls",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bot independently completes turn and human view never rotates",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "lateral walk faces actual movement",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cancelled real-model wall preview spends nothing",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "pause freezes both exact clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "background requires explicit continue",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "cold resume preserves turn/resources and waits paused",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "07-competitive complete real-touch match reaches goal",
+    "passed": true,
+    "details": {
+      "turn": 18,
+      "winner": 1
+    }
+  },
+  {
+    "name": "competitive at least 30 mean FPS and p95 <=33.333ms",
+    "passed": true,
+    "details": {
+      "frames": 1972,
+      "seconds": 34.97803553938866,
+      "meanFps": 56.37823764514554,
+      "p95FrameMs": 16.789682388305664,
+      "p99FrameMs": 16.82985496520996,
+      "maxFrameMs": 736.8893432617188,
+      "managedBytes": 3211264,
+      "framesOver33ms": 7,
+      "framesOver50ms": 5
+    }
+  },
+  {
+    "name": "replay changes match identity and reverses starter",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "arcade equal typed inventory for human and bot",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "09-arcade complete real-touch match reaches goal",
+    "passed": true,
+    "details": {
+      "turn": 28,
+      "winner": 1
+    }
+  },
+  {
+    "name": "arcade at least 30 mean FPS and p95 <=33.333ms",
+    "passed": true,
+    "details": {
+      "frames": 4832,
+      "seconds": 83.61761717312038,
+      "meanFps": 57.78686553571499,
+      "p95FrameMs": 16.805904388427734,
+      "p99FrameMs": 16.835880279541016,
+      "maxFrameMs": 703.6236572265625,
+      "managedBytes": 3411968,
+      "framesOver33ms": 12,
+      "framesOver50ms": 7
+    }
+  },
+  {
+    "name": "bomb 0 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 50,
+      "charge": 2,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "bomb 1 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 25,
+      "charge": 1,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "bomb 2 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 70,
+      "charge": 2,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "bomb 3 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 60,
+      "charge": 1,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "magic splash affects adjacent wall and friendly primary target",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "bomb 4 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 0,
+      "charge": 0,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "bomb 5 actual front-volume touch, correct damage/cost and no duplicate",
+    "passed": true,
+    "details": {
+      "health": 20,
+      "charge": 0,
+      "bombs": 1
+    }
+  },
+  {
+    "name": "character 0 initial goal facing",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 1 initial goal facing",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 2 initial goal facing",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 3 initial goal facing",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "real clock timeout resolves result",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "16x9 far goal cell touch wins",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "final APK human diamond placement consumes exact typed stock",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "final competitive hides special equipment quick slots",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "final APK bot and directional walk still operate",
+    "passed": true,
+    "details": null
+  }
+]

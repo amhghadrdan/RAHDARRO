@@ -1,0 +1,12 @@
+{
+  "apk": "Builds/Android/EscapeWay-0.4.1.apk",
+  "bytes": 77374746,
+  "localSha256": "ef490f0c9fe02c154d9f94c50c424d14f1c467adbe2fe736186588b39db7c923",
+  "installedSha256": "ef490f0c9fe02c154d9f94c50c424d14f1c467adbe2fe736186588b39db7c923",
+  "matches": true,
+  "version": [
+    "versionCode=5 minSdk=26 targetSdk=34",
+    "versionName=0.4.1"
+  ],
+  "includesCaptionTrayOverlapFix": true
+}

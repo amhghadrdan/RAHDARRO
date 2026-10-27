@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d379cab836ec6129c898afc1a292ac1f, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: 
+  characters:
+  - {fileID: 11400000, guid: 97c3a01978941a95f98362362856f21d, type: 2}
+  - {fileID: 11400000, guid: 45b35c6fa35dddcd49e537ca1df23130, type: 2}
+  - {fileID: 11400000, guid: 178545336f27ac64cb513cad432e3eca, type: 2}
+  - {fileID: 11400000, guid: 69d844c53dcce7294bc2ae69c42d8e93, type: 2}
+  visuals: {fileID: 11400000, guid: 3f4096f138ffe098caaa9fdf33b1c8bc, type: 2}
+  balance: {fileID: 11400000, guid: d28830f1fd2c6367182b067dbca8a4a1, type: 2}
+  presentation: {fileID: 11400000, guid: ffedd25936bbf66d5a1e25194cf2ecef, type: 2}
+  bombModel: {fileID: 4708105023948711686, guid: ebb6fd08c0186165d86b7a6532289664, type: 3}
+  moveIcon: {fileID: 21300000, guid: 95f95319e704bfd8292782c10b4bb54b, type: 3}
+  wallIcon: {fileID: 21300000, guid: 53a39a98ec3660edeb221e18648f678e, type: 3}
+  bombIcon: {fileID: 21300000, guid: bce36ce5e1feaab42b1ffcee936da6ef, type: 3}
+  arenaModel: {fileID: 3597540153621270856, guid: 4f9542857f980d0639a8b26c139d0cc5, type: 3}
+  wallModelA: {fileID: 4742535176578752948, guid: 5cab26791bc3b5e76a23632061144e29, type: 3}
+  wallModelB: {fileID: 4270513999228697991, guid: 706bb5d4ae91863eb98035721d30ceae, type: 3}
+  characterMaterials:
+  - {fileID: 2100000, guid: 7ab98c4220aecff76aa574f0e283de7c, type: 2}
+  - {fileID: 2100000, guid: 5074881fc897eae9ba8295ecc8927b46, type: 2}
+  - {fileID: 2100000, guid: 823507be2f0ca6848bc3197dedaacffd, type: 2}
+  - {fileID: 2100000, guid: c9db980a1281966c59f63bb29bf26790, type: 2}
+  arenaMaterial: {fileID: 2100000, guid: 0a03b565bc45fe5ef8f3d07f443aa4c1, type: 2}
+  wallMaterial: {fileID: 2100000, guid: cf7512ec6d0a17cdb831717e49689403, type: 2}
+  font: {fileID: 11400000, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
+  panelSprite: {fileID: 21300000, guid: 119428659db6fd98180cd60670e4b381, type: 3}
+  circleSprite: {fileID: 21300000, guid: f3306ad989f80c7af863c434ea21b034, type: 3}
+  start: {fileID: 8300000, guid: 54469c89ca9deb079a6aa82b551e6f66, type: 3}
+  impact: {fileID: 8300000, guid: 8e7ba47f1c8c2cde68eefc95a70e34b2, type: 3}
+  lose: {fileID: 8300000, guid: d07e4198e22bb627bbdd2f45f67a6806, type: 3}
+  music: {fileID: 8300000, guid: d89eed990c5a89555a0534bc692b7993, type: 3}
+  roll: {fileID: 8300000, guid: e96bf88901ea19239a5b5c4ce76d0be8, type: 3}
+  move: {fileID: 8300000, guid: 7cdfa9a433b6bc14dba6ee7cebb03aa6, type: 3}
+  wall: {fileID: 8300000, guid: df8048e41c93151659f2c83a4995466f, type: 3}
+  bomb: {fileID: 8300000, guid: 469b21f3265d1f58d9241bc0721a9e0e, type: 3}
+  repair: {fileID: 8300000, guid: 8a6ab67502fbd47c49f1c561b8c1bd29, type: 3}
+  turn: {fileID: 8300000, guid: 07abe6b63287034d1b3f5bd3f91deb53, type: 3}
+  win: {fileID: 8300000, guid: 28a4ec5be269b333e87c564de5868450, type: 3}
+  error: {fileID: 8300000, guid: ecee1bc218b82d4a78cabf73d9d8d316, type: 3}

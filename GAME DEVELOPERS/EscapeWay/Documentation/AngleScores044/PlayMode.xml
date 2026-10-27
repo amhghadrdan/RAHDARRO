@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Passed" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:51:42Z" duration="66.3649843">
+  <test-suite type="TestSuite" id="1000" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:51:42Z" duration="66.364984" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1023" name="EscapeWay.PlayModeTests.dll" fullname="/home/amirhossein/Desktop/rahdarro/Library/ScriptAssemblies/EscapeWay.PlayModeTests.dll" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:51:42Z" duration="66.358640" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="238360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1024" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:51:42Z" duration="66.358377" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1025" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:51:42Z" duration="66.358200" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ArtReviewFlowTests" fullname="EscapeWay.Tests.ArtReviewFlowTests" classname="EscapeWay.Tests.ArtReviewFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:50:37Z" duration="0.725887" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" fullname="EscapeWay.Tests.ArtReviewFlowTests.ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" methodname="ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" classname="EscapeWay.Tests.ArtReviewFlowTests" runstate="Runnable" seed="733162326" result="Passed" start-time="2026-10-24 11:50:36Z" end-time="2026-10-24 11:50:37Z" duration="0.716525" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="GameAudioMixTests" fullname="EscapeWay.Tests.GameAudioMixTests" classname="EscapeWay.Tests.GameAudioMixTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 11:50:37Z" end-time="2026-10-24 11:50:37Z" duration="0.032260" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" fullname="EscapeWay.Tests.GameAudioMixTests.StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" methodname="StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" classname="EscapeWay.Tests.GameAudioMixTests" runstate="Runnable" seed="347083843" result="Passed" start-time="2026-10-24 11:50:37Z" end-time="2026-10-24 11:50:37Z" duration="0.031728" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="MatchFlowTests" fullname="EscapeWay.Tests.MatchFlowTests" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-24 11:50:37Z" end-time="2026-10-24 11:51:42Z" duration="65.598988" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" fullname="EscapeWay.Tests.MatchFlowTests.AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" methodname="AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1986086381" result="Passed" start-time="2026-10-24 11:50:37Z" end-time="2026-10-24 11:50:39Z" duration="2.031213" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1010" name="AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" fullname="EscapeWay.Tests.MatchFlowTests.AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" methodname="AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1023318093" result="Passed" start-time="2026-10-24 11:50:39Z" end-time="2026-10-24 11:50:41Z" duration="2.101690" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1007" name="ArcadeMenuToResultAndReplay" fullname="EscapeWay.Tests.MatchFlowTests.ArcadeMenuToResultAndReplay" methodname="ArcadeMenuToResultAndReplay" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="483990186" result="Passed" start-time="2026-10-24 11:50:41Z" end-time="2026-10-24 11:51:04Z" duration="23.017417" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1020" name="ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" fullname="EscapeWay.Tests.MatchFlowTests.ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" methodname="ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1208583704" result="Passed" start-time="2026-10-24 11:51:04Z" end-time="2026-10-24 11:51:05Z" duration="1.483314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1022" name="BotIdentityCancellationAndOldPresentationCannotSubmitCommands" fullname="EscapeWay.Tests.MatchFlowTests.BotIdentityCancellationAndOldPresentationCannotSubmitCommands" methodname="BotIdentityCancellationAndOldPresentationCannotSubmitCommands" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1704073198" result="Passed" start-time="2026-10-24 11:51:05Z" end-time="2026-10-24 11:51:06Z" duration="1.018273" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1012" name="CharactersFaceTheirGoalThenFaceActualWalkingDirection" fullname="EscapeWay.Tests.MatchFlowTests.CharactersFaceTheirGoalThenFaceActualWalkingDirection" methodname="CharactersFaceTheirGoalThenFaceActualWalkingDirection" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1521621639" result="Passed" start-time="2026-10-24 11:51:06Z" end-time="2026-10-24 11:51:07Z" duration="1.160351" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1006" name="CompetitiveMenuToResultAndReplay" fullname="EscapeWay.Tests.MatchFlowTests.CompetitiveMenuToResultAndReplay" methodname="CompetitiveMenuToResultAndReplay" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="149816202" result="Passed" start-time="2026-10-24 11:51:07Z" end-time="2026-10-24 11:51:25Z" duration="17.707233" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1011" name="EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" fullname="EscapeWay.Tests.MatchFlowTests.EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" methodname="EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="823588957" result="Passed" start-time="2026-10-24 11:51:25Z" end-time="2026-10-24 11:51:26Z" duration="1.042341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1009" name="FasterArcadeDiceReleasesInputWithoutChangingItsResult" fullname="EscapeWay.Tests.MatchFlowTests.FasterArcadeDiceReleasesInputWithoutChangingItsResult" methodname="FasterArcadeDiceReleasesInputWithoutChangingItsResult" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="77649425" result="Passed" start-time="2026-10-24 11:51:26Z" end-time="2026-10-24 11:51:28Z" duration="1.512047" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_PACING arcadeRollSeconds=0.479
+]]></output>
+            </test-case>
+            <test-case id="1008" name="FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" fullname="EscapeWay.Tests.MatchFlowTests.FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" methodname="FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="2134910649" result="Passed" start-time="2026-10-24 11:51:28Z" end-time="2026-10-24 11:51:30Z" duration="1.906334" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_PACING competitiveRoundTripSeconds=0.855
+]]></output>
+            </test-case>
+            <test-case id="1016" name="MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" fullname="EscapeWay.Tests.MatchFlowTests.MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" methodname="MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1028631090" result="Passed" start-time="2026-10-24 11:51:30Z" end-time="2026-10-24 11:51:31Z" duration="1.923115" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1013" name="OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" fullname="EscapeWay.Tests.MatchFlowTests.OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" methodname="OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1759117990" result="Passed" start-time="2026-10-24 11:51:31Z" end-time="2026-10-24 11:51:34Z" duration="2.358634" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1021" name="PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" fullname="EscapeWay.Tests.MatchFlowTests.PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" methodname="PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1071187322" result="Passed" start-time="2026-10-24 11:51:34Z" end-time="2026-10-24 11:51:36Z" duration="1.719236" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1014" name="PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" fullname="EscapeWay.Tests.MatchFlowTests.PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" methodname="PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="123697727" result="Passed" start-time="2026-10-24 11:51:36Z" end-time="2026-10-24 11:51:37Z" duration="1.018013" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1019" name="RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" fullname="EscapeWay.Tests.MatchFlowTests.RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" methodname="RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="902375699" result="Passed" start-time="2026-10-24 11:51:37Z" end-time="2026-10-24 11:51:38Z" duration="1.246004" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1018" name="TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" fullname="EscapeWay.Tests.MatchFlowTests.TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" methodname="TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1254843266" result="Passed" start-time="2026-10-24 11:51:38Z" end-time="2026-10-24 11:51:40Z" duration="2.323368" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1015" name="ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" fullname="EscapeWay.Tests.MatchFlowTests.ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" methodname="ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="708865623" result="Passed" start-time="2026-10-24 11:51:40Z" end-time="2026-10-24 11:51:42Z" duration="2.026636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

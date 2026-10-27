@@ -1,0 +1,8 @@
+{
+  "apk": "Builds/Android/EscapeWay-0.4.1.apk",
+  "bytes": 77374746,
+  "sha256": "ef490f0c9fe02c154d9f94c50c424d14f1c467adbe2fe736186588b39db7c923",
+  "package": "package: name='com.beyond.escapeway' versionCode='5' versionName='0.4.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+  "buildResult": "Success",
+  "includes": "Immersive camera, physical dice, corrected rig gait and readable target caption"
+}

@@ -1,0 +1,82 @@
+{
+    "shots": [
+        {
+            "file": "angle-78-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.49403107166290285,
+            "forwardCell": 0.5003601908683777
+        },
+        {
+            "file": "angle-45-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 45.000003814697269,
+            "pawnTop": 0.5477750897407532,
+            "forwardCell": 0.49358442425727847
+        },
+        {
+            "file": "overview-45-1920.png",
+            "width": 1080,
+            "height": 1920,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 1.0,
+            "yaw": 0.0,
+            "elevation": 45.000003814697269,
+            "pawnTop": 0.5465707182884216,
+            "forwardCell": 0.5059277415275574
+        },
+        {
+            "file": "angle-78-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 78.0000228881836,
+            "pawnTop": 0.49403107166290285,
+            "forwardCell": 0.5003601908683777
+        },
+        {
+            "file": "angle-45-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 0.75,
+            "yaw": 0.0,
+            "elevation": 45.000003814697269,
+            "pawnTop": 0.5485963225364685,
+            "forwardCell": 0.5005661249160767
+        },
+        {
+            "file": "overview-45-2400.png",
+            "width": 1080,
+            "height": 2400,
+            "row": 2,
+            "humanScore": 69,
+            "robotScore": 87,
+            "zoom": 1.0,
+            "yaw": 0.0,
+            "elevation": 45.000003814697269,
+            "pawnTop": 0.5475289821624756,
+            "forwardCell": 0.5115063190460205
+        }
+    ]
+}

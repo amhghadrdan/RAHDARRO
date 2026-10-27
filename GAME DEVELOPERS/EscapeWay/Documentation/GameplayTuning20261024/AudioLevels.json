@@ -1,0 +1,62 @@
+{
+  "processedFiles": [
+    {
+      "file": "Assets/EscapeWay/Audio/Music.wav",
+      "mean_volume": -13.3,
+      "max_volume": -2.9
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Explosion.mp3",
+      "mean_volume": -6.6,
+      "max_volume": -3.4
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Footsteps.mp3",
+      "mean_volume": -12.5,
+      "max_volume": -4.2
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Impact.mp3",
+      "mean_volume": -7.1,
+      "max_volume": -3.7
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Lose.mp3",
+      "mean_volume": -8.4,
+      "max_volume": -3.8
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/PlaceWall.mp3",
+      "mean_volume": -21.9,
+      "max_volume": -3.7
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Start.mp3",
+      "mean_volume": -16.1,
+      "max_volume": -3.4
+    },
+    {
+      "file": "Assets/EscapeWay/Art/V04/Audio/Win.mp3",
+      "mean_volume": -15.3,
+      "max_volume": -3.4
+    }
+  ],
+  "unityImportedEffectPeaks": {
+    "Footsteps": 0.62,
+    "PlaceWall": 0.64,
+    "Explosion": 0.678,
+    "Start": 0.679,
+    "Win": 0.679,
+    "Lose": 0.646,
+    "Impact": 0.654
+  },
+  "originalMusicMeanDbFS": -26.2,
+  "defaults": {
+    "musicBefore": 0.27,
+    "musicAfter": 0.55,
+    "effectsBefore": 0.65,
+    "effectsAfter": 0.9,
+    "foregroundMusicMultiplier": 0.25
+  },
+  "existingPlayerPreferencesPreserved": true
+}

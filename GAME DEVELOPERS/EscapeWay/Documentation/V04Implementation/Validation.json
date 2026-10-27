@@ -1,0 +1,394 @@
+{
+  "version": "0.4.0",
+  "editMode": {
+    "total": "132",
+    "passed": "132",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "0.8867028",
+    "start-time": "2026-10-23 15:21:34Z",
+    "end-time": "2026-10-23 15:21:35Z"
+  },
+  "playMode": {
+    "total": "9",
+    "passed": "9",
+    "failed": "0",
+    "skipped": "0",
+    "duration": "82.1479608",
+    "start-time": "2026-10-23 15:23:05Z",
+    "end-time": "2026-10-23 15:24:28Z"
+  },
+  "bot": {
+    "budgetMs": 100,
+    "profile": "updated-racer-builder-defender-explorer",
+    "modes": {
+      "Competitive": {
+        "games": 200,
+        "wins": 178,
+        "draws": 1,
+        "losses": 21,
+        "winRate": 0.89,
+        "targetPassed": true,
+        "maxDecisionMs": 104.077
+      },
+      "Arcade": {
+        "games": 200,
+        "wins": 193,
+        "draws": 0,
+        "losses": 7,
+        "winRate": 0.965,
+        "targetPassed": true,
+        "maxDecisionMs": 102.527
+      }
+    }
+  },
+  "deviceChecks": [
+    {
+      "name": "solo starts facing respective goal with camera fixed to human",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "competitive hides bomb and has nine standard walls",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "bot independently completes turn and human view never rotates",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "lateral walk faces actual movement",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cancelled real-model wall preview spends nothing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "pause freezes both exact clocks",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "background requires explicit continue",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "cold resume preserves turn/resources and waits paused",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "07-competitive complete real-touch match reaches goal",
+      "passed": true,
+      "details": {
+        "turn": 18,
+        "winner": 1
+      }
+    },
+    {
+      "name": "competitive at least 30 mean FPS and p95 <=33.333ms",
+      "passed": true,
+      "details": {
+        "frames": 1972,
+        "seconds": 34.97803553938866,
+        "meanFps": 56.37823764514554,
+        "p95FrameMs": 16.789682388305664,
+        "p99FrameMs": 16.82985496520996,
+        "maxFrameMs": 736.8893432617188,
+        "managedBytes": 3211264,
+        "framesOver33ms": 7,
+        "framesOver50ms": 5
+      }
+    },
+    {
+      "name": "replay changes match identity and reverses starter",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "arcade equal typed inventory for human and bot",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "09-arcade complete real-touch match reaches goal",
+      "passed": true,
+      "details": {
+        "turn": 28,
+        "winner": 1
+      }
+    },
+    {
+      "name": "arcade at least 30 mean FPS and p95 <=33.333ms",
+      "passed": true,
+      "details": {
+        "frames": 4832,
+        "seconds": 83.61761717312038,
+        "meanFps": 57.78686553571499,
+        "p95FrameMs": 16.805904388427734,
+        "p99FrameMs": 16.835880279541016,
+        "maxFrameMs": 703.6236572265625,
+        "managedBytes": 3411968,
+        "framesOver33ms": 12,
+        "framesOver50ms": 7
+      }
+    },
+    {
+      "name": "bomb 0 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 50,
+        "charge": 2,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "bomb 1 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 25,
+        "charge": 1,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "bomb 2 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 70,
+        "charge": 2,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "bomb 3 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 60,
+        "charge": 1,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "magic splash affects adjacent wall and friendly primary target",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "bomb 4 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 0,
+        "charge": 0,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "bomb 5 actual front-volume touch, correct damage/cost and no duplicate",
+      "passed": true,
+      "details": {
+        "health": 20,
+        "charge": 0,
+        "bombs": 1
+      }
+    },
+    {
+      "name": "character 0 initial goal facing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "character 1 initial goal facing",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "character 2 initial goal facing",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "performance": {
+    "competitive-performance": {
+      "frames": 1972,
+      "seconds": 34.97803553938866,
+      "meanFps": 56.37823764514554,
+      "p95FrameMs": 16.789682388305664,
+      "p99FrameMs": 16.82985496520996,
+      "maxFrameMs": 736.8893432617188,
+      "managedBytes": 3211264,
+      "framesOver33ms": 7,
+      "framesOver50ms": 5
+    },
+    "arcade-performance": {
+      "frames": 4832,
+      "seconds": 83.61761717312038,
+      "meanFps": 57.78686553571499,
+      "p95FrameMs": 16.805904388427734,
+      "p99FrameMs": 16.835880279541016,
+      "maxFrameMs": 703.6236572265625,
+      "managedBytes": 3411968,
+      "framesOver33ms": 12,
+      "framesOver50ms": 7
+    }
+  },
+  "apk": {
+    "path": "Builds/Android/EscapeWay-MVP.apk",
+    "bytes": 69707960,
+    "sha256": "4f6adbb22a25aced88bb97adc50cdb4e2e96b2a7381885990e1623137f2619fc"
+  },
+  "sourceDigest": "c3cb174571da0896e520329557494066a7f420fb5778270232f4e208730540a5",
+  "images": [
+    {
+      "path": "Documentation/V04Implementation/Device/01-menu.png",
+      "sha256": "37cebd2f75b0a7e071ab9e790a69a8493a9107e117458c258d8bfc17c059f9a9"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/02-characters.png",
+      "sha256": "4e59cb2c3549cafdb9d91b94d895c213f6c4d38f5a0f1ffedadd504e5dd0d56a"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/03-settings.png",
+      "sha256": "315806826d9211430e53fadf1370c92b710c24f0fcb3d714a039fdd65f109af2"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/04-competitive-start.png",
+      "sha256": "6467a3930f94a90f646af634301f764cbe59c4365897dd993a8ab8502e621202"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/05-wall-preview.png",
+      "sha256": "82503c50eb8a5f463bd0f1c92a7e73f1c340521e4cdd8682b481ab33afa1d308"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/06-pause.png",
+      "sha256": "3cf6ca48365ad592cced0aa6b77e32555b92d5a6d25e96b9825187635e7890d6"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/07-competitive-result.png",
+      "sha256": "1c6ae45ae7b3fb94075b3b4267e994d6e33e244eba6600b5fd64eed5e81eceff"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/08-arcade-start.png",
+      "sha256": "8e018e47237e60d2d974357572ae2945335a006ee56581dfa1b20becf0fb3ece"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/09-arcade-result.png",
+      "sha256": "ad9744ee5b52ed4ee54e0a724ba93c50021417dcd2e41cc5632e8271407aa563"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-0.png",
+      "sha256": "c264dd340b217ee04d9ace178b844e5750a0c17a0258b303c26378bebb222f95"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-1.png",
+      "sha256": "51da3cf6134dec387943e46487df3b64d728eecdc6f2745ae014c3dec19ecb0a"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-2.png",
+      "sha256": "46302d6f2ec8babceb8f1e28db257509c260d717fcb1c8d1d343417f93a306f3"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-3.png",
+      "sha256": "136a5e381b84b90741d2de191a261778527cb76c28b5d2fcf8f273e5b4ab95ab"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-4.png",
+      "sha256": "dcb3e23c18e0750dad781e9433ffaec1f00b9d9ff6bd7bea76a5f7de87d20338"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/10-equipment-world-5.png",
+      "sha256": "7d11df2eb3054f45ca82c20e6b1f3db137b971ee728c8189af1b6435b1a0dc9a"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-0.png",
+      "sha256": "0c748addca431c8eb51042c8d5292c1bbb9cf15db25f829fae020aa84beebcf8"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-1.png",
+      "sha256": "ce753da5ed906a62a034cbc226b1d20dd4b406938080bebcc05c9e10b853b717"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-2.png",
+      "sha256": "bea8a0f5dcf4ede7976c122d5a536086bb5b14ebe00a386ccb552d383c243e83"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-3.png",
+      "sha256": "241d1afb2db078dd092708444ea2e1b34f343282f5dd26b7acad07ed23188465"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-4.png",
+      "sha256": "b3f5d6e8198f652ca2499c215a2917fa804a05c8109272bd34477feeb583ab81"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/11-bomb-selection-5.png",
+      "sha256": "baf890302ac3e8c40abdc60a95462401788294b50faac183209ccc46ceeee530"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-0.png",
+      "sha256": "37a3f3620d5b4a69e4f339877032bbc2f8d172784d8d326020bb896a9b146bc3"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-1.png",
+      "sha256": "6cf48bed0bbfb491b2551161d3a42b7450581860e0daa56905c84b56480638ba"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-2.png",
+      "sha256": "1f985cbb1a2e82088cfe7bc748ad16ffa1cece9cb71176a2fad5c27dc79fe241"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-3.png",
+      "sha256": "dc0aa96cc06df75aa7c1a638f72e0521a56465ea13c9fe0df163a3ccc69e3057"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-4.png",
+      "sha256": "a7b581095f29131896492c60baddc21d57dda4757a04754059f82792dc67041a"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/12-bomb-target-5.png",
+      "sha256": "0e5f46b99c67ec6441bb0764746f55cbeffc7ab635448fd9a8c02ce842e44dc9"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-0.png",
+      "sha256": "30a616a576fa4a4763130881bc3d269d18ae32c4622be2bd1ffc7d57cf329e78"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-1.png",
+      "sha256": "9ce4dad4a5e59383e1cd239cb2e049fe34ddc158dfcb714599fd5592dfa79644"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-2.png",
+      "sha256": "7613796eda6463dea55457660181c829dcb45e62528c40b8ac51657ca021deae"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-3.png",
+      "sha256": "8aac4cf5c8996903f4f6b02bace69bda0239b0bea179dd039acbe4134af45410"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-4.png",
+      "sha256": "cbb2da75acb715fe2e34ca6e310b1f4da187f6a3ffce301413acc07e6756d3fa"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/13-bomb-impact-5.png",
+      "sha256": "bc24cc39bb09c33f410efa9fba4675623b70be9f653fcfb941695f926bf99090"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/14-character-0.png",
+      "sha256": "0a8d152fcc7d321e03ddb5d76082bbad07d3bdfac73f71bc459139236179e6e6"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/14-character-1.png",
+      "sha256": "45227b3d28d1a4741d0389166faabc85cbf197fec6c0c1f1a598fa1f80496d60"
+    },
+    {
+      "path": "Documentation/V04Implementation/Device/14-character-2.png",
+      "sha256": "f97a63d38e4240cca8af431c72a9829de262aede2c1fa6fd3f970be620ad2640"
+    }
+  ],
+  "gitBase": "88d36ba1dc85a45983944b68627f843c68224315"
+}

@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-24",
+  "project": "Escape Way / راه در رو",
+  "version": "0.4.4",
+  "versionCode": 8,
+  "status": "built_installed_and_launched",
+  "worktree": "Pre-existing tracked and untracked changes preserved; HEAD alone does not identify this APK.",
+  "gitHead": "fc5481bb0164e668afac98f7dba8444236153abe",
+  "camera": {
+    "defaultElevationDegrees": 78,
+    "optionalElevationDegrees": 45,
+    "yawDegrees": 0,
+    "button": "CameraAngle",
+    "anglePreservesZoomAndOverview": true,
+    "playableRegion": {
+      "x": 0.04,
+      "y": 0.34,
+      "width": 0.92,
+      "height": 0.43
+    }
+  },
+  "liveScores": {
+    "formula": "floor(100 * secondsLeft / (totalSeconds / 2)); add 1000 to the winner at finish; stored scores are authoritative after finish.",
+    "refreshIntervalSeconds": 0.1,
+    "updatesImmediatelyOnAcceptedCommands": true,
+    "savedMatchSchemaChanged": false
+  },
+  "tests": {
+    "editMode": {
+      "total": "201",
+      "passed": "201",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "1.7963016",
+      "start-time": "2026-10-24 11:46:53Z",
+      "end-time": "2026-10-24 11:46:55Z"
+    },
+    "playMode": {
+      "total": "19",
+      "passed": "19",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "66.3649843",
+      "start-time": "2026-10-24 11:50:36Z",
+      "end-time": "2026-10-24 11:51:42Z"
+    },
+    "finalAngleLabelRetest": {
+      "total": "1",
+      "passed": "1",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "2.3387035",
+      "start-time": "2026-10-24 11:52:57Z",
+      "end-time": "2026-10-24 11:53:00Z"
+    }
+  },
+  "finalAngleLabelRetestReason": "Only the numeric camera-button labels changed after the full suite; the final angle-control test and six render previews were rerun.",
+  "renderPreviews": {
+    "count": 6,
+    "metadata": "Preview.json",
+    "resolutions": [
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "method": "Static Unity OpenGL world and UI camera renders; images visually reviewed after RTL numeric label correction."
+  },
+  "apk": {
+    "path": "Builds/Android/EscapeWay-0.4.4.apk",
+    "bytes": 70261950,
+    "sha256": "f3ca28b572d0bb2e90deafdea978819e775a0afebbaf2c660bb5d361d8b53679",
+    "package": "com.beyond.escapeway",
+    "abi": "arm64-v8a",
+    "minSdk": 26,
+    "targetSdk": 34,
+    "zipIntegrity": "passed",
+    "alias": "Builds/Android/EscapeWay-MVP.apk"
+  },
+  "buildSummary": "Result: Succeeded\nBytes: 429216189\nTime: 00:01:59.0453131",
+  "deviceInstallPerformed": true,
+  "deviceLaunchVerified": true,
+  "deviceModel": "DM_B50104",
+  "deviceInstallLog": "DeviceInstall.log",
+  "physicalTouchTestPerformed": false,
+  "sourceSha256": {
+    "Assets/EscapeWay/Scripts/Presentation/ImmersiveBoardCamera.cs": "7fc2a5b62c39b2e927486103ef5dac381b5c8a085d66ac29bf7ec0f1c913dfd0",
+    "Assets/EscapeWay/Scripts/Presentation/SoloMatchPresenter.cs": "fcc8cef1c17e8ba74b80eabd59e4cad178a08f0d2d61cbda74a2ed14123096bd",
+    "Assets/EscapeWay/Scripts/Domain/MatchScoring.cs": "3e414473fc3b7049fe91055ccaabd20cf2a5effb56a82edf5f1e5485dd530985",
+    "Assets/EscapeWay/Scripts/Domain/MatchEngine.cs": "b91a7c45a1f6cc5916ab8f186d4e9b2e02b9c119ab78a7bba3e7dabe4b147a06",
+    "Assets/EscapeWay/Scripts/Editor/StraightCameraReview.cs": "1c27841e0f1f0ddfc10478bb03eb2269d8e0945ad05c224c835bfdfde39b642e",
+    "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs": "f8c7826a954c138c3ee5f3a08aa604368f1c132e91018499eaf8e848dc7e855a",
+    "Assets/EscapeWay/Tests/Editor/BoardCameraTests.cs": "31c98048c54f326c1cb1e1872c43ff8505f97b2bbdd6ebc377a931e3869d179c",
+    "Assets/EscapeWay/Tests/Editor/MatchScoringTests.cs": "ae6ba84b26cf150fc080128c5dcaf1f866ecb5f1d02b18b88874742833d081ff",
+    "Assets/EscapeWay/Tests/PlayMode/MatchFlowTests.cs": "593006fabb5c57447b264a0289ee19751803dff08b11136571701772fc586f15",
+    "Assets/EscapeWay/Tests/PlayMode/EscapeWay.PlayModeTests.asmdef": "3354f41bd1f657bc3573f96fd987620ecbd3c054e5a2bcca058e72366ace82e3",
+    "ProjectSettings/ProjectSettings.asset": "982781f04ea52b15257c22cc88895310bb3b5c77cae413d8760a5158016db246"
+  }
+}

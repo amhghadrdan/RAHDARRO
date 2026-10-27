@@ -1,0 +1,15 @@
+{
+  "initialEquipmentAndFlowBuild": {
+    "path": "Builds/Android/EscapeWay-MVP.apk",
+    "bytes": 69707960,
+    "sha256": "4f6adbb22a25aced88bb97adc50cdb4e2e96b2a7381885990e1623137f2619fc"
+  },
+  "finalPolishedBuild": {
+    "path": "Builds/Android/EscapeWay-MVP.apk",
+    "bytes": 78439550,
+    "sha256": "d14a62ed492d09058bccf0c5521562d081de4a402d626028a791147bd07a30c1",
+    "sourceCommit": "fc5481bb0164e668afac98f7dba8444236153abe"
+  },
+  "unchangedDomainBetweenBuilds": true,
+  "differences": "Final polish limits footsteps to the walk duration, pauses effects audio, disables empty quick slots and hides special quick slots in Competitive; bot cancellation sources are disposed after completion. Equipment rules, models, materials, camera and skeletal actions are unchanged."
+}

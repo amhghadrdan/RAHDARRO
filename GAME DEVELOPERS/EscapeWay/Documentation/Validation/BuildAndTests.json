@@ -1,0 +1,11 @@
+{
+  "total": "71",
+  "passed": "71",
+  "failed": "0",
+  "skipped": "0",
+  "duration": "0.3977253",
+  "apk": {
+    "bytes": 41289689,
+    "sha256": "058bc4f9fc557ee146169c2194ed8a3d499fe74e043605c978dbdfa4883e2a5e"
+  }
+}

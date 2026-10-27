@@ -1,0 +1,160 @@
+[
+  {
+    "name": "installed APK is 0.4.6",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 0 opens home and settings through real touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 1 opens home and settings through real touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 2 opens home and settings through real touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "character 3 opens home and settings through real touch",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "menu-characters no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 0 steps left and faces its actual direction",
+    "passed": true,
+    "details": {
+      "position": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      },
+      "facing": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 0 pause holds pawn and clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "board-character-0 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 1 steps left and faces its actual direction",
+    "passed": true,
+    "details": {
+      "position": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      },
+      "facing": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 1 pause holds pawn and clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "board-character-1 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 2 steps left and faces its actual direction",
+    "passed": true,
+    "details": {
+      "position": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      },
+      "facing": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 2 pause holds pawn and clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "board-character-2 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "character 3 steps left and faces its actual direction",
+    "passed": true,
+    "details": {
+      "position": {
+        "x": -1.0,
+        "y": 0.17000000178813934,
+        "z": -4.0
+      },
+      "facing": {
+        "x": -1.0000001192092896,
+        "y": 0.0,
+        "z": -1.1920928955078125e-07
+      }
+    }
+  },
+  {
+    "name": "character 3 pause holds pawn and clocks",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "board-character-3 no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "victory no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "defeat no runtime exceptions",
+    "passed": true,
+    "details": []
+  },
+  {
+    "name": "victory and defeat reach visible result controls on phone",
+    "passed": true,
+    "details": null
+  },
+  {
+    "name": "original phone saves and preferences restored byte for byte",
+    "passed": true,
+    "details": {
+      "match-v3.json": true,
+      "match-v2.json": true,
+      "playerprefs.xml": true
+    }
+  }
+]

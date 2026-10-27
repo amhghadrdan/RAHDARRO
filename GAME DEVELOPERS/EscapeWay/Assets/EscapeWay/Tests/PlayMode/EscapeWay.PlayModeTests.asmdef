@@ -1,0 +1,5 @@
+{
+  "name": "EscapeWay.PlayModeTests",
+  "references": ["EscapeWay.Domain", "EscapeWay.Application", "EscapeWay.Infrastructure", "EscapeWay.Presentation", "Unity.TextMeshPro", "Unity.ugui", "RTLTMPro"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

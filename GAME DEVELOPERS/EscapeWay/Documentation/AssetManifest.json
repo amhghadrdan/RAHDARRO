@@ -1,0 +1,86 @@
+[
+  {
+    "original": "2d6016f8d8eabd48.glb",
+    "path": "SourceAssets/Models/Character_Warrior_Source.glb",
+    "role": "Warrior",
+    "sha256": "7ea2bfdd15bbcf9aba4a32f5217b37bbcb826c80278f1a994bf43686868096d7",
+    "bytes": 96012676
+  },
+  {
+    "original": "42a30b3b51b91de2.glb",
+    "path": "SourceAssets/Models/Character_King_Source.glb",
+    "role": "King",
+    "sha256": "23fe4ed561bc9ee2cb8ee91d8294bb4afdcf2a55e11b70258e9520f247c09490",
+    "bytes": 90285540
+  },
+  {
+    "original": "5ea84d622860eea9.glb",
+    "path": "SourceAssets/Models/Character_Wizard_Source.glb",
+    "role": "Wizard",
+    "sha256": "009b4fa725d7d81cf9f39bfdacfca8aca6d30959b42d22d73e0925fa43b51165",
+    "bytes": 79981852
+  },
+  {
+    "original": "6699947ecb340ebb.glb",
+    "path": "SourceAssets/Models/Arena_Neon_Source.glb",
+    "role": "Arena",
+    "sha256": "c0ce523caa34ae67a4fafd9a1ada415b21cae88faeb8983fa5a3411f8a7595f6",
+    "bytes": 98355232
+  },
+  {
+    "original": "79633e149075823f.glb",
+    "path": "SourceAssets/Models/Wall_Neon_A_Source.glb",
+    "role": "WallA",
+    "sha256": "ac8b50d531cd4d463a31f4cbc6be51fd4072c56081d30f8f6ff5c4e50d5357fc",
+    "bytes": 92842152
+  },
+  {
+    "original": "96d01d2094ee58ed.glb",
+    "path": "SourceAssets/Models/Character_Engineer_Source.glb",
+    "role": "Engineer",
+    "sha256": "0ad83620dcdc475906f4073570cf1237d137b57ae829ebd2455454e5c8f234ce",
+    "bytes": 77024304
+  },
+  {
+    "original": "fd9ceff71190d66d.glb",
+    "path": "SourceAssets/Models/Wall_Neon_B_Source.glb",
+    "role": "WallB",
+    "sha256": "229058e98e21dbec9cb37e89ce064b09158b20f0f0f8e4e996984a966a4e96cf",
+    "bytes": 91963208
+  },
+  {
+    "original": "3D Generator.glb",
+    "path": "SourceAssets/Models/Character_Engineer_Alternate_Source.glb",
+    "role": "EngineerAlternate",
+    "sha256": "7204d9cec011b4048ef92bb1d09b2910a49038abea6a5b5baeb247e685db5d36",
+    "bytes": 58354008
+  },
+  {
+    "original": "3D Generator.obj",
+    "path": "SourceAssets/Models/Character_Engineer_Alternate_Source.obj",
+    "role": "EngineerAlternate",
+    "sha256": "a3665ec19d5625f18d2cd0fb8dec8cb303c2218aeeffdac299ef7a722b681044",
+    "bytes": 233590676
+  },
+  {
+    "original": "textures_by_model.zip",
+    "path": "SourceAssets/Textures/Original_Texture_Archive.zip",
+    "role": "Textures",
+    "sha256": "dc814c467f1de88dcd4d20f9e0755709eccd2171e7139b0b123fc9c2d5ac3da5",
+    "bytes": 209431934
+  },
+  {
+    "original": "Escape_Way_GDD (2).pdf",
+    "path": "Documentation/EscapeWay_GDD_v1.4.pdf",
+    "role": "GameDesign",
+    "sha256": "4143ecdf172418183c0852cbcaac18c81ff25359f7ff7b0e4851a4e3be339df4",
+    "bytes": 5558090
+  },
+  {
+    "original": "ccc69332-bd9c-4d58-a120-dd9b0132e75b.jpg",
+    "path": "Documentation/References/Match_Neon_Portrait.jpg",
+    "role": "VisualReference",
+    "sha256": "84c5f7663673a80f126fa3d8ed4a9653bcd9370126238b0993efbbcdb6989601",
+    "bytes": 173698
+  }
+]

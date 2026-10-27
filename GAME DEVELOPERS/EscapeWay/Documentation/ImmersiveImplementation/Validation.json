@@ -1,0 +1,61 @@
+{
+  "version": "0.4.1",
+  "versionCode": 5,
+  "build": {
+    "apk": "Builds/Android/EscapeWay-0.4.1.apk",
+    "bytes": 77374746,
+    "sha256": "ef490f0c9fe02c154d9f94c50c424d14f1c467adbe2fe736186588b39db7c923",
+    "package": "package: name='com.beyond.escapeway' versionCode='5' versionName='0.4.1' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "buildResult": "Success",
+    "includes": "Immersive camera, physical dice, corrected rig gait and readable target caption"
+  },
+  "tests": {
+    "EditMode": {
+      "total": "170",
+      "passed": "170",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "2.5170131"
+    },
+    "PlayMode": {
+      "total": "11",
+      "passed": "11",
+      "failed": "0",
+      "skipped": "0",
+      "duration": "109.7821349"
+    }
+  },
+  "native": {
+    "checks": 59,
+    "passed": 59,
+    "device": "DM_B50104",
+    "resolution": "1080x2400",
+    "android": "14",
+    "screenshots": 19,
+    "scenarioLogcats": 10,
+    "blockingExceptions": 0,
+    "performanceSmoke": {
+      "frames": 783,
+      "seconds": 13.353905824944377,
+      "meanFps": 58.634530620801456,
+      "p95FrameMs": 16.788158416748047,
+      "p99FrameMs": 16.83664321899414,
+      "maxFrameMs": 133.9776153564453,
+      "managedBytes": 2416640,
+      "framesOver33ms": 5,
+      "framesOver50ms": 3
+    },
+    "tenMinuteSoakPerformed": false,
+    "twoFullNativeMatchesPerformed": false
+  },
+  "delivery": {
+    "installedHashMatches": true,
+    "originalPrivateFilesRestored": 30,
+    "normalMenuRunning": true,
+    "diagnosticIntent": false
+  },
+  "limitations": [
+    "Native performance is a 13.35 second smoke sample, not a sustained measurement",
+    "Final caption anchor-only adjustment verified in final native all-suite; unit and PlayMode reports cover the preceding gameplay, camera, dice and gait code"
+  ]
+}

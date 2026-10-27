@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-24",
+  "project": "Escape Way / راه در رو",
+  "version": "0.4.2",
+  "versionCode": 6,
+  "status": "built_with_181_editmode_14_playmode_and_64_comparison_matches_passed",
+  "worktree": "Pre-existing tracked and untracked changes preserved; HEAD alone does not identify the APK.",
+  "gitHead": "fc5481bb0164e668afac98f7dba8444236153abe",
+  "apk": {
+    "path": "Builds/Android/EscapeWay-0.4.2.apk",
+    "bytes": 77107203,
+    "sha256": "771d0ddc9f86fc94bb5bf965496f4c0520c1d47a6e03724cf10a5dc6ae4e92bb",
+    "abi": "arm64-v8a",
+    "minSdk": 26,
+    "targetSdk": 34,
+    "package": "com.beyond.escapeway",
+    "alias": "Builds/Android/EscapeWay-MVP.apk"
+  },
+  "buildSummary": "Result: Succeeded\nBytes: 435925160\nTime: 00:01:06.9126141",
+  "testsAndTiming": {
+    "tests": {
+      "editMode": {
+        "total": "181",
+        "passed": "181",
+        "failed": "0",
+        "duration": "1.5656921",
+        "start-time": "2026-10-24 09:44:15Z",
+        "end-time": "2026-10-24 09:44:17Z"
+      },
+      "playMode": {
+        "total": "14",
+        "passed": "14",
+        "failed": "0",
+        "duration": "57.8348976",
+        "start-time": "2026-10-24 09:44:25Z",
+        "end-time": "2026-10-24 09:45:22Z"
+      }
+    },
+    "timing": {
+      "arcadeRollSeconds": 0.449,
+      "competitiveRoundTripSeconds": 0.866
+    }
+  },
+  "balanceSummary": {
+    "before": {
+      "matches": 32,
+      "medianTurns": 33.0,
+      "meanTurns": 33.75,
+      "meanWalls": 9.84375,
+      "meanBombs": 4.6875,
+      "unfinished": 0,
+      "botWins": 31,
+      "maxDecisionMs": 104.69
+    },
+    "after": {
+      "matches": 32,
+      "medianTurns": 29.0,
+      "meanTurns": 27.75,
+      "meanWalls": 6.75,
+      "meanBombs": 4.78125,
+      "unfinished": 0,
+      "botWins": 32,
+      "maxDecisionMs": 100.749
+    },
+    "method": "16 dice seeds, both bot seats, four heuristic opponent styles, 100ms search per decision, legacy versus current Arcade economy. Runtime bot budget is 280ms. Every accepted action checks full snapshot validity. This is a regression comparison, not a human win-rate measurement."
+  },
+  "audioLevels": "AudioLevels.json",
+  "audioImportedClipEncoding": "PCM / DecompressOnLoad; music remains streaming Vorbis",
+  "compatibility": "Existing balanceVersion=0 saves continue with their original nine-wall inventory and bomb values. New Arcade matches use balanceVersion=1; Competitive retains nine standard walls.",
+  "deviceInstallPerformed": false,
+  "physicalAudioTestPerformed": false,
+  "sourceSha256": {
+    "Assets/EscapeWay/Scripts/Domain/MatchModel.cs": "31094902dd46929b32fe4a95b773982fe2aacffd5ec43f3560368159b4c7af77",
+    "Assets/EscapeWay/Scripts/Domain/MatchEngine.cs": "62df70fe9a0725ce7acafcef3fc8db7e4a1a5f990a301acaadeab54e496a4c28",
+    "Assets/EscapeWay/Scripts/Domain/Equipment.cs": "a2b5beec0a9404201e83be0075c8ff4907325f0c27b9885a93edbd1abf587b7b",
+    "Assets/EscapeWay/Scripts/Domain/OfflineBot.cs": "b0f82c7934d9ae034627d0bd263cc20a3e4a6c23a61f88b4a13acc8c607793ed",
+    "Assets/EscapeWay/Scripts/Infrastructure/MatchBalance.cs": "f8e6edce4101c0d4fdd430f66e1de35a84564ec3165c66b7ec17c42615c6a32c",
+    "Assets/EscapeWay/Scripts/Infrastructure/MatchPacing.cs": "c149465fb0baf0616076e1e410fb99b5421d4f3c2ed63748268426505c26698c",
+    "Assets/EscapeWay/Scripts/Application/GameSession.cs": "b6a30ad11852d434640d4eeffb6deae3f5d989b9c8c0bb1589c5b2705f0bff68",
+    "Assets/EscapeWay/Scripts/Presentation/GameAudio.cs": "cb0483a73a0101673c7b40ff1b8b819e27df20cd461b949d8691b32204d69eba",
+    "Assets/EscapeWay/Scripts/Presentation/SoloBoardView.cs": "db3531503fe6a263506494bb97bb6a1782b56b6060296569c4166424bfa35d37",
+    "Assets/EscapeWay/Scripts/Presentation/SoloMatchPresenter.cs": "4c46a032f4a269b4a6d21dde43b3f95537b7906ed110a4a4ad24d163793e8ab8",
+    "Assets/EscapeWay/Scripts/Presentation/ImmersiveBoardCamera.cs": "1e7f4bb1064fa9552d1c1108f86d24161cef11271288f64500bb98e2c2ee31d8",
+    "Assets/EscapeWay/Scripts/Presentation/MenuPresenter.cs": "5888201e96f2d4bcc9b14c4beaa5d1fb611cdcde2118ad4e771772ec25a11615",
+    "Tools/prepare_game_audio.py": "83df00634e60ac20354c0654a835fdf8b8414a622277349081da1ad0c2b74b50",
+    "Tools/BotBenchmark.cs": "f563fbee29dcfa7b48b8d3c27b021b8acc90d0dcfc86851bae0605bf6481f1d8",
+    "Tools/benchmark_bot.sh": "aba5245d6fb8c01827e10058fd2e9353c16a6d39ec27acc78c8bacbce4166a5f"
+  }
+}

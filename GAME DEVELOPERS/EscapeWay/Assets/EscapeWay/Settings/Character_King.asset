@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae420df1c9ceefecf92e818630de7315, type: 3}
+  m_Name: Character_King
+  m_EditorClassIdentifier: 
+  id: Character_King
+  displayName: "\u067E\u0627\u062F\u0634\u0627\u0647"
+  bombDamage: 50
+  model: {fileID: 3473599419628961339, guid: e94c9d49d301a337ebbcb812d78221ee, type: 3}
+  portrait: {fileID: 21300000, guid: 91ead8e223e515a00864c823ca7abbbd, type: 3}
+  modelEuler: {x: 0, y: 0, z: 0}

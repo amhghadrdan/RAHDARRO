@@ -1,0 +1,245 @@
+[
+  {
+    "asset": "Arena_V04",
+    "triangles": 22896,
+    "dimensions_blender_xyz": [
+      10.55,
+      10.55,
+      1.425
+    ],
+    "materials": [
+      "V04_Amber",
+      "V04_Cyan",
+      "V04_Gold",
+      "V04_Iron",
+      "V04_Navy",
+      "V04_Steel",
+      "V04_Tile",
+      "V04_TileAlt"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Standard",
+    "triangles": 2100,
+    "dimensions_blender_xyz": [
+      0.7031,
+      0.7031,
+      0.934
+    ],
+    "materials": [
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold",
+      "V04_Iron"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Brick",
+    "triangles": 3252,
+    "dimensions_blender_xyz": [
+      0.7248,
+      0.8,
+      0.7966
+    ],
+    "materials": [
+      "V04_Brick",
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Plant",
+    "triangles": 3120,
+    "dimensions_blender_xyz": [
+      0.736,
+      0.8,
+      0.4906
+    ],
+    "materials": [
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold",
+      "V04_Green",
+      "V04_LeafGlow"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Magic",
+    "triangles": 5364,
+    "dimensions_blender_xyz": [
+      0.6224,
+      0.7307,
+      0.649
+    ],
+    "materials": [
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold",
+      "V04_MagicGlow",
+      "V04_Violet"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Golden",
+    "triangles": 3684,
+    "dimensions_blender_xyz": [
+      0.5882,
+      0.5616,
+      0.9297
+    ],
+    "materials": [
+      "V04_Crystal",
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Bomb_Piercing",
+    "triangles": 3030,
+    "dimensions_blender_xyz": [
+      0.7424,
+      0.777,
+      0.7992
+    ],
+    "materials": [
+      "V04_Ember",
+      "V04_Fuse",
+      "V04_Gold",
+      "V04_Iron",
+      "V04_Steel"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Wall_Standard",
+    "triangles": 1200,
+    "dimensions_blender_xyz": [
+      1.9,
+      0.32,
+      0.85
+    ],
+    "materials": [
+      "V04_Amber",
+      "V04_Cyan",
+      "V04_Gold",
+      "V04_Steel",
+      "V04_Tile"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Wall_Iron",
+    "triangles": 5588,
+    "dimensions_blender_xyz": [
+      1.9,
+      0.32,
+      0.85
+    ],
+    "materials": [
+      "V04_Cyan",
+      "V04_Gold",
+      "V04_Iron",
+      "V04_Steel"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Wall_Magic",
+    "triangles": 2378,
+    "dimensions_blender_xyz": [
+      1.9,
+      0.32,
+      0.85
+    ],
+    "materials": [
+      "V04_Gold",
+      "V04_MagicGlow",
+      "V04_Steel",
+      "V04_Violet"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Wall_Diamond",
+    "triangles": 2200,
+    "dimensions_blender_xyz": [
+      1.9,
+      0.32,
+      0.85
+    ],
+    "materials": [
+      "V04_Crystal",
+      "V04_Cyan",
+      "V04_Gold",
+      "V04_Steel"
+    ],
+    "bones": 0,
+    "animated": false
+  },
+  {
+    "asset": "Character_Engineer_Rigged",
+    "triangles": 27999,
+    "dimensions_blender_xyz": [
+      1.1,
+      0.6906,
+      1.3742
+    ],
+    "materials": [],
+    "bones": 14,
+    "animated": true
+  },
+  {
+    "asset": "Character_Warrior_Rigged",
+    "triangles": 28000,
+    "dimensions_blender_xyz": [
+      0.9898,
+      0.665,
+      1.5
+    ],
+    "materials": [],
+    "bones": 14,
+    "animated": true
+  },
+  {
+    "asset": "Character_Wizard_Rigged",
+    "triangles": 27999,
+    "dimensions_blender_xyz": [
+      0.9072,
+      0.75,
+      1.5
+    ],
+    "materials": [],
+    "bones": 14,
+    "animated": true
+  },
+  {
+    "asset": "Character_King_Rigged",
+    "triangles": 28000,
+    "dimensions_blender_xyz": [
+      0.8378,
+      0.6188,
+      1.5
+    ],
+    "materials": [],
+    "bones": 14,
+    "animated": true
+  }
+]

@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="30" result="Passed" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:51:12Z" duration="97.2745515">
+  <test-suite type="TestSuite" id="1000" name="راه در رو" fullname="راه در رو" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:51:12Z" duration="97.274552" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1037" name="EscapeWay.PlayModeTests.dll" fullname="/home/amirhossein/Desktop/rahdarro/Library/ScriptAssemblies/EscapeWay.PlayModeTests.dll" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:51:12Z" duration="97.267901" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="620120" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1038" name="EscapeWay" fullname="EscapeWay" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:51:12Z" duration="97.267500" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1039" name="Tests" fullname="EscapeWay.Tests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:51:12Z" duration="97.267288" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ArtReviewFlowTests" fullname="EscapeWay.Tests.ArtReviewFlowTests" classname="EscapeWay.Tests.ArtReviewFlowTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:49:35Z" duration="0.715959" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" fullname="EscapeWay.Tests.ArtReviewFlowTests.ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" methodname="ReviewButtonsPlayRealVisualsWithoutCreatingAMatch" classname="EscapeWay.Tests.ArtReviewFlowTests" runstate="Runnable" seed="1707136147" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:49:35Z" duration="0.706178" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1003" name="GameAudioMixTests" fullname="EscapeWay.Tests.GameAudioMixTests" classname="EscapeWay.Tests.GameAudioMixTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:49:36Z" duration="0.030817" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" fullname="EscapeWay.Tests.GameAudioMixTests.StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" methodname="StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes" classname="EscapeWay.Tests.GameAudioMixTests" runstate="Runnable" seed="897686482" result="Passed" start-time="2026-10-24 15:49:35Z" end-time="2026-10-24 15:49:36Z" duration="0.030078" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="GameplayCharacterMotionTests" fullname="EscapeWay.Tests.GameplayCharacterMotionTests" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-10-24 15:49:36Z" end-time="2026-10-24 15:49:40Z" duration="4.392789" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="AStepBlendsItsTurnWithoutTeleportingAndReachesTheExactTarget" fullname="EscapeWay.Tests.GameplayCharacterMotionTests.AStepBlendsItsTurnWithoutTeleportingAndReachesTheExactTarget" methodname="AStepBlendsItsTurnWithoutTeleportingAndReachesTheExactTarget" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" seed="1445853117" result="Passed" start-time="2026-10-24 15:49:36Z" end-time="2026-10-24 15:49:36Z" duration="0.864755" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1006" name="IdleClockResumesFromTheHeldPoseAndDoesNotUseTimeSpentPaused" fullname="EscapeWay.Tests.GameplayCharacterMotionTests.IdleClockResumesFromTheHeldPoseAndDoesNotUseTimeSpentPaused" methodname="IdleClockResumesFromTheHeldPoseAndDoesNotUseTimeSpentPaused" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" seed="1431597280" result="Passed" start-time="2026-10-24 15:49:36Z" end-time="2026-10-24 15:49:37Z" duration="0.816366" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1009" name="PausingBeforeAThrowFreezesItsFacingAndPreventsProjectileCreation" fullname="EscapeWay.Tests.GameplayCharacterMotionTests.PausingBeforeAThrowFreezesItsFacingAndPreventsProjectileCreation" methodname="PausingBeforeAThrowFreezesItsFacingAndPreventsProjectileCreation" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" seed="1070319602" result="Passed" start-time="2026-10-24 15:49:37Z" end-time="2026-10-24 15:49:38Z" duration="1.116388" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1010" name="ResultsBlendFromTheCurrentPoseAndKeepBothCharactersOnTheirCells" fullname="EscapeWay.Tests.GameplayCharacterMotionTests.ResultsBlendFromTheCurrentPoseAndKeepBothCharactersOnTheirCells" methodname="ResultsBlendFromTheCurrentPoseAndKeepBothCharactersOnTheirCells" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" seed="787285903" result="Passed" start-time="2026-10-24 15:49:38Z" end-time="2026-10-24 15:49:39Z" duration="1.081659" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+            <test-case id="1007" name="TheWaitingPawnKeepsBreathingWhileTheOtherPawnMoves" fullname="EscapeWay.Tests.GameplayCharacterMotionTests.TheWaitingPawnKeepsBreathingWhileTheOtherPawnMoves" methodname="TheWaitingPawnKeepsBreathingWhileTheOtherPawnMoves" classname="EscapeWay.Tests.GameplayCharacterMotionTests" runstate="Runnable" seed="1409258993" result="Passed" start-time="2026-10-24 15:49:39Z" end-time="2026-10-24 15:49:40Z" duration="0.512059" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+There are 2 audio listeners in the scene. Please ensure there is always exactly one audio listener in the scene.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1011" name="MatchFlowTests" fullname="EscapeWay.Tests.MatchFlowTests" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-24 15:49:40Z" end-time="2026-10-24 15:50:51Z" duration="71.334166" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" fullname="EscapeWay.Tests.MatchFlowTests.AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" methodname="AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="585937827" result="Passed" start-time="2026-10-24 15:49:40Z" end-time="2026-10-24 15:49:42Z" duration="2.247251" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1016" name="AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" fullname="EscapeWay.Tests.MatchFlowTests.AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" methodname="AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="2040311552" result="Passed" start-time="2026-10-24 15:49:42Z" end-time="2026-10-24 15:49:44Z" duration="2.306488" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1013" name="ArcadeMenuToResultAndReplay" fullname="EscapeWay.Tests.MatchFlowTests.ArcadeMenuToResultAndReplay" methodname="ArcadeMenuToResultAndReplay" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="272662431" result="Passed" start-time="2026-10-24 15:49:44Z" end-time="2026-10-24 15:50:10Z" duration="25.869668" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1026" name="ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" fullname="EscapeWay.Tests.MatchFlowTests.ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" methodname="ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="974971203" result="Passed" start-time="2026-10-24 15:50:10Z" end-time="2026-10-24 15:50:12Z" duration="1.690524" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1028" name="BotIdentityCancellationAndOldPresentationCannotSubmitCommands" fullname="EscapeWay.Tests.MatchFlowTests.BotIdentityCancellationAndOldPresentationCannotSubmitCommands" methodname="BotIdentityCancellationAndOldPresentationCannotSubmitCommands" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1818649846" result="Passed" start-time="2026-10-24 15:50:12Z" end-time="2026-10-24 15:50:13Z" duration="1.218626" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1018" name="CharactersFaceTheirGoalThenFaceActualWalkingDirection" fullname="EscapeWay.Tests.MatchFlowTests.CharactersFaceTheirGoalThenFaceActualWalkingDirection" methodname="CharactersFaceTheirGoalThenFaceActualWalkingDirection" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1944821757" result="Passed" start-time="2026-10-24 15:50:13Z" end-time="2026-10-24 15:50:15Z" duration="1.356967" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1012" name="CompetitiveMenuToResultAndReplay" fullname="EscapeWay.Tests.MatchFlowTests.CompetitiveMenuToResultAndReplay" methodname="CompetitiveMenuToResultAndReplay" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="113687444" result="Passed" start-time="2026-10-24 15:50:15Z" end-time="2026-10-24 15:50:32Z" duration="17.421708" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1017" name="EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" fullname="EscapeWay.Tests.MatchFlowTests.EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" methodname="EveryCellAnchorAndFrontWallVolumeProjectCorrectlyAtBothPortraitRatios" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="79671547" result="Passed" start-time="2026-10-24 15:50:32Z" end-time="2026-10-24 15:50:33Z" duration="1.228131" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1015" name="FasterArcadeDiceReleasesInputWithoutChangingItsResult" fullname="EscapeWay.Tests.MatchFlowTests.FasterArcadeDiceReleasesInputWithoutChangingItsResult" methodname="FasterArcadeDiceReleasesInputWithoutChangingItsResult" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="68758067" result="Passed" start-time="2026-10-24 15:50:33Z" end-time="2026-10-24 15:50:35Z" duration="1.668604" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_PACING arcadeRollSeconds=0.449
+]]></output>
+            </test-case>
+            <test-case id="1014" name="FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" fullname="EscapeWay.Tests.MatchFlowTests.FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" methodname="FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="29104587" result="Passed" start-time="2026-10-24 15:50:35Z" end-time="2026-10-24 15:50:37Z" duration="2.108020" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_PACING competitiveRoundTripSeconds=0.888
+]]></output>
+            </test-case>
+            <test-case id="1022" name="MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" fullname="EscapeWay.Tests.MatchFlowTests.MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" methodname="MovingForwardAtTheBoardEdgeKeepsTheGoalVisibleAtMaximumZoom" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1294018466" result="Passed" start-time="2026-10-24 15:50:37Z" end-time="2026-10-24 15:50:39Z" duration="2.142530" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1019" name="OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" fullname="EscapeWay.Tests.MatchFlowTests.OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" methodname="OverviewToggleAndPanPreserveTurnAndFreezeDuringPause" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1282965415" result="Passed" start-time="2026-10-24 15:50:39Z" end-time="2026-10-24 15:50:42Z" duration="2.548553" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1027" name="PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" fullname="EscapeWay.Tests.MatchFlowTests.PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" methodname="PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="543138492" result="Passed" start-time="2026-10-24 15:50:42Z" end-time="2026-10-24 15:50:44Z" duration="1.894298" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1020" name="PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" fullname="EscapeWay.Tests.MatchFlowTests.PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" methodname="PinchZoomChangesOnlyTheViewAndReleaseCannotSelectOrMoveAPawn" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1525690629" result="Passed" start-time="2026-10-24 15:50:44Z" end-time="2026-10-24 15:50:45Z" duration="1.225539" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1025" name="RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" fullname="EscapeWay.Tests.MatchFlowTests.RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" methodname="RestoreWaitsForExplicitResumeAndKeepsFixedHumanView" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1094213525" result="Passed" start-time="2026-10-24 15:50:45Z" end-time="2026-10-24 15:50:46Z" duration="1.446129" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1024" name="TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" fullname="EscapeWay.Tests.MatchFlowTests.TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" methodname="TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="1732044356" result="Passed" start-time="2026-10-24 15:50:46Z" end-time="2026-10-24 15:50:49Z" duration="2.707851" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+            <test-case id="1021" name="ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" fullname="EscapeWay.Tests.MatchFlowTests.ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" methodname="ZoomButtonsAndOverviewPreservePickingAndIgnoreUiAndDicePinches" classname="EscapeWay.Tests.MatchFlowTests" runstate="Runnable" seed="705690334" result="Passed" start-time="2026-10-24 15:50:49Z" end-time="2026-10-24 15:50:51Z" duration="2.234906" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+ESCAPE_V04_MATCH_READY
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1029" name="MenuCharacterMotionTests" fullname="EscapeWay.Tests.MenuCharacterMotionTests" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-24 15:50:51Z" end-time="2026-10-24 15:51:07Z" duration="15.444492" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1032" name="BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" fullname="EscapeWay.Tests.MenuCharacterMotionTests.BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" methodname="BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="1013104925" result="Passed" start-time="2026-10-24 15:50:51Z" end-time="2026-10-24 15:50:54Z" duration="3.025124" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1030" name="EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" fullname="EscapeWay.Tests.MenuCharacterMotionTests.EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" methodname="EveryCharacterAndPoseStaysAnchoredAndInsideAConstantCameraFrame" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="1512355327" result="Passed" start-time="2026-10-24 15:50:54Z" end-time="2026-10-24 15:51:04Z" duration="9.253466" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1031" name="OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" fullname="EscapeWay.Tests.MenuCharacterMotionTests.OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" methodname="OpeningAPortraitStartsAtItsOwnFirstFrameAndAdvancesContinuously" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="148413261" result="Passed" start-time="2026-10-24 15:51:04Z" end-time="2026-10-24 15:51:05Z" duration="1.080493" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1033" name="RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" fullname="EscapeWay.Tests.MenuCharacterMotionTests.RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" methodname="RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter" classname="EscapeWay.Tests.MenuCharacterMotionTests" runstate="Runnable" seed="390034944" result="Passed" start-time="2026-10-24 15:51:05Z" end-time="2026-10-24 15:51:07Z" duration="2.066542" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1034" name="ReferenceUiFlowTests" fullname="EscapeWay.Tests.ReferenceUiFlowTests" classname="EscapeWay.Tests.ReferenceUiFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-24 15:51:07Z" end-time="2026-10-24 15:51:12Z" duration="5.347714" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="BothResultsUseTheActualMatchCharacterAndVictoryRowsMatchTheFinalScore" fullname="EscapeWay.Tests.ReferenceUiFlowTests.BothResultsUseTheActualMatchCharacterAndVictoryRowsMatchTheFinalScore" methodname="BothResultsUseTheActualMatchCharacterAndVictoryRowsMatchTheFinalScore" classname="EscapeWay.Tests.ReferenceUiFlowTests" runstate="Runnable" seed="1512444406" result="Passed" start-time="2026-10-24 15:51:07Z" end-time="2026-10-24 15:51:09Z" duration="2.396945" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+            <test-case id="1035" name="SelectedCharacterTracksMenuAndSettingsAndEverySettingWorks" fullname="EscapeWay.Tests.ReferenceUiFlowTests.SelectedCharacterTracksMenuAndSettingsAndEverySettingWorks" methodname="SelectedCharacterTracksMenuAndSettingsAndEverySettingWorks" classname="EscapeWay.Tests.ReferenceUiFlowTests" runstate="Runnable" seed="1484942" result="Passed" start-time="2026-10-24 15:51:09Z" end-time="2026-10-24 15:51:12Z" duration="2.933254" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[ESCAPE_MENU_READY
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

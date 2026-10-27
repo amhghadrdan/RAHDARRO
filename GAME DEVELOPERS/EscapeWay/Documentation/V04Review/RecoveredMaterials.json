@@ -1,0 +1,122 @@
+[
+  {
+    "library": "assets/materials/polished-deep-go_ec6aa683-8a28-4a7c-9bc9-72cebdc8d3b7/polished-deep-gold_2K_279b26fa-82e6-4752-9888-c480e8cc5f31.blend",
+    "image": "polished_deep_gold_BaseColor.jpg",
+    "runtime": "V04_Gold_BaseColor.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/polished-deep-go_ec6aa683-8a28-4a7c-9bc9-72cebdc8d3b7/polished-deep-gold_2K_279b26fa-82e6-4752-9888-c480e8cc5f31.blend",
+    "image": "polished_deep_gold_Metallic.jpg",
+    "runtime": "V04_Gold_Metallic.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/polished-deep-go_ec6aa683-8a28-4a7c-9bc9-72cebdc8d3b7/polished-deep-gold_2K_279b26fa-82e6-4752-9888-c480e8cc5f31.blend",
+    "image": "polished_deep_gold_Normal.jpg",
+    "runtime": "V04_Gold_Normal.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/polished-deep-go_ec6aa683-8a28-4a7c-9bc9-72cebdc8d3b7/polished-deep-gold_2K_279b26fa-82e6-4752-9888-c480e8cc5f31.blend",
+    "image": "polished_deep_gold_Roughness.jpg",
+    "runtime": "V04_Gold_Roughness.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/brushed-tin_b8a9cc58-e624-41b6-8e3b-bc29e9131eb5/brushed-tin_2K_12b93924-b926-4c79-8a9b-7d425f8aba53.blend",
+    "image": "brushed_tin_BaseColor.jpg",
+    "runtime": "V04_Steel_BaseColor.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/brushed-tin_b8a9cc58-e624-41b6-8e3b-bc29e9131eb5/brushed-tin_2K_12b93924-b926-4c79-8a9b-7d425f8aba53.blend",
+    "image": "brushed_tin_Metallic.jpg",
+    "runtime": "V04_Steel_Metallic.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/brushed-tin_b8a9cc58-e624-41b6-8e3b-bc29e9131eb5/brushed-tin_2K_12b93924-b926-4c79-8a9b-7d425f8aba53.blend",
+    "image": "brushed_tin_Normal.jpg",
+    "runtime": "V04_Steel_Normal.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/brushed-tin_b8a9cc58-e624-41b6-8e3b-bc29e9131eb5/brushed-tin_2K_12b93924-b926-4c79-8a9b-7d425f8aba53.blend",
+    "image": "brushed_tin_Roughness.jpg",
+    "runtime": "V04_Steel_Roughness.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/steel-dark-used_6c9dc17a-f180-42b1-8e61-dab856f37442/steel-dark-used_2K_4e1642b2-fbf3-41ed-b5cb-4572f89836de.blend",
+    "image": "None_BaseColor.jpg.005",
+    "runtime": "V04_Iron_BaseColor.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/steel-dark-used_6c9dc17a-f180-42b1-8e61-dab856f37442/steel-dark-used_2K_4e1642b2-fbf3-41ed-b5cb-4572f89836de.blend",
+    "image": "None_Metallic.jpg.005",
+    "runtime": "V04_Iron_Metallic.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/steel-dark-used_6c9dc17a-f180-42b1-8e61-dab856f37442/steel-dark-used_2K_4e1642b2-fbf3-41ed-b5cb-4572f89836de.blend",
+    "image": "None_Normal_OpenGL.jpg.005",
+    "runtime": "V04_Iron_Normal.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/steel-dark-used_6c9dc17a-f180-42b1-8e61-dab856f37442/steel-dark-used_2K_4e1642b2-fbf3-41ed-b5cb-4572f89836de.blend",
+    "image": "None_Roughness.jpg.005",
+    "runtime": "V04_Iron_Roughness.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-antique_214d8987-ed12-4a80-a66c-961ba60dbd95/hammered-antique-bronze_2K_c80b47b1-0c28-4b6e-b747-9db0b808355d.blend",
+    "image": "hammered_antique_bronze_BaseColor.jpg",
+    "runtime": "V04_Bronze_BaseColor.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-antique_214d8987-ed12-4a80-a66c-961ba60dbd95/hammered-antique-bronze_2K_c80b47b1-0c28-4b6e-b747-9db0b808355d.blend",
+    "image": "hammered_antique_bronze_Metallic.jpg",
+    "runtime": "V04_Bronze_Metallic.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-antique_214d8987-ed12-4a80-a66c-961ba60dbd95/hammered-antique-bronze_2K_c80b47b1-0c28-4b6e-b747-9db0b808355d.blend",
+    "image": "hammered_antique_bronze_Normal.jpg",
+    "runtime": "V04_Bronze_Normal.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-antique_214d8987-ed12-4a80-a66c-961ba60dbd95/hammered-antique-bronze_2K_c80b47b1-0c28-4b6e-b747-9db0b808355d.blend",
+    "image": "hammered_antique_bronze_Roughness.jpg",
+    "runtime": "V04_Bronze_Roughness.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-platinu_ee6c7b14-dcd8-45a9-9385-9b5c0df97abe/hammered-platinum_2K_e06cc4ea-beb8-4f33-ad28-0fff835c5f7b.blend",
+    "image": "hammered_platinum_BaseColor.jpg",
+    "runtime": "V04_Crystal_BaseColor.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-platinu_ee6c7b14-dcd8-45a9-9385-9b5c0df97abe/hammered-platinum_2K_e06cc4ea-beb8-4f33-ad28-0fff835c5f7b.blend",
+    "image": "hammered_platinum_Metallic.jpg",
+    "runtime": "V04_Crystal_Metallic.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-platinu_ee6c7b14-dcd8-45a9-9385-9b5c0df97abe/hammered-platinum_2K_e06cc4ea-beb8-4f33-ad28-0fff835c5f7b.blend",
+    "image": "hammered_platinum_Normal.jpg",
+    "runtime": "V04_Crystal_Normal.png",
+    "packed": true
+  },
+  {
+    "library": "assets/materials/hammered-platinu_ee6c7b14-dcd8-45a9-9385-9b5c0df97abe/hammered-platinum_2K_e06cc4ea-beb8-4f33-ad28-0fff835c5f7b.blend",
+    "image": "hammered_platinum_Roughness.jpg",
+    "runtime": "V04_Crystal_Roughness.png",
+    "packed": true
+  }
+]

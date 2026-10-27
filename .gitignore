@@ -1,0 +1,483 @@
+# Unity generated data, local builds and private files
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/UserSettings/
+**/[Bb]uilds/
+**/MemoryCaptures/
+**/.vs/
+**/.idea/
+**/SourceAssets/
+**/help-asswt/
+**/__pycache__/
+*.pyc
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.unityproj
+*.apk
+*.aab
+*.zip
+*.7z
+*.rar
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+
+# Offline files from this snapshot
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Fonts/Vazirmatn-Bold-SDF.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Fonts/Vazirmatn-Bold-SDF.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Fonts/Vazirmatn-Bold.ttf
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Fonts/Vazirmatn-Bold.ttf.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/ArenaCyan.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/ArenaCyan.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Arena_Neon.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Arena_Neon.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Brass.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Brass.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Fuse.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Fuse.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Metal.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Bomb_Metal.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Engineer.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Engineer.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_King.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_King.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Warrior.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Warrior.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Wizard.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Character_Wizard.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileDark.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileDark.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileLight.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileLight.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileRim.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/TileRim.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Wall_Neon_A.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Wall_Neon_A.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Wall_Neon_B.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials/Wall_Neon_B.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Materials.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Arena_Neon.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Arena_Neon.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Bomb_Arcade.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Bomb_Arcade.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Engineer.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Engineer.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_King.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_King.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Warrior.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Warrior.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Wizard.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Character_Wizard.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/EscapeWay_UnitCube.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/EscapeWay_UnitCube.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Wall_Neon_A.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Wall_Neon_A.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Wall_Neon_B.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models/Wall_Neon_B.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Models.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Arena_Neon_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Engineer_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_King_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Warrior_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Character_Wizard_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_A_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_Occlusion.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures/Wall_Neon_B_Occlusion.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/Textures.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Engineer_Portrait.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Engineer_Portrait.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_King_Portrait.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_King_Portrait.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Warrior_Portrait.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Warrior_Portrait.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Wizard_Portrait.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Character_Wizard_Portrait.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Circle.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Circle.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Bomb.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Bomb.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Move.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Move.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Wall.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/Icon_Wall.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/RoundedPanel.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI/RoundedPanel.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/UI.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Explosion.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Explosion.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Footsteps.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Footsteps.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Impact.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Impact.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Lose.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Lose.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/PlaceWall.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/PlaceWall.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Start.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Start.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Win.mp3
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio/Win.mp3.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Audio.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/StudioReflection.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/StudioReflection.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Amber.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Amber.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Brick.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Brick.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Crystal.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Crystal.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Cyan.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Cyan.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Ember.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Ember.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Fuse.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Fuse.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Gold.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Gold.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Green.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Green.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Iron.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Iron.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_LeafGlow.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_LeafGlow.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_MagicGlow.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_MagicGlow.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Navy.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Navy.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Smoke.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Smoke.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Steel.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Steel.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Tile.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Tile.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_TileAlt.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_TileAlt.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Violet.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials/V04_Violet.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Materials.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Arena_V04.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Arena_V04.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Brick.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Brick.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Golden.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Golden.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Magic.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Magic.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Piercing.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Piercing.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Plant.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Plant.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Standard.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Bomb_Standard.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Engineer_Rigged.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Engineer_Rigged.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_King_Rigged.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_King_Rigged.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Warrior_Rigged.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Warrior_Rigged.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Wizard_Rigged.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Character_Wizard_Rigged.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Diamond.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Diamond.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Iron.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Iron.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Magic.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Magic.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Standard.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models/Wall_Standard.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Models.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Metallic.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Metallic.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Roughness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Bronze_Roughness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Metallic.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Metallic.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Roughness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Crystal_Roughness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Metallic.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Metallic.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Roughness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Gold_Roughness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Metallic.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Metallic.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Roughness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Iron_Roughness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_BaseColor.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_BaseColor.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Metallic.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Metallic.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_MetallicSmoothness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_MetallicSmoothness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Normal.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Normal.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Roughness.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures/V04_Steel_Roughness.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/Textures.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerFoundation.fbx
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerFoundation.fbx.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_0.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_0.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_1.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_1.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_2.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_2.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_3.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_3.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_4.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_4.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_5.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_5.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_6.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_6.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_7.asset
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/TowerTop_7.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Cyan.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Cyan.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Mortar.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Mortar.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_00.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_00.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_01.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_01.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_02.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_02.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_03.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_03.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_04.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_04.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_05.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_05.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_06.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_06.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_07.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_07.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_08.mat
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal/Tower_Stone_08.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/TowerProposal.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_0.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_0.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_1.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_1.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_2.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_2.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_3.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_3.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_4.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_4.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_5.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Bomb_5.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_0.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_0.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_1.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_1.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_2.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_2.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_3.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Character_3.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_0.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_0.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_1.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_1.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_2.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_2.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_3.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI/Wall_3.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04/UI.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Art/V04.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Bomb.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Bomb.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Error.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Error.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Move.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Move.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Music.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Music.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Repair.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Repair.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Roll.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Roll.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Turn.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Turn.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Wall.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Wall.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Win.wav
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio/Win.wav.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Audio.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Defeat.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Defeat.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Settings.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Settings.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Start.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Start.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Victory.png
+/GAME DEVELOPERS/EscapeWay/Assets/EscapeWay/Resources/ReferenceUI/Victory.png.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Documentation.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Fonts & Materials.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Sprite Assets.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/Style Sheets.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/TMP Settings.asset
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Resources/TMP Settings.asset.meta
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Sprites/EmojiOne.png
+/GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Sprites/EmojiOne.png.meta
+
+# Prevent new media payloads and their import metadata
+*.png
+*.png.meta
+*.jpg
+*.jpg.meta
+*.jpeg
+*.jpeg.meta
+*.jfif
+*.jfif.meta
+*.webp
+*.webp.meta
+*.gif
+*.gif.meta
+*.tga
+*.tga.meta
+*.psd
+*.psd.meta
+*.tif
+*.tif.meta
+*.tiff
+*.tiff.meta
+*.bmp
+*.bmp.meta
+*.svg
+*.svg.meta
+*.exr
+*.exr.meta
+*.hdr
+*.hdr.meta
+*.mp3
+*.mp3.meta
+*.wav
+*.wav.meta
+*.ogg
+*.ogg.meta
+*.aiff
+*.aiff.meta
+*.mp4
+*.mp4.meta
+*.mov
+*.mov.meta
+*.fbx
+*.fbx.meta
+*.glb
+*.glb.meta
+*.gltf
+*.gltf.meta
+*.obj
+*.obj.meta
+*.blend
+*.blend.meta
+*.blend1
+*.blend1.meta
+*.ttf
+*.ttf.meta
+*.otf
+*.otf.meta
+*.pdf
+*.pdf.meta
+*.mat
+*.mat.meta
+**/Assets/EscapeWay/Art/**/*.asset
+**/Assets/EscapeWay/Art/**/*.asset.meta
+**/Assets/TextMesh Pro/Resources/**/*.asset
+**/Assets/TextMesh Pro/Resources/**/*.asset.meta
+/RAHDARRO_ASSETS_SHA256SUMS.txt

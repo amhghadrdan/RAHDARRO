@@ -1,0 +1,112 @@
+{
+  "phase": "v0.4 phase 1 - awaiting visual approval",
+  "renderer": "Unity 2022.3.62f1, Built-in, OpenGL Core, real runtime prefabs",
+  "camera_elevation": 40,
+  "MSAA": 2,
+  "models": 15,
+  "characters_with_skeleton": 4,
+  "animation_clips": 24,
+  "recovered_material_maps": 20,
+  "original_audio_clips": 7,
+  "original_files_verified": 49,
+  "tests": {
+    "EditMode": {
+      "total": 117,
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0
+    },
+    "PlayMode": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "images": [
+    {
+      "file": "01-match-20x9.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "e57d7c847b4ad458ad0231cfd030e137c83348131aacc11cdbfdb66ec5e4d282"
+    },
+    {
+      "file": "02-match-16x9.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "19dc69d803a6e0baaa4b5bdb8edc161c55787aea2e1a1d2332af8512bc0dfb9a"
+    },
+    {
+      "file": "03-walls.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "047fc410a3200b1b87307649ee75c47b7dcb7650d49822146340b75ee23c410d"
+    },
+    {
+      "file": "04-bombs.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "6e5b43bd297b765741a3e109b80b04a46408201d634e05bdf0fa6ec8457c4370"
+    },
+    {
+      "file": "05-characters-walk.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "21eabdcbccdd3b6dd09c4d6ae9f8e50f327ffa71378b8ff40936244d515e72c5"
+    },
+    {
+      "file": "06-walk.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "754e322ab48f9da5fb3b21ae1ead2c4e357c734e0fa2c3e9b3eb5a1baa310012"
+    },
+    {
+      "file": "07-bomb-flight.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "e186cf2442dcb256e786fb4248cf062e97f97230f482cfb4b3877ff3d533331f"
+    },
+    {
+      "file": "08-wall-damage.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "39618cf92a994f87c0a8b06ad35d96cc669854e89e54e07fc16bb334efb69aa0"
+    },
+    {
+      "file": "09-wall-destruction.png",
+      "width": 1080,
+      "height": 2400,
+      "sha256": "a6c533a305b5d9fb75429b5d87dae0d0571bac5e9f47c0af598ed89c213f09bc"
+    },
+    {
+      "file": "10-walk-detail.png",
+      "width": 1080,
+      "height": 1080,
+      "sha256": "44f6b4eb8fcf9744bcee8c6e37fb65cdf40f96c93c9cd0daa7816ca4e80b555c"
+    },
+    {
+      "file": "11-bomb-detail.png",
+      "width": 1080,
+      "height": 1080,
+      "sha256": "1cfd0e754e0ea3053aa68c783fc126a12f116774f315fe3421d2cc807a1f4a73"
+    },
+    {
+      "file": "12-damage-detail.png",
+      "width": 1080,
+      "height": 1080,
+      "sha256": "f867b69217fcb98505368fe477fceefec79cc61509f79cbf466cba8ee042144f"
+    },
+    {
+      "file": "13-destruction-detail.png",
+      "width": 1080,
+      "height": 1080,
+      "sha256": "ff902e15b414de0f0fa92799a8905b542b75c4e93df33d4a518f55a497cbd4ee"
+    }
+  ],
+  "pending": [
+    "User approval of actual Unity images",
+    "Solo bot and v3 rules integration",
+    "400 mirrored bot benchmark matches",
+    "Android v0.4 build and real-device validation"
+  ]
+}
