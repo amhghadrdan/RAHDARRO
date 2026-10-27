@@ -1,0 +1,23 @@
+# Keep serialized Unity data and source consistent on Windows and Linux.
+* text=auto eol=lf
+
+# Preserve original third-party files and their recorded checksums.
+"GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt" -text
+"GAME DEVELOPERS/EscapeWay/Assets/TextMesh Pro/Sprites/EmojiOne.json" -text
+
+# Media and models must retain their exact bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.fbx binary
+*.glb binary
+*.gltf binary
+*.ttf binary
+*.otf binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.pdf binary
