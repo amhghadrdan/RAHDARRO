@@ -6,6 +6,7 @@
 RAHDARRO/
 ├── README.md
 ├── PROJECT_STRUCTURE_AND_ASSETS_FA.md
+├── COPY_AND_PULL_FA.md
 ├── ASSET_MANIFEST.json
 └── GAME DEVELOPERS/
     ├── README.md
@@ -45,7 +46,11 @@ SHA-256 بسته:
 1cfe2f09012732f22b0f13b24d742229fd67e5df45dd6bf0924c0890760f8da8
 ```
 
-## راه‌اندازی برای همکار
+## کپی مستقیم پوشهٔ آماده
+
+assetهای اجرایی در نسخهٔ محلی `/home/amirhossein/Desktop/RAHDARRO-github` قرار گرفته‌اند. می‌توانید همین پوشه را کامل همراه `.git` کپی کنید تا همکار هم منابع بازی را داشته باشد و هم بتواند کدها را `pull` کند. مراحل دقیق در [راهنمای کپی و pull](COPY_AND_PULL_FA.md) آمده است.
+
+## راه‌اندازی برای همکار پس از clone تازه
 
 1. مخزن را clone کنید.
 2. ZIP بالا را جداگانه از صاحب پروژه دریافت کنید.
