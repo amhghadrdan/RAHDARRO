@@ -58,6 +58,32 @@ namespace EscapeWay.Tests
             Assert.That(files.Length, Is.EqualTo(1)); StringAssert.Contains("timeout", File.ReadAllText(files[0]));
             StringAssert.Contains("decisionSeconds", File.ReadAllText(files[0]));
         }
+        [Test] public void ProgressionAwardsOnlyTrackedHumanWinsOnceAcrossRestarts()
+        {
+            var history = new MatchHistoryStore(directory);
+            var win = CompletedSoloMatch(level: 1, timedOutPlayer: 1);
+            Assert.That(history.Record(win), Is.True);
+            Assert.That(history.Record(win), Is.True);
+            Assert.That(history.Record(CompletedSoloMatch(level: 1, timedOutPlayer: 0)), Is.True);
+            Assert.That(history.Record(CompletedSoloMatch(level: 0, timedOutPlayer: 1)), Is.True);
+
+            var reopened = new MatchHistoryStore(directory);
+            Assert.That(reopened.Contains(win.matchId), Is.True);
+            Assert.That(reopened.ReadExperience(), Is.EqualTo(25));
+            Assert.That(reopened.Record(CompletedSoloMatch(level: 10, timedOutPlayer: 1)), Is.True);
+            Assert.That(history.ReadExperience(), Is.EqualTo(50));
+        }
+
+        private static MatchState CompletedSoloMatch(int level, int timedOutPlayer)
+        {
+            var engine = new MatchEngine(new MatchConfig
+            {
+                rulesVersion = 3, solo = true, progressionLevel = level, firstPlayer = timedOutPlayer
+            });
+            engine.Execute(new MatchCommand { id = 1, turn = 1, player = timedOutPlayer, kind = CommandKind.Ready });
+            engine.AdvanceClock(120);
+            return engine.State;
+        }
         [Test] public void AbruptKillChargesAutosaveGapInsteadOfRefundingTime()
         {
             var now = new System.DateTime(2026,10,23,0,0,0,System.DateTimeKind.Utc);

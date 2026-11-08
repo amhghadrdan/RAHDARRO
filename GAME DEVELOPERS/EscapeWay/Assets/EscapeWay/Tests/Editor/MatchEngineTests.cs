@@ -7,12 +7,29 @@ namespace EscapeWay.Tests
     public sealed class MatchEngineTests
     {
         private sealed class FixedDice : IDiceSource { private readonly int a, b; private int index; public FixedDice(int a, int b) { this.a=a; this.b=b; } public int Next() => index++ % 2 == 0 ? a : b; }
+        private sealed class SequenceDice : IDiceSource
+        {
+            private readonly int[] values;
+            private int index;
+            public SequenceDice(params int[] values) { this.values = values; }
+            public int Next() => values[index++];
+        }
         private sealed class ForbiddenDice : IDiceSource { public int Next() { throw new Exception("Competitive must never read dice"); } }
         private static MatchEngine New(MatchMode mode = MatchMode.Competitive, int a=6, int b=6, int first=0) => new MatchEngine(new MatchConfig { mode=mode, firstPlayer=first }, mode == MatchMode.Competitive ? (IDiceSource)new ForbiddenDice() : new FixedDice(a,b));
+        private static MatchEngine QuotaMatch(int firstPlayer, params int[] rolls) => new MatchEngine(new MatchConfig
+        {
+            mode = MatchMode.Arcade, rulesVersion = 3, firstPlayer = firstPlayer, useOpeningBombQuota = true
+        }, new SequenceDice(rolls));
         private static CommandResult Send(MatchEngine e, CommandKind kind, Cell cell=default(Cell), int wallId=-1, WallOrientation orientation=WallOrientation.Horizontal) =>
             e.Execute(new MatchCommand { id=e.State.lastCommandId+1, player=e.State.activePlayer, turn=e.State.turn, kind=kind, target=cell, wallId=wallId, orientation=orientation });
         private static void Ready(MatchEngine e) { Assert.That(Send(e,CommandKind.Ready).accepted,Is.True); }
         private static void Acting(MatchEngine e) { Ready(e); if (e.State.config.mode==MatchMode.Arcade) Assert.That(Send(e,CommandKind.Roll).accepted,Is.True); }
+        private static void OpeningRoll(MatchEngine engine)
+        {
+            Assert.That(engine.State.IsOpeningBombRoll, Is.True);
+            Ready(engine);
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.True);
+        }
         private static WallState Add(MatchEngine e,int x=3,int y=3,int owner=0,int hp=100,WallOrientation o=WallOrientation.Horizontal)
         { var w=new WallState { id=e.State.walls.Count+1,x=x,y=y,owner=owner,health=hp,orientation=o }; e.State.walls.Add(w); e.State.players[owner].wallsLeft--; return w; }
         [Test] public void StartsSymmetricWithTwoMinuteBanksAndNineWalls()
@@ -82,12 +99,178 @@ namespace EscapeWay.Tests
         { var e=New(MatchMode.Arcade); var w=Add(e,hp:50); e.State.players[0].charge=5; Acting(e); Send(e,CommandKind.Bomb,wallId:w.id); Assert.That(w.health,Is.Zero); Assert.That(BoardRules.CanStep(e.State,new Cell(3,3),new Cell(3,4)),Is.True); }
         [Test] public void InsufficientChargeOrInvalidBombDoesNotConsumeTurn()
         { var e=New(MatchMode.Arcade); Add(e); Acting(e); Assert.That(Send(e,CommandKind.Bomb,wallId:1).accepted,Is.False); e.State.players[0].charge=5; Assert.That(Send(e,CommandKind.Bomb,wallId:99).accepted,Is.False); Assert.That(e.State.players[0].charge,Is.EqualTo(5)); Assert.That(e.State.turn,Is.EqualTo(1)); }
+        [TestCase(0, 1, 6, 5)]
+        [TestCase(1, 6, 1, 5)]
+        [TestCase(1, 4, 4, 0)]
+        public void EachPlayerGetsTheirOwnOpeningRollQuota(int starter, int a, int b, int expected)
+        {
+            var engine = QuotaMatch(starter, a, b, 4, 2);
+            Assert.That(engine.State.openingBombRollsRemaining, Is.EqualTo(2));
+            Assert.That(engine.State.activePlayer, Is.EqualTo(starter));
+            OpeningRoll(engine);
+            Assert.That(engine.State.players[starter].bombsRemaining, Is.EqualTo(expected));
+            Assert.That(engine.State.players[1 - starter].bombsRemaining, Is.Zero);
+            Assert.That(engine.State.openingBombRollsRemaining, Is.EqualTo(1));
+            Assert.That(engine.State.activePlayer, Is.EqualTo(1 - starter));
+            Assert.That(engine.State.turn, Is.EqualTo(1));
+            Assert.That(engine.State.handoverPending, Is.True);
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.False);
+
+            Ready(engine);
+            Assert.That(Send(engine, CommandKind.Move, new Cell(4, starter == 0 ? 7 : 1)).accepted, Is.False);
+            Assert.That(Send(engine, CommandKind.PlaceWall, new Cell(3, 3)).accepted, Is.False);
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.True);
+            Assert.That(engine.State.players[1 - starter].bombsRemaining, Is.EqualTo(2));
+            Assert.That(engine.State.players[starter].bombsRemaining, Is.EqualTo(expected));
+            Assert.That(engine.State.players[0].charge, Is.Zero);
+            Assert.That(engine.State.players[1].charge, Is.Zero);
+            Assert.That(engine.State.openingBombRollsRemaining, Is.Zero);
+            Assert.That(engine.State.IsOpeningBombRoll, Is.False);
+            Assert.That(engine.State.activePlayer, Is.EqualTo(starter));
+            Assert.That(engine.State.turn, Is.EqualTo(1));
+            Assert.That(engine.State.phase, Is.EqualTo(MatchPhase.Acting));
+            Assert.That(engine.State.handoverPending, Is.True);
+            Ready(engine);
+            Assert.That(Send(engine, CommandKind.PlaceWall, new Cell(3, 3)).accepted, Is.True);
+            Assert.That(engine.State.turn, Is.EqualTo(2));
+            Assert.That(engine.State.activePlayer, Is.EqualTo(1 - starter));
+        }
+        [Test] public void QuotaBombConsumesOneOnlyForAValidTargetAndDoesNotReplenish()
+        {
+            var engine = QuotaMatch(0, 2, 3, 4, 4);
+            OpeningRoll(engine);
+            OpeningRoll(engine);
+            Ready(engine);
+            Assert.That(Send(engine, CommandKind.Move, new Cell(4, 1)).accepted, Is.True);
+            Ready(engine);
+            Assert.That(engine.State.phase, Is.EqualTo(MatchPhase.Acting));
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.False);
+            Assert.That(Send(engine, CommandKind.PlaceWall, new Cell(3, 3)).accepted, Is.True);
+            Ready(engine);
+            Assert.That(engine.State.players[0].bombsRemaining, Is.EqualTo(1));
+            Assert.That(engine.State.players[0].charge, Is.Zero);
+            Assert.That(engine.CanUseBomb(BombKind.Golden), Is.True);
+            Assert.That(Send(engine, CommandKind.Bomb, wallId: 99).accepted, Is.False);
+            Assert.That(engine.State.players[0].bombsRemaining, Is.EqualTo(1));
+            Assert.That(engine.State.turn, Is.EqualTo(3));
+
+            var wall = engine.State.walls[0];
+            Assert.That(Send(engine, CommandKind.Bomb, wallId: wall.id).accepted, Is.True);
+            Assert.That(engine.State.players[0].bombsRemaining, Is.Zero);
+            Assert.That(wall.health, Is.EqualTo(50));
+            Assert.That(engine.State.turn, Is.EqualTo(4));
+            Ready(engine);
+            Assert.That(engine.State.players[1].bombsRemaining, Is.Zero);
+            Assert.That(engine.CanBomb, Is.False);
+            Assert.That(Send(engine, CommandKind.Move, new Cell(4, 7)).accepted, Is.True);
+            Ready(engine);
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.False);
+            Assert.That(engine.State.players[0].bombsRemaining, Is.Zero);
+            Assert.That(Send(engine, CommandKind.Bomb, wallId: wall.id).accepted, Is.False);
+            Assert.That(engine.State.telemetry.rolls, Is.EqualTo(2));
+        }
+        [Test] public void OpeningQuotaSurvivesSnapshotAndRematchRollsAgain()
+        {
+            var engine = QuotaMatch(1, 2, 6);
+            OpeningRoll(engine);
+            var snapshot = MatchSnapshots.Copy(engine.State);
+            Assert.That(snapshot.config.useOpeningBombQuota, Is.True);
+            Assert.That(MatchEngine.IsValidSnapshot(snapshot), Is.True);
+            var resumed = new MatchEngine(snapshot, new SequenceDice(2, 3));
+            Assert.That(resumed.State.activePlayer, Is.Zero);
+            Assert.That(resumed.State.openingBombRollsRemaining, Is.EqualTo(1));
+            Assert.That(resumed.State.players[1].bombsRemaining, Is.EqualTo(4));
+            OpeningRoll(resumed);
+            Assert.That(resumed.State.activePlayer, Is.EqualTo(1));
+            Assert.That(resumed.State.players[0].bombsRemaining, Is.EqualTo(1));
+            Assert.That(resumed.State.players[1].bombsRemaining, Is.EqualTo(4));
+            Assert.That(MatchEngine.IsValidSnapshot(resumed.State), Is.True);
+
+            var rematch = new MatchEngine(resumed.State.config.Rematch(), new FixedDice(2, 3));
+            Assert.That(rematch.State.config.useOpeningBombQuota, Is.True);
+            Assert.That(rematch.State.activePlayer, Is.Zero);
+            Assert.That(rematch.State.openingBombRollsRemaining, Is.EqualTo(2));
+            Assert.That(rematch.State.players[0].bombsRemaining, Is.Zero);
+            Assert.That(rematch.State.players[1].bombsRemaining, Is.Zero);
+            OpeningRoll(rematch);
+            Assert.That(rematch.State.players[0].bombsRemaining, Is.EqualTo(1));
+        }
+        [Test] public void OpeningBombRollsAreFreeBeforeTheFirstTurnClockStarts()
+        {
+            var engine = QuotaMatch(1, 2, 3, 4, 5);
+            Ready(engine);
+            Assert.That(engine.AdvanceClock(999), Is.False);
+            Assert.That(engine.State.players[1].secondsLeft, Is.EqualTo(120));
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.True);
+            Ready(engine);
+            Assert.That(engine.AdvanceClock(999), Is.False);
+            Assert.That(engine.State.players[0].secondsLeft, Is.EqualTo(120));
+            Assert.That(Send(engine, CommandKind.Roll).accepted, Is.True);
+            Ready(engine);
+            Assert.That(engine.AdvanceClock(2), Is.False);
+            Assert.That(engine.State.players[0].secondsLeft, Is.EqualTo(120));
+            Assert.That(engine.State.players[1].secondsLeft, Is.EqualTo(118));
+        }
+        [Test] public void OldQuotaSaveWithOneRollOnlyAsksTheOtherPlayerToRoll()
+        {
+            var old = QuotaMatch(1, 6, 2).State;
+            old.openingBombRollsRemaining = 0;
+            old.phase = MatchPhase.Acting;
+            old.stepsLeft = 1;
+            old.die1 = 6;
+            old.die2 = 2;
+            old.telemetry.rolls = 1;
+            old.players[1].bombsRemaining = 4;
+
+            var restored = new MatchEngine(old, new FixedDice(3, 3));
+            Assert.That(restored.State.activePlayer, Is.Zero);
+            Assert.That(restored.State.openingBombRollsRemaining, Is.EqualTo(1));
+            OpeningRoll(restored);
+            Assert.That(restored.State.activePlayer, Is.EqualTo(1));
+            Assert.That(restored.State.players[0].bombsRemaining, Is.Zero);
+            Assert.That(restored.State.players[1].bombsRemaining, Is.EqualTo(4));
+        }
+        [Test] public void OldQuotaSaveAfterBothOpeningRollsResumesWithoutDice()
+        {
+            var old = QuotaMatch(0, 6, 2).State;
+            old.openingBombRollsRemaining = 0;
+            old.turn = 3;
+            old.telemetry.rolls = 2;
+            old.players[0].bombsRemaining = 4;
+            old.players[1].bombsRemaining = 2;
+
+            var restored = new MatchEngine(old, new ForbiddenDice());
+            Ready(restored);
+            Assert.That(restored.State.phase, Is.EqualTo(MatchPhase.Acting));
+            Assert.That(Send(restored, CommandKind.Roll).accepted, Is.False);
+            Assert.That(restored.State.players[0].bombsRemaining, Is.EqualTo(4));
+            Assert.That(restored.State.players[1].bombsRemaining, Is.EqualTo(2));
+            Assert.That(Send(restored, CommandKind.Move, new Cell(4, 1)).accepted, Is.True);
+        }
         [TestCase(CommandKind.Repair)] [TestCase(CommandKind.Rebuild)] public void ArcadeMaintenanceRemainsDisabled(CommandKind kind)
         { var e=New(MatchMode.Arcade); Add(e,hp:50); Acting(e); Assert.That(Send(e,kind,wallId:1).accepted,Is.False); }
         [Test] public void RematchCopiesRulesResetsResourcesAndReversesStarter()
         { var e=New(MatchMode.Arcade,first:1); Acting(e); Send(e,CommandKind.PlaceWall,new Cell(3,3)); var next=new MatchEngine(e.State.config.Rematch()); Assert.That(next.State.activePlayer,Is.Zero); Assert.That(next.State.turn,Is.EqualTo(1)); Assert.That(next.State.walls,Is.Empty); Assert.That(next.State.players[0].charge,Is.Zero); Assert.That(next.State.players[1].wallsLeft,Is.EqualTo(9)); Assert.That(next.State.players[1].secondsLeft,Is.EqualTo(120)); Assert.That(next.State.matchId,Is.Not.EqualTo(e.State.matchId)); }
         [Test] public void SnapshotRejectsMalformedStateAndLegacyRules()
         { var e=New(); Assert.That(MatchEngine.IsValidSnapshot(e.State),Is.True); e.State.players[0].charge=1; Assert.That(MatchEngine.IsValidSnapshot(e.State),Is.False); e.State.players[0].charge=0; e.State.config.rulesVersion=1; Assert.That(MatchEngine.IsValidSnapshot(e.State),Is.False); }
+        [TestCase(0, 1, 0)] [TestCase(25, 1, 0)] [TestCase(75, 1, 0)] [TestCase(100, 2, 0)]
+        [TestCase(199, 2, 0)] [TestCase(200, 3, 1)] [TestCase(399, 4, 1)] [TestCase(400, 5, 2)]
+        [TestCase(600, 7, 3)] [TestCase(800, 9, 4)] [TestCase(900, 10, 4)] [TestCase(2000, 10, 4)]
+        public void PlayerExperienceSelectsLevelAndArena(int experience, int level, int arena)
+        {
+            Assert.That(PlayerProgression.LevelForExperience(experience), Is.EqualTo(level));
+            Assert.That(PlayerProgression.EnvironmentForLevel(level), Is.EqualTo(arena));
+        }
+        [Test] public void MatchSnapshotRetainsPinnedProgressionLevel()
+        {
+            var config = new MatchConfig { solo = true, progressionLevel = 7 };
+            var engine = new MatchEngine(config);
+            config.progressionLevel = 8;
+            var resumed = new MatchEngine(MatchSnapshots.Copy(engine.State));
+            Assert.That(resumed.State.config.progressionLevel, Is.EqualTo(7));
+            config.progressionLevel = PlayerProgression.MaxLevel + 1;
+            Assert.That(MatchEngine.ValidConfig(config), Is.False);
+        }
         [Test] public void SeededWallTrialsPreserveBothPaths()
         { var r=new Random(904); for(int m=0;m<20;m++) { var e=New(); for(int t=0;t<18;t++) { Acting(e); var result=Send(e,CommandKind.PlaceWall,new Cell(r.Next(8),r.Next(8)),orientation:(WallOrientation)r.Next(2)); Assert.That(BoardRules.HasGoalPath(e.State,0)&&BoardRules.HasGoalPath(e.State,1),Is.True); if(!result.accepted) { var p=BoardRules.GoalPath(e.State,e.State.activePlayer,false); Assert.That(Send(e,CommandKind.Move,p[0]).accepted,Is.True); } } } }
     }

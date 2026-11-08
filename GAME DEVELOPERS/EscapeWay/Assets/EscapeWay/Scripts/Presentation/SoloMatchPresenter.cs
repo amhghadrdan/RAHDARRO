@@ -51,6 +51,8 @@ namespace EscapeWay.Presentation
             UiKit.ButtonAt(safe,"Pause","توقف",.86f,.918f,.985f,.985f,false,25).onClick.AddListener(Pause);
             Card(0,.112f,.174f);Card(1,.918f,.985f);
             UiKit.Text(safe,"Title","راه در رو",.30f,.89f,.73f,.915f,24,UiKit.Cyan);
+            if(State.config.progressionLevel>0)
+                UiKit.Text(safe,"MatchLevel",$"سطح {State.config.progressionLevel}",.015f,.896f,.27f,.918f,22,UiKit.Muted);
             title=UiKit.Text(safe,"Turn","",.51f,.846f,.98f,.884f,26,UiKit.Gold);
             overviewButton=UiKit.ButtonAt(safe,"Overview","کل میدان",.015f,.836f,.25f,.895f,false,25);
             overviewButton.onClick.AddListener(()=>{if(Interactive())StartCoroutine(ToggleOverview());});
@@ -92,7 +94,12 @@ namespace EscapeWay.Presentation
         private void Start()
         {
             session=GameSession.Ensure(catalog);GameAudio.Ensure(catalog);
-            if(session.Engine==null){var c=catalog.balance.CreateConfig(MatchMode.Arcade);c.rulesVersion=3;c.solo=true;session.NewMatch(c);}
+            if(session.Engine==null)
+            {
+                var config=catalog.balance.CreateConfig(MatchMode.Arcade);
+                config.rulesVersion=3;config.solo=true;config.useOpeningBombQuota=true;
+                session.NewMatch(config, trackProgression: true);
+            }
             board=new GameObject("Arena").AddComponent<SoloBoardView>();board.transform.SetParent(transform,false);board.Build(catalog.visuals,State);
             BuildLayout();session.Changed+=Changed;session.Busy=true;session.ClockArmed=false;Refresh();
             if(session.RestoredSession){session.SetPaused(true);PauseDialog();}if(State.phase==MatchPhase.Finished)StartCoroutine(Finish());else StartCoroutine(Begin(!session.RestoredSession));Debug.Log("ESCAPE_V04_MATCH_READY");
@@ -103,7 +110,15 @@ namespace EscapeWay.Presentation
             if(countdown&&turn==1)GameAudio.Instance?.Play("start");
             if(countdown&&turn==1)for(int i=3;i>0;i--){caption.text="شروع در "+i;yield return Delay(MatchPacing.CountdownBeat);}
             while(session.Paused)yield return null;
-            if(session.BeginPresentedTurn(id,turn,player)){caption.text=player==0?(State.phase==MatchPhase.AwaitRoll?"برای شارژ، تاس‌ها را لمس کنید":"نوبت شما"):"نوبت ربات";Refresh();if(player==0&&State.phase==MatchPhase.Acting)board.LegalMoves(State);}
+            if(session.BeginPresentedTurn(id,turn,player))
+            {
+                caption.text=player==0?"نوبت شما":"نوبت ربات";
+                if(State.IsOpeningBombRoll)
+                    caption.text=player==0?"برای تعیین سهمیهٔ بمب، تاس‌ها را لمس کنید":"ربات برای سهمیهٔ بمب تاس می‌ریزد";
+                else if(player==0&&State.phase==MatchPhase.AwaitRoll)
+                    caption.text="برای شارژ، تاس‌ها را لمس کنید";
+                Refresh();if(player==0&&State.phase==MatchPhase.Acting)board.LegalMoves(State);
+            }
         }
         private IEnumerator Delay(float duration){float t=0;while(t<duration){if(!session.Paused)t+=Time.unscaledDeltaTime;yield return null;}}
         private bool Interactive()=>session!=null&&!session.Paused&&!session.Busy&&session.ClockArmed&&session.HumanTurn&&State.phase!=MatchPhase.Finished&&modal==null;
@@ -238,7 +253,13 @@ namespace EscapeWay.Presentation
             {
                 int k=i;float x=.03f+(i%2)*.49f,top=.86f-(i/2)*(.74f/rows),bottom=top-.74f/rows+.015f;
                 string label;bool available;
-                if(bombs){var d=BombDefinition.Get((BombKind)i,State.config.balanceVersion);label=catalog.visuals.bombNames[i]+" • "+d.cost+" شارژ\n"+(d.damage+" آسیب"+(d.tickDamage>0?" + دو نوبت "+d.tickDamage:d.piercing?" نفوذی":i==(int)BombKind.Magic?" گروهی":""));available=session.Engine.CanUseBomb((BombKind)i);}
+                if(bombs)
+                {
+                    var d=BombDefinition.Get((BombKind)i,State.config.balanceVersion);
+                    string cost=State.config.useOpeningBombQuota?"":" • "+d.cost+" شارژ";
+                    label=catalog.visuals.bombNames[i]+cost+"\n"+(d.damage+" آسیب"+(d.tickDamage>0?" + دو نوبت "+d.tickDamage:d.piercing?" نفوذی":i==(int)BombKind.Magic?" گروهی":""));
+                    available=session.Engine.CanUseBomb((BombKind)i);
+                }
                 else{var d=WallDefinition.Get((WallKind)i);label=catalog.visuals.wallNames[i]+" × "+State.players[0].wallInventory[i]+"\nسلامت "+d.health+(d.shield>0?" + سپر ۴۰":d.resistance>0?" • دفاع ۲۰":"");available=State.players[0].wallInventory[i]>0;}
                 var b=UiKit.ActionButton(modal.transform,(bombs?"BombType":"WallType")+i,label,bombs?catalog.visuals.bombIcons[i]:catalog.visuals.wallIcons[i],x,bottom,x+.45f,top);b.interactable=available;
                 b.onClick.AddListener(()=>{Destroy(modal);modal=null;if(bombs){bombKind=(BombKind)k;mode=InputMode.Bomb;selected=false;board.ClearPreview();caption.text="دیوار هدف را لمس کنید • "+catalog.visuals.bombNames[k];ShowPrecision();}else SelectWall((WallKind)k);});
@@ -251,7 +272,13 @@ namespace EscapeWay.Presentation
         }
         private IEnumerator Animate(CommandResult result)
         {
-            foreach(var e in result.events)if(e.kind!="turn"&&e.kind!="finish")yield return board.Play(e,State);
+            foreach(var e in result.events)
+            {
+                if(e.kind=="turn"||e.kind=="finish")continue;
+                if(e.kind=="roll"&&State.config.useOpeningBombQuota)
+                    caption.text=e.player==0?"پرتاب تاس شما":"پرتاب تاس ربات";
+                yield return board.Play(e,State);
+            }
             yield return board.ReturnCamera();
             board.Sync(State);
             if(State.phase==MatchPhase.Finished){yield return Finish();yield break;}
@@ -262,7 +289,11 @@ namespace EscapeWay.Presentation
             if(resultShown)yield break;resultShown=true;session.CancelBot();session.Busy=true;session.ClockArmed=false;
             GameAudio.Instance?.Play(State.winner==0?"finish":"lose");yield return board.Result(State.winner);
             board.boardCamera.enabled=false;
-            modal=ReferenceResults.Open(safe,catalog,State,()=>{session.NewMatch(State.config.Rematch());SceneManager.LoadScene("Match");},ToMenu).gameObject;
+            modal=ReferenceResults.Open(safe,catalog,State,()=>
+            {
+                session.NewMatch(State.config.Rematch(), trackProgression: true);
+                SceneManager.LoadScene("Match");
+            },ToMenu,session.Experience).gameObject;
             GamePreferences.Pulse();
         }
         private void Pause(){if(State.phase==MatchPhase.Finished||modal!=null)return;session.SetPaused(true);PauseDialog();}
@@ -280,8 +311,26 @@ namespace EscapeWay.Presentation
                 int score=MatchScoring.Current(State,i);
                 if(lastScore[i]!=score){lastScore[i]=score;scores[i].text=(i==0?"امتیاز شما: ":"امتیاز ربات: ")+score;}
             }
-            for(int i=0;i<2;i++){int sec=(int)System.Math.Ceiling(State.players[i].secondsLeft);if(lastClock[i]!=sec){lastClock[i]=sec;clocks[i].text=(sec/60).ToString("00")+":"+(sec%60).ToString("00");}resources[i].text=State.players[i].wallsLeft+" دیوار"+(State.config.mode==MatchMode.Arcade?" • شارژ "+State.players[i].charge+"/5":"");}
-            title.text=(State.config.mode==MatchMode.Arcade?"آرکید":"رقابتی")+" • "+(State.activePlayer==0?"نوبت شما":"ربات در حال تصمیم‌گیری")+" • "+State.turn;
+            for(int i=0;i<2;i++)
+            {
+                var player=State.players[i];
+                int sec=(int)System.Math.Ceiling(player.secondsLeft);
+                if(lastClock[i]!=sec){lastClock[i]=sec;clocks[i].text=(sec/60).ToString("00")+":"+(sec%60).ToString("00");}
+                string inventory=player.wallsLeft+" دیوار";
+                if(State.config.mode==MatchMode.Arcade)
+                {
+                    if(State.config.useOpeningBombQuota)
+                    {
+                        bool waitingForRoll=State.openingBombRollsRemaining==2||
+                            (State.IsOpeningBombRoll&&State.activePlayer==i);
+                        inventory+=" • "+(waitingForRoll?"—":player.bombsRemaining.ToString())+" بمب";
+                    }
+                    else inventory+=" • شارژ "+player.charge+"/5";
+                }
+                resources[i].text=inventory;
+            }
+            title.text=State.IsOpeningBombRoll?"آرکید • تاس آغاز":
+                (State.config.mode==MatchMode.Arcade?"آرکید":"رقابتی")+" • "+(State.activePlayer==0?"نوبت شما":"ربات در حال تصمیم‌گیری")+" • "+State.turn;
             UiKit.Label(overviewButton,board!=null&&board.cameraRig!=null&&board.cameraRig.Overview?"نمای نزدیک":"کل میدان");
             overviewButton.interactable=Interactive()&&board!=null&&board.cameraRig!=null;
             bool cameraInput=CanControlCamera();
@@ -299,7 +348,9 @@ namespace EscapeWay.Presentation
             moveButton.gameObject.SetActive(actions);wallButton.gameObject.SetActive(actions);bombButton.gameObject.SetActive(actions&&State.config.mode==MatchMode.Arcade);
             bool input=Interactive();moveButton.interactable=input;wallButton.interactable=input&&State.phase==MatchPhase.Acting&&State.players[0].wallsLeft>0;bombButton.interactable=input&&session.Engine.CanBomb;
             confirm.interactable=input&&selected;
-            UiKit.Label(moveButton,State.phase==MatchPhase.AwaitRoll?"تاس شارژ":"حرکت");
+            string moveLabel="حرکت";
+            if(State.phase==MatchPhase.AwaitRoll)moveLabel=State.IsOpeningBombRoll?"تاس آغاز":"تاس شارژ";
+            UiKit.Label(moveButton,moveLabel);
         }
         private void OnDestroy(){if(session!=null){session.Changed-=Changed;session.CancelBot();}}
     }

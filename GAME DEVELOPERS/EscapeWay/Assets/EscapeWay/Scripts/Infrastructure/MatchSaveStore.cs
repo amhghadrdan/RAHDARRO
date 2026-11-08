@@ -26,7 +26,7 @@ namespace EscapeWay.Infrastructure
             {
                 if (state.phase == MatchPhase.Finished) { Clear(); return true; }
                 var payload = JsonUtility.ToJson(state);
-                var envelope = new Envelope { version=version, payload = payload, savedUtcTicks = utcNow().Ticks, clockWasRunning = clockWasRunning && !state.handoverPending };
+                var envelope = new Envelope { version=version, payload = payload, savedUtcTicks = utcNow().Ticks, clockWasRunning = clockWasRunning && !state.handoverPending && !state.IsOpeningBombRoll };
                 envelope.checksum = Hash(CheckedContent(envelope));
                 var text = JsonUtility.ToJson(envelope);
                 string temporary = PathName + ".tmp";
@@ -63,6 +63,7 @@ namespace EscapeWay.Infrastructure
                     var envelope = JsonUtility.FromJson<Envelope>(File.ReadAllText(filename));
                     if (envelope == null || envelope.version != version || string.IsNullOrEmpty(envelope.payload) || Hash(CheckedContent(envelope)) != envelope.checksum) throw new InvalidDataException("Save checksum mismatch");
                     var state = JsonUtility.FromJson<MatchState>(envelope.payload);
+                    MatchEngine.UpgradeSavedOpeningBombRolls(state);
                     if ((version==3 && state.config.rulesVersion!=3) || !MatchEngine.IsValidSnapshot(state) || state.phase == MatchPhase.Finished) throw new InvalidDataException("Invalid match state");
                     if (envelope.clockWasRunning)
                     {

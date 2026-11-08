@@ -59,19 +59,10 @@ namespace EscapeWay.Domain
             if(s.phase==MatchPhase.Finished)return s.winner==rootPlayer?100000+depth:-100000-depth;
             if(depth<=0)return Evaluate(s,rootPlayer);
             string key=Key(s,depth); if(cache.TryGetValue(key,out var value))return value;
-            // Future charge uses the true dice probability, never a seeded future roll.
             if(s.phase==MatchPhase.AwaitRoll)
             {
-                double weighted=0;int high=0;
-                for(int a=1;a<=6;a++)for(int b=1;b<=6;b++)if(a+b>=s.config.chargeHighThreshold)high++;
-                for(int branch=0;branch<2;branch++)
-                {
-                    int count=branch==0?36-high:high;if(count==0)continue;
-                    var n=MatchSnapshots.Copy(s);n.handoverPending=false;n.phase=MatchPhase.Acting;n.stepsLeft=1;
-                    n.players[n.activePlayer].charge=Math.Min(n.config.maxCharge,n.players[n.activePlayer].charge+(branch==0?n.config.chargeLow:n.config.chargeHigh));n.die1=n.die2=branch==0?1:6;
-                    weighted+=count/36.0*Search(n,depth,double.NegativeInfinity,double.PositiveInfinity);
-                }
-                cache[key]=weighted;return weighted;
+                value=ExpectedRollValue(s,depth);
+                cache[key]=value;return value;
             }
             var choices=Candidates(s,false); if(choices.Count==0)return Evaluate(s,rootPlayer)+(s.activePlayer==rootPlayer?-2000:2000);
             bool max=s.activePlayer==rootPlayer;value=max?double.NegativeInfinity:double.PositiveInfinity;bool cut=false;
@@ -82,6 +73,25 @@ namespace EscapeWay.Domain
                 if(beta<=alpha){cut=true;break;}
             }
             if(!cut)cache[key]=value;return value;
+        }
+        private double ExpectedRollValue(MatchState state, int depth)
+        {
+            // Both opening quotas are known before the bot searches moves.
+            // Only older charge-based matches roll during the search.
+            int high = 0;
+            for (int first = 1; first <= 6; first++)
+                for (int second = 1; second <= 6; second++)
+                    if (first + second >= state.config.chargeHighThreshold) high++;
+            double lowValue = high == 36 ? 0 : (36 - high) / 36.0 * SearchRollOutcome(state, depth, 1, 1);
+            return lowValue + high / 36.0 * SearchRollOutcome(state, depth, 6, 6);
+        }
+
+        private double SearchRollOutcome(MatchState state, int depth, int first, int second)
+        {
+            var next = MatchSnapshots.Copy(state);
+            next.handoverPending = false;
+            MatchEngine.Search(next).ApplyRoll(first, second);
+            return Search(next, depth, double.NegativeInfinity, double.PositiveInfinity);
         }
         private static readonly Cell[] Directions={new Cell(0,1),new Cell(1,0),new Cell(0,-1),new Cell(-1,0)};
         private List<Candidate> Candidates(MatchState s,bool root)
@@ -141,7 +151,9 @@ namespace EscapeWay.Domain
             int other=1-player;
             int own=BoardRules.GoalPath(s,player)?.Count??90,opp=BoardRules.GoalPath(s,other)?.Count??90;
             int ownLegal=BoardRules.GoalPath(s,player,false)?.Count??90,oppLegal=BoardRules.GoalPath(s,other,false)?.Count??90;
-            double value=140*(opp-own)+5*(s.players[player].wallsLeft-s.players[other].wallsLeft)+3*(s.players[player].charge-s.players[other].charge);
+            int ownBombResource = s.config.useOpeningBombQuota ? s.players[player].bombsRemaining : s.players[player].charge;
+            int opponentBombResource = s.config.useOpeningBombQuota ? s.players[other].bombsRemaining : s.players[other].charge;
+            double value=140*(opp-own)+5*(s.players[player].wallsLeft-s.players[other].wallsLeft)+3*(ownBombResource-opponentBombResource);
             value+=15*((oppLegal-opp)-(ownLegal-own));
             if(s.players[player].recentPositions!=null)foreach(var c in s.players[player].recentPositions)if(c==s.players[player].position)value-=18;
             if(s.players[other].recentPositions!=null)foreach(var c in s.players[other].recentPositions)if(c==s.players[other].position)value+=18;
@@ -152,7 +164,7 @@ namespace EscapeWay.Domain
         private static string Key(MatchState s,int depth)
         {
             var b=new StringBuilder();b.Append(depth).Append(':').Append(s.activePlayer).Append(':').Append((int)s.phase);
-            foreach(var p in s.players){b.Append('|').Append(p.position.GetHashCode()).Append(',').Append(p.charge);if(p.wallInventory!=null)foreach(var n in p.wallInventory)b.Append(',').Append(n);if(p.recentPositions!=null)foreach(var c in p.recentPositions)b.Append('/').Append(c.GetHashCode());}
+            foreach(var p in s.players){b.Append('|').Append(p.position.GetHashCode()).Append(',').Append(s.config.useOpeningBombQuota ? p.bombsRemaining : p.charge);if(p.wallInventory!=null)foreach(var n in p.wallInventory)b.Append(',').Append(n);if(p.recentPositions!=null)foreach(var c in p.recentPositions)b.Append('/').Append(c.GetHashCode());}
             foreach(var w in s.walls)b.Append(';').Append(w.id).Append(',').Append(w.x+8*w.y+64*(int)w.orientation).Append(',').Append((int)w.kind).Append(',').Append(w.health).Append(',').Append(w.shield).Append(',').Append(w.plantTicks).Append(',').Append(w.plantAppliedTurn==s.turn?1:0);
             return b.ToString();
         }

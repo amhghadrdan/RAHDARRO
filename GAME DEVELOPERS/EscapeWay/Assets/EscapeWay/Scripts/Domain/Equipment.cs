@@ -39,9 +39,11 @@ namespace EscapeWay.Domain
         public static MatchState Copy(MatchState s)
         {
             var n=new MatchState {matchId=s.matchId, config=s.config.Copy(),phase=s.phase,activePlayer=s.activePlayer,turn=s.turn,
-                die1=s.die1,die2=s.die2,stepsLeft=s.stepsLeft,handoverPending=s.handoverPending,lastCommandId=s.lastCommandId,
-                winner=s.winner,finishReason=s.finishReason,scores=(int[])s.scores.Clone(),players=new PlayerState[2]};
-            for(int i=0;i<2;i++){var p=s.players[i];n.players[i]=new PlayerState {position=p.position,wallsLeft=p.wallsLeft,charge=p.charge,secondsLeft=p.secondsLeft,
+                die1=s.die1,die2=s.die2,stepsLeft=s.stepsLeft,openingBombRollsRemaining=s.openingBombRollsRemaining,
+                handoverPending=s.handoverPending,lastCommandId=s.lastCommandId,
+                winner=s.winner,finishReason=s.finishReason,scores=(int[])s.scores.Clone(),players=new PlayerState[2],
+                telemetry=new MatchTelemetry { rolls=s.telemetry.rolls }};
+            for(int i=0;i<2;i++){var p=s.players[i];n.players[i]=new PlayerState {position=p.position,wallsLeft=p.wallsLeft,charge=p.charge,bombsRemaining=p.bombsRemaining,secondsLeft=p.secondsLeft,
                 recentPositions=new List<Cell>(p.recentPositions??new List<Cell>()),wallInventory=p.wallInventory==null?null:(int[])p.wallInventory.Clone()};}
             foreach(var w in s.walls)n.walls.Add(new WallState {id=w.id,owner=w.owner,x=w.x,y=w.y,orientation=w.orientation,kind=w.kind,health=w.health,shield=w.shield,plantTicks=w.plantTicks,plantAppliedTurn=w.plantAppliedTurn});
             return n;

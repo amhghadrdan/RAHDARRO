@@ -10,6 +10,7 @@ namespace EscapeWay.Presentation
 {
     public sealed class MenuPresenter : MonoBehaviour
     {
+        private const string ArcadeLabel = "آرکید • پیش‌فرض\nسهمیهٔ بمب با تاس آغاز";
         public GameCatalog catalog;
         public GameObject[] pages;
         public Button startButton, resumeButton, timeButton, firstButton, helpButton, soundButton;
@@ -41,7 +42,7 @@ namespace EscapeWay.Presentation
             p = pages[1].transform;
             UiKit.Text(p, "Heading", "۱. انتخاب حالت", .06f, .83f, .94f, .98f, 48, UiKit.Gold);
             competitiveButton = UiKit.ButtonAt(p, "Competitive", "رقابتی\nبدون تاس؛ شخصیت‌ها هم‌قدرت", .07f, .19f, .93f, .45f, false, 35);
-            arcadeButton = UiKit.ButtonAt(p, "Arcade", "آرکید • پیش‌فرض\nچهار دیوار و شش بمب؛ منابع برابر", .07f, .52f, .93f, .77f, true, 34);
+            arcadeButton = UiKit.ButtonAt(p, "Arcade", ArcadeLabel, .07f, .52f, .93f, .77f, true, 34);
             p = pages[2].transform;
             UiKit.Text(p, "Heading", "۲. انتخاب ظاهر شخصیت‌ها", .04f, .88f, .96f, .99f, 43, UiKit.Gold);
             playerTwoChoices = BuildPlayerCard(p, 1, .49f, .85f, out playerTwoLabel);
@@ -84,6 +85,7 @@ namespace EscapeWay.Presentation
             if(menuCharacter==null)menuCharacter=GetComponentInChildren<MenuCharacter>(true);
             firstCharacter = Mathf.Clamp(PlayerPrefs.GetInt("character1", 0), 0, 3); secondCharacter = Mathf.Clamp(PlayerPrefs.GetInt("character2", 0), 0, 3);
             secondsPerPlayer = catalog.balance.secondsPerPlayer;
+            arcadeButton.GetComponentInChildren<TMP_Text>(true).text = ArcadeLabel;
             for (int i = 0; i < 4; i++)
             {
                 int choice = i; playerOneChoices[i].onClick.AddListener(() => { firstCharacter = choice; PlayerPrefs.SetInt("character1",choice);PlayerPrefs.Save();Refresh(); });
@@ -98,13 +100,19 @@ namespace EscapeWay.Presentation
             timeButton.onClick.AddListener(() => { secondsPerPlayer = secondsPerPlayer == 120 ? 180 : secondsPerPlayer == 180 ? 300 : 120; Refresh(); });
             firstButton.onClick.AddListener(() => { starting = starting == 1 ? -1 : starting + 1; Refresh(); });
             configurationBack.onClick.AddListener(() => ShowPage(page - 1));
-            helpButton.onClick.AddListener(() => modal = UiKit.Modal(transform, "قانون روشن و برابر", HelpText(mode), "فهمیدم", () => modal = null, "بستن", () => modal = null));
+            helpButton.onClick.AddListener(() => modal = UiKit.Modal(transform, "قانون روشن و برابر", HelpText(mode, true), "فهمیدم", () => modal = null, "بستن", () => modal = null));
             soundButton.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
             if(settingsButton!=null)settingsButton.onClick.AddListener(OpenSettings);
             ShowPage(0); Debug.Log("ESCAPE_MENU_READY");
         }
-        public static string HelpText(MatchMode mode) => "هر نوبت: یک خانهٔ مجاور یا یک دیوار.\nپرش و عبور از مهرهٔ حریف ممنوع است.\nبه هر خانه از لبهٔ مقابل برسید تا برنده شوید.\nدیوار نباید آخرین مسیر هیچ‌کس را ببندد.\nدوربین از دید شما ثابت است؛ حریف ربات آفلاین است.\n" +
-            (mode == MatchMode.Competitive ? "رقابتی: بدون تاس و بمب؛ همهٔ شخصیت‌ها برابرند." : "آرکید: تاس فقط شارژ می‌دهد، نه حرکت.\nبمب‌ها ۲ تا ۵ شارژ هزینه دارند و نوبت را مصرف می‌کنند.\nقدرت بمب برای هر دو بازیکن یکسان است.");
+        public static string HelpText(MatchMode mode, bool useOpeningBombQuota = false)
+        {
+            const string shared = "هر نوبت: یک خانهٔ مجاور یا یک دیوار.\nپرش و عبور از مهرهٔ حریف ممنوع است.\nبه هر خانه از لبهٔ مقابل برسید تا برنده شوید.\nدیوار نباید آخرین مسیر هیچ‌کس را ببندد.\nدوربین از دید شما ثابت است؛ حریف ربات آفلاین است.\n";
+            if (mode == MatchMode.Competitive) return shared + "رقابتی: بدون تاس و بمب؛ همهٔ شخصیت‌ها برابرند.";
+            if (useOpeningBombQuota)
+                return shared + "آرکید: پیش از شروع نوبت‌ها، هر بازیکن یک بار دو تاس می‌ریزد. اختلاف آن‌ها تعداد بمب‌های اوست.\nهر استفاده، یک بمب و یک نوبت مصرف می‌کند.";
+            return shared + "آرکید: تاس فقط شارژ می‌دهد، نه حرکت.\nبمب‌ها ۲ تا ۵ شارژ هزینه دارند و نوبت را مصرف می‌کنند.\nقدرت بمب برای هر دو بازیکن یکسان است.";
+        }
         private void ShowPage(int value) { page = Mathf.Clamp(value, 0, 3); for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == page); Refresh(); }
         private void Refresh()
         {
@@ -123,8 +131,13 @@ namespace EscapeWay.Presentation
             UiKit.Label(firstButton, starting < 0 ? "شروع‌کننده: تصادفی" : "شروع‌کننده: " + (starting==0?"شما":"ربات"));
             modeDescription.text = (mode == MatchMode.Competitive ? "رقابتی • بدون شانس و قدرت شخصیت" : "آرکید • ۳ دیوار معمولی + ۳ ویژه؛ ۶ نوع بمب") + "\nمقصد: لبهٔ مقابل\n" + (mode==MatchMode.Arcade?"۶":"۹") + " دیوار برای هر نفر • بدون پرش";
             UiKit.Label(soundButton, GameAudio.Instance.Muted ? "صدا: خاموش" : "صدا: روشن");
-            resumeButton.gameObject.SetActive(session.Saves.Load() != null); configurationBack.gameObject.SetActive(page > 0);
-            summary.text = page == 0 ? "ربات آفلاین • نسخهٔ ۰٫۴" : "ظاهر شخصیت‌ها هیچ مزیت قدرتی ندارد";
+            resumeButton.gameObject.SetActive(session.HasSavedMatch); configurationBack.gameObject.SetActive(page > 0);
+            if (setup)
+            {
+                int experience = session.Experience;
+                int level = PlayerProgression.LevelForExperience(experience);
+                summary.text = $"سطح {level} از {PlayerProgression.MaxLevel} • تجربه {experience}";
+            }
         }
         private void OpenSettings()
         {
@@ -135,15 +148,16 @@ namespace EscapeWay.Presentation
         private void StartRequested()
         {
             if (modal != null) return;
-            if (session.Saves.Load() != null) modal = UiKit.Modal(transform, "مسابقهٔ تازه؟", "مسابقهٔ ناتمام جایگزین می‌شود.", "شروع تازه", Begin, "بازگشت", () => modal = null);
+            if (session.HasSavedMatch) modal = UiKit.Modal(transform, "مسابقهٔ تازه؟", "مسابقهٔ ناتمام جایگزین می‌شود.", "شروع تازه", Begin, "بازگشت", () => modal = null);
             else Begin();
         }
         private void Begin()
         {
             var config = catalog.balance.CreateConfig(mode); config.rulesVersion=3;config.solo=true; config.totalSeconds = secondsPerPlayer * 2;
+            config.useOpeningBombQuota = mode == MatchMode.Arcade;
             config.firstPlayer = starting < 0 ? Random.Range(0, 2) : starting; config.characters = new[] { firstCharacter, secondCharacter };
             PlayerPrefs.SetInt("character1", firstCharacter); PlayerPrefs.SetInt("character2", secondCharacter); PlayerPrefs.Save();
-            session.NewMatch(config); SceneManager.LoadScene("Match");
+            session.NewMatch(config, trackProgression: true); SceneManager.LoadScene("Match");
         }
         private void Update() { if (Input.GetKeyDown(KeyCode.Escape)) { if (modal != null) { var settings=modal.GetComponent<ReferenceSettings>();if(settings!=null){settings.Back();return;}Destroy(modal); modal = null;pages[page].SetActive(true);Refresh(); } else ShowPage(page - 1); } }
     }

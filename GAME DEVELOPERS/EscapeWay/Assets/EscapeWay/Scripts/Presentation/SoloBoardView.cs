@@ -10,6 +10,7 @@ namespace EscapeWay.Presentation
 {
     public sealed class SoloBoardView : MonoBehaviour
     {
+        private static readonly string[] ProgressionArenas={"Forest","Volcano","Ice","Shadow","Neon"};
         public VisualAssetCatalog catalog;
         public Camera boardCamera;
         public ImmersiveBoardCamera cameraRig;
@@ -17,6 +18,8 @@ namespace EscapeWay.Presentation
         public readonly RiggedPawnPresentation[] pawns=new RiggedPawnPresentation[2];
         private readonly Dictionary<int,WallPresentationV4> walls=new Dictionary<int,WallPresentationV4>();
         private readonly List<GameObject> markers=new List<GameObject>();
+        private readonly List<Renderer> frontScenery=new List<Renderer>();
+        private bool frontSceneryHidden;
         private GameObject preview;
         private Material valid,invalid;
         private int lastWidth,lastHeight;private Rect lastSafe;
@@ -55,7 +58,7 @@ namespace EscapeWay.Presentation
             catalog=assets;QualitySettings.antiAliasing=2;QualitySettings.shadowDistance=40;QualitySettings.pixelLightCount=2;
             RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.55f,.61f,.70f);RenderSettings.skybox=null;RenderSettings.fog=false;
             RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;RenderSettings.customReflection=catalog.environment;RenderSettings.reflectionIntensity=1;
-            Instantiate(catalog.arena,transform).name="SharedGameArena";
+            BuildArena(state.config.progressionLevel);
             boardCamera=new GameObject("BoardCamera").AddComponent<Camera>();boardCamera.transform.SetParent(transform,false);
             boardCamera.tag="MainCamera";boardCamera.orthographic=true;boardCamera.clearFlags=CameraClearFlags.SolidColor;boardCamera.backgroundColor=UiKit.Navy;
             boardCamera.cullingMask=~(1<<31);boardCamera.nearClipPlane=.1f;boardCamera.farClipPlane=100;boardCamera.gameObject.AddComponent<AudioListener>();
@@ -82,10 +85,22 @@ namespace EscapeWay.Presentation
                 cameraRig.Initialize(boardCamera,catalog.presentation,Position(state.players[0].position));
             }
             physicalDice=new GameObject("PhysicalDice").AddComponent<PhysicalDicePresentation>();physicalDice.transform.SetParent(transform,false);
-            physicalDice.Build(catalog,boardCamera);physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
-            if(state.die1>0&&state.die2>0)physicalDice.ShowResult(state.die1,state.die2);
-            else physicalDice.ShowResult(1,1);
+            physicalDice.Build(catalog,boardCamera);
             Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);
+        }
+        private void BuildArena(int level)
+        {
+            GameObject progressionArena=null;
+            if(level>=1&&level<=PlayerProgression.MaxLevel)
+            {
+                string environment=ProgressionArenas[PlayerProgression.EnvironmentForLevel(level)];
+                progressionArena=Resources.Load<GameObject>($"ProgressionArenas/{environment}/{environment}");
+            }
+            var arena=Instantiate(progressionArena!=null?progressionArena:catalog.arena,transform);
+            arena.name="SharedGameArena";
+            if(progressionArena!=null)
+                foreach(var renderer in arena.GetComponentsInChildren<Renderer>())
+                    if(renderer.name.StartsWith("Front_",System.StringComparison.Ordinal))frontScenery.Add(renderer);
         }
         public void Refit(int width,int height,Rect safe)
         {
@@ -106,6 +121,12 @@ namespace EscapeWay.Presentation
         {
             if(boardCamera==null)return;
             if(Screen.width!=lastWidth||Screen.height!=lastHeight||Screen.safeArea!=lastSafe)Refit(Screen.width,Screen.height,Screen.safeArea);
+            bool hideFrontScenery=cameraRig!=null&&cameraRig.AngledView;
+            if(frontSceneryHidden!=hideFrontScenery)
+            {
+                frontSceneryHidden=hideFrontScenery;
+                foreach(var renderer in frontScenery)renderer.enabled=!hideFrontScenery;
+            }
             if(Paused)return;
             for(int i=0;i<pawns.Length;i++)
             {
@@ -140,7 +161,13 @@ namespace EscapeWay.Presentation
         }
         public void Sync(MatchState state)
         {
-            if(physicalDice!=null&&state.config.mode==MatchMode.Arcade&&state.die1>0&&state.die2>0)physicalDice.ShowResult(state.die1,state.die2);
+            if(physicalDice!=null)
+            {
+                bool showDice=state.config.mode==MatchMode.Arcade&&
+                    (!state.config.useOpeningBombQuota||state.IsOpeningBombRoll);
+                physicalDice.SetVisible(showDice);
+                if(showDice&&state.die1>0&&state.die2>0)physicalDice.ShowResult(state.die1,state.die2);
+            }
             foreach(var w in state.walls)
             {
                 if(!w.Alive){if(walls.TryGetValue(w.id,out var old)){Destroy(old.gameObject);walls.Remove(w.id);}continue;}
@@ -188,17 +215,17 @@ namespace EscapeWay.Presentation
         {
             ClearPreview();foreach(var w in BombDefinition.Targets(s,id,kind))Mark(Anchor(w)+Vector3.up*.90f,w.owner!=0);
         }
-        private IEnumerator Wait(float duration,System.Action<float> frame)
+        private IEnumerator Wait(float duration,System.Action<float> frame = null)
         {
             while(Paused)yield return null;
-            frame(0);
-            if(duration<=0){frame(1);yield break;}
+            frame?.Invoke(0);
+            if(duration<=0){frame?.Invoke(1);yield break;}
             float elapsed=0;
             while(elapsed<duration)
             {
                 yield return null;
                 if(Paused)continue;
-                elapsed=Mathf.Min(duration,elapsed+Time.unscaledDeltaTime);frame(elapsed/duration);
+                elapsed=Mathf.Min(duration,elapsed+Time.unscaledDeltaTime);frame?.Invoke(elapsed/duration);
             }
         }
         public IEnumerator Play(MatchEvent e,MatchState state)
@@ -247,6 +274,11 @@ namespace EscapeWay.Presentation
                 GameAudio.Instance?.Play("roll");
                 yield return Wait(MatchPacing.Roll,t=>physicalDice.SampleRoll(t,state.die1,state.die2));
                 physicalDice.ShowResult(state.die1,state.die2);
+                if(state.config.useOpeningBombQuota)
+                {
+                    yield return Wait(1f);
+                    if(!state.IsOpeningBombRoll)physicalDice.SetVisible(false);
+                }
             }
         }
         public IEnumerator ReturnCamera()

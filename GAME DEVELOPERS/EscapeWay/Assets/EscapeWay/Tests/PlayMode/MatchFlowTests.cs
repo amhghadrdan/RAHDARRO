@@ -55,16 +55,32 @@ namespace EscapeWay.Tests
             Assert.AreEqual(3,state.turn);Assert.Less(elapsed,1.8f,"Move, bot search and camera return must not create long dead time");
             Debug.Log("ESCAPE_PACING competitiveRoundTripSeconds="+elapsed.ToString("F3"));
         }
-        [UnityTest]public IEnumerator FasterArcadeDiceReleasesInputWithoutChangingItsResult()
+        [UnityTest]public IEnumerator OpeningArcadeDiceSetBothQuotasAndReturnControlPromptly()
         {
-            yield return Setup(true);var session=GameSession.Instance;float start=Time.realtimeSinceStartup;
-            Press("Move");yield return HumanOrFinish();
-            float elapsed=Time.realtimeSinceStartup-start;
-            Assert.Less(elapsed,.75f);Assert.AreEqual(1,session.Engine.State.telemetry.rolls);
+            yield return Setup(true);var state=GameSession.Instance.Engine.State;float start=Time.realtimeSinceStartup;
             var dice=Object.FindObjectOfType<SoloBoardView>().physicalDice;
-            Assert.AreEqual(session.Engine.State.die1,dice.FaceUpValue(0));
-            Assert.AreEqual(session.Engine.State.die2,dice.FaceUpValue(1));
-            Debug.Log("ESCAPE_PACING arcadeRollSeconds="+elapsed.ToString("F3"));
+            Press("Move");
+            Assert.AreEqual(1,state.telemetry.rolls);
+            int humanQuota=Mathf.Abs(state.die1-state.die2);
+            for(int roll=1;roll<=2;roll++)
+            {
+                yield return Wait(()=>state.telemetry.rolls==roll&&dice.IsRolling,2f);
+                yield return Wait(()=>state.telemetry.rolls==roll&&dice.Visible&&!dice.IsRolling,2f);
+                float settled=Time.realtimeSinceStartup;
+                yield return Wait(()=>state.telemetry.rolls!=roll||!dice.Visible||dice.IsRolling,2f);
+                Assert.GreaterOrEqual(Time.realtimeSinceStartup-settled,.9f,"Opening roll "+roll+" must remain visible after settling");
+            }
+            yield return HumanOrFinish();
+            float elapsed=Time.realtimeSinceStartup-start;
+            Assert.Less(elapsed,4.5f,"Both opening rolls and their result holds should finish promptly");
+            Assert.AreEqual(2,state.telemetry.rolls);Assert.AreEqual(1,state.turn);
+            Assert.AreEqual(MatchPhase.Acting,state.phase);Assert.False(state.IsOpeningBombRoll);
+            Assert.AreEqual(humanQuota,state.players[0].bombsRemaining);
+            Assert.AreEqual(Mathf.Abs(state.die1-state.die2),state.players[1].bombsRemaining);
+            Assert.False(dice.Visible);
+            Assert.AreEqual(state.die1,dice.FaceUpValue(0));
+            Assert.AreEqual(state.die2,dice.FaceUpValue(1));
+            Debug.Log("ESCAPE_PACING arcadeOpeningRollSeconds="+elapsed.ToString("F3"));
         }
         [UnityTest]public IEnumerator AnimationRejectsRepeatAndPauseFreezesBothClockAndMovement()
         {
@@ -193,22 +209,29 @@ namespace EscapeWay.Tests
         }
         [UnityTest]public IEnumerator ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel()
         {
-            yield return Setup(true);var session=GameSession.Instance;Press("Move");yield return HumanOrFinish();Assert.AreEqual(1,session.Engine.State.stepsLeft);Assert.That(session.Engine.State.players[0].charge,Is.InRange(1,2));
-            Press("Wall");Press("WallType1");Press("Rotate");Press("ColumnPlus");Press("Cancel");Assert.AreEqual(1,session.Engine.State.turn);Assert.AreEqual(6,session.Engine.State.players[0].wallsLeft);Assert.IsEmpty(session.Engine.State.walls);
+            yield return Setup(true);var state=GameSession.Instance.Engine.State;Press("Move");yield return HumanOrFinish();
+            Assert.AreEqual(1,state.stepsLeft);Assert.AreEqual(0,state.players[0].charge);
+            int quota=state.players[0].bombsRemaining;Assert.That(quota,Is.InRange(0,5));
+            Press("Wall");Press("WallType1");Press("Rotate");Press("ColumnPlus");Press("Cancel");
+            Assert.AreEqual(1,state.turn);Assert.AreEqual(6,state.players[0].wallsLeft);
+            Assert.AreEqual(quota,state.players[0].bombsRemaining);Assert.IsEmpty(state.walls);
         }
         [UnityTest]public IEnumerator PhysicalDiceTapUsesOneAuthoritativeRollAndPausesWithoutClockCost()
         {
             yield return Setup(true);var session=GameSession.Instance;var ui=Object.FindObjectOfType<SoloMatchPresenter>();var dice=ui.board.physicalDice;var state=session.Engine.State;
-            Assert.True(dice.Visible);Assert.AreEqual(MatchPhase.AwaitRoll,state.phase);
+            Assert.True(dice.Visible);Assert.AreEqual(MatchPhase.AwaitRoll,state.phase);Assert.True(state.IsOpeningBombRoll);
             var point=ui.board.boardCamera.ViewportToScreenPoint(new Vector3(dice.ViewportAnchor.x,dice.ViewportAnchor.y,0));
             ui.Tap(point);ui.Tap(point);Assert.True(session.Busy);Assert.AreEqual(1,state.telemetry.rolls);
+            Assert.AreEqual(1,state.openingBombRollsRemaining);Assert.AreEqual(1,state.activePlayer);
             yield return new WaitForSecondsRealtime(.15f);session.SetPaused(true);
             var a=dice.DieTransform(0).localRotation;var b=dice.DieTransform(1).localPosition;double bank=state.players[0].secondsLeft;
             Assert.True(dice.IsRolling);yield return new WaitForSecondsRealtime(.2f);
             Assert.AreEqual(a,dice.DieTransform(0).localRotation);Assert.AreEqual(b,dice.DieTransform(1).localPosition);Assert.AreEqual(bank,state.players[0].secondsLeft);
             session.SetPaused(false);yield return HumanOrFinish();Assert.False(dice.IsRolling);
-            Assert.AreEqual(state.die1,dice.FaceUpValue(0));Assert.AreEqual(state.die2,dice.FaceUpValue(1));Assert.AreEqual(1,state.telemetry.rolls);Assert.AreEqual(1,state.turn);
-            ui.Tap(point);Assert.AreEqual(1,state.telemetry.rolls);Assert.AreEqual(1,state.turn);
+            Assert.AreEqual(state.die1,dice.FaceUpValue(0));Assert.AreEqual(state.die2,dice.FaceUpValue(1));
+            Assert.AreEqual(2,state.telemetry.rolls);Assert.AreEqual(1,state.turn);
+            Assert.AreEqual(MatchPhase.Acting,state.phase);Assert.False(state.IsOpeningBombRoll);Assert.AreEqual(0,state.activePlayer);
+            ui.Tap(point);Assert.AreEqual(2,state.telemetry.rolls);Assert.AreEqual(1,state.turn);
             session.SetPaused(true);
             foreach(int height in new[]{1920,2400})
             {

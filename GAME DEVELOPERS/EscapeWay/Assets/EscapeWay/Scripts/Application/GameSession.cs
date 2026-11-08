@@ -15,6 +15,8 @@ namespace EscapeWay.Application
         public bool bootstrap;
         public MatchEngine Engine { get; private set; }
         public MatchSaveStore Saves { get; private set; }
+        public int Experience { get; private set; }
+        public bool HasSavedMatch => LoadSavedMatch() != null;
         public bool Paused { get; private set; }
         public bool Busy { get; set; }
         public bool ClockArmed { get; set; }
@@ -24,6 +26,7 @@ namespace EscapeWay.Application
         private double lastTick, lastSave;
         private long commandId;
         private MatchHistoryStore history;
+        private string recordedMatchId;
         private string saveDirectory;
         private CancellationTokenSource botCancellation;
         private Task<BotDecision> botTask;
@@ -79,6 +82,7 @@ namespace EscapeWay.Application
             using (var files = activity.Call<AndroidJavaObject>("getFilesDir")) saveDirectory = files.Call<string>("getAbsolutePath");
 #endif
             Saves = new MatchSaveStore(saveDirectory,version:3); history = new MatchHistoryStore(saveDirectory);
+            Experience = history.ReadExperience();
             lastTick = Time.realtimeSinceStartupAsDouble;
             Screen.orientation = ScreenOrientation.Portrait;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
@@ -92,14 +96,27 @@ namespace EscapeWay.Application
             if (Instance != null) return Instance;
             var obj = new GameObject("GameSession"); var session = obj.AddComponent<GameSession>(); session.catalog = catalog; return session;
         }
-        public void NewMatch(MatchConfig config, IDiceSource dice = null)
+        public void NewMatch(MatchConfig config, IDiceSource dice = null, bool trackProgression = false)
         {
+            if (Engine?.State.phase == MatchPhase.Finished && recordedMatchId != Engine.State.matchId)
+                Save(false);
+            if (trackProgression && config.solo)
+            {
+                Experience = Math.Max(Experience, history.ReadExperience());
+                config = config.Copy();
+                config.progressionLevel = PlayerProgression.LevelForExperience(Experience);
+            }
             CancelBot(); Saves=new MatchSaveStore(saveDirectory,version:config.rulesVersion); RestoredSession=false; Engine = new MatchEngine(config, dice); commandId = 0; Paused = Busy = ClockArmed = BackgroundPause = false;
             lastTick = Time.realtimeSinceStartupAsDouble; Saves.Save(Engine.State);
         }
+        private MatchState LoadSavedMatch()
+        {
+            var state = Saves.Load();
+            return state != null && !history.Contains(state.matchId) ? state : null;
+        }
         public bool Resume()
         {
-            CancelBot(); var state = Saves.Load(); if (state == null) return false;
+            CancelBot(); var state = LoadSavedMatch(); if (state == null) return false;
             RestoredSession=true; Engine = new MatchEngine(state); commandId = state.lastCommandId;
             Paused = Busy = ClockArmed = BackgroundPause = false; lastTick = Time.realtimeSinceStartupAsDouble; Save(); return true;
         }
@@ -135,7 +152,20 @@ namespace EscapeWay.Application
             if (result.accepted) { Save(false); if(kind==CommandKind.Bomb)GamePreferences.Pulse();if (kind != CommandKind.Ready) Changed?.Invoke(result); }
             return result;
         }
-        public void Save(bool? running = null) { if (Engine != null) { Saves.Save(Engine.State, running ?? (!Paused && !Busy && ClockArmed && !Engine.State.handoverPending)); if (Engine.State.phase == MatchPhase.Finished) history.Record(Engine.State); } }
+        public void Save(bool? running = null)
+        {
+            if (Engine == null) return;
+            var state = Engine.State;
+            if (state.phase == MatchPhase.Finished && recordedMatchId != state.matchId)
+            {
+                // Commit the result before the save store removes the active snapshot.
+                if (!history.Record(state)) return;
+                if (MatchHistoryStore.EarnsExperience(state))
+                    Experience = Math.Max(Experience, history.ReadExperience());
+                recordedMatchId = state.matchId;
+            }
+            Saves.Save(state, running ?? (!Paused && !Busy && ClockArmed && !state.handoverPending));
+        }
         private void OnApplicationPause(bool paused)
         {
             if (paused && Engine != null && Engine.State.phase != MatchPhase.Finished) { SetPaused(true); BackgroundPause = true; }

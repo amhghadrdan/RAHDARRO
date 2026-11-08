@@ -9,6 +9,19 @@ namespace EscapeWay.Domain
     public enum CommandKind { Roll, Move, PlaceWall, Bomb, Repair, Rebuild, EndTurn, Resign, Ready }
     public enum WallOrientation { Horizontal, Vertical }
 
+    public static class PlayerProgression
+    {
+        public const int ExperiencePerWin = 25;
+        public const int ExperiencePerLevel = 100;
+        public const int MaxLevel = 10;
+
+        public static int LevelForExperience(int experience) =>
+            Math.Min(MaxLevel, 1 + Math.Max(0, experience) / ExperiencePerLevel);
+
+        public static int EnvironmentForLevel(int level) =>
+            (Math.Max(1, Math.Min(MaxLevel, level)) - 1) / 2;
+    }
+
     [Serializable]
     public struct Cell : IEquatable<Cell>
     {
@@ -37,6 +50,9 @@ namespace EscapeWay.Domain
         // Zero preserves saved matches; one uses the illustrated time/wall/win score breakdown.
         public int scoringVersion;
         public int firstPlayer;
+        // Zero marks matches started before progression was introduced.
+        public int progressionLevel;
+        public bool useOpeningBombQuota;
         // Experimental Arcade values, identical for both players.
         public int chargeLow = 1, chargeHigh = 2, chargeHighThreshold = 9;
         public int maxCharge = 5, bombCost = 5, arcadeBombDamage = 50;
@@ -45,7 +61,7 @@ namespace EscapeWay.Domain
         public int[] bombDamage = { 50, 50, 50, 50 };
         public MatchConfig Copy() => new MatchConfig { rulesVersion = rulesVersion, solo = solo, mode = mode, goal = goal,
             totalSeconds = totalSeconds, characters = (int[])characters.Clone(), initialWalls = initialWalls, balanceVersion = balanceVersion, scoringVersion = scoringVersion, firstPlayer = firstPlayer,
-            chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
+            progressionLevel = progressionLevel, useOpeningBombQuota = useOpeningBombQuota, chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
             maxCharge = maxCharge, bombCost = bombCost, arcadeBombDamage = arcadeBombDamage };
         public MatchConfig Rematch() { var c = Copy(); c.firstPlayer = 1 - firstPlayer; return c; }
     }
@@ -54,6 +70,7 @@ namespace EscapeWay.Domain
     {
         public Cell position;
         public int wallsLeft, charge, coins;
+        public int bombsRemaining;
         public int[] wallInventory;
         public List<Cell> recentPositions = new List<Cell>();
         public bool maintenanceUsed;
@@ -84,6 +101,8 @@ namespace EscapeWay.Domain
         public List<WallState> walls = new List<WallState>();
         public MatchPhase phase;
         public int activePlayer, turn = 1, die1, die2, stepsLeft;
+        public int openingBombRollsRemaining;
+        public bool IsOpeningBombRoll => openingBombRollsRemaining > 0;
         public bool moved, handoverPending = true;
         public long lastCommandId;
         public int winner = -1;
