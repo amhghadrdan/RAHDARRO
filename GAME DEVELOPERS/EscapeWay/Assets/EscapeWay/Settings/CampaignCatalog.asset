@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4609e5e254351fa31ad1fc7ccd050d20, type: 3}
+  m_Name: CampaignCatalog
+  m_EditorClassIdentifier:
+  stages:
+  - number: 1
+    environment: 0
+    wallKind: 0
+    wallHealth: 100
+    goal: 0
+    characters: 000000000100000002000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+  - number: 2
+    environment: 0
+    wallKind: 0
+    wallHealth: 110
+    goal: 0
+    characters: 000000000100000002000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    - x: 3
+      y: 5
+    - x: 5
+      y: 3
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+    - x: 3
+      y: 3
+    - x: 5
+      y: 5
+  - number: 3
+    environment: 1
+    wallKind: 1
+    wallHealth: 120
+    goal: 0
+    characters: 000000000100000002000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+  - number: 4
+    environment: 1
+    wallKind: 1
+    wallHealth: 130
+    goal: 0
+    characters: 000000000100000002000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    - x: 3
+      y: 5
+    - x: 5
+      y: 3
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+    - x: 3
+      y: 3
+    - x: 5
+      y: 5
+  - number: 5
+    environment: 2
+    wallKind: 0
+    wallHealth: 110
+    goal: 0
+    characters: 010000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+  - number: 6
+    environment: 2
+    wallKind: 0
+    wallHealth: 120
+    goal: 1
+    characters: 010000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    - x: 3
+      y: 5
+    - x: 5
+      y: 3
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+    - x: 3
+      y: 3
+    - x: 5
+      y: 5
+  - number: 7
+    environment: 3
+    wallKind: 2
+    wallHealth: 120
+    goal: 1
+    characters: 010000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+  - number: 8
+    environment: 3
+    wallKind: 2
+    wallHealth: 130
+    goal: 1
+    characters: 010000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    - x: 3
+      y: 5
+    - x: 5
+      y: 3
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+    - x: 3
+      y: 3
+    - x: 5
+      y: 5
+  - number: 9
+    environment: 4
+    wallKind: 3
+    wallHealth: 130
+    goal: 1
+    characters: 000000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+  - number: 10
+    environment: 4
+    wallKind: 3
+    wallHealth: 140
+    goal: 1
+    characters: 000000000200000003000000
+    tiles:
+    - x: 2
+      y: 3
+    - x: 6
+      y: 5
+    - x: 3
+      y: 5
+    - x: 5
+      y: 3
+    alternateTiles:
+    - x: 2
+      y: 5
+    - x: 6
+      y: 3
+    - x: 3
+      y: 3
+    - x: 5
+      y: 5

@@ -23,6 +23,7 @@ namespace EscapeWay.Presentation
         private GameObject modal;
         private MenuCharacter menuCharacter;
         private Button settingsButton;
+        private CampaignMenu campaignMenu;
 
         public void BuildLayout(GameCatalog data)
         {
@@ -43,6 +44,8 @@ namespace EscapeWay.Presentation
             UiKit.Text(p, "Heading", "۱. انتخاب حالت", .06f, .83f, .94f, .98f, 48, UiKit.Gold);
             competitiveButton = UiKit.ButtonAt(p, "Competitive", "رقابتی\nبدون تاس؛ شخصیت‌ها هم‌قدرت", .07f, .19f, .93f, .45f, false, 35);
             arcadeButton = UiKit.ButtonAt(p, "Arcade", ArcadeLabel, .07f, .52f, .93f, .77f, true, 34);
+            FitModeButtons(competitiveButton, arcadeButton);
+            AddCampaignButton((RectTransform)p);
             p = pages[2].transform;
             UiKit.Text(p, "Heading", "۲. انتخاب ظاهر شخصیت‌ها", .04f, .88f, .96f, .99f, 43, UiKit.Gold);
             playerTwoChoices = BuildPlayerCard(p, 1, .49f, .85f, out playerTwoLabel);
@@ -62,6 +65,32 @@ namespace EscapeWay.Presentation
             transform.Find("GameTitle").gameObject.SetActive(false);transform.Find("Subtitle").gameObject.SetActive(false);
             configurationBack.gameObject.SetActive(false);helpButton.gameObject.SetActive(false);soundButton.gameObject.SetActive(false);summary.gameObject.SetActive(false);
         }
+        public static void FitModeButtons(Button competitive, Button arcade)
+        {
+            Placement(competitive, .15f, .34f);
+            Placement(arcade, .37f, .56f);
+        }
+
+        private static void Placement(Button button, float lower, float upper)
+        {
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = new Vector2(rect.anchorMin.x, lower);
+            rect.anchorMax = new Vector2(rect.anchorMax.x, upper);
+        }
+
+        public static Button AddCampaignButton(RectTransform page)
+            => UiKit.ButtonAt(page, "Campaign", "مراحل • پنج محیط", .07f, .59f, .93f, .78f, true, 34);
+
+        private void OpenCampaign()
+        {
+            if (catalog.campaign == null) return;
+            if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
+            foreach (var view in pages) view.SetActive(false);
+            foreach (string name in new[] { "GameTitle", "Subtitle", "Footer", "Back", "Help", "Sound" })
+                transform.Find(name).gameObject.SetActive(false);
+            campaignMenu.Open(session, catalog, () => ShowPage(1));
+        }
+
         private Button[] BuildPlayerCard(Transform parent, int player, float y0, float y1, out TMP_Text label)
         {
             var card = UiKit.PanelAt(parent, "Player" + player + "Selection", .045f, y0, .955f, y1, UiKit.Panel);
@@ -103,7 +132,15 @@ namespace EscapeWay.Presentation
             helpButton.onClick.AddListener(() => modal = UiKit.Modal(transform, "قانون روشن و برابر", HelpText(mode, true), "فهمیدم", () => modal = null, "بستن", () => modal = null));
             soundButton.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
             if(settingsButton!=null)settingsButton.onClick.AddListener(OpenSettings);
-            ShowPage(0); Debug.Log("ESCAPE_MENU_READY");
+            var campaignButton = pages[1].transform.Find("Campaign")?.GetComponent<Button>();
+            if (campaignButton != null) campaignButton.onClick.AddListener(OpenCampaign);
+            if (session.ShowCampaignOnMenu)
+            {
+                session.ShowCampaignOnMenu = false;
+                OpenCampaign();
+            }
+            else ShowPage(0);
+            Debug.Log("ESCAPE_MENU_READY");
         }
         public static string HelpText(MatchMode mode, bool useOpeningBombQuota = false)
         {
@@ -165,6 +202,6 @@ namespace EscapeWay.Presentation
             PlayerPrefs.SetInt("character1", firstCharacter); PlayerPrefs.SetInt("character2", secondCharacter); PlayerPrefs.Save();
             session.NewMatch(config, trackProgression: true); SceneManager.LoadScene("Match");
         }
-        private void Update() { if (Input.GetKeyDown(KeyCode.Escape)) { if (modal != null) { var settings=modal.GetComponent<ReferenceSettings>();if(settings!=null){settings.Back();return;}Destroy(modal); modal = null;pages[page].SetActive(true);Refresh(); } else ShowPage(page - 1); } }
+        private void Update() { if (Input.GetKeyDown(KeyCode.Escape)) { if (campaignMenu != null && campaignMenu.IsOpen) { campaignMenu.Back(); return; } if (modal != null) { var settings=modal.GetComponent<ReferenceSettings>();if(settings!=null){settings.Back();return;}Destroy(modal); modal = null;pages[page].SetActive(true);Refresh(); } else ShowPage(page - 1); } }
     }
 }

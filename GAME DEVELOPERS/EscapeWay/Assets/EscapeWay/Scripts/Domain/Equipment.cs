@@ -29,7 +29,7 @@ namespace EscapeWay.Domain
         {
             var result=new List<WallState>(); var main=s.walls.Find(w=>w.id==id&&w.Alive);
             if(main==null) return result;
-            foreach(var w in s.walls) if(w.Alive&&(w.id==id||(k==BombKind.Magic&&Math.Abs(w.x-main.x)+Math.Abs(w.y-main.y)<=1))) result.Add(w);
+            foreach(var w in s.walls) if(w.Alive&&(w.id==id||(!s.config.IsCampaign&&k==BombKind.Magic&&Math.Abs(w.x-main.x)+Math.Abs(w.y-main.y)<=1))) result.Add(w);
             return result;
         }
     }
@@ -42,10 +42,10 @@ namespace EscapeWay.Domain
                 die1=s.die1,die2=s.die2,stepsLeft=s.stepsLeft,openingBombRollsRemaining=s.openingBombRollsRemaining,
                 handoverPending=s.handoverPending,lastCommandId=s.lastCommandId,
                 winner=s.winner,finishReason=s.finishReason,scores=(int[])s.scores.Clone(),players=new PlayerState[2],
-                telemetry=new MatchTelemetry { rolls=s.telemetry.rolls }};
+                telemetry=new MatchTelemetry { source=s.telemetry.source, actions=s.telemetry.actions, moves=s.telemetry.moves, wallsPlaced=s.telemetry.wallsPlaced, bombs=s.telemetry.bombs, rolls=s.telemetry.rolls, rejectedActions=s.telemetry.rejectedActions, previewRejections=s.telemetry.previewRejections, decisionSeconds=s.telemetry.decisionSeconds }};
             for(int i=0;i<2;i++){var p=s.players[i];n.players[i]=new PlayerState {position=p.position,wallsLeft=p.wallsLeft,charge=p.charge,bombsRemaining=p.bombsRemaining,secondsLeft=p.secondsLeft,
-                recentPositions=new List<Cell>(p.recentPositions??new List<Cell>()),wallInventory=p.wallInventory==null?null:(int[])p.wallInventory.Clone()};}
-            foreach(var w in s.walls)n.walls.Add(new WallState {id=w.id,owner=w.owner,x=w.x,y=w.y,orientation=w.orientation,kind=w.kind,health=w.health,shield=w.shield,plantTicks=w.plantTicks,plantAppliedTurn=w.plantAppliedTurn});
+                coins=p.coins,maintenanceUsed=p.maintenanceUsed,shieldUntil=p.shieldUntil,skipTurn=p.skipTurn,stock=p.stock==null?null:(int[])p.stock.Clone(),recentPositions=new List<Cell>(p.recentPositions??new List<Cell>()),wallInventory=p.wallInventory==null?null:(int[])p.wallInventory.Clone()};}
+            foreach(var w in s.walls)n.walls.Add(new WallState {id=w.id,owner=w.owner,x=w.x,y=w.y,orientation=w.orientation,kind=w.kind,health=w.health,shield=w.shield,plantTicks=w.plantTicks,plantAppliedTurn=w.plantAppliedTurn,shieldUntil=w.shieldUntil});
             return n;
         }
     }

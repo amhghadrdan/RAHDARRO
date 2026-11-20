@@ -6,7 +6,7 @@ namespace EscapeWay.Domain
     public enum MatchMode { Competitive, Arcade }
     public enum GoalRule { CrossBoard, Center }
     public enum MatchPhase { AwaitRoll, Acting, Bomb, Finished }
-    public enum CommandKind { Roll, Move, PlaceWall, Bomb, Repair, Rebuild, EndTurn, Resign, Ready }
+    public enum CommandKind { Roll, Move, PlaceWall, Bomb, Repair, Rebuild, EndTurn, Resign, Ready, UseItem }
     public enum WallOrientation { Horizontal, Vertical }
 
     public static class PlayerProgression
@@ -53,6 +53,10 @@ namespace EscapeWay.Domain
         // Zero marks matches started before progression was introduced.
         public int progressionLevel;
         public bool useOpeningBombQuota;
+        public CampaignStage campaign;
+        public int campaignSeed, campaignTier;
+        public int[] campaignStock;
+        public bool IsCampaign => rulesVersion == 4;
         // Experimental Arcade values, identical for both players.
         public int chargeLow = 1, chargeHigh = 2, chargeHighThreshold = 9;
         public int maxCharge = 5, bombCost = 5, arcadeBombDamage = 50;
@@ -62,7 +66,9 @@ namespace EscapeWay.Domain
         public MatchConfig Copy() => new MatchConfig { rulesVersion = rulesVersion, solo = solo, mode = mode, goal = goal,
             totalSeconds = totalSeconds, characters = (int[])characters.Clone(), initialWalls = initialWalls, balanceVersion = balanceVersion, scoringVersion = scoringVersion, firstPlayer = firstPlayer,
             progressionLevel = progressionLevel, useOpeningBombQuota = useOpeningBombQuota, chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
-            maxCharge = maxCharge, bombCost = bombCost, arcadeBombDamage = arcadeBombDamage };
+            maxCharge = maxCharge, bombCost = bombCost, arcadeBombDamage = arcadeBombDamage,
+            campaign = IsCampaign ? campaign.Copy() : null, campaignSeed = campaignSeed, campaignTier = campaignTier,
+            campaignStock = campaignStock == null ? null : (int[])campaignStock.Clone() };
         public MatchConfig Rematch() { var c = Copy(); c.firstPlayer = 1 - firstPlayer; return c; }
     }
     [Serializable]
@@ -71,6 +77,9 @@ namespace EscapeWay.Domain
         public Cell position;
         public int wallsLeft, charge, coins;
         public int bombsRemaining;
+        public int[] stock;
+        public int shieldUntil;
+        public bool skipTurn;
         public int[] wallInventory;
         public List<Cell> recentPositions = new List<Cell>();
         public bool maintenanceUsed;
@@ -82,6 +91,7 @@ namespace EscapeWay.Domain
         public int id, owner, x, y, health = 100;
         public WallKind kind;
         public int shield, plantTicks, plantAppliedTurn;
+        public int shieldUntil;
         public WallOrientation orientation;
         public bool Alive => health > 0;
     }
@@ -121,11 +131,13 @@ namespace EscapeWay.Domain
         public WallOrientation orientation;
         public WallKind wallKind;
         public BombKind bombKind;
+        public CampaignItem item;
     }
     public sealed class MatchEvent
     {
         public string kind;
         public int player, wallId = -1;
+        public int die1, die2;
         public List<Cell> path;
         public BombKind bombKind;
         public int healthBefore, healthAfter, shieldBefore, shieldAfter, damage;

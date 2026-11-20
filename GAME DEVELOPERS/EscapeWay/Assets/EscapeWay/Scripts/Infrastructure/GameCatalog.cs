@@ -10,6 +10,8 @@ namespace EscapeWay.Infrastructure
         public CharacterDefinition[] characters;
         public VisualAssetCatalog visuals;
         public MatchBalance balance;
+        public CampaignCatalog campaign;
+        public GameObject campaignStagesUI, campaignCharactersUI, campaignShopUI, campaignResultUI;
         public BoardPresentationSettings presentation;
         public GameObject bombModel;
         public Sprite moveIcon, wallIcon, bombIcon;

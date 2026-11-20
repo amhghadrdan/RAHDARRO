@@ -21,6 +21,7 @@ namespace EscapeWay.Domain
         public static bool CanStep(MatchState state, Cell a, Cell b, bool ignorePawn = false)
         {
             if (!a.IsValid || !b.IsValid || System.Math.Abs(a.x - b.x) + System.Math.Abs(a.y - b.y) != 1) return false;
+            if (state.config.IsCampaign && CampaignRules.IsBlocked(state, b)) return false;
             if (!ignorePawn && state.players[1 - state.activePlayer].position == b) return false;
             foreach (var wall in state.walls) if (Blocks(wall, a, b)) return false;
             return true;
@@ -56,7 +57,7 @@ namespace EscapeWay.Domain
             // Temporarily append the candidate; validation never consumes or mutates inventory.
             state.walls.Add(candidate);
             bool connected;
-            try { connected = HasGoalPath(state, 0) && HasGoalPath(state, 1); }
+            try { connected = state.config.IsCampaign ? CampaignRules.HasPermanentPaths(state) : HasGoalPath(state, 0) && HasGoalPath(state, 1); }
             finally { state.walls.RemoveAt(state.walls.Count - 1); }
             return connected ? "" : "باید حداقل یک مسیر برای هر دو بازیکن باز بماند";
         }

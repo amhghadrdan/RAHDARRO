@@ -19,6 +19,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 69d844c53dcce7294bc2ae69c42d8e93, type: 2}
   visuals: {fileID: 11400000, guid: 3f4096f138ffe098caaa9fdf33b1c8bc, type: 2}
   balance: {fileID: 11400000, guid: d28830f1fd2c6367182b067dbca8a4a1, type: 2}
+  campaign: {fileID: 11400000, guid: 2ac2536d04d28e58caf04a2032be4c18, type: 2}
+  campaignStagesUI: {fileID: 7682922723913239494, guid: 36db0cc0c019dca638e62fe4893a5fb5, type: 3}
+  campaignCharactersUI: {fileID: 3473723933182887844, guid: cf9a481748062e68d8d2e8200ae200d8, type: 3}
+  campaignShopUI: {fileID: 4257635416560017884, guid: fbaa21abbd9744e39b33d01b0c66c729, type: 3}
+  campaignResultUI: {fileID: 7244144977820598678, guid: 25a5cc235963b83cea0979e34bd6c265, type: 3}
   presentation: {fileID: 11400000, guid: ffedd25936bbf66d5a1e25194cf2ecef, type: 2}
   bombModel: {fileID: 4708105023948711686, guid: ebb6fd08c0186165d86b7a6532289664, type: 3}
   moveIcon: {fileID: 21300000, guid: 95f95319e704bfd8292782c10b4bb54b, type: 3}

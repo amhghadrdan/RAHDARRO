@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace EscapeWay.Domain
 {
-    public sealed class MatchEngine
+    public sealed partial class MatchEngine
     {
         public MatchState State { get; private set; }
         private readonly IDiceSource dice;
@@ -19,6 +19,9 @@ namespace EscapeWay.Domain
                     new PlayerState { position = new Cell(4, 0), wallsLeft = config.initialWalls, wallInventory = Inventory(config), secondsLeft = config.totalSeconds / 2.0 },
                     new PlayerState { position = new Cell(4, 8), wallsLeft = config.initialWalls, wallInventory = Inventory(config), secondsLeft = config.totalSeconds / 2.0 }
                 } };
+            if (config.IsCampaign)
+                foreach (var player in State.players)
+                    player.stock = (int[])config.campaignStock.Clone();
         }
         private MatchEngine(MatchState trusted, bool _) { State=trusted; dice=new RandomDice(1); }
         internal static MatchEngine Search(MatchState snapshot) => new MatchEngine(snapshot,true);
@@ -28,8 +31,15 @@ namespace EscapeWay.Domain
             if (!IsValidSnapshot(saved)) throw new ArgumentException("Invalid saved match");
             State = saved; this.dice = dice ?? new RandomDice();
         }
-        private static int[] Inventory(MatchConfig c) => c.rulesVersion==3 && c.mode==MatchMode.Arcade ? new[]{c.balanceVersion==1?3:6,1,1,1} : new[]{9,0,0,0};
-        public static bool ValidConfig(MatchConfig c) => c != null && (c.rulesVersion == 2 || c.rulesVersion == 3) && Enum.IsDefined(typeof(MatchMode), c.mode) &&
+        private static int[] Inventory(MatchConfig c)
+        {
+            if (!c.IsCampaign) return LegacyInventory(c);
+            var stock = new int[4];
+            stock[(int)c.campaign.wallKind] = CampaignRules.WallCount;
+            return stock;
+        }
+        private static int[] LegacyInventory(MatchConfig c) => c.rulesVersion==3 && c.mode==MatchMode.Arcade ? new[]{c.balanceVersion==1?3:6,1,1,1} : new[]{9,0,0,0};
+        public static bool ValidConfig(MatchConfig c) => c?.IsCampaign == true ? ValidCampaignConfig(c) : c != null && (c.rulesVersion == 2 || c.rulesVersion == 3) && Enum.IsDefined(typeof(MatchMode), c.mode) &&
             c.goal == GoalRule.CrossBoard && c.scoringVersion >= 0 && c.scoringVersion <= 1 && c.totalSeconds >= 2 && c.totalSeconds <= 7200 && c.firstPlayer >= 0 && c.firstPlayer <= 1 &&
             c.progressionLevel >= 0 && c.progressionLevel <= PlayerProgression.MaxLevel &&
             (c.balanceVersion == 0 && c.initialWalls == 9 || c.balanceVersion == 1 && c.rulesVersion == 3 && c.mode == MatchMode.Arcade && c.initialWalls == 6) && c.characters != null && c.characters.Length == 2 &&
@@ -40,6 +50,7 @@ namespace EscapeWay.Domain
 
         public static bool IsValidSnapshot(MatchState s)
         {
+            if (s?.config?.IsCampaign == true) return ValidCampaignSnapshot(s);
             if (s == null || !Guid.TryParseExact(s.matchId, "N", out _) || !ValidConfig(s.config) || s.players == null || s.players.Length != 2 || s.walls == null || s.telemetry == null ||
                 s.activePlayer < 0 || s.activePlayer > 1 || s.turn < 1 || !ValidOpeningTurn(s) || s.lastCommandId < 0 || s.scores == null || s.scores.Length != 2 ||
                 (s.phase != MatchPhase.Acting && s.phase != MatchPhase.AwaitRoll && s.phase != MatchPhase.Finished) ||
@@ -83,7 +94,7 @@ namespace EscapeWay.Domain
         // Keep quotas already earned and ask only for rolls that have not happened yet.
         public static void UpgradeSavedOpeningBombRolls(MatchState s)
         {
-            if (s?.config?.useOpeningBombQuota != true || s.telemetry == null || s.openingBombRollsRemaining != 0)
+            if (s?.config?.useOpeningBombQuota != true || s.config.IsCampaign || s.telemetry == null || s.openingBombRollsRemaining != 0)
                 return;
 
             if (s.turn == 1 && s.phase == MatchPhase.AwaitRoll && s.telemetry.rolls == 0)
@@ -161,12 +172,15 @@ namespace EscapeWay.Domain
                 case CommandKind.Move: error = Move(command.target, result); break;
                 case CommandKind.PlaceWall: error = Place(command, result); break;
                 case CommandKind.Bomb: error = Bomb(command.wallId, command.bombKind, result); break;
+                case CommandKind.UseItem when State.config.IsCampaign: error = ApplyItem(command, result); break;
+                case CommandKind.EndTurn when State.config.IsCampaign && State.phase == MatchPhase.Acting && !CanMove:
+                    error = ""; EndTurn(result); break;
                 case CommandKind.Resign: error = ""; Finish(1 - State.activePlayer, "resign"); break;
                 default: error = "در این نسخه فقط حرکت، دیوار و بمب آرکید مجاز است"; break;
             }
             if (error != "") return Reject(error);
             State.lastCommandId = command.id; result.accepted = true;
-            if (command.kind == CommandKind.Move || command.kind == CommandKind.PlaceWall || command.kind == CommandKind.Bomb) State.telemetry.actions++;
+            if (command.kind == CommandKind.Move || command.kind == CommandKind.PlaceWall || command.kind == CommandKind.Bomb || command.kind == CommandKind.UseItem) State.telemetry.actions++;
             if (State.phase == MatchPhase.Finished) result.events.Add(new MatchEvent { kind = "finish", player = State.winner });
             return result;
         }
@@ -181,7 +195,7 @@ namespace EscapeWay.Domain
             if (!ValidDice(a, b)) throw new InvalidOperationException("Invalid dice source");
             ApplyRoll(a, b);
             State.telemetry.rolls++;
-            result.events.Add(new MatchEvent { kind = "roll", player = roller }); return "";
+            result.events.Add(new MatchEvent { kind = "roll", player = roller, die1 = a, die2 = b }); return "";
         }
         internal void ApplyRoll(int a, int b)
         {
@@ -198,6 +212,7 @@ namespace EscapeWay.Domain
                     return;
                 }
                 if (State.turn == 1) State.activePlayer = c.firstPlayer;
+                if (c.IsCampaign) State.die1 = State.die2 = 0;
             }
             else
                 p.charge = Math.Min(c.maxCharge, p.charge + (a + b >= c.chargeHighThreshold ? c.chargeHigh : c.chargeLow));
@@ -205,6 +220,7 @@ namespace EscapeWay.Domain
         }
         private string Move(Cell target, CommandResult result)
         {
+            if (State.config.IsCampaign) return CampaignMove(target, result);
             if (State.phase != MatchPhase.Acting) return State.config.useOpeningBombQuota
                 ? "ابتدا تاس را بریزید" : "ابتدا تاس شارژ را بریزید";
             int player = State.activePlayer; var start = State.players[player].position;
@@ -223,6 +239,7 @@ namespace EscapeWay.Domain
                 ? "ابتدا تاس را بریزید" : "ابتدا تاس شارژ را بریزید";
             if (State.players[State.activePlayer].wallsLeft == 0) return "دیوار دیگری باقی نمانده است";
             if(!Enum.IsDefined(typeof(WallKind),kind))return "نوع دیوار نامعتبر است";
+            if(State.config.IsCampaign && kind!=State.config.campaign.wallKind) return "نوع دیوار این مرحله ثابت است";
             if(State.config.rulesVersion==3 && (State.config.mode==MatchMode.Competitive&&kind!=WallKind.Standard||State.players[State.activePlayer].wallInventory[(int)kind]<=0)) return "این نوع دیوار باقی نمانده است";
             return BoardRules.ValidateWall(State, new WallState { id = NextWallId(), owner = State.activePlayer, x = x, y = y, orientation = orientation });
         }
@@ -232,6 +249,12 @@ namespace EscapeWay.Domain
             string error = CanPlace(command.target.x, command.target.y, command.orientation, command.wallKind); if (error != "") return error;
             var w = new WallState { id = NextWallId(), owner = State.activePlayer, x = command.target.x, y = command.target.y, orientation = command.orientation };
             if(State.config.rulesVersion==3){w.kind=command.wallKind;var definition=WallDefinition.Get(w.kind);w.health=definition.health;w.shield=definition.shield;State.players[State.activePlayer].wallInventory[(int)w.kind]--;}
+            if (State.config.IsCampaign)
+            {
+                w.kind = State.config.campaign.wallKind;
+                w.health = State.config.campaign.wallHealth;
+                State.players[State.activePlayer].wallInventory[(int)w.kind]--;
+            }
             State.walls.Add(w); State.players[State.activePlayer].wallsLeft--; State.telemetry.wallsPlaced++;
             result.events.Add(new MatchEvent { kind = "wall", player = State.activePlayer, wallId = w.id }); EndTurn(result); return "";
         }
@@ -241,11 +264,24 @@ namespace EscapeWay.Domain
             {
                 if (State.handoverPending || State.phase != MatchPhase.Acting) return false;
                 var p = State.players[State.activePlayer].position;
+                if (State.config.IsCampaign)
+                {
+                    using (var moves = CampaignRules.LegalMoves(State).GetEnumerator())
+                        return moves.MoveNext();
+                }
                 return BoardRules.CanStep(State, p, new Cell(p.x, p.y + 1)) || BoardRules.CanStep(State, p, new Cell(p.x + 1, p.y)) ||
                        BoardRules.CanStep(State, p, new Cell(p.x, p.y - 1)) || BoardRules.CanStep(State, p, new Cell(p.x - 1, p.y));
             }
         }
-        public bool CanBomb => CanUseBomb(BombKind.Standard) || (State.config.rulesVersion==3 && CanUseBomb(BombKind.Plant));
+        public bool CanBomb
+        {
+            get
+            {
+                if (!State.config.IsCampaign) return CanUseBomb(BombKind.Standard) || (State.config.rulesVersion == 3 && CanUseBomb(BombKind.Plant));
+                for (int i = 0; i < CampaignRules.BombTypes; i++) if (CanUseBomb((BombKind)i)) return true;
+                return false;
+            }
+        }
         public bool CanUseBomb(BombKind kind) => Enum.IsDefined(typeof(BombKind),kind) && State.config.mode==MatchMode.Arcade && !State.handoverPending && State.phase==MatchPhase.Acting &&
             HasBombResource(kind) && State.walls.Exists(w=>w.Alive);
         private int BombChargeCost(BombKind kind) => State.config.rulesVersion == 3
@@ -253,10 +289,12 @@ namespace EscapeWay.Domain
         private bool HasBombResource(BombKind kind)
         {
             var player = State.players[State.activePlayer];
+            if (State.config.IsCampaign) return player.bombsRemaining > 0 && player.stock[(int)kind] > 0;
             return State.config.useOpeningBombQuota ? player.bombsRemaining > 0 : player.charge >= BombChargeCost(kind);
         }
         private string Bomb(int id, BombKind kind, CommandResult result)
         {
+            if (State.config.IsCampaign) return CampaignBomb(id, kind, result);
             if (!CanUseBomb(kind)) return State.config.useOpeningBombQuota
                 ? "بمب باقی نمانده یا هدف معتبر وجود ندارد"
                 : "شارژ کافی یا هدف معتبر برای این بمب وجود ندارد";
@@ -285,6 +323,7 @@ namespace EscapeWay.Domain
         }
         private void EndTurn(CommandResult result)
         {
+            if (State.config.IsCampaign) { EndCampaignTurn(result); return; }
             if(State.config.rulesVersion==3) foreach(var wall in State.walls)
                 if(wall.Alive&&wall.plantTicks>0&&wall.plantAppliedTurn<State.turn){wall.plantTicks--;Hit(wall,BombDefinition.Get(BombKind.Plant,State.config.balanceVersion).tickDamage,false,result);}
             State.activePlayer = 1 - State.activePlayer; State.turn++; State.handoverPending = true;

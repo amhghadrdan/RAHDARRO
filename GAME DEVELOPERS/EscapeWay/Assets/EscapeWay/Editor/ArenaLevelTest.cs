@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using EscapeWay.Application;
-using EscapeWay.Domain;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine.SceneManagement;
@@ -22,16 +21,26 @@ namespace EscapeWay.Editor
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
         }
 
-        [MenuItem("Escape Way/Test Arena/01-02 Forest")]
-        private static void Forest() => Start(1);
-        [MenuItem("Escape Way/Test Arena/03-04 Volcano")]
-        private static void Volcano() => Start(3);
-        [MenuItem("Escape Way/Test Arena/05-06 Ice")]
-        private static void Ice() => Start(5);
-        [MenuItem("Escape Way/Test Arena/07-08 Shadow")]
-        private static void Shadow() => Start(7);
-        [MenuItem("Escape Way/Test Arena/09-10 Neon")]
-        private static void Neon() => Start(9);
+        [MenuItem("Escape Way/Test Arena/01 Forest")]
+        private static void Stage1() => Start(1);
+        [MenuItem("Escape Way/Test Arena/02 Forest")]
+        private static void Stage2() => Start(2);
+        [MenuItem("Escape Way/Test Arena/03 Volcano")]
+        private static void Stage3() => Start(3);
+        [MenuItem("Escape Way/Test Arena/04 Volcano")]
+        private static void Stage4() => Start(4);
+        [MenuItem("Escape Way/Test Arena/05 Ice")]
+        private static void Stage5() => Start(5);
+        [MenuItem("Escape Way/Test Arena/06 Ice")]
+        private static void Stage6() => Start(6);
+        [MenuItem("Escape Way/Test Arena/07 Shadow")]
+        private static void Stage7() => Start(7);
+        [MenuItem("Escape Way/Test Arena/08 Shadow")]
+        private static void Stage8() => Start(8);
+        [MenuItem("Escape Way/Test Arena/09 Neon")]
+        private static void Stage9() => Start(9);
+        [MenuItem("Escape Way/Test Arena/10 Neon")]
+        private static void Stage10() => Start(10);
 
         private static void Start(int level)
         {
@@ -76,10 +85,7 @@ namespace EscapeWay.Editor
                 return;
 
             EditorApplication.update -= StartMatchWhenReady;
-            var config = session.catalog.balance.CreateConfig(MatchMode.Competitive);
-            config.solo = true;
-            config.progressionLevel = SessionState.GetInt(LevelKey, 1);
-            session.NewMatch(config);
+            session.StartCampaignPreview(SessionState.GetInt(LevelKey, 1));
             SceneManager.LoadScene("Match");
         }
     }

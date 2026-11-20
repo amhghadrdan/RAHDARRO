@@ -17,7 +17,7 @@ namespace EscapeWay.Editor
         public const string Root="Assets/EscapeWay";
         public const string ScenePath=Root+"/Scenes/UIDesign.unity";
         public const string UIPath=Root+"/Prefabs/UI";
-        public static readonly string[] Screens={"Home","Mode","Characters","Match setup","Settings","Victory","Defeat"};
+        public static readonly string[] Screens={"Home","Mode","Characters","Match setup","Settings","Victory","Defeat","CampaignStages","CampaignCharacters","CampaignShop","CampaignResult"};
 
         [MenuItem("Escape Way/Tools/Prepare editable scenes and prefabs")]
         public static void Prepare()
@@ -81,8 +81,9 @@ namespace EscapeWay.Editor
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);UiKit.BackgroundCamera();UiKit.EnsureEventSystem();
             var menu=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/MainMenuUI.prefab"));menu.name="MenuPreview";
-            foreach(var entry in new[]{catalog.settingsUI,catalog.victoryUI,catalog.defeatUI})
+            foreach(var entry in new[]{catalog.settingsUI,catalog.victoryUI,catalog.defeatUI,catalog.campaignStagesUI,catalog.campaignCharactersUI,catalog.campaignShopUI,catalog.campaignResultUI})
             {
+                if (entry == null) continue;
                 var safe=UiKit.CreateCanvas(entry.name+"Preview");safe.parent.Find("Stars").gameObject.SetActive(false);
                 PrefabUtility.InstantiatePrefab(entry,safe);safe.parent.gameObject.SetActive(false);
             }
@@ -140,7 +141,7 @@ namespace EscapeWay.Editor
                     {
                         for (int index = first; index < Mathf.Min(first + 2, UIDesignWorkspace.Screens.Length); index++)
                         {
-                            if (!GUILayout.Button(UIDesignWorkspace.Screens[index])) continue;
+                            if (!GUILayout.Button(UIDesignWorkspace.Screens[index].Replace("Campaign", "Campaign "))) continue;
                             screen = index;
                             ShowScreen();
                         }

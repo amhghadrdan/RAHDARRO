@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 
 namespace EscapeWay.Presentation
 {
-    public sealed class SoloBoardView : MonoBehaviour
+    public sealed partial class SoloBoardView : MonoBehaviour
     {
         private static readonly string[] ProgressionArenas={"Forest","Volcano","Ice","Shadow","Neon"};
         public VisualAssetCatalog catalog;
@@ -198,6 +198,7 @@ namespace EscapeWay.Presentation
         }
         public void Sync(MatchState state)
         {
+            if (state.config.IsCampaign) SyncCampaignBoard(state);
             if(physicalDice!=null)
             {
                 bool showDice=state.config.mode==MatchMode.Arcade&&
@@ -212,7 +213,7 @@ namespace EscapeWay.Presentation
                 {
                     view=new GameObject("Wall_"+w.id+"_"+w.kind).AddComponent<WallPresentationV4>();view.transform.SetParent(transform,false);view.transform.position=Anchor(w);view.transform.rotation=Quaternion.Euler(0,w.orientation==WallOrientation.Horizontal?0:90,0);view.Build(catalog,(int)w.kind);walls.Add(w.id,view);
                 }
-                view.SetDamage(w.health/(float)WallDefinition.Get(w.kind).health);view.SetDefense(w.shield,w.plantTicks);
+                view.SetDamage(w.health/(float)InitialHealth(state,w));view.SetDefense(state.config.IsCampaign && CampaignRules.HasShield(w, state.turn) ? 40 : w.shield,w.plantTicks);
             }
         }
         public Vector3 WallAimPoint(int id)
@@ -240,6 +241,11 @@ namespace EscapeWay.Presentation
         public void LegalMoves(MatchState state)
         {
             ClearPreview();var from=state.players[state.activePlayer].position;
+            if (state.config.IsCampaign)
+            {
+                foreach (var cell in CampaignRules.LegalMoves(state)) Mark(Position(cell)-Vector3.up*.01f);
+                return;
+            }
             foreach(var d in new[]{new Cell(0,1),new Cell(1,0),new Cell(0,-1),new Cell(-1,0)}){var to=new Cell(from.x+d.x,from.y+d.y);if(BoardRules.CanStep(state,from,to))Mark(Position(to)-Vector3.up*.008f);}
         }
         public void PreviewWall(Cell c,WallOrientation o,WallKind kind,bool legal)
@@ -250,7 +256,7 @@ namespace EscapeWay.Presentation
         }
         public void PreviewBomb(MatchState s,int id,BombKind kind)
         {
-            ClearPreview();foreach(var w in BombDefinition.Targets(s,id,kind))Mark(Anchor(w)+Vector3.up*.90f,w.owner!=0);
+            ClearPreview();foreach(var w in BombDefinition.Targets(s,id,kind))Mark(Anchor(w)+Vector3.up*.90f,s.config.IsCampaign||w.owner!=0);
         }
         private IEnumerator Wait(float duration,System.Action<float> frame = null)
         {
@@ -282,6 +288,14 @@ namespace EscapeWay.Presentation
                 if(e.player==0)cameraRig?.FollowHuman(pawn.transform.position);
                 EndPawnAction(e.player);
             }
+            else if (e.kind == "teleport")
+            {
+                var pawn = pawns[e.player];
+                var to = Position(e.path[0]);
+                pawn.transform.position = to;
+                if (e.player == 0) cameraRig?.FollowHuman(to);
+                yield return Wait(.2f);
+            }
             else if(e.kind=="wall")
             {
                 var wall=state.walls.Find(w=>w.id==e.wallId);var pawn=pawns[e.player];var facing=pawn.transform.rotation;var direction=Anchor(wall)-pawn.transform.position;BeginPawnAction(e.player);
@@ -304,13 +318,14 @@ namespace EscapeWay.Presentation
             {
                 cameraRig?.FocusAction(view.transform.position,.85f);
                 if(e.healthAfter==0){yield return Wait(MatchPacing.Destruction,t=>view.SampleDestruction(t*.75f));Destroy(view.gameObject);walls.Remove(e.wallId);}
-                else {var w=state.walls.Find(v=>v.id==e.wallId);yield return Wait(MatchPacing.Damage,t=>view.SetDamage(Mathf.Lerp(e.healthBefore,e.healthAfter,t)/WallDefinition.Get(w.kind).health));}
+                else {var w=state.walls.Find(v=>v.id==e.wallId);yield return Wait(MatchPacing.Damage,t=>view.SetDamage(Mathf.Lerp(e.healthBefore,e.healthAfter,t)/InitialHealth(state,w)));}
             }
             else if(e.kind=="roll")
             {
                 GameAudio.Instance?.Play("roll");
-                yield return Wait(MatchPacing.Roll,t=>physicalDice.SampleRoll(t,state.die1,state.die2));
-                physicalDice.ShowResult(state.die1,state.die2);
+                physicalDice.SetVisible(true);
+                yield return Wait(MatchPacing.Roll,t=>physicalDice.SampleRoll(t,e.die1,e.die2));
+                physicalDice.ShowResult(e.die1,e.die2);
                 if(state.config.useOpeningBombQuota)
                 {
                     yield return Wait(1f);

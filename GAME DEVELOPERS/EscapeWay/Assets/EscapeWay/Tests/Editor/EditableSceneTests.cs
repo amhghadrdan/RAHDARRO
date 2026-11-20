@@ -1,6 +1,8 @@
 using System.Linq;
 using System.IO;
 using EscapeWay.Editor;
+using EscapeWay.Domain;
+using EscapeWay.Infrastructure;
 using EscapeWay.Presentation;
 using NUnit.Framework;
 using UnityEditor;
@@ -17,43 +19,72 @@ namespace EscapeWay.Tests
         public static void CapturePreviews()
         {
             const string output="Builds/UIDesignPreview";Directory.CreateDirectory(output);
-            foreach(int height in new[]{960,1200})for(int screen=0;screen<8;screen++)
+            foreach(int height in new[]{960,1200})for(int screen=0;screen<=UIDesignWorkspace.Screens.Length;screen++)
             {
-                string label=screen==7?"Match":UIDesignWorkspace.Screens[screen];
-                var scene=EditorSceneManager.OpenScene(screen==7?UIDesignWorkspace.Root+"/Scenes/Match.unity":UIDesignWorkspace.ScenePath);
-                if(screen<7)
+                string label=screen==UIDesignWorkspace.Screens.Length?"Match":UIDesignWorkspace.Screens[screen];
+                var scene=EditorSceneManager.OpenScene(screen==UIDesignWorkspace.Screens.Length?UIDesignWorkspace.Root+"/Scenes/Match.unity":UIDesignWorkspace.ScenePath);
+                if(screen<UIDesignWorkspace.Screens.Length)
                 {
                     foreach(var root in scene.GetRootGameObjects())if(root.GetComponent<Canvas>()!=null)
                         root.SetActive(root.name==(screen<4?"MenuPreview":label+"Preview"));
                     var menu=Object.FindObjectOfType<MenuPresenter>();if(menu!=null)menu.PreviewPage(screen);
                 }
-                var canvas=Object.FindObjectOfType<Canvas>();
-                var camera=new GameObject("EditTimeCapture").AddComponent<Camera>();camera.enabled=false;camera.orthographic=true;
-                camera.transform.position=new Vector3(0,0,-50);camera.nearClipPlane=.1f;camera.farClipPlane=10;
-                camera.cullingMask=1<<31;camera.backgroundColor=UiKit.Navy;
-                camera.clearFlags=screen==7?CameraClearFlags.Depth:CameraClearFlags.SolidColor;
-                var old=RenderTexture.active;var rt=new RenderTexture(540,height,24);var pixels=new Texture2D(540,height,TextureFormat.RGB24,false);
-                try
+                var board = Object.FindObjectOfType<SoloBoardView>();
+                CaptureFrame(output+"/"+label.Replace(" ","-")+"-"+height+".png", height, board == null ? null : board.boardCamera);
+            }
+            for (int level = 1; level <= CampaignRules.StageCount; level++)
+            {
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(UIDesignWorkspace.Root + "/Settings/GameCatalog.asset");
+                var stage = catalog.campaign.Stage(level);
+                var config = CampaignRules.CreateMatch(stage, stage.characters[0], 240, 12345, new int[CampaignRules.StockSize], 1);
+                var state = new MatchEngine(config).State;
+                var presenter = new GameObject("CampaignPreview").AddComponent<SoloMatchPresenter>();
+                presenter.catalog = catalog;
+                presenter.board = new GameObject("Arena").AddComponent<SoloBoardView>();
+                presenter.board.transform.SetParent(presenter.transform, false);
+                presenter.board.Build(catalog.visuals, state);
+                presenter.BuildLayout(state);
+                foreach (int height in new[] { 960, 1200 })
                 {
-                    rt.Create();camera.targetTexture=rt;camera.aspect=540f/height;
-                    if(screen==7)
-                    {
-                        var world=Object.FindObjectOfType<SoloBoardView>().boardCamera;
-                        world.targetTexture=rt;world.aspect=540f/height;world.Render();world.targetTexture=null;
-                    }
-                    canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
-                    foreach(var child in canvas.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;
-                    Canvas.ForceUpdateCanvases();camera.Render();RenderTexture.active=rt;
-                    pixels.ReadPixels(new Rect(0,0,540,height),0,0);pixels.Apply();
-                    File.WriteAllBytes(output+"/"+label.Replace(" ","-")+"-"+height+".png",pixels.EncodeToPNG());
-                }
-                finally
-                {
-                    camera.targetTexture=null;RenderTexture.active=old;rt.Release();Object.DestroyImmediate(rt);Object.DestroyImmediate(pixels);Object.DestroyImmediate(camera.gameObject);
+                    presenter.board.Refit(540,height,new Rect(0,0,540,height));
+                    presenter.board.physicalDice.Refit();
+                    CaptureFrame(output + $"/Campaign-{level:00}-{height}.png", height, presenter.board.boardCamera);
                 }
             }
             EditorSceneManager.OpenScene(UIDesignWorkspace.ScenePath);Debug.Log("ESCAPE_EDIT_TIME_PREVIEWS_READY");
         }
+        private static void CaptureFrame(string path, int height, Camera world)
+        {
+            var canvas=Object.FindObjectOfType<Canvas>();
+            var mode = canvas.renderMode;
+            var existingCamera = canvas.worldCamera;
+            var plane = canvas.planeDistance;
+            var camera=new GameObject("EditTimeCapture").AddComponent<Camera>();camera.enabled=false;camera.orthographic=true;
+            camera.transform.position=new Vector3(0,0,-50);camera.nearClipPlane=.1f;camera.farClipPlane=10;
+            camera.cullingMask=1<<31;camera.backgroundColor=UiKit.Navy;
+            camera.clearFlags=world!=null?CameraClearFlags.Depth:CameraClearFlags.SolidColor;
+            var old=RenderTexture.active;var rt=new RenderTexture(540,height,24);var pixels=new Texture2D(540,height,TextureFormat.RGB24,false);
+            try
+            {
+                rt.Create();camera.targetTexture=rt;camera.aspect=540f/height;
+                if(world!=null)
+                {
+                    world.targetTexture=rt;world.aspect=540f/height;world.Render();world.targetTexture=null;
+                }
+                canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=1;
+                foreach(var child in canvas.GetComponentsInChildren<Transform>(true))child.gameObject.layer=31;
+                Canvas.ForceUpdateCanvases();camera.Render();RenderTexture.active=rt;
+                pixels.ReadPixels(new Rect(0,0,540,height),0,0);pixels.Apply();
+                File.WriteAllBytes(path,pixels.EncodeToPNG());
+            }
+            finally
+            {
+                canvas.renderMode = mode; canvas.worldCamera = existingCamera; canvas.planeDistance = plane;
+                camera.targetTexture=null;RenderTexture.active=old;rt.Release();Object.DestroyImmediate(rt);Object.DestroyImmediate(pixels);Object.DestroyImmediate(camera.gameObject);
+            }
+        }
+
         [TestCase("MainMenu")]
         [TestCase("Match")]
         [TestCase("UIDesign")]

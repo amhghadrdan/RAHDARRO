@@ -26,6 +26,13 @@ namespace EscapeWay.Domain
             timer=Stopwatch.StartNew();token=cancellation;limit=Math.Max(1,Math.Min(735,milliseconds));rootPlayer=snapshot.activePlayer;nodes=0;cache.Clear();
             var result=new BotDecision {matchId=snapshot.matchId,turn=snapshot.turn,player=rootPlayer};
             if(snapshot.phase==MatchPhase.Finished||snapshot.handoverPending)return result;
+            if (snapshot.config.IsCampaign)
+            {
+                result.command = DecideCampaign(snapshot);
+                result.nodes = nodes;
+                result.milliseconds = timer.Elapsed.TotalMilliseconds;
+                return result;
+            }
             if(snapshot.phase==MatchPhase.AwaitRoll)result.command=new MatchCommand {kind=CommandKind.Roll};
             else
             {
@@ -53,6 +60,108 @@ namespace EscapeWay.Domain
             }
             token.ThrowIfCancellationRequested();result.nodes=nodes;result.milliseconds=timer.Elapsed.TotalMilliseconds;return result;
         }
+        private MatchCommand DecideCampaign(MatchState state)
+        {
+            token.ThrowIfCancellationRequested();
+            if (state.IsOpeningBombRoll) return new MatchCommand { kind = CommandKind.Roll };
+
+            var pawn = state.players[rootPlayer];
+            var moves = new List<Cell>(CampaignRules.LegalMoves(state));
+            // Test the cells nearest the goal first when the time budget is tight.
+            moves.Sort((a, b) => GoalDistance(a, state).CompareTo(GoalDistance(b, state)));
+            MatchCommand best = moves.Count > 0
+                ? new MatchCommand { kind = CommandKind.Move, target = moves[0] }
+                : new MatchCommand { kind = CommandKind.EndTurn };
+
+            double bestScore = double.NegativeInfinity;
+            void Consider(MatchCommand command)
+            {
+                Check();
+                var next = MatchSnapshots.Copy(state);
+                command.id = state.lastCommandId + 1;
+                command.player = rootPlayer;
+                command.turn = state.turn;
+                if (!MatchEngine.Search(next).Execute(command).accepted) return;
+                nodes++;
+                double score = Evaluate(next, rootPlayer);
+                if (next.phase != MatchPhase.Finished)
+                {
+                    if (next.activePlayer == rootPlayer) score += 110;
+                    if (next.players[rootPlayer].skipTurn) score -= 180;
+                    if (command.kind == CommandKind.Move || next.players[rootPlayer].position != pawn.position) score += 15;
+                    if (command.kind == CommandKind.UseItem || command.kind == CommandKind.Bomb) score -= 25;
+                    if (command.kind == CommandKind.UseItem && command.item == CampaignItem.Shield)
+                    {
+                        var enemy = state.players[1 - rootPlayer];
+                        if (command.wallId == -1 && enemy.stock[(int)CampaignItem.Shock] > 0) score += 130;
+                        if (command.wallId != -1 && enemy.bombsRemaining > 0) score += 50;
+                    }
+                }
+                if (score <= bestScore) return;
+                bestScore = score;
+                best = command;
+            }
+
+            try
+            {
+                if (moves.Count == 0) Consider(best);
+                foreach (var target in moves) Consider(new MatchCommand { kind = CommandKind.Move, target = target });
+
+                var enemyRoute = BoardRules.GoalPath(state, 1 - rootPlayer);
+                var from = state.players[1 - rootPlayer].position;
+                var anchors = new HashSet<int>();
+                if (enemyRoute != null && pawn.wallsLeft > 0)
+                    foreach (var to in enemyRoute)
+                    {
+                        if (from.x == to.x)
+                        {
+                            AddAnchor(anchors, from.x, Math.Min(from.y, to.y), 0);
+                            AddAnchor(anchors, from.x - 1, Math.Min(from.y, to.y), 0);
+                        }
+                        else
+                        {
+                            AddAnchor(anchors, Math.Min(from.x, to.x), from.y, 1);
+                            AddAnchor(anchors, Math.Min(from.x, to.x), from.y - 1, 1);
+                        }
+                        from = to;
+                    }
+                foreach (int packed in anchors)
+                    Consider(new MatchCommand { kind = CommandKind.PlaceWall, target = new Cell(packed % 8, packed / 8 % 8),
+                        orientation = (WallOrientation)(packed / 64), wallKind = state.config.campaign.wallKind });
+
+                foreach (var wall in state.walls)
+                    if (wall.Alive)
+                    {
+                        for (int sku = 0; sku < CampaignRules.BombTypes; sku++)
+                            if (pawn.stock[sku] > 0 && pawn.bombsRemaining > 0)
+                                Consider(new MatchCommand { kind = CommandKind.Bomb, wallId = wall.id, bombKind = (BombKind)sku });
+                    }
+                    else if (wall.owner == rootPlayer && pawn.stock[(int)CampaignItem.Repair] > 0)
+                        Consider(new MatchCommand { kind = CommandKind.UseItem, item = CampaignItem.Repair, wallId = wall.id });
+
+                if (pawn.stock[(int)CampaignItem.Shield] > 0)
+                {
+                    Consider(new MatchCommand { kind = CommandKind.UseItem, item = CampaignItem.Shield });
+                    foreach (var wall in state.walls)
+                        if (wall.owner == rootPlayer && wall.Alive && wall.health <= state.config.campaign.wallHealth / 2)
+                            Consider(new MatchCommand { kind = CommandKind.UseItem, item = CampaignItem.Shield, wallId = wall.id });
+                }
+                if (pawn.stock[(int)CampaignItem.Shock] > 0)
+                    Consider(new MatchCommand { kind = CommandKind.UseItem, item = CampaignItem.Shock });
+                if (pawn.stock[(int)CampaignItem.Portal] > 0)
+                    for (int y = -2; y <= 2; y++)
+                        for (int x = -2; x <= 2; x++)
+                            if (Math.Abs(x) + Math.Abs(y) <= 2)
+                                Consider(new MatchCommand { kind = CommandKind.UseItem, item = CampaignItem.Portal, target = new Cell(pawn.position.x + x, pawn.position.y + y) });
+            }
+            catch (TimeoutException) { }
+            token.ThrowIfCancellationRequested();
+            return best;
+        }
+
+        private int GoalDistance(Cell cell, MatchState state) => state.config.goal == GoalRule.Center
+            ? Math.Abs(cell.x - 4) + Math.Abs(cell.y - 4) : rootPlayer == 0 ? 8 - cell.y : cell.y;
+
         private double Search(MatchState s,int depth,double alpha,double beta)
         {
             Check();nodes++;
@@ -155,6 +264,9 @@ namespace EscapeWay.Domain
             int opponentBombResource = s.config.useOpeningBombQuota ? s.players[other].bombsRemaining : s.players[other].charge;
             double value=140*(opp-own)+5*(s.players[player].wallsLeft-s.players[other].wallsLeft)+3*(ownBombResource-opponentBombResource);
             value+=15*((oppLegal-opp)-(ownLegal-own));
+            if (s.config.IsCampaign)
+                foreach (var wall in s.walls)
+                    value += 50.0 * wall.health / s.config.campaign.wallHealth * (wall.owner == player ? 1 : -1);
             if(s.players[player].recentPositions!=null)foreach(var c in s.players[player].recentPositions)if(c==s.players[player].position)value-=18;
             if(s.players[other].recentPositions!=null)foreach(var c in s.players[other].recentPositions)if(c==s.players[other].position)value+=18;
             if(s.activePlayer==player&&ownLegal==1)value+=1200;if(s.activePlayer==other&&oppLegal==1)value-=1200;

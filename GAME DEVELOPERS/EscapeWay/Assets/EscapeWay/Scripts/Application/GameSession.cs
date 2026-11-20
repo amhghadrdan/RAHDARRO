@@ -14,6 +14,8 @@ namespace EscapeWay.Application
         public GameCatalog catalog;
         public bool bootstrap;
         public MatchEngine Engine { get; private set; }
+        public bool ShowCampaignOnMenu { get; set; }
+        public CampaignStore Campaign { get; private set; }
         public MatchSaveStore Saves { get; private set; }
         public int Experience { get; private set; }
         public bool HasSavedMatch => LoadSavedMatch() != null;
@@ -28,6 +30,7 @@ namespace EscapeWay.Application
         private MatchHistoryStore history;
         private string recordedMatchId;
         private string saveDirectory;
+        public bool CampaignPreview { get; private set; }
         private CancellationTokenSource botCancellation;
         private Task<BotDecision> botTask;
         private int botEpoch, taskEpoch;
@@ -57,7 +60,7 @@ namespace EscapeWay.Application
             var s=Engine?.State;
             if(decision?.command==null||s==null||epoch!=botEpoch||!s.config.solo||s.activePlayer!=1||decision.player!=1||decision.matchId!=s.matchId||decision.turn!=s.turn||Paused||Busy||!ClockArmed)return false;
             LastBotDecision=decision;var c=decision.command;
-            return SendAs(true,c.kind,c.target,c.wallId,c.orientation,c.wallKind,c.bombKind).accepted;
+            return SendAs(true,c.kind,c.target,c.wallId,c.orientation,c.wallKind,c.bombKind,c.item).accepted;
         }
         public int BotEpoch => botEpoch;
         public void SuspendForPresentation() { Tick(); Busy=true; ClockArmed=false; }
@@ -82,6 +85,7 @@ namespace EscapeWay.Application
             using (var files = activity.Call<AndroidJavaObject>("getFilesDir")) saveDirectory = files.Call<string>("getAbsolutePath");
 #endif
             Saves = new MatchSaveStore(saveDirectory,version:3); history = new MatchHistoryStore(saveDirectory);
+            Campaign = new CampaignStore(saveDirectory);
             Experience = history.ReadExperience();
             lastTick = Time.realtimeSinceStartupAsDouble;
             Screen.orientation = ScreenOrientation.Portrait;
@@ -106,9 +110,67 @@ namespace EscapeWay.Application
                 config = config.Copy();
                 config.progressionLevel = PlayerProgression.LevelForExperience(Experience);
             }
+            CampaignPreview = false;
             CancelBot(); Saves=new MatchSaveStore(saveDirectory,version:config.rulesVersion); RestoredSession=false; Engine = new MatchEngine(config, dice); commandId = 0; Paused = Busy = ClockArmed = BackgroundPause = false;
             lastTick = Time.realtimeSinceStartupAsDouble; Saves.Save(Engine.State);
         }
+        public bool StartCampaign(int stageNumber, int character, int seconds, int? seed = null, IDiceSource dice = null)
+        {
+            var profile = Campaign.Profile;
+            if (!profile.IsUnlocked(stageNumber) || Campaign.ActiveMatch() != null || catalog.campaign == null) return false;
+            var stage = catalog.campaign.Stage(stageNumber);
+            if (System.Array.IndexOf(stage.characters, character) < 0 || (seconds != 180 && seconds != 240 && seconds != 300)) return false;
+            var config = CampaignRules.CreateMatch(stage, character, seconds, seed ?? UnityEngine.Random.Range(0, int.MaxValue),
+                profile.stock, CampaignRules.Tier(profile.experience[character]));
+            var engine = new MatchEngine(config, dice);
+            if (!Campaign.Start(engine.State)) return false;
+            ActivateCampaign(engine, false);
+            return true;
+        }
+
+        public bool ResumeCampaign()
+        {
+            var active = Campaign.ActiveMatch();
+            if (active == null) return false;
+            ActivateCampaign(new MatchEngine(active), true);
+            return true;
+        }
+
+        public bool AbandonCampaign()
+        {
+            if (!Campaign.Abandon()) return false;
+            if (Engine?.State.config.IsCampaign == true)
+            {
+                CancelBot();
+                Engine = null;
+                ClockArmed = false;
+            }
+            return true;
+        }
+
+#if UNITY_EDITOR
+        public void StartCampaignPreview(int stageNumber)
+        {
+            var stage = catalog.campaign.Stage(stageNumber);
+            var stock = new int[CampaignRules.StockSize];
+            for (int i = 0; i < stock.Length; i++) stock[i] = 2;
+            var config = CampaignRules.CreateMatch(stage, stage.characters[0], 240, 12345, stock, 1);
+            ActivateCampaign(new MatchEngine(config), false);
+            CampaignPreview = true;
+        }
+#endif
+
+        private void ActivateCampaign(MatchEngine engine, bool restored)
+        {
+            CancelBot();
+            CampaignPreview = false;
+            Engine = engine;
+            RestoredSession = restored;
+            commandId = engine.State.lastCommandId;
+            Paused = Busy = ClockArmed = BackgroundPause = false;
+            lastTick = lastSave = Time.realtimeSinceStartupAsDouble;
+        }
+
         private MatchState LoadSavedMatch()
         {
             var state = Saves.Load();
@@ -117,6 +179,7 @@ namespace EscapeWay.Application
         public bool Resume()
         {
             CancelBot(); var state = LoadSavedMatch(); if (state == null) return false;
+            CampaignPreview = false;
             RestoredSession=true; Engine = new MatchEngine(state); commandId = state.lastCommandId;
             Paused = Busy = ClockArmed = BackgroundPause = false; lastTick = Time.realtimeSinceStartupAsDouble; Save(); return true;
         }
@@ -140,22 +203,42 @@ namespace EscapeWay.Application
             }
             if (now - lastSave >= 3) { Save(); lastSave = now; }
         }
-        public CommandResult Send(CommandKind kind, Cell target = default(Cell), int wallId = -1, WallOrientation orientation = WallOrientation.Horizontal, WallKind wallKind = WallKind.Standard, BombKind bombKind = BombKind.Standard)
-            => SendAs(false,kind,target,wallId,orientation,wallKind,bombKind);
-        private CommandResult SendAs(bool bot,CommandKind kind,Cell target,int wallId,WallOrientation orientation,WallKind wallKind,BombKind bombKind)
+        public CommandResult Send(CommandKind kind, Cell target = default(Cell), int wallId = -1, WallOrientation orientation = WallOrientation.Horizontal, WallKind wallKind = WallKind.Standard, BombKind bombKind = BombKind.Standard, CampaignItem item = CampaignItem.Shield)
+            => SendAs(false,kind,target,wallId,orientation,wallKind,bombKind,item);
+        private CommandResult SendAs(bool bot,CommandKind kind,Cell target,int wallId,WallOrientation orientation,WallKind wallKind,BombKind bombKind,CampaignItem item)
         {
             Tick();
             if (Engine == null || Paused || Busy || (!ClockArmed && kind != CommandKind.Ready)) return CommandResult.Rejected("لطفاً صبر کنید");
             var s = Engine.State;
             if(s.config.solo && kind!=CommandKind.Ready && ((bot && s.activePlayer!=1)||(!bot && s.activePlayer!=0)))return CommandResult.Rejected("نوبت ربات است");
-            var result = Engine.Execute(new MatchCommand { id = ++commandId, player = s.activePlayer, turn = s.turn, kind = kind, target = target, wallId = wallId, orientation = orientation, wallKind=wallKind, bombKind=bombKind });
-            if (result.accepted) { Save(false); if(kind==CommandKind.Bomb)GamePreferences.Pulse();if (kind != CommandKind.Ready) Changed?.Invoke(result); }
+            var previous = s.config.IsCampaign ? MatchSnapshots.Copy(s) : null;
+            var result = Engine.Execute(new MatchCommand
+            {
+                id = ++commandId, player = s.activePlayer, turn = s.turn, kind = kind,
+                target = target, wallId = wallId, orientation = orientation, wallKind = wallKind, bombKind = bombKind, item = item
+            });
+            if (result.accepted)
+            {
+                if (previous != null && !CampaignPreview && !Campaign.Save(s))
+                {
+                    Engine.RestoreCampaign(previous);
+                    return CommandResult.Rejected("ذخیرهٔ مرحله ممکن نشد؛ دوباره تلاش کنید");
+                }
+                if (previous == null) Save(false);
+                if (kind == CommandKind.Bomb) GamePreferences.Pulse();
+                if (kind != CommandKind.Ready) Changed?.Invoke(result);
+            }
             return result;
         }
         public void Save(bool? running = null)
         {
             if (Engine == null) return;
             var state = Engine.State;
+            if (state.config.IsCampaign)
+            {
+                if (!CampaignPreview) Campaign.Save(state);
+                return;
+            }
             if (state.phase == MatchPhase.Finished && recordedMatchId != state.matchId)
             {
                 // Commit the result before the save store removes the active snapshot.
