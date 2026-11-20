@@ -1,26 +1,46 @@
 #!/usr/bin/env python3
-"""Package the runnable Unity source, keeping the original heavy art in the workspace."""
-import json
-import subprocess
+"""Export the complete Unity design workspace with the same layout as the repository."""
+
 from pathlib import Path
 import zipfile
 
-root = Path(__file__).resolve().parents[1]
-paths = [root / 'README.md', root / '.gitignore']
-for folder in ['Assets', 'Packages', 'ProjectSettings', 'Tools', 'Documentation']:
-    paths.extend(p for p in (root / folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.pyc')
-destination = root / 'Builds/EscapeWay-UnityProject.zip'
-destination.parent.mkdir(parents=True, exist_ok=True)
-commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
-with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-    archive.writestr('EscapeWay/SOURCE_COMMIT.txt', commit + '\n')
-    for path in sorted(paths):
-        archive.write(path, 'EscapeWay/' + path.relative_to(root).as_posix())
-    archive.writestr('EscapeWay/PACKAGE_CONTENTS.txt',
-        'Runnable Unity project, prepared mobile art, source code and validation evidence.\n'
-        'Original high-resolution GLB/OBJ/texture archives remain in SourceAssets in the original workspace.\n'
-        'Unity caches, SDKs, private signing keys and build logs are not included.\n')
-with zipfile.ZipFile(destination) as archive:
-    invalid = archive.testzip()
-    if invalid: raise RuntimeError('Archive verification failed: ' + invalid)
-print(json.dumps({'file': str(destination), 'files': len(paths), 'bytes': destination.stat().st_size}))
+PROJECT = Path(__file__).resolve().parents[1]
+REPOSITORY = PROJECT.parents[1]
+ROOT_FILES = (
+    "README.md", "Design-UI-Windows.cmd", "Run-Windows.cmd", "run.sh",
+    ".gitignore", ".gitattributes", "ASSET_MANIFEST.json", "RAHDARRO_ASSETS_SHA256SUMS.txt",
+)
+PROJECT_DIRS = ("Assets", "Packages", "ProjectSettings", "Tools", "Documentation")
+
+
+def main():
+    files = [REPOSITORY / name for name in ROOT_FILES]
+    for folder in PROJECT_DIRS:
+        files.extend(
+            path for path in (PROJECT / folder).rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"
+            and not (path.parent == PROJECT / "Assets" and path.match("InitTestScene*.unity*"))
+        )
+
+    destination = REPOSITORY / "Builds" / "RAHDARRO-Unity-UI-Design.zip"
+    destination.parent.mkdir(exist_ok=True)
+    temporary = destination.with_suffix(".zip.tmp")
+    try:
+        with zipfile.ZipFile(temporary, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+            for path in sorted(files):
+                archive.write(path, "RAHDARRO/" + path.relative_to(REPOSITORY).as_posix())
+
+        with zipfile.ZipFile(temporary) as archive:
+            invalid = archive.testzip()
+            if invalid:
+                raise RuntimeError(f"Archive verification failed for {invalid}")
+
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+    print(f"{destination} ({len(files)} files, {destination.stat().st_size:,} bytes)")
+
+
+if __name__ == "__main__":
+    main()

@@ -176,7 +176,7 @@ namespace RTLTMPro
             goRectTransform.anchorMin = Vector2.zero;
             goRectTransform.anchorMax = Vector2.one;
 
-            textMeshPro.text = "دکمه";
+            textMeshPro.text = "Button";
             textMeshPro.enableAutoSizing = true;
             textMeshPro.fontSizeMin = 10;
             textMeshPro.fontSizeMax = 100;

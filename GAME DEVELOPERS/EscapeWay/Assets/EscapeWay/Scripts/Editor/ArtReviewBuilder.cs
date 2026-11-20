@@ -27,7 +27,7 @@ namespace EscapeWay.Editor
             var asset=AssetDatabase.LoadAssetAtPath<T>(path);if(asset!=null)return asset;
             asset=ScriptableObject.CreateInstance<T>();AssetDatabase.CreateAsset(asset,path);return asset;
         }
-        [MenuItem("Escape Way/V04/1. Prepare approval scene")]
+        [MenuItem("Escape Way/Tools/V04/1. Prepare approval scene")]
         public static void Generate()
         {
             Directory.CreateDirectory(Art+"/Materials");Directory.CreateDirectory(Art+"/UI");Directory.CreateDirectory("Assets/EscapeWay/Prefabs/V04");
@@ -125,7 +125,7 @@ namespace EscapeWay.Editor
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var review=new GameObject("ArtReview").AddComponent<ArtReviewPresenter>();review.catalog=catalog;review.screen=screen;review.animate=false;review.Build(width,height);return review;
         }
-        [MenuItem("Escape Way/V04/2. Capture real Unity approval images")]
+        [MenuItem("Escape Way/Tools/V04/2. Capture real Unity approval images")]
         public static void Capture()
         {
             var catalog=AssetDatabase.LoadAssetAtPath<VisualAssetCatalog>(CatalogPath);if(catalog==null)throw new Exception("Generate the review scene first");

@@ -15,13 +15,15 @@ namespace EscapeWay.Presentation
         public Camera boardCamera;
         public ImmersiveBoardCamera cameraRig;
         public PhysicalDicePresentation physicalDice;
-        public readonly RiggedPawnPresentation[] pawns=new RiggedPawnPresentation[2];
+        public RiggedPawnPresentation[] pawns=new RiggedPawnPresentation[2];
         private readonly Dictionary<int,WallPresentationV4> walls=new Dictionary<int,WallPresentationV4>();
         private readonly List<GameObject> markers=new List<GameObject>();
         private readonly List<Renderer> frontScenery=new List<Renderer>();
         private bool frontSceneryHidden;
         private GameObject preview;
-        private Material valid,invalid;
+        [SerializeField] private Material valid,invalid;
+        [SerializeField] private int arenaLevel;
+        private Material ownedValid,ownedInvalid;
         private int lastWidth,lastHeight;private Rect lastSafe;
         private const float IdleDuration=.8f,PoseBlendDuration=.06f,TurnDuration=.065f;
         private readonly PawnMotion[] pawnMotion=new PawnMotion[2];
@@ -78,6 +80,7 @@ namespace EscapeWay.Presentation
                 BoardView.Cube(transform,"RobotGoal",new Vector3(i-4,.157f,-4),new Vector3(.84f,.012f,.055f),catalog.cyan);
             }
             valid=new Material(catalog.cyan){name="ValidPreview",color=new Color(.18f,.95f,.65f)};invalid=new Material(catalog.cyan){name="InvalidPreview",color=new Color(1,.20f,.22f)};
+            ownedValid=valid;ownedInvalid=invalid;
             valid.SetColor("_EmissionColor",new Color(.1f,.5f,.3f));invalid.SetColor("_EmissionColor",new Color(.6f,.05f,.05f));
             if(catalog.presentation.immersiveCamera)
             {
@@ -85,11 +88,45 @@ namespace EscapeWay.Presentation
                 cameraRig.Initialize(boardCamera,catalog.presentation,Position(state.players[0].position));
             }
             physicalDice=new GameObject("PhysicalDice").AddComponent<PhysicalDicePresentation>();physicalDice.transform.SetParent(transform,false);
-            physicalDice.Build(catalog,boardCamera);
-            Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);
+            physicalDice.Build(catalog,boardCamera);physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
+            if(state.die1>0&&state.die2>0)physicalDice.ShowResult(state.die1,state.die2);
+            else physicalDice.ShowResult(1,1);
+            Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);physicalDice.Refit();
+        }
+        // Reconnect a saved scene without replacing the arena, lights, dice or UI.
+        public void Initialize(MatchState state)
+        {
+            if(arenaLevel!=state.config.progressionLevel)
+            {
+                var previous=transform.Find("SharedGameArena");
+                if(previous!=null){previous.gameObject.SetActive(false);Destroy(previous.gameObject);}
+                frontScenery.Clear();frontSceneryHidden=false;BuildArena(state.config.progressionLevel);
+            }
+            else
+            {
+                frontScenery.Clear();
+                foreach(var renderer in transform.Find("SharedGameArena").GetComponentsInChildren<Renderer>())
+                    if(renderer.name.StartsWith("Front_",System.StringComparison.Ordinal))frontScenery.Add(renderer);
+            }
+            for(int i=0;i<2;i++)
+            {
+                var actor=pawns[i];
+                if(actor.character!=state.config.characters[i])
+                {
+                    Destroy(actor.model);actor.Build(catalog,state.config.characters[i]);
+                }
+                else actor.Initialize();
+                actor.transform.position=Position(state.players[i].position);actor.Face(i==0?Vector3.forward:Vector3.back);
+                pawnMotion[i]=new PawnMotion(actor);
+            }
+            if(cameraRig!=null)cameraRig.Initialize(boardCamera,catalog.presentation,Position(state.players[0].position));
+            physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
+            physicalDice.ShowResult(state.die1>0?state.die1:1,state.die2>0?state.die2:1);
+            Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);physicalDice.Refit();
         }
         private void BuildArena(int level)
         {
+            arenaLevel=level;
             GameObject progressionArena=null;
             if(level>=1&&level<=PlayerProgression.MaxLevel)
             {
@@ -294,6 +331,10 @@ namespace EscapeWay.Presentation
             BeginPawnAction(winner);BeginPawnAction(1-winner);cameraRig?.FocusAction(pawns[winner].transform.position,.5f);
             yield return Wait(.8f,t=>{SamplePawnAction(winner,"Win",t,t*.8f);SamplePawnAction(1-winner,"Lose",t,t*.8f);});
         }
-        private void OnDestroy(){if(valid!=null)Destroy(valid);if(invalid!=null)Destroy(invalid);}
+        private void OnDestroy()
+        {
+            foreach(var material in new[]{ownedValid,ownedInvalid})
+                if(material!=null){if(UnityEngine.Application.isPlaying)Destroy(material);else DestroyImmediate(material);}
+        }
     }
 }

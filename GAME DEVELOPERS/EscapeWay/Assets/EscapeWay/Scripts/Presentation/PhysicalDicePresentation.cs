@@ -20,10 +20,10 @@ namespace EscapeWay.Presentation
         public int FirstValue { get; private set; } = 1;
         public int SecondValue { get; private set; } = 1;
 
-        private readonly Transform[] dice = new Transform[2];
+        [SerializeField] private Transform[] dice = new Transform[2];
         private readonly List<Material> ownedMaterials = new List<Material>(5);
-        private Camera boardCamera;
-        private Transform tray;
+        [SerializeField] private Camera boardCamera;
+        [SerializeField] private Transform tray;
         private Mesh bodyMesh, pipMesh;
         private const float TrayWidth = 2.72f;
         private const float DieSize = .86f;

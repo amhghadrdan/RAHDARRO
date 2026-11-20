@@ -28,6 +28,12 @@ namespace EscapeWay.Presentation
         {
             bool change=visuals!=catalog||character!=index||pose!=action;
             visuals=catalog;character=Mathf.Clamp(index,0,3);pose=action;
+            if(!UnityEngine.Application.isPlaying&&!review&&catalog!=null)
+            {
+                // A serialized portrait is visible before Play and survives a fresh Windows import.
+                var portrait=catalog.characterPortraits[character];var image=GetComponent<RawImage>();
+                image.texture=portrait!=null?portrait.texture:null;image.raycastTarget=false;
+            }
             if(isActiveAndEnabled&&(UnityEngine.Application.isPlaying||review)&&(Actor==null||change))Rebuild();
         }
         private void OnEnable(){if(UnityEngine.Application.isPlaying&&visuals!=null)Rebuild();}
@@ -130,7 +136,8 @@ namespace EscapeWay.Presentation
         private void Dispose()
         {
             if(camera!=null)camera.targetTexture=null;
-            GetComponent<RawImage>().texture=null;
+            var image=GetComponent<RawImage>();
+            if(image!=null&&image.texture==texture)image.texture=null;
             ReleaseTexture();
             if(stage!=null){if(UnityEngine.Application.isPlaying){stage.SetActive(false);Destroy(stage);}else DestroyImmediate(stage);stage=null;}
             foreach(var asset in ownedVisuals)if(asset!=null){if(UnityEngine.Application.isPlaying)Destroy(asset);else DestroyImmediate(asset);}ownedVisuals.Clear();

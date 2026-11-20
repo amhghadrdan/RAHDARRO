@@ -18,6 +18,8 @@ namespace EscapeWay.Infrastructure
         public Material arenaMaterial, wallMaterial;
         public TMP_FontAsset font;
         public Sprite panelSprite, circleSprite;
+        [Header("Editable UI prefabs")]
+        public GameObject settingsUI, victoryUI, defeatUI;
         public AudioClip start,impact,lose;
         public AudioClip music, roll, move, wall, bomb, repair, turn, win, error;
     }

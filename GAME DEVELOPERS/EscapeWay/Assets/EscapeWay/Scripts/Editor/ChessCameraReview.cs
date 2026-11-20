@@ -50,16 +50,6 @@ namespace EscapeWay.Editor
                 CaptureShot(source, tower, report, "03-bomb-flight-45", 1080, 2400, 45, "Throw", .46f);
                 CaptureShot(source, tower, report, "04-wall-destruction-45", 1080, 2400, 45, "Destroy", .30f);
                 File.WriteAllText(Output + "/Validation.json", JsonUtility.ToJson(report, true));
-                File.WriteAllText(Output + "/README_FA.md",
-                    "# پیش‌نمایش دوربین ترکیبی شطرنج سه‌بعدی\n\n" +
-                    "خروجی‌ها مستقیماً با Unity و prefab برج، چهار دیوار و شخصیت‌های پروژه رندر شده‌اند. " +
-                    "نمای اصلی ارتفاع ۵۲ درجه نسبت به زمین و چرخش افقی ۲۵ درجه دارد؛ نمای اکشن ارتفاع ۴۵ درجه دارد. " +
-                    "دوربین در نوبت ربات پشت‌ورو نمی‌شود. هندسهٔ صفحه و مقیاس شخصیت‌ها کشیده نشده‌اند.\n\n" +
-                    "این تصاویر نمونهٔ بصری‌اند؛ صحنهٔ Match و APK هنوز این تغییر را دریافت نکرده‌اند. " +
-                    "رابط همان منابع موجود پروژه است. انیمیشن‌ها در فریم‌های معین نمونه‌برداری شده‌اند؛ " +
-                    "این فایل‌ها آزمایش اجرای مسابقه یا انتقال زندهٔ دوربین نیستند. جهت جلوی +Z مدل‌ها در این پیش‌نمایش رعایت شده است.\n\n" +
-                    "Validation.json قاب میدان، دیده‌شدن همهٔ خانه‌ها و برگشت ray به ۸۱ خانه و ۶۴ محل نصب را برای هر تصویر ثبت می‌کند. " +
-                    "این بررسی هندسی، جای آزمون لمس روی گوشی و کارایی را نمی‌گیرد.\n");
                 Debug.Log("CHESS_CAMERA_REVIEW_COMPLETE " + Output);
             }
             finally
@@ -106,13 +96,13 @@ namespace EscapeWay.Editor
                 }
                 foreach (var text in review.canvas.GetComponentsInChildren<TMP_Text>(true))
                 {
-                    if (text.name == "ReviewTag") text.text = action ? "نمای اکشن • ۴۵ درجه" : "نمای اصلی • ۵۲ درجه";
-                    if (text.name == "Turn") text.text = action ? "نمایش اقدام شما • کنترل موقتاً قفل" : "آرکید • نوبت شما";
-                    if (text.name == "Caption") text.text = pose == "Throw" ? "پرتاب بمب • دوربین رو به میدان ثابت"
-                        : pose == "Destroy" ? "انفجار و تخریب دیوار • نمای نزدیک‌تر" : "نمای شطرنج سه‌بعدی • تمام خانه‌ها در قاب";
-                    if (text.name == "Footnote") text.text = "پیش‌نمایش واقعی Unity • طرح دوربین";
+                    if (text.name == "ReviewTag") text.text = action ? "Action view • 45°" : "Default view • 52°";
+                    if (text.name == "Turn") text.text = action ? "Showing your action" : "Arcade • Your turn";
+                    if (text.name == "Caption") text.text = pose == "Throw" ? "Bomb throw • Fixed board orientation"
+                        : pose == "Destroy" ? "Explosion and wall destruction • Close view" : "3D board camera • All tiles in frame";
+                    if (text.name == "Footnote") text.text = "Unity camera preview";
                 }
-                foreach (var pair in new[] { new[] { "ReviewWalk", "حرکت" }, new[] { "ReviewThrow", "بمب" }, new[] { "ReviewBreak", "دیوار" } })
+                foreach (var pair in new[] { new[] { "ReviewWalk", "Move" }, new[] { "ReviewThrow", "Bomb" }, new[] { "ReviewBreak", "Wall" } })
                 {
                     var button = review.canvas.GetComponentsInChildren<UnityEngine.UI.Button>(true).FirstOrDefault(b => b.name == pair[0]);
                     if (button != null) UiKit.Label(button, pair[1]);

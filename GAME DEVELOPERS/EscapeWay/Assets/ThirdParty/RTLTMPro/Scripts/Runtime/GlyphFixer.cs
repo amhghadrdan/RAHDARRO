@@ -102,7 +102,7 @@ namespace RTLTMPro
         }
 
         /// <summary>
-        ///     Removes tashkeel. Converts general RTL letters to isolated form. Also fixes Farsi and Arabic ی letter.
+        ///     Removes tashkeel. Converts general RTL letters to isolated form. Also fixes Farsi and Arabic Yeh.
         /// </summary>
         /// <param name="text">Input to prepare</param>
         /// <param name="farsi"></param>

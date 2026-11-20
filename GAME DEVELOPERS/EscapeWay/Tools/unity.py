@@ -14,7 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMANDS = ('open', 'play', 'doctor', 'check', 'check-android', 'test', 'playtest', 'smoke', 'build',
+COMMANDS = ('open', 'play', 'ui-design', 'prepare-ui', 'doctor', 'check', 'check-android', 'test', 'playtest', 'smoke', 'build',
             'build-windows', 'build-linux', 'prepare', 'v04', 'probe', 'simulate',
             'review', 'benchmark', 'install', 'validate', 'validate-v04',
             'validate-v03', 'validate-immersive')
@@ -54,7 +54,7 @@ def unity_command(command, root, editor, system, headless=False):
               'build-linux': 'Linux64'}.get(command, target)
     args = [str(editor), '-projectPath', str(root), '-buildTarget', target,
             '-logFile', str(logs / (command + '.log'))]
-    interactive = command in ('open', 'play')
+    interactive = command in ('open', 'play', 'ui-design')
     tests = command in ('test', 'playtest', 'smoke')
     if not interactive:
         args += ['-batchmode']
@@ -72,6 +72,7 @@ def unity_command(command, root, editor, system, headless=False):
         if not interactive:
             args += ['-quit']
         methods = {'open': 'EditorLaunch.Open', 'play': 'EditorLaunch.Play',
+                   'ui-design': 'UIDesignWindow.Open', 'prepare-ui': 'UIDesignWorkspace.Prepare',
                    'check': 'EditorLaunch.ValidateProject', 'check-android': 'EditorLaunch.ValidateAndroid',
                    'build': 'ProjectBuilder.BuildAndroid',
                    'build-windows': 'DesktopBuilder.BuildWindows64',

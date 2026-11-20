@@ -13,16 +13,16 @@ namespace EscapeWay.Editor
 
         public static void Open()
         {
-            EditorSceneManager.OpenScene(Bootstrap);
+            EditorSceneManager.OpenScene("Assets/EscapeWay/Scenes/MainMenu.unity");
             Debug.Log("ESCAPE_PROJECT_OPEN " + Path.GetFullPath("."));
         }
 
-        [MenuItem("Escape Way/Play game")]
+        [MenuItem("Escape Way/Play Game", false, 1)]
         public static void Play()
         {
             if (!UnityEngine.Application.isBatchMode &&
                 !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-            Open();
+            EditorSceneManager.OpenScene(Bootstrap);
             EditorApplication.isPlaying = true;
         }
 

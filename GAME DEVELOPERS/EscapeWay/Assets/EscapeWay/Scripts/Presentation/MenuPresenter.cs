@@ -114,6 +114,12 @@ namespace EscapeWay.Presentation
             return shared + "آرکید: تاس فقط شارژ می‌دهد، نه حرکت.\nبمب‌ها ۲ تا ۵ شارژ هزینه دارند و نوبت را مصرف می‌کنند.\nقدرت بمب برای هر دو بازیکن یکسان است.";
         }
         private void ShowPage(int value) { page = Mathf.Clamp(value, 0, 3); for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == page); Refresh(); }
+        public void PreviewPage(int value)
+        {
+            if(UnityEngine.Application.isPlaying)return;
+            menuCharacter=GetComponentInChildren<MenuCharacter>(true);
+            secondsPerPlayer=catalog.balance.secondsPerPlayer;ShowPage(value);
+        }
         private void Refresh()
         {
             if(menuCharacter!=null)menuCharacter.Configure(catalog.visuals,firstCharacter,"Idle");
@@ -130,11 +136,11 @@ namespace EscapeWay.Presentation
             UiKit.Label(timeButton, "زمان هر بازیکن: " + secondsPerPlayer + " ثانیه");
             UiKit.Label(firstButton, starting < 0 ? "شروع‌کننده: تصادفی" : "شروع‌کننده: " + (starting==0?"شما":"ربات"));
             modeDescription.text = (mode == MatchMode.Competitive ? "رقابتی • بدون شانس و قدرت شخصیت" : "آرکید • ۳ دیوار معمولی + ۳ ویژه؛ ۶ نوع بمب") + "\nمقصد: لبهٔ مقابل\n" + (mode==MatchMode.Arcade?"۶":"۹") + " دیوار برای هر نفر • بدون پرش";
-            UiKit.Label(soundButton, GameAudio.Instance.Muted ? "صدا: خاموش" : "صدا: روشن");
-            resumeButton.gameObject.SetActive(session.HasSavedMatch); configurationBack.gameObject.SetActive(page > 0);
+            UiKit.Label(soundButton, GameAudio.Instance!=null&&GameAudio.Instance.Muted ? "صدا: خاموش" : "صدا: روشن");
+            resumeButton.gameObject.SetActive(session!=null&&session.HasSavedMatch); configurationBack.gameObject.SetActive(page > 0);
             if (setup)
             {
-                int experience = session.Experience;
+                int experience = session==null?0:session.Experience;
                 int level = PlayerProgression.LevelForExperience(experience);
                 summary.text = $"سطح {level} از {PlayerProgression.MaxLevel} • تجربه {experience}";
             }

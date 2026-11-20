@@ -1,3 +1,0 @@
-Result: Succeeded
-Bytes: 429216189
-Time: 00:01:59.0453131

@@ -16,7 +16,7 @@ namespace EscapeWay.Editor
         private const string Output="Documentation/CharacterMotion046";
         [Serializable] private sealed class Shot {public string file,screen;public int character,renderedCharacter,width,height,total;}
         [Serializable] private sealed class Report {public List<Shot> shots=new List<Shot>();}
-        [MenuItem("Escape Way/Reference UI/Prepare assets and main menu")]
+        [MenuItem("Escape Way/Tools/Reference UI/Prepare assets and main menu")]
         public static void Prepare()
         {
             foreach(string name in new[]{"Start","Settings","Defeat","Victory"}) {
@@ -29,12 +29,12 @@ namespace EscapeWay.Editor
             UiKit.Catalog=catalog;UiKit.BackgroundCamera().gameObject.AddComponent<AudioListener>();UiKit.EnsureEventSystem();
             var safe=UiKit.CreateCanvas("MainMenuUI");var menu=safe.gameObject.AddComponent<MenuPresenter>();menu.BuildLayout(catalog);
             foreach(var text in safe.GetComponentsInChildren<TMPro.TMP_Text>(true)){text.font=catalog.font;text.fontSharedMaterial=catalog.font.material;}
-            PrefabUtility.SaveAsPrefabAsset(safe.parent.gameObject,"Assets/EscapeWay/Prefabs/MainMenuUI.prefab");
+            PrefabUtility.SaveAsPrefabAssetAndConnect(safe.parent.gameObject,"Assets/EscapeWay/Prefabs/MainMenuUI.prefab",InteractionMode.AutomatedAction);
             new GameObject("DeviceDiagnostics").AddComponent<DeviceDiagnostics>();
             EditorSceneManager.SaveScene(scene,"Assets/EscapeWay/Scenes/MainMenu.unity");AssetDatabase.SaveAssets();
             Debug.Log("ESCAPE_REFERENCE_UI_PREPARED");
         }
-        [MenuItem("Escape Way/Reference UI/Capture all screens and characters")]
+        [MenuItem("Escape Way/Tools/Reference UI/Capture all screens and characters")]
         public static void Capture()
         {
             Directory.CreateDirectory(Output);var report=new Report();
@@ -42,7 +42,7 @@ namespace EscapeWay.Editor
             foreach(string screen in new[]{"Start","Settings","Victory","Defeat"})CaptureOne(report,screen,2,2400);
             File.WriteAllText(Output+"/Preview.json",JsonUtility.ToJson(report,true));Debug.Log("ESCAPE_REFERENCE_UI_PREVIEWS_COMPLETE");
         }
-        [MenuItem("Escape Way/Reference UI/Prepare and capture character review")]
+        [MenuItem("Escape Way/Tools/Reference UI/Prepare and capture character review")]
         public static void PrepareAndCapture(){Prepare();Capture();}
         private static void CaptureOne(Report report,string screen,int character,int height)
         {

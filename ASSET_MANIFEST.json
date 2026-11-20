@@ -1,24 +1,124 @@
 {
   "createdAtUtc": "2026-10-27T08:17:24.125990+00:00",
-  "sourceCommit": "fc5481bb0164e668afac98f7dba8444236153abe",
+  "sourceCommit": "00a96868fd7035cd8b8c82cfeb9bccf658219b60",
   "includesUncommittedWorkingTreeFiles": true,
   "repositoryProjectPath": "GAME DEVELOPERS/EscapeWay",
   "unityVersion": "2022.3.62f1",
   "publishedProjectFiles": [
     {
-      "path": "Assets/EscapeWay.meta",
-      "bytes": 172,
-      "sha256": "36c6e1f85af184d9ffdc9776aadabca06c5b32dc87eb88ae09969821b52e3f97"
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/DiceTray_Gunmetal.mat",
+      "bytes": 2222,
+      "sha256": "b26d3dc49eab0c4873479502703a6d3e7cc01e4ae03abd20ab663280e776d77f"
     },
     {
-      "path": "Assets/EscapeWay/Art.meta",
-      "bytes": 172,
-      "sha256": "af06f6c60403ec6ce954fd504528b86ffbb4ce65d9ecbd7a6e83119023010880"
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/DiceTray_Gunmetal.mat.meta",
+      "bytes": 185,
+      "sha256": "826913166afafd83b2ec7850437be95af227a5276289fc7e228ce72e5151e513"
     },
     {
-      "path": "Assets/EscapeWay/Art/Fonts.meta",
-      "bytes": 172,
-      "sha256": "0426b88eb021320cd35673c5ad7de76bb48d320d729142851198f5a409c47d78"
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/DiceTray_Navy.mat",
+      "bytes": 2219,
+      "sha256": "fb8a0ba77e6e40db7980e28a8f98181feb01e076c879df0f4299bb8e52d3bf67"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/DiceTray_Navy.mat.meta",
+      "bytes": 185,
+      "sha256": "2dc3ab292531964e216736a5b82952b1fccc3f90a94e211dbe7e69c237372edc"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_CyanTrim.mat",
+      "bytes": 2219,
+      "sha256": "8b286426ed66085ad1825a29d465f06a34ecf801a639ce0f1228e2c74d76305e"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_CyanTrim.mat.meta",
+      "bytes": 185,
+      "sha256": "44c85f2852df1642f07a9fbb5bbe10927e97576b0841c994d697b46ea4a11161"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_EngravedPips.mat",
+      "bytes": 2221,
+      "sha256": "19f438cf6b0ac09bf3789c4a30dccab81826182649a479794cb3a74f98da64d8"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_EngravedPips.mat.meta",
+      "bytes": 185,
+      "sha256": "4018739e02bdf0bb6705f605809374fbd11431cdb9b759a9716f852605f48c52"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_GoldTrim.mat",
+      "bytes": 2212,
+      "sha256": "5cb61f2b3d35dd10422e392865ba874f970e547c8b1dafd8e6558cbc1d3abd92"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_GoldTrim.mat.meta",
+      "bytes": 185,
+      "sha256": "84747c3d8270acb9c6aece4a91fe437770702ec1063a5d3713f8f2a983927a73"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_Ivory.mat",
+      "bytes": 2216,
+      "sha256": "99f8ef2cf4293b5860ca0f3e15e718eb85e58a39ee87fc9d886e4a8d751c41c0"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/Dice_Ivory.mat.meta",
+      "bytes": 185,
+      "sha256": "1f6d9716b4ce3d0b5e7fd520b915bb9247acb07d5e9302a1e9bed28198fdd1fe"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/EscapeWay_UnitCube.asset",
+      "bytes": 4790,
+      "sha256": "01b32a3257d873592625f194985a727055004be0ac77d5ebe33141162c6c2109"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/EscapeWay_UnitCube.asset.meta",
+      "bytes": 185,
+      "sha256": "6cf73baf0eebd9874f28aaa8474429bee38425c6f3d6078fd60cd2291f5c30be"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/InvalidPreview.mat",
+      "bytes": 2204,
+      "sha256": "9ed028e34937d6da806e7baab64d58bbe3ecb0a728f1411e281508ea1f830f2a"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/InvalidPreview.mat.meta",
+      "bytes": 185,
+      "sha256": "f74d725cec5396cba2db9fa7e22173c4b3234dc293ad87a47ac6425a7f237397"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/PhysicalDice_All21Pips.asset",
+      "bytes": 25306,
+      "sha256": "03b87149b59a457e012e47eadfd57ee2999137fb53a4e73227d4e33818df5220"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/PhysicalDice_All21Pips.asset.meta",
+      "bytes": 185,
+      "sha256": "a6f8e48897005d199fd7a8717a13040488571c0296dc21723e36e844d596734a"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/PhysicalDice_SharedBeveledCube.asset",
+      "bytes": 35671,
+      "sha256": "64eee203644230aabc67be4f144c1d4d0b6153e9e7a612f66309e3392ac2f408"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/PhysicalDice_SharedBeveledCube.asset.meta",
+      "bytes": 185,
+      "sha256": "e9a113173b182675e7941f022ba1ca88dfbcad16a7a66398556c1a8007dfb05a"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/ValidPreview.mat",
+      "bytes": 2204,
+      "sha256": "afd032909a98dea58269dfbeebcadf9c7c82f27b1a4b6dc94226187db6d39120"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated/ValidPreview.mat.meta",
+      "bytes": 185,
+      "sha256": "7becfa666175ed70c607e2a4aaaabadba0fd14da21d1e2c35c4735eb308c3d78"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/DesignerGenerated.meta",
+      "bytes": 169,
+      "sha256": "79c7944982232ffbc8769d1a201ef46a94db273a0e6d831dc90af8d2292e25cb"
     },
     {
       "path": "Assets/EscapeWay/Art/Fonts/LICENSE.txt",
@@ -51,9 +151,9 @@
       "sha256": "ebc72b8b885ea45b8c58e974f15b8b7e64902da125562d5695ab87a697e753b8"
     },
     {
-      "path": "Assets/EscapeWay/Art/Materials.meta",
+      "path": "Assets/EscapeWay/Art/Fonts.meta",
       "bytes": 172,
-      "sha256": "39cb9cff0ccb77d7ddc909932f61f6c348fab3eaef8be18aac7760be9f4069ae"
+      "sha256": "0426b88eb021320cd35673c5ad7de76bb48d320d729142851198f5a409c47d78"
     },
     {
       "path": "Assets/EscapeWay/Art/Materials/ArenaCyan.mat",
@@ -196,9 +296,9 @@
       "sha256": "8fab1b2083fc2ddaf361e6bc89ed57481a2c3d3c7d12260e7a47a7b4a3e0997a"
     },
     {
-      "path": "Assets/EscapeWay/Art/Models.meta",
+      "path": "Assets/EscapeWay/Art/Materials.meta",
       "bytes": 172,
-      "sha256": "c7abe46a0921571035f6971d90f410d1372c9744c4be237a05da1ee17210500f"
+      "sha256": "39cb9cff0ccb77d7ddc909932f61f6c348fab3eaef8be18aac7760be9f4069ae"
     },
     {
       "path": "Assets/EscapeWay/Art/Models/Arena_Neon.fbx",
@@ -291,9 +391,9 @@
       "sha256": "e51af4a55d075dac3cba40ed986fd16d09a682df0feb42a57746918305bf434d"
     },
     {
-      "path": "Assets/EscapeWay/Art/Textures.meta",
+      "path": "Assets/EscapeWay/Art/Models.meta",
       "bytes": 172,
-      "sha256": "66cc301496d01210899e4e0a93f00bd38b018cecd18e856bc47a09c3e849ecb0"
+      "sha256": "c7abe46a0921571035f6971d90f410d1372c9744c4be237a05da1ee17210500f"
     },
     {
       "path": "Assets/EscapeWay/Art/Textures/Arena_Neon_BaseColor.png",
@@ -576,9 +676,9 @@
       "sha256": "420dde2d6384e56e0f4d1fc22708477eed315247730b53b6d926564b50ac1d8a"
     },
     {
-      "path": "Assets/EscapeWay/Art/UI.meta",
+      "path": "Assets/EscapeWay/Art/Textures.meta",
       "bytes": 172,
-      "sha256": "fdd8e5b0ab891185e53c002b5d8e5b6061133d3d6dfa0cf5b37fec4092c06f6b"
+      "sha256": "66cc301496d01210899e4e0a93f00bd38b018cecd18e856bc47a09c3e849ecb0"
     },
     {
       "path": "Assets/EscapeWay/Art/UI/Character_Engineer_Portrait.png",
@@ -671,14 +771,9 @@
       "sha256": "d01d079dc71f1f0ca8e639f898e996ae9634929b189bfd8d166ccf6d6532ade4"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04.meta",
+      "path": "Assets/EscapeWay/Art/UI.meta",
       "bytes": 172,
-      "sha256": "4f095f7fa0f40bf393ed80052fde203a5cfc0474cbbdd113a696446539bf1c72"
-    },
-    {
-      "path": "Assets/EscapeWay/Art/V04/Audio.meta",
-      "bytes": 172,
-      "sha256": "7e9e387ea7662fe13d23bd838e1ebd4836d135496043614a6b56a3749447504d"
+      "sha256": "fdd8e5b0ab891185e53c002b5d8e5b6061133d3d6dfa0cf5b37fec4092c06f6b"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/Audio/Explosion.mp3",
@@ -751,9 +846,9 @@
       "sha256": "95f0c55bdae75f6a9395e78c7d9f6888c8212caf5c17b24fa4631b52b1351e4a"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04/Materials.meta",
+      "path": "Assets/EscapeWay/Art/V04/Audio.meta",
       "bytes": 172,
-      "sha256": "1fc74b904f8532657200c647782f2eed5f0512150de6458ebb88c0fd4fc6a88b"
+      "sha256": "7e9e387ea7662fe13d23bd838e1ebd4836d135496043614a6b56a3749447504d"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/Materials/StudioReflection.asset",
@@ -936,9 +1031,9 @@
       "sha256": "e81f9f823503e143cc9336360e982acd87a6b840e7c69bafec8d46fb6c0919f8"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04/Models.meta",
+      "path": "Assets/EscapeWay/Art/V04/Materials.meta",
       "bytes": 172,
-      "sha256": "3eed127544cdb95b1a65d251bb8dc50b73f5bf8bb5cec26dab9e921dfff3f9b0"
+      "sha256": "1fc74b904f8532657200c647782f2eed5f0512150de6458ebb88c0fd4fc6a88b"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/Models/Arena_V04.fbx",
@@ -1091,9 +1186,9 @@
       "sha256": "df1ee45b6342ff3fd404e376fd4f61c2251a24af6346d47d236b521c7c73574c"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04/Textures.meta",
+      "path": "Assets/EscapeWay/Art/V04/Models.meta",
       "bytes": 172,
-      "sha256": "3015fb129bc815c4969c1eb52fdffddc1d47222df435b4c3e3f97eb73490b23a"
+      "sha256": "3eed127544cdb95b1a65d251bb8dc50b73f5bf8bb5cec26dab9e921dfff3f9b0"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/Textures/V04_Bronze_BaseColor.png",
@@ -1346,9 +1441,9 @@
       "sha256": "9ece9486bb30133870465be61894e743020ad2ac513ccfbb66a0a4db76c847d9"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04/TowerProposal.meta",
+      "path": "Assets/EscapeWay/Art/V04/Textures.meta",
       "bytes": 172,
-      "sha256": "8b6022b0856d57a38c32a40faf377b0dd679ee7b346be37821bbf7e32312c51f"
+      "sha256": "3015fb129bc815c4969c1eb52fdffddc1d47222df435b4c3e3f97eb73490b23a"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/TowerProposal/TowerFoundation.fbx",
@@ -1551,9 +1646,9 @@
       "sha256": "2f422750bcb35d5c38d368ab4802c36c438d1f2f51d63b3a25e0ade4c8d11b03"
     },
     {
-      "path": "Assets/EscapeWay/Art/V04/UI.meta",
+      "path": "Assets/EscapeWay/Art/V04/TowerProposal.meta",
       "bytes": 172,
-      "sha256": "b2b7d9e830ab53958873a1680ad8becb9fd43563d34e1f663581e439d62e21d5"
+      "sha256": "8b6022b0856d57a38c32a40faf377b0dd679ee7b346be37821bbf7e32312c51f"
     },
     {
       "path": "Assets/EscapeWay/Art/V04/UI/Bomb_0.png",
@@ -1696,9 +1791,19 @@
       "sha256": "ece9a513007bb77af369b2cf3b60d8524c47efde93a5340628f2a163df021716"
     },
     {
-      "path": "Assets/EscapeWay/Audio.meta",
+      "path": "Assets/EscapeWay/Art/V04/UI.meta",
       "bytes": 172,
-      "sha256": "5068a17b5be0321d818130e9a924fc28eff74294619d3b64c7c6e93f43fa8f5a"
+      "sha256": "b2b7d9e830ab53958873a1680ad8becb9fd43563d34e1f663581e439d62e21d5"
+    },
+    {
+      "path": "Assets/EscapeWay/Art/V04.meta",
+      "bytes": 172,
+      "sha256": "4f095f7fa0f40bf393ed80052fde203a5cfc0474cbbdd113a696446539bf1c72"
+    },
+    {
+      "path": "Assets/EscapeWay/Art.meta",
+      "bytes": 172,
+      "sha256": "af06f6c60403ec6ce954fd504528b86ffbb4ce65d9ecbd7a6e83119023010880"
     },
     {
       "path": "Assets/EscapeWay/Audio/Bomb.wav",
@@ -1791,9 +1896,24 @@
       "sha256": "a1d6dd6b0049433c12503da424b720510bd87e729e9a8af1c01778eb55611732"
     },
     {
-      "path": "Assets/EscapeWay/Prefabs.meta",
+      "path": "Assets/EscapeWay/Audio.meta",
       "bytes": 172,
-      "sha256": "299c45b50b0e419024477adee17b46bd8418de0b443b8e0fd5f122d7ba7e71bb"
+      "sha256": "5068a17b5be0321d818130e9a924fc28eff74294619d3b64c7c6e93f43fa8f5a"
+    },
+    {
+      "path": "Assets/EscapeWay/Editor/ArenaLevelTest.cs",
+      "bytes": 3653,
+      "sha256": "4eeced61e4f96b7c31aa6ab3c5feb705b81384a92362797cb4aa8443f21ac6a5"
+    },
+    {
+      "path": "Assets/EscapeWay/Editor/ArenaLevelTest.cs.meta",
+      "bytes": 243,
+      "sha256": "d07bb48f5716731166f64520bf76207c01adef03e50085cca2b332ad2970f65a"
+    },
+    {
+      "path": "Assets/EscapeWay/Editor.meta",
+      "bytes": 172,
+      "sha256": "a8d4d6e33230619075c5f76a0d8924e32c6f7912b8c7e61d4ee1f5e997ee68a1"
     },
     {
       "path": "Assets/EscapeWay/Prefabs/Arena.prefab",
@@ -1877,8 +1997,8 @@
     },
     {
       "path": "Assets/EscapeWay/Prefabs/MainMenuUI.prefab",
-      "bytes": 292639,
-      "sha256": "4a2252a3855f339ee8605842362026219e64d5c0c79e88ac62b5bd25ededd5b2"
+      "bytes": 294016,
+      "sha256": "a309b564abc5986124d64c855ca686ae4e9dd2f9c179744e61a9c8812a719bcb"
     },
     {
       "path": "Assets/EscapeWay/Prefabs/MainMenuUI.prefab.meta",
@@ -1906,9 +2026,39 @@
       "sha256": "955f312d9c6f6f3d043f41b7ddba4dfc117d7ef2fa0bc2dcd01318d7ea66353c"
     },
     {
-      "path": "Assets/EscapeWay/Prefabs/V04.meta",
-      "bytes": 172,
-      "sha256": "12172f49643874e6a3cc659c244a9d547d367ef453d1e4d9dbee3279a6498893"
+      "path": "Assets/EscapeWay/Prefabs/UI/Defeat.prefab",
+      "bytes": 36589,
+      "sha256": "177bf87716384bb0252fb5f1aa8797679554d641775bf87c07cbdb32a8f8ab5c"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI/Defeat.prefab.meta",
+      "bytes": 151,
+      "sha256": "2e39081e84eca072bf54d8e5f7f90320ae5e3ab2e2704868b938ff433a24683d"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI/Settings.prefab",
+      "bytes": 105349,
+      "sha256": "e4b860b5c6a98739a3ca7c5213c446d07361676ef23ebf950132a401a4f1320b"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI/Settings.prefab.meta",
+      "bytes": 151,
+      "sha256": "adcb5b850da7e4dadc523d386609d6634482162979de193018511349ebf88ee6"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI/Victory.prefab",
+      "bytes": 121491,
+      "sha256": "ff01ec88bdddff6eabc0c4f9f0c80aff47b6748e9fd329320210511839fc5c25"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI/Victory.prefab.meta",
+      "bytes": 151,
+      "sha256": "ccc51476b9e71c82d02a446e1068c54c66516f61e98b3420e40d4feead6f3888"
+    },
+    {
+      "path": "Assets/EscapeWay/Prefabs/UI.meta",
+      "bytes": 169,
+      "sha256": "a8c34fe3e26ec168a9c9935f9640ae421cc6d5cf73565de877a2577c1a5683e6"
     },
     {
       "path": "Assets/EscapeWay/Prefabs/V04/Arena_TowerProposal.prefab",
@@ -2032,8 +2182,8 @@
     },
     {
       "path": "Assets/EscapeWay/Prefabs/V04/SoloMatch.prefab",
-      "bytes": 1428,
-      "sha256": "3309b11db65a0daf7632649e0318b398f532a3205a1cb59d54112cd7c78d896d"
+      "bytes": 476308,
+      "sha256": "dd5d7a7b9dec63f5c1a10a130fee1f7347426ae6989fc7471d148c6310da7040"
     },
     {
       "path": "Assets/EscapeWay/Prefabs/V04/SoloMatch.prefab.meta",
@@ -2081,6 +2231,11 @@
       "sha256": "03b4f18dbc8710d6031d3cbf58f5416944c0c1f1448b0009df7080369ab59a8e"
     },
     {
+      "path": "Assets/EscapeWay/Prefabs/V04.meta",
+      "bytes": 172,
+      "sha256": "12172f49643874e6a3cc659c244a9d547d367ef453d1e4d9dbee3279a6498893"
+    },
+    {
       "path": "Assets/EscapeWay/Prefabs/Wall.prefab",
       "bytes": 1320,
       "sha256": "89ad40b1a10bfd2256f6a13ba2c1b4bb96c442824ea9c9581b7f34f720e6c9ae"
@@ -2111,14 +2266,154 @@
       "sha256": "a49f4be30b113ed1c37032b6e36bbe846d990e7541eeba3234be2cd266706c84"
     },
     {
-      "path": "Assets/EscapeWay/Resources.meta",
+      "path": "Assets/EscapeWay/Prefabs.meta",
       "bytes": 172,
-      "sha256": "fdc9550e27f027cd0b551a25d791336991244f6eb2b7bc3976d77622dbf8fcab"
+      "sha256": "299c45b50b0e419024477adee17b46bd8418de0b443b8e0fd5f122d7ba7e71bb"
     },
     {
-      "path": "Assets/EscapeWay/Resources/ReferenceUI.meta",
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Forest/Forest.mtl",
+      "bytes": 6433,
+      "sha256": "af404469d02ec2e8294c957621292b9449a3f35567eff3c6bc22a594e9b4b165"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Forest/Forest.mtl.meta",
+      "bytes": 155,
+      "sha256": "f72995a352f211d1834f7f29b7c5f89ed41772ba63ef11ffcd3117d1b88e9fbc"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Forest/Forest.obj",
+      "bytes": 12833441,
+      "sha256": "07f5775461ffe514c83da23f34fa0d093fff68f85272099f6aba2ace67f27c06"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Forest/Forest.obj.meta",
+      "bytes": 2830,
+      "sha256": "18c05df4b9aff5c89ad8a9fd4fe2507b5fed793ae9d76a740b8a4bc7ffc58a45"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Forest.meta",
       "bytes": 172,
-      "sha256": "7f694885daab5ee2fe986900b65406fed4d7402ac35ee33ac6c9add62671326b"
+      "sha256": "7a17be0ac3d0d6142cc4f8105b967915e28136219d9b4042b87862fab80d7c73"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Ice/Ice.mtl",
+      "bytes": 5026,
+      "sha256": "07c114a60eeb224569da7079a326c38df9dbaa2914c67294626d5704f39f01ba"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Ice/Ice.mtl.meta",
+      "bytes": 155,
+      "sha256": "ade7a46644f9e4844e7970da5a4ddf6e2c2aa5c33a0a87914243e748b6638415"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Ice/Ice.obj",
+      "bytes": 14996154,
+      "sha256": "bc848cb50e5dd3371cf840dea48d307d01b71c4d677c018bce49ff4666dcd67e"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Ice/Ice.obj.meta",
+      "bytes": 2830,
+      "sha256": "3b51bc6b5ce3048ec45b6e16c15284591928aa0b0de29b85b9a2d83ba3b5a56f"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Ice.meta",
+      "bytes": 172,
+      "sha256": "5b69ac9fb46dc2a5e1ea2de325b1f693820e04a0c47c81a768ad626a8d97010f"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Neon/Neon.mtl",
+      "bytes": 4394,
+      "sha256": "108a389e14c6f1843d27f57d562948deb3424f5089784c7f1da26db6b18aeb45"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Neon/Neon.mtl.meta",
+      "bytes": 155,
+      "sha256": "4d6e896694e8808867a4d016dc5e2dfebfeda2f31eddbd6c7e39147f15d5306a"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Neon/Neon.obj",
+      "bytes": 13582704,
+      "sha256": "dcca2c35bc399c7be1161e028a4f49d47a4d6b90a29db3f52e3c48f423422c41"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Neon/Neon.obj.meta",
+      "bytes": 2830,
+      "sha256": "64126363ef528582e284604979024c506b9a4b76042953d60dae9a465a17fb86"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Neon.meta",
+      "bytes": 172,
+      "sha256": "1b9427e8b0b64a75010b323dc530d50f5fe9bc2ab1d43aa3fc6c40a214f67a04"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Shadow/Shadow.mtl",
+      "bytes": 6598,
+      "sha256": "3fb193f5590e72c2140f9f8d61c597f293b37bb04a0d78e6586054d7e9ac9e07"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Shadow/Shadow.mtl.meta",
+      "bytes": 155,
+      "sha256": "8b3b3a4d48b97befc6faf497e19863d27cd0f89ce2c446fd51726427f63617d5"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Shadow/Shadow.obj",
+      "bytes": 11640323,
+      "sha256": "71e8323949173bf8f6f28275e69d746a29a32f87e0a4f6b232be4153b5e3ddb9"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Shadow/Shadow.obj.meta",
+      "bytes": 2830,
+      "sha256": "1779d0ec90f6b74a58112d087ff0d2f5f2f6b5d5a20ba908e5297e3092439521"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Shadow.meta",
+      "bytes": 172,
+      "sha256": "235692a1d951748db89ad419525099784a33633e25f5d1593ca9b210853ab292"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Textures/VolcanicAtlas.png",
+      "bytes": 1984564,
+      "sha256": "295516410151ba1cdb751535b63d6b6852f8bb15f1b7cbfcfe241bd63b328570"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Textures/VolcanicAtlas.png.meta",
+      "bytes": 2948,
+      "sha256": "b45b43b397ff9fbdf4a9a7a12d2dbb58a6df24e673e9eff1655b7363a6ad19b6"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Textures.meta",
+      "bytes": 172,
+      "sha256": "1203f959dd2a4e09568f30310d0a9079d71184e1a2d4c7bfc5844bc3450bdddc"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Volcano.mtl",
+      "bytes": 15154,
+      "sha256": "5bec5d91dcc74753bbd98c8c24abaf5c6f231f45a27f2f3ecd63a3373856193b"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Volcano.mtl.meta",
+      "bytes": 155,
+      "sha256": "00100fcc2f2897bab73d4aa4c4f75d5a481b961d9bb929fb8df329a112ba953d"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Volcano.obj",
+      "bytes": 16751905,
+      "sha256": "20d354901f26775f5439d999af3f1587b2e27d471c54336d707f7b9b26458652"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano/Volcano.obj.meta",
+      "bytes": 2830,
+      "sha256": "6c2dfc564cdbd3d40ae1d1212b4d61e1a8db81f23e280f64f0a45518cc18b742"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas/Volcano.meta",
+      "bytes": 172,
+      "sha256": "f6be7f5962b56932513f166a70bac564cd070f4de26353e5524834982cbd3a45"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources/ProgressionArenas.meta",
+      "bytes": 172,
+      "sha256": "f4dc4de830cf0fba599a62104f80fc4728bb49a60f107245eea1611fee1500b2"
     },
     {
       "path": "Assets/EscapeWay/Resources/ReferenceUI/CharacterPolish.shader",
@@ -2171,9 +2466,14 @@
       "sha256": "da3eb83a14b52ba3b2fda1c5ce80e1ab1cf1805c388532b7df9a22d61dfb716e"
     },
     {
-      "path": "Assets/EscapeWay/Scenes.meta",
+      "path": "Assets/EscapeWay/Resources/ReferenceUI.meta",
       "bytes": 172,
-      "sha256": "a1bcc8553d5972338e55eefada67c7e174f200aa209fa40fa5c3fee37578a655"
+      "sha256": "7f694885daab5ee2fe986900b65406fed4d7402ac35ee33ac6c9add62671326b"
+    },
+    {
+      "path": "Assets/EscapeWay/Resources.meta",
+      "bytes": 172,
+      "sha256": "fdc9550e27f027cd0b551a25d791336991244f6eb2b7bc3976d77622dbf8fcab"
     },
     {
       "path": "Assets/EscapeWay/Scenes/AndroidProbe.unity",
@@ -2207,8 +2507,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scenes/MainMenu.unity",
-      "bytes": 289323,
-      "sha256": "008e414a92e1838632629b684ae36673c9e847023a40114b16e600310ee3fc28"
+      "bytes": 13759,
+      "sha256": "87ed73b56919c49f767e04b7036fd2f1edb3c97428fafb6c50fdb5f96d2bf80c"
     },
     {
       "path": "Assets/EscapeWay/Scenes/MainMenu.unity.meta",
@@ -2217,8 +2517,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scenes/Match.unity",
-      "bytes": 6161,
-      "sha256": "a3621f2ff6f5e6d720a16f14825a173ee0a2970a3cf541fb5a6623563474d650"
+      "bytes": 9181,
+      "sha256": "c2484f2ba98f0c88c642c8c40ef09749ee7e9ec67548674dfe799ba3813eff83"
     },
     {
       "path": "Assets/EscapeWay/Scenes/Match.unity.meta",
@@ -2226,14 +2526,19 @@
       "sha256": "7eb44a103d5333d3a2090e1b2304f8dfb56822e4ff10e79538ddae074fbe09c6"
     },
     {
-      "path": "Assets/EscapeWay/Scripts.meta",
-      "bytes": 172,
-      "sha256": "6f626e263ea4607a9ba08c8be7b2881c6dfdb81d93db11205aa71917bf482b5e"
+      "path": "Assets/EscapeWay/Scenes/UIDesign.unity",
+      "bytes": 46206,
+      "sha256": "ba83f9f912330b9ae7d6177ca433e475717c333373407f60633a7aa3a683626c"
     },
     {
-      "path": "Assets/EscapeWay/Scripts/Application.meta",
+      "path": "Assets/EscapeWay/Scenes/UIDesign.unity.meta",
+      "bytes": 152,
+      "sha256": "0be686df242d9d6ab93ad14c966d34ddacddae9779dc7a0d3d5c90c9476a3e5c"
+    },
+    {
+      "path": "Assets/EscapeWay/Scenes.meta",
       "bytes": 172,
-      "sha256": "a3abc18685e5dab80d9a9d8bb363d886303e33d4c4e2ba55ff4076ddd774d7e3"
+      "sha256": "a1bcc8553d5972338e55eefada67c7e174f200aa209fa40fa5c3fee37578a655"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Application/EscapeWay.Application.asmdef",
@@ -2247,8 +2552,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Application/GameSession.cs",
-      "bytes": 9182,
-      "sha256": "b26b38996ba139565a22c28295a30fef71acc9541ef8877cdcd8d5b1efd6c35d"
+      "bytes": 10467,
+      "sha256": "f8ab5122ec919959f5b6f7a54fd97f5b2d0fcf926c8b1b353252eba6160c6aa6"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Application/GameSession.cs.meta",
@@ -2256,9 +2561,9 @@
       "sha256": "62c87c15adaae03ed9a71f8538b4b87ab73d49b99878491396dc6173ff2f0f12"
     },
     {
-      "path": "Assets/EscapeWay/Scripts/Domain.meta",
+      "path": "Assets/EscapeWay/Scripts/Application.meta",
       "bytes": 172,
-      "sha256": "91896492b8b1b9dd898759324af7dbabdbc13d4bc3c5bbe877e7730ad682dc38"
+      "sha256": "a3abc18685e5dab80d9a9d8bb363d886303e33d4c4e2ba55ff4076ddd774d7e3"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/BoardGraph.cs",
@@ -2282,8 +2587,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/Equipment.cs",
-      "bytes": 3032,
-      "sha256": "a2b5beec0a9404201e83be0075c8ff4907325f0c27b9885a93edbd1abf587b7b"
+      "bytes": 3209,
+      "sha256": "a4d2d5ba64ef12d9cf285f3411390354aedeb8a2d49f6aa2fa91bc9e0d0e5807"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/Equipment.cs.meta",
@@ -2302,8 +2607,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/MatchEngine.cs",
-      "bytes": 17168,
-      "sha256": "f942f79f7d92652be395cb38d11862cec9f93c1288462cbc0239aa09bb7fed90"
+      "bytes": 21976,
+      "sha256": "4cc98b3b3e1dca44051430ff976e7d93f9009316f17601a3a1ecebdc09fd6107"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/MatchEngine.cs.meta",
@@ -2312,8 +2617,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/MatchModel.cs",
-      "bytes": 5393,
-      "sha256": "c25382d102155f0ad0f8e2255428bac1795128daeaaa9e3ed3e7aaf4a0ac08b5"
+      "bytes": 6241,
+      "sha256": "74d0131d3a4d658c33b58f0c6f8e90b16a247a056e2a2e80ed166a3731ce5506"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/MatchModel.cs.meta",
@@ -2342,8 +2647,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/OfflineBot.cs",
-      "bytes": 10668,
-      "sha256": "b0f82c7934d9ae034627d0bd263cc20a3e4a6c23a61f88b4a13acc8c607793ed"
+      "bytes": 11199,
+      "sha256": "61cbb1513fe1eb588c6f69bff9d44b1119fad7e7da1fa2e86e43b4149dde8390"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Domain/OfflineBot.cs.meta",
@@ -2351,9 +2656,9 @@
       "sha256": "fa506542ee12d94906fda08e01c453799c158c0d3d326460895b89c895133800"
     },
     {
-      "path": "Assets/EscapeWay/Scripts/Editor.meta",
+      "path": "Assets/EscapeWay/Scripts/Domain.meta",
       "bytes": 172,
-      "sha256": "25f2adb60b535f6c87dbc0fd3ea323bcf30e8f38a02450807234d10874e92904"
+      "sha256": "91896492b8b1b9dd898759324af7dbabdbc13d4bc3c5bbe877e7730ad682dc38"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AndroidProbe.cs",
@@ -2387,8 +2692,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AngleViewProposal.cs",
-      "bytes": 8092,
-      "sha256": "d28e58c702a44f376baa8c3caf746694ab926d17e04474f080b1a5ae95161abb"
+      "bytes": 7941,
+      "sha256": "f1b025714b1b06807ce4271efc7a2250e89d4bd706fa1b2dd5a8c021daa568cc"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/AngleViewProposal.cs.meta",
@@ -2397,8 +2702,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ArtReviewBuilder.cs",
-      "bytes": 16845,
-      "sha256": "37c2f8ce098b3df1809cc4d5b0b322fdfc242591c95a37276354236ef3c69791"
+      "bytes": 16857,
+      "sha256": "5bd6d206e7a64d3327ddbc0dc5f1f938bad7c2efacf1a71ce0a18ce355591b2e"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ArtReviewBuilder.cs.meta",
@@ -2417,8 +2722,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ChessCameraReview.cs",
-      "bytes": 15395,
-      "sha256": "50758aa371d4ed25c3fa0a0599b83493434f5d02f106d4fb35fde2914853c934"
+      "bytes": 13527,
+      "sha256": "6a657a73bc9a25df423f3656f3bbc4ab96032529f048b9061bba34ae1549efa7"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ChessCameraReview.cs.meta",
@@ -2427,8 +2732,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/DesktopBuilder.cs",
-      "bytes": 3115,
-      "sha256": "cc507125180fda3e58398a520f5019b9ac5db1ba1c14bfca49a0f2b3d611ad74"
+      "bytes": 3099,
+      "sha256": "28a203f8b7c0b5158e42641d4a6b59271eecdc8ebdc3bfb4f54f27036d5b5dfe"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/DesktopBuilder.cs.meta",
@@ -2437,8 +2742,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/EditorLaunch.cs",
-      "bytes": 1602,
-      "sha256": "4a08c24eae5155e63cca70e5eeb62c1320169b6216bc9f70e856d56307081934"
+      "bytes": 1676,
+      "sha256": "b5c07afd0de4501e1d1b192bcf55012168aea1dae7b1eb18202830acc3b5e82d"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/EditorLaunch.cs.meta",
@@ -2457,8 +2762,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ImmersiveReviewBuilder.cs",
-      "bytes": 16408,
-      "sha256": "9dade2e991c19653da513b50e334be611c6bb6d02713c7658dfe7d39fda5903b"
+      "bytes": 14703,
+      "sha256": "eeb2a3faea426605b33fcefe738769550b3ad5cf60980f371f02af4621244688"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ImmersiveReviewBuilder.cs.meta",
@@ -2467,8 +2772,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs",
-      "bytes": 21702,
-      "sha256": "cdaa5cc854b39cd58d0730bd0d30e7f82edb97f402073edf0954733d43acc1a7"
+      "bytes": 21717,
+      "sha256": "f570db7d9df3d6cdcf91cf574e5eb625c41e01cc14a4bc41bc5e37841b0614df"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ProjectBuilder.cs.meta",
@@ -2477,8 +2782,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ReferenceUiBuilder.cs",
-      "bytes": 6664,
-      "sha256": "2fa96df5985a07d49ccd1b04c4c7ecff8078fa8aa5238b047e8d198705ae5211"
+      "bytes": 6724,
+      "sha256": "a2d198628c283d200e50f63ac03ad1082deadbda42023bfb4b2d037d106ea7c2"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/ReferenceUiBuilder.cs.meta",
@@ -2487,8 +2792,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/SquareViewProposal.cs",
-      "bytes": 7669,
-      "sha256": "eb2430abf49ea96633a6d0aa998e3b7737e876c965169a743efd8af88d7406aa"
+      "bytes": 7524,
+      "sha256": "b4d764745ec17130fd9b8f3a70dae8746e72625345e905e865ae132f21ed458b"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/SquareViewProposal.cs.meta",
@@ -2517,8 +2822,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/TowerViewProposal.cs",
-      "bytes": 8981,
-      "sha256": "8abdc8bb0a7226077f689356fc4717823a1a343d6c77508af55ca8ce2b1bf26d"
+      "bytes": 8845,
+      "sha256": "1d8f60dbccb2f999ff891a95bc23e1f12087828b80ec30dc1b5b90d27bee0a91"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/TowerViewProposal.cs.meta",
@@ -2526,9 +2831,19 @@
       "sha256": "439947ab679376ae5081f4e6ecb442a8adef659feec3b6f4e6296aa2582d27d4"
     },
     {
+      "path": "Assets/EscapeWay/Scripts/Editor/UIDesignWorkspace.cs",
+      "bytes": 12361,
+      "sha256": "4dc4fb7f0a381203d906eb98caea54cba8bf22d458888467ca921912c89038ee"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts/Editor/UIDesignWorkspace.cs.meta",
+      "bytes": 240,
+      "sha256": "c4ffad2cd6b5199dc405603e078ec958a1f47ccd45af2e7cbd29baabf45b3d03"
+    },
+    {
       "path": "Assets/EscapeWay/Scripts/Editor/V04Builder.cs",
-      "bytes": 3292,
-      "sha256": "61c326d9317389e3eca2af1f41ab3f150eda0ee32c1a60fc178af84975015ab8"
+      "bytes": 3259,
+      "sha256": "ff9e08b28fb0fee442c16655fd1a4f29d986c62e40c93f5c4b311b467db7130f"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Editor/V04Builder.cs.meta",
@@ -2536,9 +2851,9 @@
       "sha256": "09699c9f10ee8e0377139fa859a3cf62d394333915da828172323cb75f597b19"
     },
     {
-      "path": "Assets/EscapeWay/Scripts/Infrastructure.meta",
+      "path": "Assets/EscapeWay/Scripts/Editor.meta",
       "bytes": 172,
-      "sha256": "bd68f34799aa8223966e339969950cf5ad904853474ab87c4ffdcbc57f5cc2cd"
+      "sha256": "25f2adb60b535f6c87dbc0fd3ea323bcf30e8f38a02450807234d10874e92904"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/BoardPresentationSettings.cs",
@@ -2572,8 +2887,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/GameCatalog.cs",
-      "bytes": 867,
-      "sha256": "b2fcbc20ca6d3766368c960370caedd6af75a18508d88fe674317ba566e586dc"
+      "bytes": 966,
+      "sha256": "9f772aae0703fdcace8052ad07c34a194fd7e1fee6d57c570b20b0c1f15d8ca4"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/GameCatalog.cs.meta",
@@ -2602,8 +2917,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/MatchHistoryStore.cs",
-      "bytes": 923,
-      "sha256": "fafcf2051332f9fa7288277cff640611f9a1627c30e83f85be40fe33051679df"
+      "bytes": 3191,
+      "sha256": "b7daf743aca502363747a308f3a22663d3b4550fd42a253694d6d9b4c20c995c"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/MatchHistoryStore.cs.meta",
@@ -2622,8 +2937,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/MatchSaveStore.cs",
-      "bytes": 4879,
-      "sha256": "127097242990957ed7289938f2ba6211ea9fcc5f5301a9159c078a422bf888f4"
+      "bytes": 4976,
+      "sha256": "53cd356f2f9aaa087b00c64abbaf654e6e224341962db8470f5c11a903507e8b"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Infrastructure/MatchSaveStore.cs.meta",
@@ -2641,9 +2956,9 @@
       "sha256": "bdb39e821508a8d8276be351523d1d9e376e757096d482d1fbbd3b6015ca6206"
     },
     {
-      "path": "Assets/EscapeWay/Scripts/Presentation.meta",
+      "path": "Assets/EscapeWay/Scripts/Infrastructure.meta",
       "bytes": 172,
-      "sha256": "688ea5b87b030cf90d394c77cd77ec72d7d1b0e992a9688b84bd94ac64b2e0a6"
+      "sha256": "bd68f34799aa8223966e339969950cf5ad904853474ab87c4ffdcbc57f5cc2cd"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/ArtReviewPresenter.cs",
@@ -2747,8 +3062,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/MenuCharacter.cs",
-      "bytes": 9701,
-      "sha256": "573fa3c81a5e3e2d38f6d047b5c988cb6cc7d955668a0a97269768f6303f1908"
+      "bytes": 10170,
+      "sha256": "457d38c7847bd792b5836256b761c32bfcae246053d1914121080f25dbb5062e"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/MenuCharacter.cs.meta",
@@ -2757,8 +3072,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/MenuPresenter.cs",
-      "bytes": 12729,
-      "sha256": "ec6cb6716f70fb1cb6fedd7c2e58daddcbb913ce0bc0e9f18ecb6deebad0e0f4"
+      "bytes": 13848,
+      "sha256": "eaef972536baf2d12d6f4a34f1b0f2a8407f72e1db894b9ec15f1ad570dedceb"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/MenuPresenter.cs.meta",
@@ -2787,8 +3102,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/PhysicalDicePresentation.cs",
-      "bytes": 15580,
-      "sha256": "404abc0a095b53cfbd15c953433e723abf9b64d209684ff074c72b70835ea914"
+      "bytes": 15622,
+      "sha256": "c750fa4cac27aa8efe579ac0704bf457d2a0fa83dab0c5035a65ab2857e9eb34"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/PhysicalDicePresentation.cs.meta",
@@ -2847,8 +3162,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/ReferenceResults.cs",
-      "bytes": 4819,
-      "sha256": "19504bdf20cf7b64b570895bd76deb974351d4291ae2b84379a6d6e810f4a51a"
+      "bytes": 7848,
+      "sha256": "7dcc32248da49f1c82aca7eb6507219e5164fa8ddd008b172f72f531300ac061"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/ReferenceResults.cs.meta",
@@ -2857,8 +3172,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/ReferenceSettings.cs",
-      "bytes": 6487,
-      "sha256": "12bc2394c50b591f0ef2ff945d5328d1102edf3dafe65f538ea835eb7851ca36"
+      "bytes": 7442,
+      "sha256": "cdf558242138844271dec9412855fc872de7fa42fce808b92a20b0db56327b68"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/ReferenceSettings.cs.meta",
@@ -2877,8 +3192,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/RiggedPawnPresentation.cs",
-      "bytes": 5300,
-      "sha256": "dac4e72d2393e25da795a8597739ac8c10d2c9f4df0a1fd608a29aa2294b62c2"
+      "bytes": 5379,
+      "sha256": "532411defb9d19d801bb1d8aef92a3d75b0c6422d34e3cb651e83400c80e9272"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/RiggedPawnPresentation.cs.meta",
@@ -2897,8 +3212,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/SoloBoardView.cs",
-      "bytes": 18913,
-      "sha256": "b2430355f9d50ef29a73915cb8a4e197bc68d7b3a7f6f4340f6a3b09ebbe2a90"
+      "bytes": 22730,
+      "sha256": "4c90d052fd64c322fdb164c1496619842da3c4693b7067df1044d73386503a22"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/SoloBoardView.cs.meta",
@@ -2907,8 +3222,8 @@
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/SoloMatchPresenter.cs",
-      "bytes": 24025,
-      "sha256": "ce857ab666337ad78e3d9a758875d43ea3f7affbe1f88388314d0f1ea0d4ada4"
+      "bytes": 28175,
+      "sha256": "72cc1251cff85da8dc4ea20ca8b6851269920d85931bcd5267507728cfe097f5"
     },
     {
       "path": "Assets/EscapeWay/Scripts/Presentation/SoloMatchPresenter.cs.meta",
@@ -2956,9 +3271,14 @@
       "sha256": "fe3d26d8473c0aa531ffcb6371d9ebd5a36699903ad7f3adc77380176d3b7baf"
     },
     {
-      "path": "Assets/EscapeWay/Settings.meta",
+      "path": "Assets/EscapeWay/Scripts/Presentation.meta",
       "bytes": 172,
-      "sha256": "60c14125cd7b3bf015012f07f227b0f66f7e6a23dbf7c212a74850189a9378d0"
+      "sha256": "688ea5b87b030cf90d394c77cd77ec72d7d1b0e992a9688b84bd94ac64b2e0a6"
+    },
+    {
+      "path": "Assets/EscapeWay/Scripts.meta",
+      "bytes": 172,
+      "sha256": "6f626e263ea4607a9ba08c8be7b2881c6dfdb81d93db11205aa71917bf482b5e"
     },
     {
       "path": "Assets/EscapeWay/Settings/BoardPresentation.asset",
@@ -3032,8 +3352,8 @@
     },
     {
       "path": "Assets/EscapeWay/Settings/GameCatalog.asset",
-      "bytes": 3177,
-      "sha256": "3f35f13c3aa63da1fa7cd41744cc05e91f8da525ae257ae1ee152832229546d8"
+      "bytes": 3451,
+      "sha256": "0acf5e2f26888f5d3c3373963f906f84dcdac7593f5bc56c092bad6f17e6d9ee"
     },
     {
       "path": "Assets/EscapeWay/Settings/GameCatalog.asset.meta",
@@ -3071,14 +3391,9 @@
       "sha256": "ba4adb766df98300df50e871f36dea34a6955187119475a0a9d8ca99c1217211"
     },
     {
-      "path": "Assets/EscapeWay/Tests.meta",
+      "path": "Assets/EscapeWay/Settings.meta",
       "bytes": 172,
-      "sha256": "d41a85f22c5b0e7d91c400425b2afa43bd9661dfb0727f0a58ef6194d8c09c90"
-    },
-    {
-      "path": "Assets/EscapeWay/Tests/Editor.meta",
-      "bytes": 172,
-      "sha256": "e9e47206fdcec33f31a6e788f78d131ffabaec809ffda910a6228befc8285397"
+      "sha256": "60c14125cd7b3bf015012f07f227b0f66f7e6a23dbf7c212a74850189a9378d0"
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/AndroidToolchainTests.cs",
@@ -3141,6 +3456,16 @@
       "sha256": "c08247e6fdd357c4c7ceab4c0ffa9bf99919be0894f617df4ab30d5b92b81183"
     },
     {
+      "path": "Assets/EscapeWay/Tests/Editor/EditableSceneTests.cs",
+      "bytes": 5482,
+      "sha256": "d691701d0d0d130a98894f78d73f79ab6767e6565cc9b0141216790bedf52100"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/Editor/EditableSceneTests.cs.meta",
+      "bytes": 240,
+      "sha256": "8abd67270878d95d49597abaf0e3f5009658ad8ac7f4aaab32d72569ff57dd84"
+    },
+    {
       "path": "Assets/EscapeWay/Tests/Editor/EquipmentV3Tests.cs",
       "bytes": 8566,
       "sha256": "986b7a16abc86d47ec452d61e9db81fdee067b2f115ec27f6e5eabb294c8441b"
@@ -3162,8 +3487,8 @@
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/MatchEngineTests.cs",
-      "bytes": 14297,
-      "sha256": "df5d1bef3d359a318f2ba203942dc98696396202ad3e7b2aa16989e5f7bd1a6e"
+      "bytes": 24769,
+      "sha256": "dbcb3a7c6f9c0940e104d05fbd1e71c63df4c9efbf97a88a1cb90cdb1aa28b2b"
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/MatchEngineTests.cs.meta",
@@ -3212,8 +3537,8 @@
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/SaveStoreTests.cs",
-      "bytes": 5675,
-      "sha256": "63e6db4c49ed3516dcbae5ea3828f871e6debb55882b7e95297ddf020df23468"
+      "bytes": 7066,
+      "sha256": "f69c40cd70f3f98f03dfae39eb04686dfac22350379b50eba4ef3eef33720421"
     },
     {
       "path": "Assets/EscapeWay/Tests/Editor/SaveStoreTests.cs.meta",
@@ -3231,9 +3556,9 @@
       "sha256": "4552b1490ca84a8188ff7e631f8100d34aa3766c68631439d7e987900f1256fa"
     },
     {
-      "path": "Assets/EscapeWay/Tests/PlayMode.meta",
+      "path": "Assets/EscapeWay/Tests/Editor.meta",
       "bytes": 172,
-      "sha256": "10fac30329274687ded5a70cbdd925dc1757810fb35987b7721badf2a75342bb"
+      "sha256": "e9e47206fdcec33f31a6e788f78d131ffabaec809ffda910a6228befc8285397"
     },
     {
       "path": "Assets/EscapeWay/Tests/PlayMode/ArtReviewFlowTests.cs",
@@ -3254,6 +3579,16 @@
       "path": "Assets/EscapeWay/Tests/PlayMode/DesktopSmokeTests.cs.meta",
       "bytes": 243,
       "sha256": "1a3741dd2aaeb3c8143d9071cf8292ff431c4dbd18c8b03a64942b2e7af920db"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/PlayMode/EditableUIFlowTests.cs",
+      "bytes": 4398,
+      "sha256": "db2628ac09241a35735d09a96ace428b8b388dde4075f2fa43dbc902e375cc69"
+    },
+    {
+      "path": "Assets/EscapeWay/Tests/PlayMode/EditableUIFlowTests.cs.meta",
+      "bytes": 240,
+      "sha256": "a0fc68e5f2aa17257ec536f117540d63bcbd4fbfdfbb07b31a52a7b9fc8b0033"
     },
     {
       "path": "Assets/EscapeWay/Tests/PlayMode/EscapeWay.PlayModeTests.asmdef",
@@ -3287,8 +3622,8 @@
     },
     {
       "path": "Assets/EscapeWay/Tests/PlayMode/MatchFlowTests.cs",
-      "bytes": 22927,
-      "sha256": "f18649f982350ffb7e29b8fa988354a151c019ebc0544c613cfbe510342aea41"
+      "bytes": 24399,
+      "sha256": "3d35033eedc9a77b1caebf9ee5001924b6a6efdbdb4be4fb8a8b1dbdc0aad449"
     },
     {
       "path": "Assets/EscapeWay/Tests/PlayMode/MatchFlowTests.cs.meta",
@@ -3316,44 +3651,19 @@
       "sha256": "bb2fe03562b35e333deb9fd01813ee2d39b8d78c450e01973adc94737f178a34"
     },
     {
-      "path": "Assets/InitTestScene639284652530568250.unity",
-      "bytes": 14349,
-      "sha256": "8356920589c84b6d9a30871d6e27069ffa50c40987855ddc339db7b38fec9b06"
-    },
-    {
-      "path": "Assets/InitTestScene639284652530568250.unity.meta",
-      "bytes": 155,
-      "sha256": "7c443c7449ec6442d7f0db8188e8e9f65080c5143d6895a421a0c4ae8578f589"
-    },
-    {
-      "path": "Assets/InitTestScene639284655512397720.unity",
-      "bytes": 14344,
-      "sha256": "5b2d49be56db5ee583c1492952e900cdfc6a87d0d2630683d3a1ee9efeff8b04"
-    },
-    {
-      "path": "Assets/InitTestScene639284655512397720.unity.meta",
-      "bytes": 155,
-      "sha256": "5285125c0a60415370113f0f3146526343602ea2b2a14bffd96d6bd3aabab6f6"
-    },
-    {
-      "path": "Assets/InitTestScene639284658541320720.unity",
-      "bytes": 14354,
-      "sha256": "40c2e155fca50f1d008b182a156bd053cdf8240b112eb055e7e9576cc8f06ebe"
-    },
-    {
-      "path": "Assets/InitTestScene639284658541320720.unity.meta",
-      "bytes": 155,
-      "sha256": "3af563fb9c6a6e9816dd6aca8ec10052098a8e0607b6eabefcaf34a0b9dbf5ae"
-    },
-    {
-      "path": "Assets/TextMesh Pro.meta",
+      "path": "Assets/EscapeWay/Tests/PlayMode.meta",
       "bytes": 172,
-      "sha256": "98a43b3a411c59f00e0f34eb8b36bf0d97100b83de12a3f076a978a603db2728"
+      "sha256": "10fac30329274687ded5a70cbdd925dc1757810fb35987b7721badf2a75342bb"
     },
     {
-      "path": "Assets/TextMesh Pro/Documentation.meta",
+      "path": "Assets/EscapeWay/Tests.meta",
       "bytes": 172,
-      "sha256": "deb0393b478bd68268c0debb7db8cf5bce3b86f721c72c8598873492f3876692"
+      "sha256": "d41a85f22c5b0e7d91c400425b2afa43bd9661dfb0727f0a58ef6194d8c09c90"
+    },
+    {
+      "path": "Assets/EscapeWay.meta",
+      "bytes": 172,
+      "sha256": "36c6e1f85af184d9ffdc9776aadabca06c5b32dc87eb88ae09969821b52e3f97"
     },
     {
       "path": "Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf",
@@ -3366,9 +3676,9 @@
       "sha256": "942ef57b7129d587bdee03541cc260cf55af7564d9d2d582ea11eacd3de278ca"
     },
     {
-      "path": "Assets/TextMesh Pro/Fonts.meta",
+      "path": "Assets/TextMesh Pro/Documentation.meta",
       "bytes": 172,
-      "sha256": "a293951b9f4851321bd12aa23b25209ce02fbdce30fa9b8214dc6f995e64f523"
+      "sha256": "deb0393b478bd68268c0debb7db8cf5bce3b86f721c72c8598873492f3876692"
     },
     {
       "path": "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt",
@@ -3391,14 +3701,9 @@
       "sha256": "e2e35a015703584fb119355fa02631764d111c3e112d32519801d46bd697b596"
     },
     {
-      "path": "Assets/TextMesh Pro/Resources.meta",
+      "path": "Assets/TextMesh Pro/Fonts.meta",
       "bytes": 172,
-      "sha256": "72d95ac08009fa6e10b05d4aa3bec8d83a572d1d6d613dec2431ff0ad30b3f8a"
-    },
-    {
-      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials.meta",
-      "bytes": 172,
-      "sha256": "ccf0d66cacddd3dd140791d5cb0e13637a1b988aabe5cc18c1ef5b86784a0180"
+      "sha256": "a293951b9f4851321bd12aa23b25209ce02fbdce30fa9b8214dc6f995e64f523"
     },
     {
       "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat",
@@ -3412,8 +3717,8 @@
     },
     {
       "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
-      "bytes": 9633,
-      "sha256": "6bcdf1945143494f20dfbd6eeabfb519490ee2f420000ee6b8b55b4c4ab61736"
+      "bytes": 534424,
+      "sha256": "8b2bc11408f84be53a7079b1e3f34aa26b3dfa7b385f7cfb951e838a58a878b3"
     },
     {
       "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta",
@@ -3441,6 +3746,11 @@
       "sha256": "37233890984555987cb585551bc885069f2849a9b0d1c2191af073b9376aa10f"
     },
     {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials.meta",
+      "bytes": 172,
+      "sha256": "ccf0d66cacddd3dd140791d5cb0e13637a1b988aabe5cc18c1ef5b86784a0180"
+    },
+    {
       "path": "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt",
       "bytes": 269,
       "sha256": "3a73e5ffe2510756dd3c2e982fdc1218b4be82c6e21abde88070d6860e1bc8e6"
@@ -3461,11 +3771,6 @@
       "sha256": "6a925814d5e251a0ced6de210db2bacf2de29b4f0dc2991e85c908632e9565e4"
     },
     {
-      "path": "Assets/TextMesh Pro/Resources/Sprite Assets.meta",
-      "bytes": 172,
-      "sha256": "2f26210a8438ded090855864605026137534f94ac2ee461a71dde04f97b86554"
-    },
-    {
       "path": "Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset",
       "bytes": 13441,
       "sha256": "155fff99f467baa93dd2d0886df466bd242cd5e3c8c60c9d43e9cdad269f7f54"
@@ -3476,9 +3781,9 @@
       "sha256": "097525b164260b0fb34b4e0c73b3187c693f4dfe2991f475b5b416dbf07dfbbc"
     },
     {
-      "path": "Assets/TextMesh Pro/Resources/Style Sheets.meta",
+      "path": "Assets/TextMesh Pro/Resources/Sprite Assets.meta",
       "bytes": 172,
-      "sha256": "469e1472a311eb49709c6ab5a83eee089da4e4494bb0d7692d859ec166573a21"
+      "sha256": "2f26210a8438ded090855864605026137534f94ac2ee461a71dde04f97b86554"
     },
     {
       "path": "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset",
@@ -3491,6 +3796,11 @@
       "sha256": "b832663ca09ec7af8c8e816fd91a718b2af6c21ab4f126fa818871ad53bce763"
     },
     {
+      "path": "Assets/TextMesh Pro/Resources/Style Sheets.meta",
+      "bytes": 172,
+      "sha256": "469e1472a311eb49709c6ab5a83eee089da4e4494bb0d7692d859ec166573a21"
+    },
+    {
       "path": "Assets/TextMesh Pro/Resources/TMP Settings.asset",
       "bytes": 1683,
       "sha256": "a699a043195b71622df343e8c353312cdfdc49c4b8c7043eb14584c34451991c"
@@ -3501,9 +3811,9 @@
       "sha256": "a65193b095ec3606789a3191751a837704cf52d4f461993ae7903024c6d43f45"
     },
     {
-      "path": "Assets/TextMesh Pro/Shaders.meta",
+      "path": "Assets/TextMesh Pro/Resources.meta",
       "bytes": 172,
-      "sha256": "d318f55558bf8e5f45720423ed93aa9de2ef9060866cd6e78dee051934ff71f2"
+      "sha256": "72d95ac08009fa6e10b05d4aa3bec8d83a572d1d6d613dec2431ff0ad30b3f8a"
     },
     {
       "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
@@ -3676,9 +3986,9 @@
       "sha256": "247746f3a4e39dd24d1ad99e4fae03ae8976586307948b2846529a876dcb0a63"
     },
     {
-      "path": "Assets/TextMesh Pro/Sprites.meta",
+      "path": "Assets/TextMesh Pro/Shaders.meta",
       "bytes": 172,
-      "sha256": "a8bbd7ceae5b0c34842aeccb7bb58b6b1f731ebdf51967101609b9c6db205c23"
+      "sha256": "d318f55558bf8e5f45720423ed93aa9de2ef9060866cd6e78dee051934ff71f2"
     },
     {
       "path": "Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt",
@@ -3711,14 +4021,14 @@
       "sha256": "eb63c0321658b980b138ce5f675d44689b8c7144df43976931e132e7706d1e1a"
     },
     {
-      "path": "Assets/ThirdParty.meta",
+      "path": "Assets/TextMesh Pro/Sprites.meta",
       "bytes": 172,
-      "sha256": "c790cc0cdcc92200946920274fa7cdf1e49b6a27b8fc77b45b4ba9113f2bc36e"
+      "sha256": "a8bbd7ceae5b0c34842aeccb7bb58b6b1f731ebdf51967101609b9c6db205c23"
     },
     {
-      "path": "Assets/ThirdParty/RTLTMPro.meta",
+      "path": "Assets/TextMesh Pro.meta",
       "bytes": 172,
-      "sha256": "6ae63a0eb62a2b237050843626508cbd1b67c87527cbc64e2165da4bc76fa487"
+      "sha256": "98a43b3a411c59f00e0f34eb8b36bf0d97100b83de12a3f076a978a603db2728"
     },
     {
       "path": "Assets/ThirdParty/RTLTMPro/LICENSE.txt",
@@ -3731,19 +4041,9 @@
       "sha256": "998cd68902b643d0b7b8767b219e96ffd117f3bf2bb990de9d518bf93bf634dd"
     },
     {
-      "path": "Assets/ThirdParty/RTLTMPro/Scripts.meta",
-      "bytes": 172,
-      "sha256": "9cf909d1f10fbb55efa6444578b06b89721126bd0aaf07903a31e0ce50b6bded"
-    },
-    {
-      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Editor.meta",
-      "bytes": 172,
-      "sha256": "8dc0f7a340050a8f69f6d522c774ebc546c5cf733e0cb2ad983aed7d6760ae10"
-    },
-    {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Editor/ContextMenu.cs",
-      "bytes": 15239,
-      "sha256": "a36317cf297004cd1498647678ed9ac0efffd3c85d8c6ec491cd2b266e6db6b6"
+      "bytes": 15237,
+      "sha256": "680ae85f42213b2af9cb8929e362abe6dfeb680c002cee130e05884f0a6dcf82"
     },
     {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Editor/ContextMenu.cs.meta",
@@ -3791,9 +4091,9 @@
       "sha256": "00daefcee6da7dbba60f2c4624fd45ac6fba3b807867f61f1b343ccb53add394"
     },
     {
-      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime.meta",
+      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Editor.meta",
       "bytes": 172,
-      "sha256": "52068776d7e937dc5fb7ae6ead44401d226729953a93ec9d0f792e4970276ffe"
+      "sha256": "8dc0f7a340050a8f69f6d522c774ebc546c5cf733e0cb2ad983aed7d6760ae10"
     },
     {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/Char32Utils.cs",
@@ -3817,8 +4117,8 @@
     },
     {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/GlyphFixer.cs",
-      "bytes": 13505,
-      "sha256": "101aea98925b2485f893ce64dfb7acf2430a46c89a3ef81af2c0d5a3c40eb513"
+      "bytes": 13499,
+      "sha256": "1927681fe7b95e38df33abbf9d6116aa50d33526f31cc75647ee76ac04d72d8d"
     },
     {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/GlyphFixer.cs.meta",
@@ -3926,11 +4226,6 @@
       "sha256": "5e7947ed39799a655b78c731f60126868eec48dc7267fe82a2ba4b0ab60e88c3"
     },
     {
-      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/Types.meta",
-      "bytes": 172,
-      "sha256": "685d6a2be074fa9565497ab90f03f145502bca72430b18d64305ac85a1818d14"
-    },
-    {
       "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/Types/ArabicGeneralLetters.cs",
       "bytes": 1439,
       "sha256": "93af7e6f8acc18fdab05d86f83c5fd7890d65aba07c165ee07499b169025a7c6"
@@ -4001,24 +4296,34 @@
       "sha256": "65ee6db90c5862cda4425dee159a40a8821cf878d2d306bc786e981c6255ab82"
     },
     {
+      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime/Types.meta",
+      "bytes": 172,
+      "sha256": "685d6a2be074fa9565497ab90f03f145502bca72430b18d64305ac85a1818d14"
+    },
+    {
+      "path": "Assets/ThirdParty/RTLTMPro/Scripts/Runtime.meta",
+      "bytes": 172,
+      "sha256": "52068776d7e937dc5fb7ae6ead44401d226729953a93ec9d0f792e4970276ffe"
+    },
+    {
+      "path": "Assets/ThirdParty/RTLTMPro/Scripts.meta",
+      "bytes": 172,
+      "sha256": "9cf909d1f10fbb55efa6444578b06b89721126bd0aaf07903a31e0ce50b6bded"
+    },
+    {
+      "path": "Assets/ThirdParty/RTLTMPro.meta",
+      "bytes": 172,
+      "sha256": "6ae63a0eb62a2b237050843626508cbd1b67c87527cbc64e2165da4bc76fa487"
+    },
+    {
+      "path": "Assets/ThirdParty.meta",
+      "bytes": 172,
+      "sha256": "c790cc0cdcc92200946920274fa7cdf1e49b6a27b8fc77b45b4ba9113f2bc36e"
+    },
+    {
       "path": "Documentation/AngleScores044/DeviceInstall.log",
       "bytes": 360,
       "sha256": "4a6ed6d06aa6abcf18c85e577d2677a51f389ea9e5ed8aec2bb641ab7efee813"
-    },
-    {
-      "path": "Documentation/AngleScores044/EditMode.xml",
-      "bytes": 124082,
-      "sha256": "013e984a190e0e0c523c79fc390e908bee26d0ba68c9101e18bd48dc4cfa2508"
-    },
-    {
-      "path": "Documentation/AngleScores044/FinalAngleLabel.xml",
-      "bytes": 3101,
-      "sha256": "b7eb76bfeb51694c3947e1e3ee93ae4d4be44745136717183dfa32f7f3914d44"
-    },
-    {
-      "path": "Documentation/AngleScores044/PlayMode.xml",
-      "bytes": 16534,
-      "sha256": "7753720ac2555461e15212dd426d243d356afdc6715246340b4e324d4742f426"
     },
     {
       "path": "Documentation/AngleScores044/Preview.json",
@@ -4027,33 +4332,13 @@
     },
     {
       "path": "Documentation/AngleScores044/Validation.json",
-      "bytes": 4136,
-      "sha256": "64d9c7659e8d5048859b96422817cf29660090974e3df87cafd2da5b30c4c813"
-    },
-    {
-      "path": "Documentation/AngleScores044/Validation_FA.md",
-      "bytes": 4573,
-      "sha256": "4c3a8b39f6e8f7c56c662a88329cab9062f01b92ef75c371393c3204fdc9e417"
-    },
-    {
-      "path": "Documentation/AngleScores044/build-summary.txt",
-      "bytes": 57,
-      "sha256": "5dbe27c75a0131fdc7f2fb79ebf1fc91718bea8e0864279d5f4b5ede1c58bc80"
+      "bytes": 4117,
+      "sha256": "78f8d7dc7006220a31cd63e49942241a3644407bfc2c8e26cadd021c6b140f6d"
     },
     {
       "path": "Documentation/AngleViewProposal25x45/FacingProbe.json",
       "bytes": 28,
       "sha256": "b12b100a73e1c6b7523dcae49fcf1d2831ad13b126e2559bdae6e5edef1ba5c0"
-    },
-    {
-      "path": "Documentation/AngleViewProposal25x45/README_FA.md",
-      "bytes": 1087,
-      "sha256": "6a5fce11d6188e2e19d2a1a439cfef9abec65912c771bfd949a278b736f9c80b"
-    },
-    {
-      "path": "Documentation/Architecture.md",
-      "bytes": 3774,
-      "sha256": "ebe74a02ff37ce6c4c18a38ee96a5346cd6cc5b77b39064d8057efef0761300b"
     },
     {
       "path": "Documentation/AssetDuplicates.json",
@@ -4066,59 +4351,14 @@
       "sha256": "9d01f6ef3c3d8e62d144fdb880f44ec2966fc6b9b9e50d8b05beb837df171660"
     },
     {
-      "path": "Documentation/CameraZoom043/BaselineEditMode.xml",
-      "bytes": 6729,
-      "sha256": "5e4fbff989bd6cb020d30f9da02c7e87d36302320d82b2ad4c909dbbed9e3aa1"
-    },
-    {
-      "path": "Documentation/CameraZoom043/EditMode.xml",
-      "bytes": 117696,
-      "sha256": "40b068b088e8ec1a0971e8b02f42cb37126efc8c6763a8cd3e43ab80cb92b8a5"
-    },
-    {
-      "path": "Documentation/CameraZoom043/PlayMode.xml",
-      "bytes": 15083,
-      "sha256": "2bdd4dac09d0e501deabd956ad13467544133b34583096f3cf4925646ccbe209"
-    },
-    {
       "path": "Documentation/CameraZoom043/Preview.json",
       "bytes": 1983,
       "sha256": "5b1a003f133c4395846cb23b762c50405547a7070e6d2a631d1a198becde1c37"
     },
     {
       "path": "Documentation/CameraZoom043/Validation.json",
-      "bytes": 3719,
-      "sha256": "02131ba94881a78121d4344a164faf5b164f44dfddbb12b28979bbef7f9cf1d4"
-    },
-    {
-      "path": "Documentation/CameraZoom043/Validation_FA.md",
-      "bytes": 5163,
-      "sha256": "93b31f6fd8ef19c51adbc12269ff268c969a14aa69497dba81be06caf3815839"
-    },
-    {
-      "path": "Documentation/CameraZoom043/build-summary.txt",
-      "bytes": 57,
-      "sha256": "6764004af02644c3e912ab616a9a082798b088bb0ed39b32625fedbdd10b0f64"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/board-character-0-logcat.txt",
-      "bytes": 21953,
-      "sha256": "eb69c409f2796f7e25a4a59188c7492ce3c25d91eb69aef7cdeb2b26a75e7858"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/board-character-1-logcat.txt",
-      "bytes": 20226,
-      "sha256": "8930b39fad36b2a221e01b6a0605b11c15db22f45e3311180dddf08d50f4e765"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/board-character-2-logcat.txt",
-      "bytes": 20569,
-      "sha256": "5583e2d1ac71fc617d6ca0f32518e731f7929e8c42255bfe4a84b8598a12a3a8"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/board-character-3-logcat.txt",
-      "bytes": 20917,
-      "sha256": "b3f9f4f5db4aa874c5420ae4582c4c602666644ac5a919a37c41b193b9e901be"
+      "bytes": 3700,
+      "sha256": "7c507783c223dade6663a53d25ccc92c228a28c734d0e117578a0968a1e88eed"
     },
     {
       "path": "Documentation/CharacterMotion046/Device/checks.json",
@@ -4126,39 +4366,9 @@
       "sha256": "681fa3addfc8eed93aa4220808a9325f7d7646da4724b7a3ff0c06d53494f48b"
     },
     {
-      "path": "Documentation/CharacterMotion046/Device/defeat-logcat.txt",
-      "bytes": 20222,
-      "sha256": "a81f951da2beaf078321ed4bc056e1c0796f20b7a6dcb2b87932fabba2bbab0a"
-    },
-    {
       "path": "Documentation/CharacterMotion046/Device/device.json",
       "bytes": 102,
       "sha256": "20e34ee668fd5ddf1bec6a91a1e37b2c1cc4b5885f498889aea672176e8ddaca"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/menu-characters-logcat.txt",
-      "bytes": 20339,
-      "sha256": "576217495169954822e8363560efb4f1275a1ba0c75f0cfeaccbbb0361928cd4"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/Device/victory-logcat.txt",
-      "bytes": 20915,
-      "sha256": "0cef8235d352b9ee0ee33c6b3106492a65e611c422fa68a578be471322b212c9"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/EditMode.xml",
-      "bytes": 148352,
-      "sha256": "b0268aa37c0ac417d75c2a7fac93e12e2c2262392c959d38c1162c10b5a7a5fd"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/GraphicsMotion.xml",
-      "bytes": 5307,
-      "sha256": "dec592d2d933e449f3ee61c104103191b2a8adbbf058672673f68a4ce279d178"
-    },
-    {
-      "path": "Documentation/CharacterMotion046/PlayMode.xml",
-      "bytes": 60343,
-      "sha256": "32372329dd7e28513eba933623d880eb1c6e5ad4eedf7d2031f328cf1cf34597"
     },
     {
       "path": "Documentation/CharacterMotion046/Preview.json",
@@ -4171,69 +4381,14 @@
       "sha256": "1629b33d0967db06fc5eeff9633f13e06f42077d3c2de7c882cca29a839aa8ff"
     },
     {
-      "path": "Documentation/CharacterMotion046/Validation_FA.md",
-      "bytes": 5636,
-      "sha256": "8f8eeadfe9506134e2c5ba8668c4559adacee227d9941e565506868b2b39b726"
-    },
-    {
-      "path": "Documentation/ChessCameraReview/README_FA.md",
-      "bytes": 1354,
-      "sha256": "5f2939b56cda5c2a458b7ea66cf6b4e2c47b53624c00bec066971128130ce9ad"
-    },
-    {
       "path": "Documentation/ChessCameraReview/Validation.json",
       "bytes": 2275,
       "sha256": "afaef68cd50c1a02d9e5ca5024591c7c5f0b910004f6ded770737dbd9b1a4bfa"
     },
     {
-      "path": "Documentation/CrossPlatformSetup20261027/EditMode.xml",
-      "bytes": 152806,
-      "sha256": "203f826a215e1e06ca55842836458522e0f6b50f598f723d4312de9fbefb362c"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/LinuxBuild.txt",
-      "bytes": 84,
-      "sha256": "46a173bc20c334ac32c2dc1e3d0e7f475f90d4d96171b2bf3e3336efb8020326"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/PlayMode.xml",
-      "bytes": 61727,
-      "sha256": "2be24450945fbfd201cddd965bf0a5e61734ce1e362f65c88b8b69ef8ed3af4a"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/Smoke.xml",
-      "bytes": 3230,
-      "sha256": "23532e93b10008a0d2c7cd4c395e0065b5a94a85c702c8da7daa2477b5936c3e"
-    },
-    {
       "path": "Documentation/CrossPlatformSetup20261027/Validation.json",
       "bytes": 2283,
       "sha256": "e2990d39576fa99d63e0e990f07d3a08e947d02736f40fa7e72f651eb2ecdbfb"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/Validation_FA.md",
-      "bytes": 5044,
-      "sha256": "49aa558aec5b0597654b907097bc7ee32ca82dd161f452f5b1bb2b3929e4950e"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/WindowsBuild.txt",
-      "bytes": 86,
-      "sha256": "19fa75ad2d5722e82b8bb13f253fc28d47fa83bc86b003427367d027292f11a9"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/linux-player-menu.png",
-      "bytes": 715885,
-      "sha256": "5a7df47c2e382cafa768f981876e086ec7c4e41589ef313da5fdfb49eb81f1e1"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/match.png",
-      "bytes": 178931,
-      "sha256": "7125add5877d267d3fb4601ed9510757034321fee93d06148b5900a4273314bc"
-    },
-    {
-      "path": "Documentation/CrossPlatformSetup20261027/menu.png",
-      "bytes": 872512,
-      "sha256": "5a9b2cd9e5e990a9d5e87d5bdf38d23383bec66fd7e72337b278f98fdfa704ef"
     },
     {
       "path": "Documentation/GameplayTuning20261024/AudioLevels.json",
@@ -4256,119 +4411,19 @@
       "sha256": "62b43d84d9a365999355c79646b479915395e9cbdae83699cd3b667893f028b0"
     },
     {
-      "path": "Documentation/GameplayTuning20261024/Build-summary.txt",
-      "bytes": 57,
-      "sha256": "1dad420680ef6d130891807d35bf854cfe3dea956ad5a7cb1034688970b13343"
-    },
-    {
-      "path": "Documentation/GameplayTuning20261024/EditMode.xml",
-      "bytes": 110337,
-      "sha256": "bd5b257aa0b85f335068247fb94f459cb6535195ba38b5d75c190b418fc4cec9"
-    },
-    {
-      "path": "Documentation/GameplayTuning20261024/PlayMode.xml",
-      "bytes": 12943,
-      "sha256": "8f871fc3d5cb92607baafa166711bae8439c4c19d5041cb2c132020e511ee376"
-    },
-    {
       "path": "Documentation/GameplayTuning20261024/TestsAndTiming.json",
       "bytes": 525,
       "sha256": "ce170c4c38e9e4033fb8ff61f93b83bb59d033c0fbca6489a3259616d65587a7"
     },
     {
       "path": "Documentation/GameplayTuning20261024/Validation.json",
-      "bytes": 4383,
-      "sha256": "64d14bffcd14e3c2ab45081835f2395320936c8a6cd761ef09c4da325358f025"
-    },
-    {
-      "path": "Documentation/GameplayTuning20261024/Validation_FA.md",
-      "bytes": 6436,
-      "sha256": "0e9b612846c4a109bb7b550aa44a879ca240227168f0ea9e621bf1f74722e382"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/CURRENT_STATE_FA.md",
-      "bytes": 7327,
-      "sha256": "a4036300955328ce70d8a039efb8a62d038513cc92e95dd6e22259861999f7e0"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/GAME_RULES_FA.md",
-      "bytes": 5688,
-      "sha256": "4cbeafffbe82e1352cdbb2c1ae966e7dea599d2217445c3b014ddd1d5b093f27"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/INTEGRATION_MAP_FA.md",
-      "bytes": 7734,
-      "sha256": "ffb4e7a67cde6b5715abb22d7f4dd4a024cc4cd1c0ff842bbe667f61ebd6e184"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/PROMPT_FOR_GEMINI_FA.md",
-      "bytes": 19760,
-      "sha256": "d590324497bf687d556e0924c81087ad75435131a7f86a3a2081f860b1f36e82"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/REFERENCES_FA.md",
-      "bytes": 3146,
-      "sha256": "897f8a2d3bdcfa75e09724311440996704059ccb69af5084abb9e2ae8cd95cc9"
-    },
-    {
-      "path": "Documentation/GeminiUIHandoff/START_HERE_FA.md",
-      "bytes": 4188,
-      "sha256": "b06df97d1be874dd0fd09f3e1772ceb7a2c4733504abda7cf7a55a879d1c56b3"
+      "bytes": 4364,
+      "sha256": "eda804ffd8da273d51d07684bd02e350df8405fa0f8a970d5c95bb1a1c3a843e"
     },
     {
       "path": "Documentation/ImmersiveImplementation/Build.json",
       "bytes": 479,
       "sha256": "b5a6d3e227f157c35b2034397f979554d243b0637621cd0ddbb8b09650e687cd"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/bomb-logcat.txt",
-      "bytes": 20385,
-      "sha256": "060354e558c2a8f6d74cfd90df147fa31ab7e9ed7becaa7bfe818bc183a09737"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/camera-logcat.txt",
-      "bytes": 22338,
-      "sha256": "784c98b970efee14ff39fc6071665bcf8909bc928ea5f89e00988a61403fb4c7"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-0-forward-logcat.txt",
-      "bytes": 21609,
-      "sha256": "54b13a192dbed8cada318dc218eb51c12502c29b2cc74c90a2376474e7199701"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-0-left-logcat.txt",
-      "bytes": 20742,
-      "sha256": "8d6218afa6f297a758bb9b1736ca4297288091be8b72879dd955211c91944783"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-1-forward-logcat.txt",
-      "bytes": 20914,
-      "sha256": "a8e8044cb9dc243cdf9b38781639ed0a8c16366f7f2fdb5a77e31b8ae81bb289"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-1-left-logcat.txt",
-      "bytes": 21084,
-      "sha256": "030dd00b0011bc74217cb47a93986195c38e5aaa58fe93156f285e1e8b7079ed"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-2-forward-logcat.txt",
-      "bytes": 21434,
-      "sha256": "c2e62715f3dcfbe8756edacb4b0fd188c75fd5e4c8819e1285c7c29ee15ed13d"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-2-left-logcat.txt",
-      "bytes": 21259,
-      "sha256": "f29707d0abd66e9d0d22cb48096df71545445769ed3fcee0e3b2264904a90e95"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-3-forward-logcat.txt",
-      "bytes": 21605,
-      "sha256": "519d479d08af8d6594b42f55e77c3a2c005c9503f8edb3dd9938b1b23887adc3"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/character-3-left-logcat.txt",
-      "bytes": 21780,
-      "sha256": "edc1da85a031c1528517b3c3823c7faf32e6178f997330e8b77136c16b7451ad"
     },
     {
       "path": "Documentation/ImmersiveImplementation/Device/checks.json",
@@ -4379,11 +4434,6 @@
       "path": "Documentation/ImmersiveImplementation/Device/installation.json",
       "bytes": 392,
       "sha256": "3e72e1198a6abdaa8dd892095f5eda37d17407bee242c0fcface576c5ea66ba1"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/Device/normal-launch-logcat.txt",
-      "bytes": 19603,
-      "sha256": "f5695b42012158b35eafa0cb0733313dc8f3054b52ffedabc93099a2d6d725dc"
     },
     {
       "path": "Documentation/ImmersiveImplementation/Device/normal-launch.json",
@@ -4406,39 +4456,9 @@
       "sha256": "fc5a96830a4ce7da1687f8600d03f19f46c7b10ff2ce01291fc064cbe55815ea"
     },
     {
-      "path": "Documentation/ImmersiveImplementation/EditMode.xml",
-      "bytes": 103218,
-      "sha256": "534ecdd18d005737821e45dd45ca0fc70bf9092877814d647e96a120df43d065"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/PlayMode.xml",
-      "bytes": 10413,
-      "sha256": "c9a1cb91bfa2bd61f5b7f61560a6b738ea4edd49ce653fd187d3d928f5b01dcd"
-    },
-    {
-      "path": "Documentation/ImmersiveImplementation/README_FA.md",
-      "bytes": 7008,
-      "sha256": "1c52ac831f46c262ec5d796a37079e7c5eecaf057ba35d8cf7e9f4563df820dd"
-    },
-    {
       "path": "Documentation/ImmersiveImplementation/Validation.json",
       "bytes": 1904,
       "sha256": "d93346beb14e15220bdf01095a1b94903c5d2e6d60e3a80f1133c914bad17a4b"
-    },
-    {
-      "path": "Documentation/ImmersiveReview/EditMode.xml",
-      "bytes": 81273,
-      "sha256": "5c32af1773420eb39822f62213e31969c347bcfcb257ccdfea2a8737d697ac0e"
-    },
-    {
-      "path": "Documentation/ImmersiveReview/PlayMode.xml",
-      "bytes": 9679,
-      "sha256": "351e54a2e863eeeacc1940dca85ebe8fb63a81f2d8286998383b689dc797f634"
-    },
-    {
-      "path": "Documentation/ImmersiveReview/README_FA.md",
-      "bytes": 2117,
-      "sha256": "3730cde2e7816c012e038bde1d4f181f232a2a2d69baf7ac51c5c519cd989ed6"
     },
     {
       "path": "Documentation/ImmersiveReview/Summary.json",
@@ -4449,16 +4469,6 @@
       "path": "Documentation/ImmersiveReview/Validation.json",
       "bytes": 2514,
       "sha256": "22c45dd9e18d008eb2dfbc355afca9268483f269b211ead155c452dac6b20003"
-    },
-    {
-      "path": "Documentation/Overhaul/Audit.md",
-      "bytes": 2611,
-      "sha256": "c0383135f73e997fb0d316659e76459a71e0a73d1ed62fd5fe5d54970fe40a00"
-    },
-    {
-      "path": "Documentation/Overhaul/BaselineEditMode.xml",
-      "bytes": 41072,
-      "sha256": "3aa5a4620171eedabeff7844ffaede392e222737ce6268594d3953c0bf3d1e8f"
     },
     {
       "path": "Documentation/Overhaul/BuildAndTests.json",
@@ -4476,74 +4486,14 @@
       "sha256": "c19da20e13ec1528f5edacee37dc55040e5b503849863bac50b52e1451325030"
     },
     {
-      "path": "Documentation/Overhaul/Device/arcade-bomb-continuous-logcat.txt",
-      "bytes": 21410,
-      "sha256": "3e28491d6396e00b6380db1afe8c0bb5745decca62e03255f99d6ffa03c62250"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/arcade-logcat.txt",
-      "bytes": 21408,
-      "sha256": "8211b5e404f0f462eb5ba207d463050f3d1ae6f1ec2c05c8d167d31e55fb5ba0"
-    },
-    {
       "path": "Documentation/Overhaul/Device/checks.json",
       "bytes": 2573,
       "sha256": "27dec692f495dd08c64d7355211f1cfeea290e18156e790228b74b02043661da"
     },
     {
-      "path": "Documentation/Overhaul/Device/competitive-before-restore-logcat.txt",
-      "bytes": 26928,
-      "sha256": "0535067e5c27866511fa43f76c2b67394fcf7608e9c6711784b75cf14197a55f"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/competitive-logcat.txt",
-      "bytes": 25976,
-      "sha256": "6f7118ec5ee56d8309b2a35382837329b748b2eb62182c78e1c56b1da6ca66c3"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/competitive-menu-continuous-logcat.txt",
-      "bytes": 26929,
-      "sha256": "abeb892a4e47d322026c7c101cd893b41236438a169f43a0d2c240ff8e299179"
-    },
-    {
       "path": "Documentation/Overhaul/Device/device.json",
       "bytes": 60,
       "sha256": "3e7e26618e159c99d8faef2853f62ef7f66a53f2e30b9abec9232588ea1644c0"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/ratio-16x9-continuous-logcat.txt",
-      "bytes": 22789,
-      "sha256": "8902325b7edfae602226ee0369bfda93aa1ff95f2e051c3a32bedfcb912e0ad4"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/ratio-16x9-logcat.txt",
-      "bytes": 22210,
-      "sha256": "3975ad465ac325822606af52d44c6fe1f15e2a7c5d1cd8a43254043cdf38f3db"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/restored-continuous-logcat.txt",
-      "bytes": 25978,
-      "sha256": "24a15c8798a6627870a3beb25f9ea61c759ab0244d203101095aa16e370fac9f"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/timeout-continuous-logcat.txt",
-      "bytes": 21920,
-      "sha256": "1924e4956bb6a05ba1d6de5e0a214d4a19dfce4415041becb1c56611a371ddef"
-    },
-    {
-      "path": "Documentation/Overhaul/Device/timeout-logcat.txt",
-      "bytes": 21341,
-      "sha256": "a74a4bc589bc6eed32ee6ed40777db07dc96769684a69e22538688cb9810bd81"
-    },
-    {
-      "path": "Documentation/Overhaul/GameDesign_FA.md",
-      "bytes": 8157,
-      "sha256": "ea1f9d490b63a7504075220455d547870923e95a843bb2d892bb5236cc26f725"
-    },
-    {
-      "path": "Documentation/Overhaul/PlayModeResults.xml",
-      "bytes": 5735,
-      "sha256": "185109150d0ef95e6930e9ef42e3d4e5dcfa7b50c10510d4aaceaaf22fc4c710"
     },
     {
       "path": "Documentation/Overhaul/SimulationMatches.csv",
@@ -4554,16 +4504,6 @@
       "path": "Documentation/Overhaul/SimulationResults.json",
       "bytes": 19802,
       "sha256": "2bf4f80c127ab8a6fb80063accb5e9d89ae1763f7ed6ed5675f0040bde4cc9a3"
-    },
-    {
-      "path": "Documentation/Overhaul/TestResults.xml",
-      "bytes": 58937,
-      "sha256": "926d032c6dee46a145c2d47d98ecf0baef78bbd69d43a259ca2a798ebec11964"
-    },
-    {
-      "path": "Documentation/Overhaul/Validation_FA.md",
-      "bytes": 8691,
-      "sha256": "af640d5a7ca6beb01a91394964ce7fbc8acedc73855405e1194f1688a391e0c7"
     },
     {
       "path": "Documentation/Presentation/AssetPreviews/Wall_Neon_A.json",
@@ -4586,11 +4526,6 @@
       "sha256": "33db35482089c9787688cebff70354b6465a46e2b6ecd81c2d77fb671779ad7b"
     },
     {
-      "path": "Documentation/Presentation/Design_FA.md",
-      "bytes": 7179,
-      "sha256": "074a85281f07cdb7b310e8ac7089e382a4d368220d45d7374a657332a47a6863"
-    },
-    {
       "path": "Documentation/Presentation/Device/Installation.json",
       "bytes": 240,
       "sha256": "171f4dc72ca65a555de9fa02d8adb59ca8a7a59cdc2267964eda28bd6667b349"
@@ -4601,89 +4536,14 @@
       "sha256": "2ee785e0a0e8aff5c708a0db96edc1aaeb21915a4efa4929c66f0463c6c97be5"
     },
     {
-      "path": "Documentation/Presentation/Device/arcade-full-logcat.txt",
-      "bytes": 35101,
-      "sha256": "0b5d72a3448a70b19916b295d328ad92caebf2f4078a54a6909405c3d8f60c82"
-    },
-    {
-      "path": "Documentation/Presentation/Device/arcade-menu-continuous-logcat.txt",
-      "bytes": 35102,
-      "sha256": "a763973f390366db137ed5467581b455a278986f0c31a655df6ad49d8a84af4d"
-    },
-    {
       "path": "Documentation/Presentation/Device/arcade-performance.json",
       "bytes": 263,
       "sha256": "6516ed4c3630a64880549ac63dfa3a92239531adedd5d23b7fb3e8d16a39aa64"
     },
     {
-      "path": "Documentation/Presentation/Device/art-0-continuous-logcat.txt",
-      "bytes": 21084,
-      "sha256": "25d17bb11e99829c9816531d1237956f4e87a56ac9c459862f0e94592e995b56"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-0-logcat.txt",
-      "bytes": 21082,
-      "sha256": "667f4ef607c0548266a3c3bc5d0fcb16257fac72c7bda42981018f7140e79c69"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-1-continuous-logcat.txt",
-      "bytes": 20392,
-      "sha256": "4b6374154b0ee65398b3e90113a7fb6a67a7f1694b3c90ef4da02c970e41ce53"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-1-logcat.txt",
-      "bytes": 20390,
-      "sha256": "e671ec73d4fe486b3fae4fc7e59ada485caabb55730d8a72b8cb3c374296be55"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-2-continuous-logcat.txt",
-      "bytes": 20740,
-      "sha256": "214a297c1a947fa435778d6076852110a1c5aeed26dd7ec3883a74f879f18bb0"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-2-logcat.txt",
-      "bytes": 20738,
-      "sha256": "fb45f768d473f0f2e9ac30125855061a3acd42847e2e2db60cee05c3f1b1eafd"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-3-continuous-logcat.txt",
-      "bytes": 20740,
-      "sha256": "13474284a94294036e8a11c82e234124f3563cb14eac8e9b45e39904211fd690"
-    },
-    {
-      "path": "Documentation/Presentation/Device/art-3-logcat.txt",
-      "bytes": 20738,
-      "sha256": "6dc78aeb3cbbeb758fc28899ed5b52009e5bd6d87e92bdace0b0245d84e72874"
-    },
-    {
-      "path": "Documentation/Presentation/Device/before-restore-logcat.txt",
-      "bytes": 24733,
-      "sha256": "43405eb0eaf88cc59be4a8a39b52a99f59b4f818447c7ff1d7d4402081aeb13b"
-    },
-    {
-      "path": "Documentation/Presentation/Device/bomb-continuous-logcat.txt",
-      "bytes": 21237,
-      "sha256": "b6c1613bdffab2a1e299d65dea8aa561e29afa02792034e22113f95727b52be0"
-    },
-    {
-      "path": "Documentation/Presentation/Device/bomb-logcat.txt",
-      "bytes": 21235,
-      "sha256": "dc1f3d2eea8605bff88fdc2292016b387b93faca34266a317f3018dd78272902"
-    },
-    {
       "path": "Documentation/Presentation/Device/checks.json",
       "bytes": 4307,
       "sha256": "c050bd8c6b7d18f656be81190b3bd536245b74fa3a95cc0bf5e55691e4e247c7"
-    },
-    {
-      "path": "Documentation/Presentation/Device/competitive-logcat.txt",
-      "bytes": 29927,
-      "sha256": "2e8a80cb5e6114c7d91a962003bba902c491cff917b46f05521972b9f5a9ab73"
-    },
-    {
-      "path": "Documentation/Presentation/Device/competitive-menu-continuous-logcat.txt",
-      "bytes": 24734,
-      "sha256": "928228d1b31ed6e3f61b5ce4cec85f0af5222a64f8baa73eb356f6fc46300429"
     },
     {
       "path": "Documentation/Presentation/Device/competitive-performance.json",
@@ -4696,54 +4556,14 @@
       "sha256": "3e7e26618e159c99d8faef2853f62ef7f66a53f2e30b9abec9232588ea1644c0"
     },
     {
-      "path": "Documentation/Presentation/Device/ratio-16x9-continuous-logcat.txt",
-      "bytes": 21921,
-      "sha256": "729cee9aad622bcce79eb8dd203777c0d9dc38e86c6adee9d0ae805845317077"
-    },
-    {
-      "path": "Documentation/Presentation/Device/ratio-16x9-logcat.txt",
-      "bytes": 21342,
-      "sha256": "4d52bf74c414b0efd92288287667c28d427e4b04c393d0ece0302b3d309bac39"
-    },
-    {
-      "path": "Documentation/Presentation/Device/restored-continuous-logcat.txt",
-      "bytes": 30835,
-      "sha256": "9168f0db738228404481d039bc8f60a515cad6177c668e70261f398ed0ff81e0"
-    },
-    {
-      "path": "Documentation/Presentation/Device/timeout-continuous-logcat.txt",
-      "bytes": 21917,
-      "sha256": "ee2423fb17bd469cc7c5d77572fe48513007c949521dc6ce1e4084dcb3cc3cf0"
-    },
-    {
-      "path": "Documentation/Presentation/Device/timeout-logcat.txt",
-      "bytes": 21338,
-      "sha256": "93f1bfc31f48a4dde8f41003fec6f205c6bd31f48220da121b7694f58092ceeb"
-    },
-    {
-      "path": "Documentation/Presentation/PlayModeResults.xml",
-      "bytes": 8628,
-      "sha256": "849b110dd4be8726f97989987be70005c5d029743c7da2fd5b25491932169584"
-    },
-    {
       "path": "Documentation/Presentation/SemanticTextureChecks.json",
       "bytes": 970,
       "sha256": "c24bc30ea669125af55940bc2352a25c7ed69ffd26b16c84001f11fc3c42349b"
     },
     {
-      "path": "Documentation/Presentation/TestResults.xml",
-      "bytes": 64597,
-      "sha256": "247804ca2abb9ac9872c734dad2cb56144b056eba24fec862491820760f8785f"
-    },
-    {
       "path": "Documentation/Presentation/TextureSources.json",
       "bytes": 4040,
       "sha256": "892576a1b2938a2985abae2d14ae854cafc6f4cf67fd5507740769a52157a124"
-    },
-    {
-      "path": "Documentation/Presentation/Validation_FA.md",
-      "bytes": 7471,
-      "sha256": "f2bbfa04407812b9c33544b80ea86a171d7d6d840566bc51940a74b4af977a42"
     },
     {
       "path": "Documentation/ReferenceUI045/Device/checks.json",
@@ -4756,39 +4576,14 @@
       "sha256": "3f6af75112084417e3254c46bc3b9e766bb6f95a76e80decf60ab92c76cde1e6"
     },
     {
-      "path": "Documentation/ReferenceUI045/Device/reference-ui-logcat.txt",
-      "bytes": 20850,
-      "sha256": "dabd93dbabb7501387f8ddc702e19633f606e7b32cc88bfdde57920c593eb0e9"
-    },
-    {
-      "path": "Documentation/ReferenceUI045/EditMode.xml",
-      "bytes": 127204,
-      "sha256": "98059d26280a9cd4931a3fe1e63c28f500e33c9ccd3d13ec83be0fb258878f38"
-    },
-    {
-      "path": "Documentation/ReferenceUI045/PlayMode.xml",
-      "bytes": 660942,
-      "sha256": "06ade12606032179c5ffe34bf5829f47dda2b44c5b4ae25f24d524858ad1cfef"
-    },
-    {
       "path": "Documentation/ReferenceUI045/Preview.json",
       "bytes": 4983,
       "sha256": "c446213fbd82ea0c9dc44d63351612a8ee9725da43f999a53b7eccac536ebfcf"
     },
     {
-      "path": "Documentation/ReferenceUI045/ReferenceUiFinal.xml",
-      "bytes": 3830,
-      "sha256": "02c685dbce28d6eec454bc1fb3f4952c8bf2d78701e9a6d1855b10e6600c6c63"
-    },
-    {
       "path": "Documentation/SquareViewProposal/FacingProbe.json",
       "bytes": 28,
       "sha256": "b12b100a73e1c6b7523dcae49fcf1d2831ad13b126e2559bdae6e5edef1ba5c0"
-    },
-    {
-      "path": "Documentation/SquareViewProposal/README_FA.md",
-      "bytes": 1782,
-      "sha256": "05186f7ab8ed1b3e01bb4be1b70b4e087664d8d257de870a28280b52c86a59c2"
     },
     {
       "path": "Documentation/TextureConversion.json",
@@ -4811,19 +4606,14 @@
       "sha256": "b12b100a73e1c6b7523dcae49fcf1d2831ad13b126e2559bdae6e5edef1ba5c0"
     },
     {
-      "path": "Documentation/TowerAlignedProposal25x45/README_FA.md",
-      "bytes": 1113,
-      "sha256": "00686d8be9c9a129daf80055f7b9cba91ab0cbfcfb130c13f5d5ee03ed0b7b83"
-    },
-    {
       "path": "Documentation/TowerViewProposal25x45/FacingProbe.json",
       "bytes": 28,
       "sha256": "b12b100a73e1c6b7523dcae49fcf1d2831ad13b126e2559bdae6e5edef1ba5c0"
     },
     {
-      "path": "Documentation/TowerViewProposal25x45/README_FA.md",
-      "bytes": 1595,
-      "sha256": "ab4c38cdd16ae5757de19b3ea9164fada8d0095357082b0043f58a5ef0e7d560"
+      "path": "Documentation/UIDesign20261120/Validation.json",
+      "bytes": 1298,
+      "sha256": "d5606bd81e10bb17daede8e8d26f448dd075a30844efe60048c70e21dc913a80"
     },
     {
       "path": "Documentation/V04Implementation/BotBaseline100.json",
@@ -4831,74 +4621,14 @@
       "sha256": "bbeb4d1e10bd86d64847b76fd18d93d7b92cc03fa45648a37435c470bfe1dc74"
     },
     {
-      "path": "Documentation/V04Implementation/Device/arcade-menu-logcat.txt",
-      "bytes": 25514,
-      "sha256": "3e838a06d2accc478c62ea6e136a967fa36d585f4035cd202904f20c7b0352a9"
-    },
-    {
       "path": "Documentation/V04Implementation/Device/arcade-performance.json",
       "bytes": 265,
       "sha256": "46729df815ab00c3cd4a0c0e3009076bb9a7a2ad6f9498c9c2456fb408a7e334"
     },
     {
-      "path": "Documentation/V04Implementation/Device/bomb-0-logcat.txt",
-      "bytes": 20957,
-      "sha256": "7ad6bd6f161506f7adeb88e57a7217764fedfd5caa6099839425ac6a2b3afeb3"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/bomb-1-logcat.txt",
-      "bytes": 21306,
-      "sha256": "17d54fab342788a63211a978475b50e593bd0f684e7dacb610713ad2e693284b"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/bomb-2-logcat.txt",
-      "bytes": 20956,
-      "sha256": "06b6afc704ccd22445c98ff3ee2d691989db7401eb52271105400575716c8e66"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/bomb-3-logcat.txt",
-      "bytes": 20614,
-      "sha256": "4781cc492d234ec7f36300856636e3620bff394478162e070d5a6bfa42bb1b9a"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/bomb-4-logcat.txt",
-      "bytes": 20786,
-      "sha256": "2e40e3bd2470e8472cc68fb425e76339ac72bdf0f769436d13b0ad3a968f0f8c"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/bomb-5-logcat.txt",
-      "bytes": 21478,
-      "sha256": "5b459722775de0fa436e27c4871ddc8e6952c3168e59e769cf56e2c03e7450cd"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/character-0-logcat.txt",
-      "bytes": 20272,
-      "sha256": "adb7913f0d58eb11ce64ad53286440e7f2ba85335afbc19155cab957535d8d9f"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/character-1-logcat.txt",
-      "bytes": 20442,
-      "sha256": "cac1c9aaac3d472ff95884b80b9bfb06fccd29908cee7bcbfbd189be022aadb8"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/character-2-logcat.txt",
-      "bytes": 22002,
-      "sha256": "84d9b5b9eebc4e18d97e75ef50f3b3b56f436cb1a6b693c38b756929ec9f0cf8"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/character-3-logcat.txt",
-      "bytes": 20791,
-      "sha256": "24e30ca091017434ce36ed8f19bb9cbbfea28c8a9b9240270d5691ed5af34339"
-    },
-    {
       "path": "Documentation/V04Implementation/Device/checks.json",
       "bytes": 4482,
       "sha256": "799232c794dcf4f2b99f2928f292cba65277ea4f7647afadae3e4d5d15820aa2"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/competitive-menu-logcat.txt",
-      "bytes": 25171,
-      "sha256": "5fcca1737c7a478835c1cc65a86eef125c798d16d64388afd52008b1b83226f1"
     },
     {
       "path": "Documentation/V04Implementation/Device/competitive-performance.json",
@@ -4911,39 +4641,9 @@
       "sha256": "3e7e26618e159c99d8faef2853f62ef7f66a53f2e30b9abec9232588ea1644c0"
     },
     {
-      "path": "Documentation/V04Implementation/Device/final-competitive-logcat.txt",
-      "bytes": 21483,
-      "sha256": "d6bb26e85c7f0b524e4c7ca46a4ca50a3ec38b8464c61f585d0a65e69a3d66be"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/final-human-wall-logcat.txt",
-      "bytes": 21870,
-      "sha256": "9919a6a4f3adf685801798e6952dbd79057c277e2ccb04b5186ae6f5a4689945"
-    },
-    {
       "path": "Documentation/V04Implementation/Device/installation.json",
       "bytes": 328,
       "sha256": "798efb212fbd17f76125742b57689e742660c933cdbd198a9126a80dd82072f6"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/ratio-16x9-logcat.txt",
-      "bytes": 21658,
-      "sha256": "56a6b33863c9e552f8e3a6afd6120f04b652a1f762af0c54def2833bf5378820"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/restore-logcat.txt",
-      "bytes": 26006,
-      "sha256": "8393c46a0705efac4cb419074a956dcedf481ef2fbb576fbec80e85ef222a2bb"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/soak-logcat.txt",
-      "bytes": 25291,
-      "sha256": "151f52e0e5d4cbe958c31bb081bf3ba7f0248cb2bdf3308d2dedd95d26231c0b"
-    },
-    {
-      "path": "Documentation/V04Implementation/Device/timeout-logcat.txt",
-      "bytes": 20788,
-      "sha256": "caaee746492e16025beea32d0e140b1b3fee5c9062467421e88fcc4a5d3fbf4a"
     },
     {
       "path": "Documentation/V04Implementation/Device/validation-builds.json",
@@ -4951,44 +4651,14 @@
       "sha256": "96581d4a3d723d7c8847cb947f9462a88e359e43906cc4c8f36cb6eeac8a0829"
     },
     {
-      "path": "Documentation/V04Implementation/EditMode.xml",
-      "bytes": 80795,
-      "sha256": "0bac64d8ab314bf79a16f2daf766764f0aa5c63d0527bc4299955f8a5be932cc"
-    },
-    {
-      "path": "Documentation/V04Implementation/GameDesign_FA.md",
-      "bytes": 7585,
-      "sha256": "1eafffc89326b1208eda40df709af03cdc164986c61bdedbfa4c9985ce5b9c80"
-    },
-    {
-      "path": "Documentation/V04Implementation/PlayMode.xml",
-      "bytes": 9491,
-      "sha256": "951761e78eddc9aaac314bb76d66f06f94545f9132102f8349d56ff07f8929a7"
-    },
-    {
       "path": "Documentation/V04Implementation/Validation.json",
       "bytes": 12429,
       "sha256": "6c87363ce3e13b246762d3fea9d5ae26756bb7876555ebcd17b6cf2eb3e8a8df"
     },
     {
-      "path": "Documentation/V04Implementation/Validation_FA.md",
-      "bytes": 4939,
-      "sha256": "fcc3d7a643d989f06ee967017310d6b451007df7fe7ba4b858303ca15ce9362b"
-    },
-    {
-      "path": "Documentation/V04Review/EditMode.xml",
-      "bytes": 72207,
-      "sha256": "e95c4449fe74c6f9e226de2b0adf69d294cf52db12de86034aa28604820ba746"
-    },
-    {
       "path": "Documentation/V04Review/MaterialDefinitions.json",
       "bytes": 2886,
       "sha256": "b19dc2a216028c7b250fc59f90d242e9b103ed3008ded615b58d61cae09c36a5"
-    },
-    {
-      "path": "Documentation/V04Review/PlayMode.xml",
-      "bytes": 9667,
-      "sha256": "668375742bbccfcd2e26539c78be326c9750e370572fb794f6b590f47365f645"
     },
     {
       "path": "Documentation/V04Review/PreparedAssets.json",
@@ -4999,11 +4669,6 @@
       "path": "Documentation/V04Review/RecoveredMaterials.json",
       "bytes": 5333,
       "sha256": "591b08315015e85b34794ba127b6618cdc187395a390639a26ef69aa328b95c9"
-    },
-    {
-      "path": "Documentation/V04Review/Review_FA.md",
-      "bytes": 6474,
-      "sha256": "cbd894f47a846cfcba3b9c5f7c41a649c23e0e8bc26ced8083785b2667eb4eaa"
     },
     {
       "path": "Documentation/V04Review/SourceInventory.json",
@@ -5056,11 +4721,6 @@
       "sha256": "100fd0335fa5da6142e0dec28da2c26c11c6a66fffd040d018b231f5c8451022"
     },
     {
-      "path": "Documentation/Validation/Device/bomb-logcat.txt",
-      "bytes": 22536,
-      "sha256": "50b0db7fe45bf5b37db8f474ee710390c3e488ba10280de894bb596a4262d94a"
-    },
-    {
       "path": "Documentation/Validation/Device/checks.json",
       "bytes": 2779,
       "sha256": "44422961bcf822b37f845505200626c82c9568592656c8dc76f01b2092d24301"
@@ -5069,46 +4729,6 @@
       "path": "Documentation/Validation/Device/device.json",
       "bytes": 88,
       "sha256": "0357ae069129ccfe78440eaffe26833f1647d790916632e87e7fcb35c7ce0b61"
-    },
-    {
-      "path": "Documentation/Validation/Device/normal-before-restart-logcat.txt",
-      "bytes": 31997,
-      "sha256": "8b2629bbaee16cdef98801c67d6657dd8e2da58aedb37e0a717a57d0cbbc7818"
-    },
-    {
-      "path": "Documentation/Validation/Device/normal-logcat.txt",
-      "bytes": 31789,
-      "sha256": "571a2b16a14823632645e6fdd0ae53367eb16ef28e1d141e22dc2d2425e29243"
-    },
-    {
-      "path": "Documentation/Validation/Device/ratio-16x9-logcat.txt",
-      "bytes": 22525,
-      "sha256": "b8cd23fc5640f106712f1076d81f297ae5b1c48ee40c5e17cb628b25e50d0f47"
-    },
-    {
-      "path": "Documentation/Validation/Device/rebuild-logcat.txt",
-      "bytes": 23012,
-      "sha256": "0a2af3caae9feea095f63ba9fd665897c6350f38a4e8a0b3cbb51783226da6bd"
-    },
-    {
-      "path": "Documentation/Validation/Device/repair-logcat.txt",
-      "bytes": 25561,
-      "sha256": "33ff1de370e663d5b20a72540f981d91476e1ad34ae6b9482651c6853300d5c3"
-    },
-    {
-      "path": "Documentation/Validation/Device/stress-live-logcat.txt",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "Documentation/Validation/Device/timeout-logcat.txt",
-      "bytes": 22191,
-      "sha256": "eedf23c31d2314f1afc520f9d216d86e07bcf44fecaec3dc15ea0a0959951039"
-    },
-    {
-      "path": "Documentation/Validation/EditModeResults.xml",
-      "bytes": 41064,
-      "sha256": "23749ad20c0a0aa2e090b100c1b3314a60b88de550d6afdc71a49c7db93c6c0b"
     },
     {
       "path": "Packages/manifest.json",
@@ -5166,6 +4786,11 @@
       "sha256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
     },
     {
+      "path": "ProjectSettings/PackageManagerSettings.asset",
+      "bytes": 952,
+      "sha256": "370dfc1403d2ae30ccd662be82fda1f3bbfa3f4713cabbf8b0c1147458c01b12"
+    },
+    {
       "path": "ProjectSettings/Physics2DSettings.asset",
       "bytes": 1635,
       "sha256": "531861618163b01648a075414f6e864506ad8fe0a0d4d0096aa1fbbfcd3937dc"
@@ -5221,11 +4846,6 @@
       "sha256": "e7bda45bf7a394745fee1316e6c71fa676004d591ad1f3aa247fd3e4ceb86071"
     },
     {
-      "path": "README.md",
-      "bytes": 9116,
-      "sha256": "6fbde178f78d81228b8cf5fcb19937c6ed64a56f65ae2486bee7dc5c98afc1f2"
-    },
-    {
       "path": "Tools/BotBenchmark.cs",
       "bytes": 8912,
       "sha256": "f563fbee29dcfa7b48b8d3c27b021b8acc90d0dcfc86851bae0605bf6481f1d8"
@@ -5276,24 +4896,9 @@
       "sha256": "c571a0d137d9e56e123b1ed4c88837530714cf3b4bdee364566087525de23713"
     },
     {
-      "path": "Tools/package_code_only.py",
-      "bytes": 9824,
-      "sha256": "9d11c663b906402a1b95e55f9d203c97a850a69fd550f7aacb3179df85a5a573"
-    },
-    {
       "path": "Tools/package_project.py",
-      "bytes": 1564,
-      "sha256": "4aae19acdf9f497eacf5773e4b75612306ec7e220c281de9496268f89caecfd7"
-    },
-    {
-      "path": "Tools/package_ui_handoff.py",
-      "bytes": 9122,
-      "sha256": "679b85130c6191485f7c2f13859b0e28c98f1872dfd494fbf24cb9f1c5c44749"
-    },
-    {
-      "path": "Tools/package_ui_handoff_lite.py",
-      "bytes": 15356,
-      "sha256": "7c361ee9b63fd6eee219413f22cd03b8c83abb4890c81d3d7af246632f68c103"
+      "bytes": 1702,
+      "sha256": "7d6bbf4e0aec558d43b3ec1b301aebe440e64615c42931f5861d7b9650526085"
     },
     {
       "path": "Tools/pin_platform_tools.py",
@@ -5324,26 +4929,6 @@
       "path": "Tools/prepare_tower_proposal.py",
       "bytes": 3796,
       "sha256": "c1384c3311dfbb66ccdae80f099567184c01f41046b00a00cd81505b4a115fd6"
-    },
-    {
-      "path": "Tools/report_art_review.py",
-      "bytes": 8993,
-      "sha256": "439fd39aea9cd514533f941be82f17f25989f7a9d40aa9ae9899641fa94589c0"
-    },
-    {
-      "path": "Tools/report_presentation.py",
-      "bytes": 9967,
-      "sha256": "1905197ab8d09cecb3997f187faffe387674eddd9a7d38eca0a5f8757b1a6bc6"
-    },
-    {
-      "path": "Tools/report_v04.py",
-      "bytes": 8084,
-      "sha256": "0370966cf1cc966340c2c393fc89ebbf60a544127e7eb28ae097e9f2f6f539a8"
-    },
-    {
-      "path": "Tools/report_validation.py",
-      "bytes": 10486,
-      "sha256": "dabc7f6681a76e50892e869584eb65a684f923e112cdb4bd87875cc45b661154"
     },
     {
       "path": "Tools/review_character_device.py",
@@ -5377,8 +4962,8 @@
     },
     {
       "path": "Tools/unity.py",
-      "bytes": 9008,
-      "sha256": "819954b3d8048557f0d15fd35a1622c7be73b72c8d9fa06a86c7549b0a180032"
+      "bytes": 9146,
+      "sha256": "1d37de01f97f82e5c363a09a74ba03c1134ea6529485dba6c9deb11430e23d7c"
     },
     {
       "path": "Tools/unity.sh",
@@ -7694,9 +7279,9 @@
       "category": "optional_original_sources"
     }
   ],
-  "lastUpdatedAtUtc": "2026-10-27T09:04:44.222495+00:00",
-  "validationReport": "GAME DEVELOPERS/EscapeWay/Documentation/CrossPlatformSetup20261027/Validation.json",
-  "projectFileCount": 1077,
-  "projectBytes": 134777091,
-  "unityAssetAndSourceFileCount": 799
+  "lastUpdatedAtUtc": "2026-11-20T08:51:16.012337+00:00",
+  "validationReport": "GAME DEVELOPERS/EscapeWay/Documentation/UIDesign20261120/Validation.json",
+  "projectFileCount": 994,
+  "projectBytes": 201855706,
+  "unityAssetAndSourceFileCount": 863
 }

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d379cab836ec6129c898afc1a292ac1f, type: 3}
   m_Name: GameCatalog
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   characters:
   - {fileID: 11400000, guid: 97c3a01978941a95f98362362856f21d, type: 2}
   - {fileID: 11400000, guid: 45b35c6fa35dddcd49e537ca1df23130, type: 2}
@@ -37,6 +37,9 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
   panelSprite: {fileID: 21300000, guid: 119428659db6fd98180cd60670e4b381, type: 3}
   circleSprite: {fileID: 21300000, guid: f3306ad989f80c7af863c434ea21b034, type: 3}
+  settingsUI: {fileID: 3132367551693212209, guid: fdaf6a3a95e4a74d2ba99ec056ef161d, type: 3}
+  victoryUI: {fileID: 329522297824681265, guid: b6beba99c1a1dc2519c6b18b50d11aa8, type: 3}
+  defeatUI: {fileID: 8078900678438589651, guid: 8c3bb626505e0bcc1a7d9a2667d5195f, type: 3}
   start: {fileID: 8300000, guid: 54469c89ca9deb079a6aa82b551e6f66, type: 3}
   impact: {fileID: 8300000, guid: 8e7ba47f1c8c2cde68eefc95a70e34b2, type: 3}
   lose: {fileID: 8300000, guid: d07e4198e22bb627bbdd2f45f67a6806, type: 3}

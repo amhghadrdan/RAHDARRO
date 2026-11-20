@@ -10,47 +10,57 @@ namespace EscapeWay.Presentation
         public Slider music,effects;
         public Toggle vibration;
         public Button[] quality;
-        public MenuCharacter Character {get;private set;}
-        private RectTransform area;
+        [SerializeField] private MenuCharacter characterView;
+        public MenuCharacter Character => characterView;
+        [SerializeField] private RectTransform area;
         private Action closed;
         public static ReferenceSettings Open(Transform parent,GameCatalog catalog,int character,Action closed=null)
         {
             UiKit.Catalog=catalog;if(UnityEngine.Application.isPlaying)GameAudio.Ensure(catalog);
+            if(catalog.settingsUI!=null)
+            {
+                var saved=Instantiate(catalog.settingsUI,parent,false).GetComponent<ReferenceSettings>();
+                saved.Bind(catalog,character,closed);return saved;
+            }
             var area=ReferenceSkin.Create(parent,"ReferenceSettings","Settings");
             var view=area.parent.gameObject.AddComponent<ReferenceSettings>();view.area=area;view.Build(catalog,character,closed);return view;
         }
         private void Build(GameCatalog catalog,int character,Action closed)
         {
-            this.closed=closed;
             RowLabel("MusicLabel","موسیقی",.611f);RowLabel("EffectsLabel","افکت‌های صوتی",.542f);
             RowLabel("VibrationLabel","ویبره",.473f);RowLabel("LanguageLabel","زبان",.405f);RowLabel("QualityLabel","کیفیت گرافیک",.335f);
             music=Volume("MusicVolume",.611f,GameAudio.Instance==null?.55f:GameAudio.Instance.Muted?0:GameAudio.Instance.MusicVolume);
             effects=Volume("EffectsVolume",.542f,GameAudio.Instance==null?.9f:GameAudio.Instance.Muted?0:GameAudio.Instance.EffectsVolume);
-            float lastMusic=music.value,lastEffects=effects.value;
-            void SaveAudio(float value){if(!UnityEngine.Application.isPlaying||GameAudio.Instance==null||Mathf.Approximately(lastMusic,music.value)&&Mathf.Approximately(lastEffects,effects.value))return;lastMusic=music.value;lastEffects=effects.value;if(GameAudio.Instance.Muted)GameAudio.Instance.Toggle();GameAudio.Instance.SetVolumes(music.value,effects.value);}
-            music.onValueChanged.AddListener(SaveAudio);effects.onValueChanged.AddListener(SaveAudio);
             var toggleRect=UiKit.Rect(area,"Vibration",.665f,.455f,.80f,.491f);
             var track=toggleRect.gameObject.AddComponent<Image>();track.sprite=catalog.panelSprite;track.type=Image.Type.Sliced;
             vibration=toggleRect.gameObject.AddComponent<Toggle>();vibration.targetGraphic=track;
             var thumb=UiKit.Rect(toggleRect,"Thumb",.55f,.03f,.97f,.97f).gameObject.AddComponent<Image>();thumb.sprite=catalog.circleSprite;thumb.color=new Color(.88f,.97f,1);thumb.raycastTarget=false;
+            ReferenceSkin.ControlButton(area,"Language","فارسی  >",.58f,.386f,.80f,.425f,26);
+            quality=new Button[3];string[] names={"کم","متوسط","بالا"};
+            for(int i=0;i<3;i++) {
+                float x=.53f+i*.09f;quality[i]=ReferenceSkin.ControlButton(area,"Quality"+i,names[i],x,.316f,x+.09f,.355f,20);
+            }
+            characterView=ReferenceSkin.Character(area,catalog.visuals,character,"Idle",.015f,.015f,.30f,.30f);
+            var back=ReferenceSkin.HotButton(area,"CloseSettings","بازگشت",.30f,.193f,.72f,.266f,39);ReferenceSkin.ButtonIcon(back,ReferenceIconGraphic.Kind.Back);
+            Bind(catalog,character,closed);
+        }
+        private void Bind(GameCatalog catalog,int character,Action onClosed)
+        {
+            closed=onClosed;characterView.Configure(catalog.visuals,character,"Idle");
+            music.SetValueWithoutNotify(GameAudio.Instance==null?.55f:GameAudio.Instance.Muted?0:GameAudio.Instance.MusicVolume);
+            effects.SetValueWithoutNotify(GameAudio.Instance==null?.9f:GameAudio.Instance.Muted?0:GameAudio.Instance.EffectsVolume);
+            float lastMusic=music.value,lastEffects=effects.value;
+            void SaveAudio(float value){if(!UnityEngine.Application.isPlaying||GameAudio.Instance==null||Mathf.Approximately(lastMusic,music.value)&&Mathf.Approximately(lastEffects,effects.value))return;lastMusic=music.value;lastEffects=effects.value;if(GameAudio.Instance.Muted)GameAudio.Instance.Toggle();GameAudio.Instance.SetVolumes(music.value,effects.value);}
+            music.onValueChanged.AddListener(SaveAudio);effects.onValueChanged.AddListener(SaveAudio);
+            var track=vibration.GetComponent<Image>();var thumb=vibration.transform.Find("Thumb").GetComponent<Image>();
             void PaintVibration(bool value){track.color=value?new Color(.35f,1,.025f):new Color(.055f,.12f,.24f);thumb.rectTransform.anchorMin=new Vector2(value?.55f:.03f,.03f);thumb.rectTransform.anchorMax=new Vector2(value?.97f:.45f,.97f);}
             vibration.SetIsOnWithoutNotify(GamePreferences.Vibration);PaintVibration(vibration.isOn);
             vibration.onValueChanged.AddListener(value=>{GamePreferences.SetVibration(value);PaintVibration(value);if(value)GamePreferences.Pulse();});
-            var language=ReferenceSkin.ControlButton(area,"Language","فارسی  >",.58f,.386f,.80f,.425f,26);
-            language.onClick.AddListener(()=>{
-                var box=UiKit.Modal(area,"زبان بازی","فارسی", "انتخاب فارسی",null,"بازگشت");
-                box.name="LanguageSelection";
-            });
-            quality=new Button[3];string[] names={"کم","متوسط","بالا"};
             void PaintQuality(){for(int i=0;i<3;i++)quality[i].GetComponent<Image>().color=i==GamePreferences.Graphics?new Color(0,.66f,1):new Color(.03f,.12f,.29f);}
-            for(int i=0;i<3;i++) {
-                int choice=i;float x=.53f+i*.09f;quality[i]=ReferenceSkin.ControlButton(area,"Quality"+i,names[i],x,.316f,x+.09f,.355f,20);
-                quality[i].onClick.AddListener(()=>{GamePreferences.SetGraphics(choice);PaintQuality();});
-            }
+            for(int i=0;i<quality.Length;i++){int choice=i;quality[i].onClick.AddListener(()=>{GamePreferences.SetGraphics(choice);PaintQuality();});}
             PaintQuality();
-            Character=ReferenceSkin.Character(area,catalog.visuals,character,"Idle",.015f,.015f,.30f,.30f);
-            var back=ReferenceSkin.HotButton(area,"CloseSettings","بازگشت",.30f,.193f,.72f,.266f,39);ReferenceSkin.ButtonIcon(back,ReferenceIconGraphic.Kind.Back);
-            back.onClick.AddListener(Back);
+            area.Find("Language").GetComponent<Button>().onClick.AddListener(()=>{var box=UiKit.Modal(area,"زبان بازی","فارسی","انتخاب فارسی",null,"بازگشت");box.name="LanguageSelection";});
+            area.Find("CloseSettings").GetComponent<Button>().onClick.AddListener(Back);
         }
         public void Back()
         {

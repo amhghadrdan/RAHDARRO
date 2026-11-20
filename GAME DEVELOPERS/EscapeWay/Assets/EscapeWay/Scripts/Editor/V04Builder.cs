@@ -11,7 +11,7 @@ namespace EscapeWay.Editor
 {
     public static class V04Builder
     {
-        [MenuItem("Escape Way/V04/3. Generate playable solo game")]
+        [MenuItem("Escape Way/Tools/V04/3. Generate playable solo game")]
         public static void Generate()
         {
             var root="Assets/EscapeWay";
@@ -29,17 +29,17 @@ namespace EscapeWay.Editor
             scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             UiKit.Catalog=ui;UiKit.BackgroundCamera().gameObject.AddComponent<AudioListener>();UiKit.EnsureEventSystem();
             var safe=UiKit.CreateCanvas("MainMenuUI");var menu=safe.gameObject.AddComponent<MenuPresenter>();menu.BuildLayout(ui);
-            PrefabUtility.SaveAsPrefabAsset(safe.parent.gameObject,root+"/Prefabs/MainMenuUI.prefab");
+            PrefabUtility.SaveAsPrefabAssetAndConnect(safe.parent.gameObject,root+"/Prefabs/MainMenuUI.prefab",InteractionMode.AutomatedAction);
             new GameObject("DeviceDiagnostics").AddComponent<DeviceDiagnostics>();
             EditorSceneManager.SaveScene(scene,root+"/Scenes/MainMenu.unity");
             scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var presenter=new GameObject("SoloMatch").AddComponent<SoloMatchPresenter>();presenter.catalog=ui;
-            PrefabUtility.SaveAsPrefabAsset(presenter.gameObject,root+"/Prefabs/V04/SoloMatch.prefab");
+            UIDesignWorkspace.BuildMatch(presenter,ui);
             new GameObject("DeviceDiagnostics").AddComponent<DeviceDiagnostics>();
             EditorSceneManager.SaveScene(scene,root+"/Scenes/Match.unity");
             EditorBuildSettings.scenes=new[]{"Bootstrap","MainMenu","Match"}.Select(n=>new EditorBuildSettingsScene(root+"/Scenes/"+n+".unity",true)).ToArray();
             ProjectBuilder.ConfigurePlayer();ui.hideFlags=HideFlags.None;art.hideFlags=HideFlags.None;EditorUtility.SetDirty(ui);AssetDatabase.SaveAssets();AssetDatabase.Refresh();
-            EditorSceneManager.OpenScene(root+"/Scenes/Bootstrap.unity");Debug.Log("ESCAPE_V04_GAME_READY");
+            UIDesignWorkspace.Prepare();Debug.Log("ESCAPE_V04_GAME_READY");
         }
         private static AudioClip Audio(string name)=>AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/EscapeWay/Art/V04/Audio/"+name+".mp3");
     }

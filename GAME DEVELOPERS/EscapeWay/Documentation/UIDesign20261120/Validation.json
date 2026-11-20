@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-20",
+  "baseCommit": "00a96868fd7035cd8b8c82cfeb9bccf658219b60",
+  "host": "Linux",
+  "unityVersion": "2022.3.62f1",
+  "tests": {
+    "test": {
+      "total": 270,
+      "passed": 270,
+      "failed": 0,
+      "durationSeconds": 2.7400126
+    },
+    "playtest": {
+      "total": 33,
+      "passed": 33,
+      "failed": 0,
+      "durationSeconds": 116.6449367
+    },
+    "ui": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "durationSeconds": 14.7225222
+    }
+  },
+  "launcherPythonTests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "editTimeScreens": 8,
+  "portraitRatios": [
+    "9:16",
+    "9:20"
+  ],
+  "editTimeRenders": 16,
+  "editTimeCaptureEntersPlayMode": false,
+  "finalUIPlayModeCoverage": [
+    "saved layout and lighting survive Start",
+    "current progression arena and level",
+    "victory experience and promotion",
+    "settings controls and character selection",
+    "result callbacks and scores",
+    "bootstrap menu and playable match renders"
+  ],
+  "windowsEditorExecuted": false,
+  "windowsLauncherArgumentsChecked": true,
+  "uiDesignSceneIncludedInPlayerBuild": false,
+  "priorLocalChangesPreservedAs": "pre-main-sync-local-and-ui-work-2026-11-20",
+  "editorMenu": "Escape Way > UI Design",
+  "launcherRequiresPythonOnWindows": false
+}

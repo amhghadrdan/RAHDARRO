@@ -22,7 +22,7 @@ namespace EscapeWay.Editor
         private static readonly string[] Models = { "Character_Engineer", "Character_Warrior", "Character_Wizard", "Character_King", "Arena_Neon", "Wall_Neon_A", "Wall_Neon_B" };
         private static readonly string[] CharacterNames = { "مهندس", "جنگجو", "جادوگر", "پادشاه" };
 
-        [MenuItem("Escape Way/Legacy/V03/Generate historical project assets and scenes")]
+        [MenuItem("Escape Way/Tools/Legacy/V03/Generate historical project assets and scenes")]
         public static void Generate()
         {
             EnsureEssentials(); AssetDatabase.Refresh(); ConfigureImports();
@@ -260,7 +260,7 @@ namespace EscapeWay.Editor
             PlayerSettings.stripEngineCode = true; QualitySettings.antiAliasing = 2; QualitySettings.shadowDistance = 40; QualitySettings.shadowCascades = 0;
             EditorSettings.serializationMode = SerializationMode.ForceText;
         }
-        [MenuItem("Escape Way/2. Build Android APK")]
+        [MenuItem("Escape Way/Build/Android APK", false, 100)]
         public static void BuildAndroid()
         {
             ConfigurePlayer(); AndroidToolchain.Configure(); EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;

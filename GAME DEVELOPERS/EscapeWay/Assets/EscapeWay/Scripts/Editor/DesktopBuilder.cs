@@ -10,10 +10,10 @@ namespace EscapeWay.Editor
 {
     public static class DesktopBuilder
     {
-        [MenuItem("Escape Way/Desktop/Build Windows 64-bit")]
+        [MenuItem("Escape Way/Build/Windows 64-bit")]
         public static void BuildWindows64() => Build(BuildTarget.StandaloneWindows64, "Windows", "EscapeWay.exe");
 
-        [MenuItem("Escape Way/Desktop/Build Linux 64-bit")]
+        [MenuItem("Escape Way/Build/Linux 64-bit")]
         public static void BuildLinux64() => Build(BuildTarget.StandaloneLinux64, "Linux", "EscapeWay.x86_64");
 
         private static void Build(BuildTarget target, string folder, string executable)

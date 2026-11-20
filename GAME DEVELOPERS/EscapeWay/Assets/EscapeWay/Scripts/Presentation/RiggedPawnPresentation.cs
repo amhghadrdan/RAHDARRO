@@ -28,6 +28,10 @@ namespace EscapeWay.Presentation
         {
             catalog=assets;character=index;model=Instantiate(catalog.characters[index],transform);
             model.transform.localScale *= assets.presentation.pawnHeight / 1.5f;
+            Initialize();
+        }
+        public void Initialize()
+        {
             animator=model.GetComponentInChildren<Animator>();
             if(animator!=null) { animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate; }
             skins=model.GetComponentsInChildren<SkinnedMeshRenderer>();

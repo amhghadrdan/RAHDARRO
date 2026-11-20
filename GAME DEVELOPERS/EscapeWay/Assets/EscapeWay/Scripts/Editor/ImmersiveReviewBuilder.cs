@@ -31,7 +31,7 @@ namespace EscapeWay.Editor
             public List<Shot> shots=new List<Shot>();
         }
 
-        [MenuItem("Escape Way/Immersive/Configure runtime and capture previews")]
+        [MenuItem("Escape Way/Tools/Immersive/Configure runtime and capture previews")]
         public static void Capture()
         {
             Directory.CreateDirectory(Output);
@@ -48,15 +48,6 @@ namespace EscapeWay.Editor
                 CaptureOne(art,report,"05-destruction-close",1080,2400,false,"Destroy",.32f);
                 CaptureClip(art);
                 File.WriteAllText(Output+"/Validation.json",JsonUtility.ToJson(report,true));
-                File.WriteAllText(Output+"/README_FA.md",
-                    "# نمای نزدیک و رابط جمع‌وجور\n\n"+
-                    "مدل‌ها، نور، دوربین و UI همان کدهای متصل به مسابقهٔ اجرایی هستند. تصاویر از fixture نمایشی گرفته شده‌اند؛ " +
-                    "فیلم، نمونه‌برداری تعیین‌شده از دوربین و کلیپ‌های واقعی مدل‌هاست و به معنی اجرای مسابقهٔ کامل نیست. " +
-                    "قاب نزدیک بخشی از صفحه را خارج تصویر می‌برد؛ با کشیدن روی زمین جابه‌جا می‌شود و دکمهٔ کل میدان، تمام ۸۱ خانه را نشان می‌دهد. " +
-                    "کاراکترها حدود ۳۷ درصد نسبت به خانه بزرگ‌تر شده‌اند؛ زاویهٔ اصلی ۵۲، افقی ۱۰ و اکشن تا ۴۵ درجه است. " +
-                    "کارت‌ها و کنترل‌ها جمع‌وجور شده‌اند و تجهیزات از پنل بازشونده در دسترس‌اند. " +
-                    "سلامت، سپر، موجودی و ساعت از state نمایش داده می‌شوند. در مکث، دوربین هم می‌ایستد. " +
-                    "نتایج بررسی هندسه در Validation.json ثبت می‌شوند؛ آزمایش گوشی و FPS جدید در این مرحله انجام نشده است.\n");
                 Debug.Log("IMMERSIVE_REVIEW_COMPLETE");
             }
             finally
@@ -141,8 +132,8 @@ namespace EscapeWay.Editor
                     var fx=new GameObject("Impact").AddComponent<ImpactPresentationV4>();fx.transform.SetParent(board.transform,false);fx.transform.position=target.transform.position+Vector3.up*.45f;fx.Build(art);fx.Sample(phase);
                 }
             }
-            SetLabel(canvas,"Caption",pose=="Idle"?"لمس برای انتخاب • کشیدن برای حرکت دوربین":pose=="Throw"?"پرتاب بمب":"تخریب دیوار");
-            if(overview)UiKit.Label(Array.Find(canvas.GetComponentsInChildren<Button>(),b=>b.name=="Overview"),"نمای نزدیک");
+            SetLabel(canvas,"Caption",pose=="Idle"?"Tap to select • Drag to pan":pose=="Throw"?"Bomb throw":"Wall destruction");
+            if(overview)UiKit.Label(Array.Find(canvas.GetComponentsInChildren<Button>(),b=>b.name=="Overview"),"Close view");
             var shot=Inspect(board,width,height,overview);shot.file=name+".png";report.shots.Add(shot);
             Render(board.boardCamera,uiCamera,canvas,Output+"/"+shot.file,width,height);
             Debug.Log("IMMERSIVE_SHOT "+JsonUtility.ToJson(shot));
@@ -182,8 +173,8 @@ namespace EscapeWay.Editor
             {
                 float time=frame/24f;
                 board.cameraRig.SetOverview(time>=1.25f&&time<3.0f);
-                UiKit.Label(Array.Find(canvas.GetComponentsInChildren<Button>(),b=>b.name=="Overview"),board.cameraRig.Overview?"نمای نزدیک":"کل میدان");
-                SetLabel(canvas,"Caption",time<1.25f?"نمای نزدیک • کنترل میدان با لمس":time<3?"همهٔ ۸۱ خانه در یک نگاه":time<4?"بازگشت به میدان":time<5?"حرکت شخصیت":time<6.3f?"پرتاب بمب":"انفجار و تخریب دیوار");
+                UiKit.Label(Array.Find(canvas.GetComponentsInChildren<Button>(),b=>b.name=="Overview"),board.cameraRig.Overview?"Close view":"Full board");
+                SetLabel(canvas,"Caption",time<1.25f?"Close view • Touch controls":time<3?"All 81 tiles in view":time<4?"Return to the board":time<5?"Pawn movement":time<6.3f?"Bomb throw":"Explosion and wall destruction");
                 if(time>=4&&time<5)
                 {
                     float t=Mathf.Clamp01((time-4)/.65f);hero.Face(Vector3.forward);hero.transform.position=Vector3.Lerp(start,finish,t);hero.Sample("Walk",t);

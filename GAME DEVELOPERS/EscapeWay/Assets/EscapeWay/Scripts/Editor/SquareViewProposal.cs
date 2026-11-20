@@ -55,10 +55,10 @@ namespace EscapeWay.Editor
                 Arrow(review.transform,new Vector3(1,.19f,3*depth),new Vector3(1,.19f,1*depth),catalog.gold);
                 foreach(var text in review.canvas.GetComponentsInChildren<TMP_Text>())
                 {
-                    if(text.name=="ReviewTag")text.text="پیشنهاد نمای تازه";
-                    if(text.name=="Turn")text.text="شما از پایین به بالا • ربات از بالا به پایین";
-                    if(text.name=="Caption")text.text=shot=="03-side-step"?"قدم به راست • بدن رو به راست":shot=="02-forward-step"?"قدم رو به مقصد • بدن رو به مسیر":"شبکهٔ مربع در صفحه • نمای مایل 40 درجه";
-                    if(text.name=="Footnote")text.text="پیش‌نمایش واقعی Unity • منتظر تأیید";
+                    if(text.name=="ReviewTag")text.text="Camera proposal";
+                    if(text.name=="Turn")text.text="You start at the bottom • Bot starts at the top";
+                    if(text.name=="Caption")text.text=shot=="03-side-step"?"Step right • Face right":shot=="02-forward-step"?"Step toward the goal • Face forward":"Square board grid • 40° oblique view";
+                    if(text.name=="Footnote")text.text="Unity preview • Awaiting approval";
                 }
                 var camera=review.worldCamera;camera.transform.position=new Vector3(0,Mathf.Sin(40*Mathf.Deg2Rad),-Mathf.Cos(40*Mathf.Deg2Rad))*30;camera.transform.LookAt(Vector3.zero);
                 camera.aspect=1080f/2400;camera.orthographicSize=Mathf.Max(5.6f/(camera.aspect*.93f),6.5f/.52f)*1.13f;

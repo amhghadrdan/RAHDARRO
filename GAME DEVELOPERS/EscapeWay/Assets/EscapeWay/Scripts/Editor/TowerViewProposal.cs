@@ -56,10 +56,10 @@ namespace EscapeWay.Editor
                 Arrow(review.transform,new Vector3(1,.19f,3*depth),new Vector3(1,.19f,1*depth),catalog.gold);
                 foreach(var text in review.canvas.GetComponentsInChildren<TMP_Text>())
                 {
-                    if(text.name=="ReviewTag")text.text="پیشنهاد برج یکپارچه";
-                    if(text.name=="Turn")text.text="شما از پایین به بالا • ربات از بالا به پایین";
-                    if(text.name=="Caption")text.text=shot=="03-side-step"?"قدم به راست • بدن رو به راست":shot=="02-forward-step"?"قدم رو به مقصد • بدن رو به مسیر":"سطح و بدنهٔ هم‌راستا • نمای 25 / 45 درجه";
-                    if(text.name=="Footnote")text.text="پیش‌نمایش واقعی Unity • منتظر تأیید";
+                    if(text.name=="ReviewTag")text.text="Integrated tower proposal";
+                    if(text.name=="Turn")text.text="You start at the bottom • Bot starts at the top";
+                    if(text.name=="Caption")text.text=shot=="03-side-step"?"Step right • Face right":shot=="02-forward-step"?"Step toward the goal • Face forward":"Aligned tower • 25° yaw / 45° elevation";
+                    if(text.name=="Footnote")text.text="Unity preview • Awaiting approval";
                 }
                 var camera=review.worldCamera;float elevation=45*Mathf.Deg2Rad,yaw=25*Mathf.Deg2Rad;
                 var focus=new Vector3(0,-1.8f,0);camera.transform.position=focus+new Vector3(Mathf.Sin(yaw)*Mathf.Cos(elevation),Mathf.Sin(elevation),-Mathf.Cos(yaw)*Mathf.Cos(elevation))*30;camera.transform.LookAt(focus);
