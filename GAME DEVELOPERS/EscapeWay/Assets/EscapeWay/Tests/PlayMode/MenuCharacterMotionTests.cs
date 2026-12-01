@@ -138,31 +138,39 @@ namespace EscapeWay.Tests
             opening=new Pose(preview);preview.RenderForReview(0);opening.AssertUnchanged("Reopening must reset the portrait's local clock");
         }
 
-        [UnityTest] public IEnumerator BothResultViewsPlayOnceAndHoldTheirFinalPoseForEveryCharacter()
+        [UnityTest] public IEnumerator BothResultPosesPlayOnceAndHoldTheirFinalPoseForEveryCharacter()
         {
             foreach(bool won in new[]{true,false})for(int character=0;character<4;character++)
             {
-                var state=new MatchEngine(new MatchConfig()).State;state.config.characters[0]=character;state.phase=MatchPhase.Finished;state.winner=won?0:1;state.finishReason="goal";
-                var view=ReferenceResults.Open(menu.transform,menu.catalog,state,null,null);var preview=view.Character;
-                Assert.That(preview.RenderedCharacter,Is.EqualTo(character));Assert.That(preview.pose,Is.EqualTo(won?"Win":"Lose"));AssertInsideComposition(preview);
-                preview.RenderForReview(1.1f);var settled=new Pose(preview);
-                foreach(float seconds in new[]{1.21f,2.19f,4.8f}){preview.RenderForReview(seconds);settled.AssertUnchanged("A finished result must hold its final pose, without replaying");}
-                Object.Destroy(view.gameObject);yield return null;
+                var preview = Preview(character, won ? "Win" : "Lose");
+                Assert.That(preview.RenderedCharacter, Is.EqualTo(character));
+                AssertInsideComposition(preview);
+                preview.RenderForReview(1.1f);
+                var settled = new Pose(preview);
+                foreach (float seconds in new[] { 1.21f, 2.19f, 4.8f })
+                {
+                    preview.RenderForReview(seconds);
+                    settled.AssertUnchanged("A finished result must hold its final pose, without replaying");
+                }
+                Object.Destroy(preview.gameObject);
+                yield return null;
             }
         }
 
-        [UnityTest] public IEnumerator RepeatedSettingsNavigationKeepsOneActiveStageAndAVisibleIdleCharacter()
+        [UnityTest] public IEnumerator RepeatedSettingsNavigationLeavesTheReferenceArtworkUnobstructed()
         {
-            var home=menu.GetComponentInChildren<MenuCharacter>();Assert.That(home.pose,Is.EqualTo("Idle"));Assert.That(ActiveStages().Length,Is.EqualTo(1));
-            int selected=home.RenderedCharacter;
-            for(int visit=0;visit<4;visit++)
+            for (int visit = 0; visit < 4; visit++)
             {
-                Object.FindObjectsOfType<Button>().Single(button=>button.name=="Settings").onClick.Invoke();yield return null;
-                var settings=Object.FindObjectOfType<ReferenceSettings>();Assert.That(settings,Is.Not.Null);Assert.That(settings.Character.RenderedCharacter,Is.EqualTo(selected));Assert.That(settings.Character.pose,Is.EqualTo("Idle"));AssertInsideComposition(settings.Character);
-                Assert.That(ActiveStages(),Is.EquivalentTo(new[]{settings.Character.Actor.transform.parent.gameObject}),"Settings navigation must dispose the hidden home portrait stage");
-                settings.Back();yield return null;yield return null;
-                home=menu.GetComponentInChildren<MenuCharacter>();Assert.That(home.RenderedCharacter,Is.EqualTo(selected));
-                Assert.That(ActiveStages(),Is.EquivalentTo(new[]{home.Actor.transform.parent.gameObject}),"Closing settings must leave only the home portrait stage");
+                Assert.That(ActiveStages(), Is.Empty);
+                Object.FindObjectsOfType<Button>().Single(button => button.name == "Settings").onClick.Invoke();
+                yield return null;
+                var settings = Object.FindObjectOfType<ReferenceSettings>();
+                Assert.That(settings, Is.Not.Null);
+                Assert.That(settings.Character.gameObject.activeInHierarchy, Is.False);
+                Assert.That(ActiveStages(), Is.Empty);
+                settings.Back();
+                yield return null;
+                yield return null;
             }
         }
 

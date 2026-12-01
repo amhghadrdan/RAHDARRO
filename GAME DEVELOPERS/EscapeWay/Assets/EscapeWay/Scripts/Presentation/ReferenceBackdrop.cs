@@ -13,9 +13,12 @@ namespace EscapeWay.Presentation
         private void Apply()
         {
             var rect=((RectTransform)transform).rect;last=rect.size;if(rect.width<1||rect.height<1)return;
-            float artWidth=Mathf.Min(rect.width,rect.height*9f/16),artHeight=artWidth*16/9;
-            float x=rect.width/artWidth,y=rect.height/artHeight;
-            GetComponent<RawImage>().uvRect=new Rect((1-x)*.5f,(1-y)*.5f,x,y);
+            var i=GetComponent<RawImage>();
+            if(i.texture==null)return;
+            float a=(float)i.texture.width/i.texture.height;
+            float b=rect.width/rect.height;
+            float x=Mathf.Min(1,b/a), y=Mathf.Min(1,a/b);
+            i.uvRect=new Rect((1-x)*.5f,(1-y)*.5f,x,y);
         }
     }
 }

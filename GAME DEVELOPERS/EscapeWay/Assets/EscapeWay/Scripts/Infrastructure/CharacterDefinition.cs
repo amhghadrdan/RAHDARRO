@@ -8,7 +8,7 @@ namespace EscapeWay.Infrastructure
         public string id, displayName;
         [HideInInspector] public int bombDamage = 50; // Legacy metadata; never used by gameplay.
         public GameObject model;
-        public Sprite portrait;
+        public Sprite portrait, defeat;
         public Vector3 modelEuler;
     }
 }

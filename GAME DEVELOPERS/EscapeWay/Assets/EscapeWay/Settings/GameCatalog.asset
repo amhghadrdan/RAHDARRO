@@ -26,9 +26,9 @@ MonoBehaviour:
   campaignResultUI: {fileID: 7244144977820598678, guid: 25a5cc235963b83cea0979e34bd6c265, type: 3}
   presentation: {fileID: 11400000, guid: ffedd25936bbf66d5a1e25194cf2ecef, type: 2}
   bombModel: {fileID: 4708105023948711686, guid: ebb6fd08c0186165d86b7a6532289664, type: 3}
-  moveIcon: {fileID: 21300000, guid: 95f95319e704bfd8292782c10b4bb54b, type: 3}
-  wallIcon: {fileID: 21300000, guid: 53a39a98ec3660edeb221e18648f678e, type: 3}
-  bombIcon: {fileID: 21300000, guid: bce36ce5e1feaab42b1ffcee936da6ef, type: 3}
+  moveIcon: {fileID: 21300024, guid: de348ef49ac2d80f8aed1ec6133c71da, type: 3}
+  wallIcon: {fileID: 21300002, guid: de348ef49ac2d80f8aed1ec6133c71da, type: 3}
+  bombIcon: {fileID: 21300008, guid: de348ef49ac2d80f8aed1ec6133c71da, type: 3}
   arenaModel: {fileID: 3597540153621270856, guid: 4f9542857f980d0639a8b26c139d0cc5, type: 3}
   wallModelA: {fileID: 4742535176578752948, guid: 5cab26791bc3b5e76a23632061144e29, type: 3}
   wallModelB: {fileID: 4270513999228697991, guid: 706bb5d4ae91863eb98035721d30ceae, type: 3}
@@ -40,11 +40,21 @@ MonoBehaviour:
   arenaMaterial: {fileID: 2100000, guid: 0a03b565bc45fe5ef8f3d07f443aa4c1, type: 2}
   wallMaterial: {fileID: 2100000, guid: cf7512ec6d0a17cdb831717e49689403, type: 2}
   font: {fileID: 11400000, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
+  diceIcon: {fileID: 21300012, guid: 3c1e2b9e1d8d95f42852240ee596ab80, type: 3}
+  buttonSprite: {fileID: 21300000, guid: b7ccb05140265860af6be308a4b74745, type: 3}
   panelSprite: {fileID: 21300000, guid: 119428659db6fd98180cd60670e4b381, type: 3}
   circleSprite: {fileID: 21300000, guid: f3306ad989f80c7af863c434ea21b034, type: 3}
   settingsUI: {fileID: 3132367551693212209, guid: fdaf6a3a95e4a74d2ba99ec056ef161d, type: 3}
   victoryUI: {fileID: 329522297824681265, guid: b6beba99c1a1dc2519c6b18b50d11aa8, type: 3}
   defeatUI: {fileID: 8078900678438589651, guid: 8c3bb626505e0bcc1a7d9a2667d5195f, type: 3}
+  pauseUI: {fileID: 4940870006628560725, guid: b0368c2ab39a9d4468f221f480f44bc5, type: 3}
+  rulesUI: {fileID: 3022600012597140142, guid: 8332e257645a7f8439c146be184778cf, type: 3}
+  creditsUI: {fileID: 7340531975725240143, guid: 5a7d321d6d604ac42bfddd46785a4d06, type: 3}
+  loadingUI: {fileID: 1843551381742434741, guid: 178c8e0a96f91b5489161ef47164ad75, type: 3}
+  winArt: {fileID: 21300000, guid: 932f2ca306346118e972328e01e9c268, type: 3}
+  titleArt: {fileID: 21300000, guid: 2b3099a3f6917ba8d586263cbc0132d0, type: 3}
+  mapArt: {fileID: 21300000, guid: 2827c53ec1a59f8855cece099570a769, type: 3}
+  characterSelectArt: {fileID: 21300000, guid: 1753a73d0cc67f845302893af25f9167, type: 3}
   start: {fileID: 8300000, guid: 54469c89ca9deb079a6aa82b551e6f66, type: 3}
   impact: {fileID: 8300000, guid: 8e7ba47f1c8c2cde68eefc95a70e34b2, type: 3}
   lose: {fileID: 8300000, guid: d07e4198e22bb627bbdd2f45f67a6806, type: 3}

@@ -240,7 +240,9 @@ namespace EscapeWay.Presentation
         public void Mark(Vector3 point, bool legal=true){markers.Add(BoardView.Cube(transform,"TargetMarker",point,new Vector3(.65f,.015f,.65f),legal?valid:invalid));}
         public void LegalMoves(MatchState state)
         {
-            ClearPreview();var from=state.players[state.activePlayer].position;
+            ClearPreview();
+            if (!GamePreferences.Targets) return;
+            var from=state.players[state.activePlayer].position;
             if (state.config.IsCampaign)
             {
                 foreach (var cell in CampaignRules.LegalMoves(state)) Mark(Position(cell)-Vector3.up*.01f);

@@ -203,6 +203,7 @@ namespace EscapeWay.Presentation
         {
             var panel = Instantiate(catalog.campaignResultUI, safe, false);
             modal = panel;
+            panel.transform.Find("Banner").gameObject.SetActive(false);
             var details = panel.transform.Find("Details").GetComponent<TMP_Text>();
             var next = panel.transform.Find("Continue").GetComponent<Button>();
             var back = panel.transform.Find("Back").GetComponent<Button>();
@@ -223,6 +224,7 @@ namespace EscapeWay.Presentation
                 {
                     details.text = summary;
                     next.gameObject.SetActive(false);
+                    ShowArtwork();
                     return;
                 }
                 if (!session.Campaign.Save(State))
@@ -245,7 +247,33 @@ namespace EscapeWay.Presentation
                 UiKit.Label(next, "مرحلهٔ بعد");
                 next.onClick.AddListener(ReturnToCampaignMenu);
                 back.interactable = true;
+                ShowArtwork();
             }
+
+            void ShowArtwork()
+            {
+                panel.SetActive(false);
+                GameObject result = null;
+                result = ReferenceResults.Open(safe, catalog, State, ContinueFromArtwork, ReturnToCampaignMenu).gameObject;
+                modal = result;
+
+                void ContinueFromArtwork()
+                {
+                    if (State.winner != 0 && !session.CampaignPreview &&
+                        session.StartCampaign(State.config.progressionLevel, State.config.characters[0], State.config.totalSeconds))
+                    {
+                        loading = true;
+                        MatchLoading.Open(safe, catalog);
+                        return;
+                    }
+
+                    result.SetActive(false);
+                    Destroy(result);
+                    modal = panel;
+                    panel.SetActive(true);
+                }
+            }
+
             back.onClick.AddListener(ReturnToCampaignMenu);
             BindReward();
         }

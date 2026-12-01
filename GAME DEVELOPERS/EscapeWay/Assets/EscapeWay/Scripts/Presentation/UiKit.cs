@@ -38,7 +38,7 @@ namespace EscapeWay.Presentation
             var r = Rect(parent, name, x0, y0, x1, y1);
             TMP_Text text = rtl ? (TMP_Text)r.gameObject.AddComponent<RTLTextMeshPro>() : r.gameObject.AddComponent<TextMeshProUGUI>();
             text.font = Catalog.font; text.fontSize = size; text.alignment = TextAlignmentOptions.Center;
-            text.color = color ?? Color.white; text.raycastTarget = false; text.enableWordWrapping = true;
+            text.color = color ?? Color.white; text.raycastTarget = false; text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Ellipsis; text.margin = new Vector4(8, 0, 8, 0);
             if (text is RTLTextMeshPro right) { right.Farsi = true; right.PreserveNumbers = true; }
             text.text = value; return text;
@@ -50,9 +50,21 @@ namespace EscapeWay.Presentation
             var colors = button.colors; colors.highlightedColor = new Color(.82f, 1, 1); colors.pressedColor = new Color(.52f, .75f, .8f);
             colors.disabledColor = Color.white; button.colors = colors;
             image.gameObject.AddComponent<ButtonVisualState>();
-            image.color=primary?new Color(.11f,.19f,.25f):Panel;
-            if(primary) image.GetComponentInChildren<MetalFrameGraphic>().SetAccent(Gold);
-            Text(image.transform, "Label", label, .04f, .06f, .96f, .94f, size, Color.white);
+            if(Catalog.buttonSprite!=null)
+            {
+                image.sprite=Catalog.buttonSprite;
+                image.color=primary?new Color(.8f,1,.72f):Color.white;
+                image.transform.Find("MetalBezel").gameObject.SetActive(false);
+            }
+            else
+            {
+                image.color=primary?new Color(.11f,.19f,.25f):Panel;
+                if(primary)image.GetComponentInChildren<MetalFrameGraphic>().SetAccent(Gold);
+            }
+            var t=Text(image.transform, "Label", label, .06f, .06f, .94f, .94f, size, Color.white);
+            t.enableAutoSizing=true;
+            t.fontSizeMin=Mathf.Max(18,size-12);
+            t.fontSizeMax=size;
             return button;
         }
         public static Button ActionButton(Transform parent,string name,string label,Sprite icon,float x0,float y0,float x1,float y1)
@@ -63,7 +75,7 @@ namespace EscapeWay.Presentation
         }
         public static void Accent(Image image,Color value)
         { var frame=image.GetComponentInChildren<MetalFrameGraphic>(); if(frame!=null) frame.SetAccent(value); }
-        public static void Label(Button button, string text) { button.GetComponentInChildren<TMP_Text>().text = text; }
+        public static void Label(Button button, string text) { button.GetComponentInChildren<TMP_Text>(true).text = text; }
         public static Image Portrait(Transform parent, string name, Sprite sprite, float x0, float y0, float x1, float y1)
         {
             var image = Rect(parent, name, x0, y0, x1, y1).gameObject.AddComponent<Image>(); image.sprite = sprite;

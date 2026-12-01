@@ -3,6 +3,7 @@ using EscapeWay.Domain;
 using EscapeWay.Infrastructure;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EscapeWay.Presentation
 {
@@ -54,7 +55,23 @@ namespace EscapeWay.Presentation
         private void Bind(GameCatalog catalog,MatchState state,Action replay,Action menu,int? experience)
         {
             bool won=state.winner==0;DisplayedTotal=MatchScoring.Current(state,0);
-            characterView.Configure(catalog.visuals,state.config.characters[0],won?"Win":"Lose");
+            SetCharacter(catalog, state.config.characters[0], won);
+            var line = area.Find("ResultLine");
+            if (line != null)
+            {
+                int left = Mathf.CeilToInt((float)state.players[0].secondsLeft);
+                string reason = state.finishReason == "timeout" ? "پایان زمان" : state.finishReason == "resign" ? "واگذاری مسابقه" :
+                    state.finishReason == "walls" ? "اتمام دیوارها" : "رسیدن به مقصد";
+                line.GetComponent<TMP_Text>().text = $"{reason} • زمان باقی‌مانده {left / 60:00}:{left % 60:00}";
+            }
+            var total = area.Find("MatchScore");
+            if (total != null) total.GetComponent<TMP_Text>().text = DisplayedTotal.ToString();
+            var shop = area.Find("Shop");
+            if (shop != null) shop.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>
+            {
+                var store = GetComponent<CampaignMenu>() ?? gameObject.AddComponent<CampaignMenu>();
+                store.OpenShop(EscapeWay.Application.GameSession.Instance, catalog, () => {});
+            });
             if(won)
             {
                 var score=MatchScoring.Breakdown(state,0);
@@ -65,17 +82,78 @@ namespace EscapeWay.Presentation
                 SetText("HealthyWallsCount",score.healthyWalls.ToString());SetText("HealthyWallsPoints","+"+score.healthyWallPoints);
                 SetText("WinBonusPoints","+"+score.winPoints);SetText("TotalScore",DisplayedTotal.ToString());
                 var progress=area.Find("WinExperience").GetComponent<TMP_Text>();
-                progress.gameObject.SetActive(experience.HasValue&&state.config.progressionLevel>0);
-                if(progress.gameObject.activeSelf)
+                progress.gameObject.SetActive(characterView.gameObject.activeSelf);
+                if(experience.HasValue&&state.config.progressionLevel>0)
                 {
                     int level=PlayerProgression.LevelForExperience(experience.Value);
                     string levelLabel=level>state.config.progressionLevel?"ارتقا به سطح":"سطح";
-                    progress.text=$"{PlayerProgression.ExperiencePerWin} تجربهٔ برد • {levelLabel} {level}";
+                    progress.text=$"{PlayerProgression.ExperiencePerWin} تجربهٔ برد • {levelLabel} {level}\nسکه +0";
                 }
+                else progress.text="تجربه +0 • سکه +0";
             }
-            else SetText("DefeatMessage",state.finishReason=="timeout"?"زمانت تموم شد...\nاما نگران نباش، دفعهٔ بعد قوی‌تر برمی‌گردی!":"این بار رقیب زودتر به مقصد رسید...\nاما نگران نباش، دفعهٔ بعد قوی‌تر برمی‌گردی!");
+            else SetText("DefeatMessage", state.finishReason == "timeout" ? "زمان شما تمام شد" : state.finishReason == "walls" ? "آخرین دیوار از دست رفت" : state.finishReason == "resign" ? "مسابقه واگذار شد" : "حریف زودتر به مقصد رسید");
+            if (area.GetComponent<Image>().sprite != null && !characterView.gameObject.activeSelf)
+                BindArtwork(state, experience);
             area.Find("Accept").GetComponent<UnityEngine.UI.Button>().onClick.AddListener(()=>replay?.Invoke());
             area.Find("Cancel").GetComponent<UnityEngine.UI.Button>().onClick.AddListener(()=>menu?.Invoke());
+        }
+        private void BindArtwork(MatchState state, int? experience)
+        {
+            var art = area.GetComponent<Image>().sprite;
+            if (state.winner != 0)
+            {
+                bool mage = state.config.characters[0] == 2;
+                float y = mage ? .695f : .703f;
+                var label = ReferencePicture.Value(area, "DefeatScore", art,
+                    new Rect(.499f, y, .141f, .049f), new Rect(.643f, y, .035f, .049f), "", .94f);
+                ReferencePicture.UpdateValue(label, DisplayedTotal.ToString(), "1250");
+                if (mage)
+                {
+                    ReferencePicture.Place((RectTransform)area.Find("Accept"), Rect.MinMaxRect(.337f, .771f, .699f, .900f));
+                    ReferencePicture.Place((RectTransform)area.Find("Cancel"), Rect.MinMaxRect(.089f, .775f, .337f, .894f));
+                    ReferencePicture.Place((RectTransform)area.Find("Shop"), Rect.MinMaxRect(.697f, .775f, .953f, .893f));
+                }
+                return;
+            }
+
+            var reward = EscapeWay.Application.GameSession.Instance?.Campaign.Profile.lastReward;
+            bool earnedCampaignReward = state.config.IsCampaign && reward != null && reward.matchId == state.matchId;
+            int xp = earnedCampaignReward ? reward.experience :
+                experience.HasValue && state.config.progressionLevel > 0 ? PlayerProgression.ExperiencePerWin : 0;
+            int coins = earnedCampaignReward ? reward.coins : 0;
+            int before = earnedCampaignReward ? reward.previousTier : Mathf.Max(1, state.config.progressionLevel);
+            int after = earnedCampaignReward ? reward.tier :
+                experience.HasValue && state.config.progressionLevel > 0 ? PlayerProgression.LevelForExperience(experience.Value) : before;
+            SetArtValue(art, "ExperienceValue", "+" + xp, "+250",
+                new Rect(.521f, .353f, .161f, .051f), new Rect(.679f, .354f, .024f, .047f));
+            SetArtValue(art, "RewardCoins", "+" + coins, "+750",
+                new Rect(.523f, .471f, .162f, .054f), new Rect(.679f, .475f, .035f, .050f));
+            SetArtValue(art, "PreviousLevel", "Lv. " + before, "Lv. 4",
+                new Rect(.279f, .678f, .130f, .047f), new Rect(.408f, .678f, .017f, .047f));
+            SetArtValue(art, "CurrentLevel", "Lv. " + after, "Lv. 5",
+                new Rect(.594f, .678f, .130f, .048f), new Rect(.725f, .678f, .012f, .048f));
+            if (before == after)
+            {
+                ReferencePicture.Value(area, "LevelHeading", art,
+                    new Rect(.385f, .601f, .260f, .058f), new Rect(.665f, .601f, .026f, .058f), "سطح فعلی", .9f, true, UiKit.Gold);
+            }
+        }
+
+        private void SetArtValue(Sprite art, string name, string value, string printed, Rect bounds, Rect background)
+        {
+            var label = ReferencePicture.Value(area, name, art, bounds, background, value, .86f);
+            ReferencePicture.UpdateValue(label, value, printed);
+        }
+
+        private void SetCharacter(GameCatalog catalog, int id, bool won)
+        {
+            characterView.Configure(catalog.visuals, id, won ? "Win" : "Lose");
+            var art = won ? catalog.winArt : catalog.characters[id].defeat;
+            if (art != null) area.GetComponent<UnityEngine.UI.Image>().sprite = art;
+        }
+        public void PreviewCharacter(GameCatalog catalog, int id, bool won)
+        {
+            if (!UnityEngine.Application.isPlaying) SetCharacter(catalog, id, won);
         }
         private void SetText(string name,string value)=>area.Find(name).GetComponent<TMP_Text>().text=value;
         private static void ScoreRow(Transform area,string name,string title,string description,string count,int points,float center)

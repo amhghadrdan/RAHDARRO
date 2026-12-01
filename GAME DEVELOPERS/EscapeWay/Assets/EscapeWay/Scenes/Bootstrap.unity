@@ -132,6 +132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 505862502}
   - component: {fileID: 505862501}
+  - component: {fileID: 505862503}
   m_Layer: 0
   m_Name: GameSession
   m_TagString: Untagged
@@ -152,7 +153,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   catalog: {fileID: 11400000, guid: fb7a9e528bd5a70f9bc2f352ecbbe1e2, type: 2}
-  bootstrap: 1
+  bootstrap: 0
+--- !u!114 &505862503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505862500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60abc96409044919b05bb4eec505081d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!4 &505862502
 Transform:
   m_ObjectHideFlags: 0

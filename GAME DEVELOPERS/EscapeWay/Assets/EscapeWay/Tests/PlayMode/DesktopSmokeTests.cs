@@ -88,12 +88,14 @@ namespace EscapeWay.Tests
             SceneManager.LoadScene("Bootstrap");
             yield return Wait(() => UnityEngine.Object.FindObjectOfType<MenuPresenter>() != null, "Bootstrap must load MainMenu");
             yield return null; yield return null;
-            Assert.NotNull(UnityEngine.Object.FindObjectOfType<MenuCharacter>());
+            var menu = UnityEngine.Object.FindObjectOfType<MenuPresenter>();
+            Assert.That(menu.pages[0].transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Home"));
+            Assert.IsNull(UnityEngine.Object.FindObjectOfType<MenuCharacter>());
             Assert.IsTrue(GameSession.Instance.Saves.PathName.StartsWith(
                 Path.GetFullPath(Environment.GetEnvironmentVariable("ESCAPEWAY_TEST_DATA_DIR") ?? UnityEngine.Application.persistentDataPath)));
             Capture(Path.Combine(output, "menu.png"));
             yield return null; yield return null;
-            Press("StartSetup"); Press("Competitive"); Press("CharactersNext"); Press("StartMatch");
+            Press("StartSetup"); Press("Competitive"); Press("CharactersNext"); Press("CharactersNext"); Press("StartMatch");
             yield return Wait(() => UnityEngine.Object.FindObjectOfType<SoloMatchPresenter>() != null, "StartMatch must load the board");
             yield return Wait(() => GameSession.Instance.ClockArmed && !GameSession.Instance.Busy, "Match must accept input");
             var ui = UnityEngine.Object.FindObjectOfType<SoloMatchPresenter>();

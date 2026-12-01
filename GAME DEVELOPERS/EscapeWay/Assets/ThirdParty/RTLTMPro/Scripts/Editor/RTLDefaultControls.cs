@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -147,7 +147,7 @@ namespace RTLTMPro
 
             RTLTextMeshPro text = childText.AddComponent<RTLTextMeshPro>();
             text.text = "";
-            text.enableWordWrapping = true;
+            text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             text.extraPadding = true;
             text.richText = true;
             text.autoSizeTextContainer = true;
@@ -166,7 +166,7 @@ namespace RTLTMPro
             placeholder.fontSizeMin = 10;
             placeholder.fontSizeMax = 100;
             placeholder.fontStyle = FontStyles.Italic;
-            placeholder.enableWordWrapping = true;
+            placeholder.textWrappingMode = TMPro.TextWrappingModes.Normal;
             placeholder.extraPadding = true;
             placeholder.alignment = TextAlignmentOptions.Right;
 

@@ -7,6 +7,6 @@ namespace EscapeWay.Presentation
     {
         private Button button; private CanvasGroup group;
         private void Awake() { button=GetComponent<Button>(); group=GetComponent<CanvasGroup>(); }
-        private void LateUpdate() { group.alpha=button.interactable?1:.42f; }
+        private void LateUpdate() { group.alpha=button.interactable?1:.68f; }
     }
 }

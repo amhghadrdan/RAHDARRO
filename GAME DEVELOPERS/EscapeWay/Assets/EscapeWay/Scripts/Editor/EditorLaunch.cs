@@ -22,6 +22,9 @@ namespace EscapeWay.Editor
         {
             if (!UnityEngine.Application.isBatchMode &&
                 !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            PlayModeWindow.GetRenderingResolution(out uint width, out uint height);
+            if (width >= height) PlayModeWindow.SetCustomRenderingResolution(540, 960, "Escape Way");
+            PlayModeWindow.SetPlayModeFocused(true);
             EditorSceneManager.OpenScene(Bootstrap);
             EditorApplication.isPlaying = true;
         }

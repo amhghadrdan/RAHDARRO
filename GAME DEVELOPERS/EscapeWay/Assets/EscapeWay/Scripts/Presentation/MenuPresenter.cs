@@ -23,7 +23,13 @@ namespace EscapeWay.Presentation
         private GameObject modal;
         private MenuCharacter menuCharacter;
         private Button settingsButton;
+        public Button stats, shop, guide, credits, exit, achievements;
+        public TMP_Text coins;
         private CampaignMenu campaignMenu;
+        private bool referenceLayout, pickingOpponent;
+        private TMP_Text homeCoins, selectionCoins, opponentButtonLabel;
+        private TMP_Text timerValue, starterValue, soundValue, levelValue, arcadeRules;
+        private ReferenceCharacterSelection characterSelection;
 
         public void BuildLayout(GameCatalog data)
         {
@@ -86,9 +92,11 @@ namespace EscapeWay.Presentation
             if (catalog.campaign == null) return;
             if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
             foreach (var view in pages) view.SetActive(false);
-            foreach (string name in new[] { "GameTitle", "Subtitle", "Footer", "Back", "Help", "Sound" })
-                transform.Find(name).gameObject.SetActive(false);
-            campaignMenu.Open(session, catalog, () => ShowPage(1));
+            summary.gameObject.SetActive(false);
+            configurationBack.gameObject.SetActive(false);
+            helpButton.gameObject.SetActive(false);
+            soundButton.gameObject.SetActive(false);
+            campaignMenu.Open(session, catalog, () => ShowPage(1), OpenAchievements, OpenSettings);
         }
 
         private Button[] BuildPlayerCard(Transform parent, int player, float y0, float y1, out TMP_Text label)
@@ -114,24 +122,45 @@ namespace EscapeWay.Presentation
             if(menuCharacter==null)menuCharacter=GetComponentInChildren<MenuCharacter>(true);
             firstCharacter = Mathf.Clamp(PlayerPrefs.GetInt("character1", 0), 0, 3); secondCharacter = Mathf.Clamp(PlayerPrefs.GetInt("character2", 0), 0, 3);
             secondsPerPlayer = catalog.balance.secondsPerPlayer;
+            referenceLayout = pages[2].GetComponent<Image>()?.sprite == catalog.characterSelectArt &&
+                catalog.characterSelectArt != null;
+            if (referenceLayout) BindReferencePictures();
             arcadeButton.GetComponentInChildren<TMP_Text>(true).text = ArcadeLabel;
             for (int i = 0; i < 4; i++)
             {
                 int choice = i; playerOneChoices[i].onClick.AddListener(() => { firstCharacter = choice; PlayerPrefs.SetInt("character1",choice);PlayerPrefs.Save();Refresh(); });
                 playerTwoChoices[i].onClick.AddListener(() => { secondCharacter = choice;PlayerPrefs.SetInt("character2",choice);PlayerPrefs.Save();Refresh(); });
             }
-            startButton.onClick.AddListener(() => ShowPage(1));
+            startButton.onClick.AddListener(OpenStart);
             competitiveButton.onClick.AddListener(() => { mode = MatchMode.Competitive; ShowPage(2); });
             arcadeButton.onClick.AddListener(() => { mode = MatchMode.Arcade; ShowPage(2); });
-            charactersNext.onClick.AddListener(() => ShowPage(3));
+            charactersNext.onClick.AddListener(() =>
+            {
+                if (referenceLayout && !pickingOpponent)
+                {
+                    pickingOpponent = true;
+                    Refresh();
+                }
+                else ShowPage(3);
+            });
             pages[3].transform.Find("StartMatch").GetComponent<Button>().onClick.AddListener(StartRequested);
-            resumeButton.onClick.AddListener(() => { if (session.Resume()) SceneManager.LoadScene("Match"); else Refresh(); });
+            resumeButton.onClick.AddListener(() => { if (session.Resume()) MatchLoading.Open(transform, catalog); else Refresh(); });
             timeButton.onClick.AddListener(() => { secondsPerPlayer = secondsPerPlayer == 120 ? 180 : secondsPerPlayer == 180 ? 300 : 120; Refresh(); });
             firstButton.onClick.AddListener(() => { starting = starting == 1 ? -1 : starting + 1; Refresh(); });
-            configurationBack.onClick.AddListener(() => ShowPage(page - 1));
-            helpButton.onClick.AddListener(() => modal = UiKit.Modal(transform, "قانون روشن و برابر", HelpText(mode, true), "فهمیدم", () => modal = null, "بستن", () => modal = null));
+            configurationBack.onClick.AddListener(BackSetup);
+            helpButton.onClick.AddListener(OpenRules);
             soundButton.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
             if(settingsButton!=null)settingsButton.onClick.AddListener(OpenSettings);
+            if (stats != null)
+            {
+                stats.onClick.AddListener(OpenStats);
+                achievements.onClick.AddListener(OpenAchievements);
+                coins.GetComponentInParent<Button>().onClick.AddListener(OpenShop);
+                shop.onClick.AddListener(OpenShop);
+                guide.onClick.AddListener(OpenRules);
+                if (!referenceLayout) credits.onClick.AddListener(OpenCredits);
+                exit.onClick.AddListener(ConfirmQuit);
+            }
             var campaignButton = pages[1].transform.Find("Campaign")?.GetComponent<Button>();
             if (campaignButton != null) campaignButton.onClick.AddListener(OpenCampaign);
             if (session.ShowCampaignOnMenu)
@@ -150,7 +179,97 @@ namespace EscapeWay.Presentation
                 return shared + "آرکید: پیش از شروع نوبت‌ها، هر بازیکن یک بار دو تاس می‌ریزد. اختلاف آن‌ها تعداد بمب‌های اوست.\nهر استفاده، یک بمب و یک نوبت مصرف می‌کند.";
             return shared + "آرکید: تاس فقط شارژ می‌دهد، نه حرکت.\nبمب‌ها ۲ تا ۵ شارژ هزینه دارند و نوبت را مصرف می‌کنند.\nقدرت بمب برای هر دو بازیکن یکسان است.";
         }
-        private void ShowPage(int value) { page = Mathf.Clamp(value, 0, 3); for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == page); Refresh(); }
+        private void ShowPage(int value)
+        {
+            page = Mathf.Clamp(value, 0, 3);
+            pickingOpponent = false;
+            for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == page);
+            Refresh();
+        }
+
+        private void BackSetup()
+        {
+            if (page == 2 && pickingOpponent)
+            {
+                pickingOpponent = false;
+                Refresh();
+            }
+            else ShowPage(page - 1);
+        }
+
+        private void OpenStart()
+        {
+            if (!referenceLayout || !session.HasSavedMatch)
+            {
+                ShowPage(1);
+                return;
+            }
+
+            modal = UiKit.Modal(transform, "مسابقهٔ ذخیره‌شده", "مسابقه را ادامه می‌دهید یا بازی تازه‌ای شروع می‌کنید؟",
+                "ادامهٔ مسابقه", () =>
+                {
+                    modal = null;
+                    if (session.Resume()) MatchLoading.Open(transform, catalog);
+                    else ShowPage(1);
+                }, "بازی تازه", () => { modal = null; ShowPage(1); });
+        }
+
+        private void BindReferencePictures()
+        {
+            var home = pages[0].transform.Find("PortraitComposition");
+            var homeArt = home.GetComponent<Image>().sprite;
+            homeCoins = ReferencePicture.Wallet(home, homeArt, new Rect(.126f, .039f, .091f, .026f));
+
+            var selection = pages[2].transform;
+            var selectionArt = catalog.characterSelectArt;
+            selectionCoins = ReferencePicture.Wallet(selection, selectionArt, new Rect(.087f, .043f, .066f, .036f));
+            characterSelection = new ReferenceCharacterSelection(selection, selectionArt);
+            opponentButtonLabel = ReferencePicture.Value(selection, "OpponentSelection", selectionArt,
+                new Rect(.427f, .847f, .146f, .065f), new Rect(.574f, .847f, .025f, .065f),
+                "انتخاب ربات", .9f, true);
+            ReferencePicture.Hit(selection, "CharacterLeft", new Rect(.024f, .462f, .069f, .151f), () => CycleCharacter(-1));
+            ReferencePicture.Hit(selection, "CharacterRight", new Rect(.906f, .462f, .069f, .151f), () => CycleCharacter(1));
+            ReferencePicture.Hit(selection, "CharacterBalance", new Rect(.022f, .012f, .19f, .095f), OpenShop);
+
+            var setup = pages[3].transform;
+            var setupArt = setup.Find("Art").GetComponent<Image>().sprite;
+            timerValue = ReferencePicture.Value(setup, "TimerValue", setupArt,
+                new Rect(.410f, .537f, .081f, .037f), new Rect(.306f, .537f, .027f, .037f), "120");
+            starterValue = ReferencePicture.Value(setup, "StarterValue", setupArt,
+                new Rect(.370f, .636f, .142f, .041f), new Rect(.344f, .636f, .020f, .041f), "", .78f, true);
+            soundValue = ReferencePicture.Value(setup, "SoundValue", setupArt,
+                new Rect(.782f, .906f, .138f, .036f), new Rect(.793f, .933f, .138f, .011f), "", .8f, true);
+            levelValue = ReferencePicture.Value(setup, "LevelValue", setupArt,
+                new Rect(.383f, .838f, .237f, .026f), new Rect(.378f, .862f, .237f, .012f), "", .94f, true);
+            arcadeRules = ReferencePicture.Value(setup, "ArcadeRules", setupArt,
+                new Rect(.260f, .356f, .459f, .115f), new Rect(.265f, .458f, .459f, .012f),
+                "آرکید • سهمیهٔ بمب با تاس آغاز\nمقصد: لبهٔ مقابل\n۶ دیوار برای هر نفر • بدون پرش", .95f, true);
+        }
+
+        private void CycleCharacter(int direction)
+        {
+            int current = pickingOpponent ? secondCharacter : firstCharacter;
+            int next = (current + direction + playerOneChoices.Length) % playerOneChoices.Length;
+            (pickingOpponent ? playerTwoChoices[next] : playerOneChoices[next]).onClick.Invoke();
+        }
+
+        private void RefreshReferencePictures()
+        {
+            string balance = (session == null ? 0 : session.Campaign.Profile.coins).ToString();
+            ReferencePicture.UpdateValue(homeCoins, balance, "1250");
+            ReferencePicture.UpdateValue(selectionCoins, balance, "1250");
+            playerOneChoices[0].transform.parent.gameObject.SetActive(!pickingOpponent);
+            playerTwoChoices[0].transform.parent.gameObject.SetActive(pickingOpponent);
+            characterSelection.Select(pickingOpponent ? secondCharacter : firstCharacter);
+            opponentButtonLabel.transform.parent.gameObject.SetActive(pickingOpponent);
+            ReferencePicture.UpdateValue(timerValue, secondsPerPlayer.ToString(), "120");
+            ReferencePicture.UpdateValue(starterValue, starting < 0 ? "تصادفی" : starting == 0 ? "شما" : "ربات", "تصادفی");
+            ReferencePicture.UpdateValue(soundValue, GameAudio.Instance != null && GameAudio.Instance.Muted ? "صدا: خاموش" : "صدا: روشن", "صدا: روشن");
+            int experience = session == null ? 0 : session.Experience;
+            int level = PlayerProgression.LevelForExperience(experience);
+            ReferencePicture.UpdateValue(levelValue, $"سطح {level} از {PlayerProgression.MaxLevel} • تجربه {experience}", "سطح 1 از 10 • تجربه 0");
+            arcadeRules.transform.parent.gameObject.SetActive(mode == MatchMode.Arcade);
+        }
         public void PreviewPage(int value)
         {
             if(UnityEngine.Application.isPlaying)return;
@@ -159,14 +278,15 @@ namespace EscapeWay.Presentation
         }
         private void Refresh()
         {
-            if(menuCharacter!=null)menuCharacter.Configure(catalog.visuals,firstCharacter,"Idle");
+            if (referenceLayout && homeCoins != null) RefreshReferencePictures();
+            else if(menuCharacter!=null && menuCharacter.gameObject.activeSelf)menuCharacter.Configure(catalog.visuals,firstCharacter,"Idle");
             bool setup=page>0;
-            transform.Find("GameTitle").gameObject.SetActive(setup);transform.Find("Subtitle").gameObject.SetActive(setup);
-            helpButton.gameObject.SetActive(setup);soundButton.gameObject.SetActive(setup);summary.gameObject.SetActive(setup);
-            for (int i = 0; i < 4; i++)
+            if (coins != null) coins.text = (session == null ? 0 : session.Campaign.Profile.coins).ToString();
+            helpButton.gameObject.SetActive(setup);soundButton.gameObject.SetActive(setup);summary.gameObject.SetActive(page == 3);
+            for (int i = 0; i < 4 && !referenceLayout; i++)
             {
-                playerOneChoices[i].GetComponent<Image>().color = i == firstCharacter ? new Color(.1f, .37f, .47f) : UiKit.Panel;
-                playerTwoChoices[i].GetComponent<Image>().color = i == secondCharacter ? new Color(.38f, .25f, .11f) : UiKit.Panel;
+                PaintChoice(playerOneChoices[i],i==firstCharacter);
+                PaintChoice(playerTwoChoices[i],i==secondCharacter);
             }
             playerOneLabel.text = "شما • " + catalog.characters[firstCharacter].displayName;
             playerTwoLabel.text = "ربات • " + catalog.characters[secondCharacter].displayName;
@@ -174,7 +294,9 @@ namespace EscapeWay.Presentation
             UiKit.Label(firstButton, starting < 0 ? "شروع‌کننده: تصادفی" : "شروع‌کننده: " + (starting==0?"شما":"ربات"));
             modeDescription.text = (mode == MatchMode.Competitive ? "رقابتی • بدون شانس و قدرت شخصیت" : "آرکید • ۳ دیوار معمولی + ۳ ویژه؛ ۶ نوع بمب") + "\nمقصد: لبهٔ مقابل\n" + (mode==MatchMode.Arcade?"۶":"۹") + " دیوار برای هر نفر • بدون پرش";
             UiKit.Label(soundButton, GameAudio.Instance!=null&&GameAudio.Instance.Muted ? "صدا: خاموش" : "صدا: روشن");
-            resumeButton.gameObject.SetActive(session!=null&&session.HasSavedMatch); configurationBack.gameObject.SetActive(page > 0);
+            resumeButton.gameObject.SetActive(!referenceLayout && session!=null && session.HasSavedMatch);
+            configurationBack.gameObject.SetActive(page > 0);
+            if (referenceLayout) summary.gameObject.SetActive(false);
             if (setup)
             {
                 int experience = session==null?0:session.Experience;
@@ -182,11 +304,74 @@ namespace EscapeWay.Presentation
                 summary.text = $"سطح {level} از {PlayerProgression.MaxLevel} • تجربه {experience}";
             }
         }
+        private void PaintChoice(Button b,bool selected)
+        {
+            b.image.color=selected?new Color(.65f,1,.65f):Color.white;
+            var mark=b.transform.Find("Selected");
+            if(mark!=null)mark.gameObject.SetActive(selected);
+        }
+        private void OpenAchievements()
+        {
+            var p=session.Campaign.Profile;
+            int n=System.Array.FindAll(p.completed,x=>x).Length;
+            string t=$"اولین پیروزی: {(session.Experience>0||n>0?"انجام شد":"در انتظار")}\nپنج مرحله: {Mathf.Min(n,5)} از 5\nپایان کمپین: {n} از 10";
+            modal=UiKit.Modal(transform,"دستاوردها",t,"آمار",OpenStats,"بازگشت",()=>modal=null);
+        }
+        private void OpenStats()
+        {
+            var profile = session.Campaign.Profile;
+            int stages = System.Array.FindAll(profile.completed, done => done).Length;
+            string text = $"مراحل کامل‌شده: {stages} از ۱۰\nسکه: {profile.coins}\nتجربهٔ مسابقه: {session.Experience}\nسطح: {PlayerProgression.LevelForExperience(session.Experience)}";
+            modal = UiKit.Modal(transform, "آمار بازیکن", text, "سازندگان", OpenCredits, "بازگشت", () => modal = null);
+        }
+
+        private void OpenShop()
+        {
+            pages[page].SetActive(false);
+            if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
+            campaignMenu.OpenShop(session, catalog, () => { pages[page].SetActive(true); Refresh(); });
+        }
+
+        private void OpenCredits()
+        {
+            modal = Instantiate(catalog.creditsUI, transform, false);
+            modal.GetComponentInChildren<Button>().onClick.AddListener(ClosePanel);
+        }
+
+        private void OpenRules()
+        {
+            modal = Instantiate(catalog.rulesUI, transform, false);
+            foreach (var button in modal.GetComponentsInChildren<Button>()) button.onClick.AddListener(ClosePanel);
+        }
+
+        private void ClosePanel()
+        {
+            Destroy(modal);
+            modal = null;
+        }
+
+        private void ConfirmQuit()
+        {
+            modal = UiKit.Modal(transform, "خروج از بازی؟", "", "خروج", () =>
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+                UnityEngine.Application.Quit();
+#endif
+            }, "بازگشت", () => modal = null);
+        }
+
         private void OpenSettings()
         {
             if(modal!=null)return;
-            pages[page].SetActive(false);
-            modal=ReferenceSettings.Open(transform,catalog,firstCharacter,()=>{modal=null;pages[page].SetActive(true);Refresh();}).gameObject;
+            bool fromCampaign = campaignMenu != null && campaignMenu.IsOpen;
+            if (!fromCampaign) pages[page].SetActive(false);
+            modal = ReferenceSettings.Open(transform, catalog, firstCharacter, () =>
+            {
+                modal = null;
+                if (!fromCampaign) { pages[page].SetActive(true); Refresh(); }
+            }).gameObject;
         }
         private void StartRequested()
         {
@@ -200,8 +385,22 @@ namespace EscapeWay.Presentation
             config.useOpeningBombQuota = mode == MatchMode.Arcade;
             config.firstPlayer = starting < 0 ? Random.Range(0, 2) : starting; config.characters = new[] { firstCharacter, secondCharacter };
             PlayerPrefs.SetInt("character1", firstCharacter); PlayerPrefs.SetInt("character2", secondCharacter); PlayerPrefs.Save();
-            session.NewMatch(config, trackProgression: true); SceneManager.LoadScene("Match");
+            session.NewMatch(config, trackProgression: true); MatchLoading.Open(transform, catalog);
         }
-        private void Update() { if (Input.GetKeyDown(KeyCode.Escape)) { if (campaignMenu != null && campaignMenu.IsOpen) { campaignMenu.Back(); return; } if (modal != null) { var settings=modal.GetComponent<ReferenceSettings>();if(settings!=null){settings.Back();return;}Destroy(modal); modal = null;pages[page].SetActive(true);Refresh(); } else ShowPage(page - 1); } }
+        private void Update()
+        {
+            if (!Input.GetKeyDown(KeyCode.Escape) || GetComponentInChildren<MatchLoading>() != null) return;
+            if (modal != null)
+            {
+                var settings = modal.GetComponent<ReferenceSettings>();
+                if (settings != null) { settings.Back(); return; }
+                ClosePanel();
+                if (campaignMenu == null || !campaignMenu.IsOpen) ShowPage(page);
+                return;
+            }
+            if (campaignMenu != null && campaignMenu.IsOpen) { campaignMenu.Back(); return; }
+            if (page == 0) ConfirmQuit();
+            else BackSetup();
+        }
     }
 }

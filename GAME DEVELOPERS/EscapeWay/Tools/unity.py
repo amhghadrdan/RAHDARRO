@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import platform
@@ -34,6 +35,15 @@ def find_editor(root=ROOT, system=None, environ=None):
     if system == 'Windows':
         candidates = [Path(env.get('ProgramFiles', r'C:\Program Files')) /
                       'Unity/Hub/Editor' / version / 'Editor/Unity.exe']
+        if env.get('APPDATA'):
+            path = Path(env['APPDATA']) / 'UnityHub/secondaryInstallPath.json'
+            if path.is_file():
+                try:
+                    install = json.loads(path.read_text(encoding='utf-8-sig'))
+                    if isinstance(install, str) and install:
+                        candidates.append(Path(install) / version / 'Editor/Unity.exe')
+                except (ValueError, OSError):
+                    pass
     elif system == 'Darwin':
         candidates = [Path('/Applications/Unity/Hub/Editor') / version /
                       'Unity.app/Contents/MacOS/Unity']
@@ -84,7 +94,7 @@ def unity_command(command, root, editor, system, headless=False):
 
 
 def editor_data(editor):
-    return editor.parents[1] if platform.system() == 'Darwin' else editor.parent / 'Data'
+    return editor.parents[1] if sys.platform == 'darwin' else editor.parent / 'Data'
 
 
 def benchmark(editor, arguments, env):
@@ -112,7 +122,7 @@ def main(argv=None):
     parser.add_argument('command', choices=COMMANDS, nargs='?', default='open')
     parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
-    system = platform.system()
+    system = 'Windows' if os.name == 'nt' else platform.system()
     editor = find_editor()
     env = os.environ.copy()
     # Let all Android device scripts find adb from this machine's installation.

@@ -21,7 +21,7 @@ namespace EscapeWay.Tests
         private static IEnumerator Setup(bool arcade=false)
         {
             SceneManager.LoadScene("MainMenu");yield return null;yield return null;GameSession.Instance.Saves.Clear();
-            Press("StartSetup");Press(arcade?"Arcade":"Competitive");Press("CharactersNext");Press("StartingPlayer");Press("StartMatch");yield return HumanOrFinish();
+            Press("StartSetup");Press(arcade?"Arcade":"Competitive");Press("CharactersNext");Press("CharactersNext");Press("StartingPlayer");Press("StartMatch");yield return HumanOrFinish();
         }
         [UnityTearDown]public IEnumerator Cleanup()
         {

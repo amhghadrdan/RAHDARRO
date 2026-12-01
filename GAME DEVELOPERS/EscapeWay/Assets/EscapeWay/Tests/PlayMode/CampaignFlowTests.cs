@@ -70,6 +70,7 @@ namespace EscapeWay.Tests
             yield return null;
             Press("StartSetup");
             Press("Campaign");
+            Press("Map0");
             Assert.That(Button("Stage2").interactable, Is.False);
             Press("Characters");
             Press("Choice1");
@@ -96,13 +97,16 @@ namespace EscapeWay.Tests
             session.Engine.State.players[0].position = new Cell(3, 7);
             Assert.That(session.Send(CommandKind.Move, new Cell(3, 8)).accepted, Is.True);
 
+            yield return WaitUntil(() => Object.FindObjectOfType<ReferenceResults>() != null);
+            Press("Accept");
             yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Continue"));
             var result = GameObject.Find("CampaignResult(Clone)").transform.Find("Details").GetComponent<TMP_Text>();
             Assert.That(result.text.Normalize(NormalizationForm.FormKC), Does.Contain("زمان شما").And.Contain("زمان ربات"));
             Assert.That(session.Campaign.Profile.experience[1], Is.EqualTo(100));
             Assert.That(session.Campaign.Profile.coins, Is.EqualTo(30));
             Press("Continue");
-            yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Stage2"));
+            yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Map0"));
+            Press("Map0");
             Assert.That(Button("Stage2").interactable, Is.True);
             Press("Shop");
             yield return null;
@@ -128,6 +132,7 @@ namespace EscapeWay.Tests
             yield return null;
             Press("StartSetup");
             Press("Campaign");
+            Press("Map0");
             Press("Resume");
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.Paused);
             Assert.That(GameSession.Instance.Engine.State.matchId, Is.EqualTo(id));
@@ -155,6 +160,7 @@ namespace EscapeWay.Tests
             yield return null;
             Press("StartSetup");
             Press("Campaign");
+            Press("Map4");
             Assert.That(Button("Stage10").interactable, Is.True);
             Press("Stage10");
             Press("Characters");
@@ -167,6 +173,8 @@ namespace EscapeWay.Tests
             session.Engine.State.players[0].position = new Cell(4, 3);
             Assert.That(session.Send(CommandKind.Move, new Cell(4, 4)).accepted, Is.True);
 
+            yield return WaitUntil(() => Object.FindObjectOfType<ReferenceResults>() != null);
+            Press("Accept");
             yield return WaitUntil(() => Object.FindObjectsOfType<Transform>().Any(item => item.name == "CampaignResult(Clone)"));
             Assert.That(session.Campaign.Profile.completed[9], Is.True);
             Assert.That(session.Campaign.Profile.lastReward.completedCampaign, Is.True);

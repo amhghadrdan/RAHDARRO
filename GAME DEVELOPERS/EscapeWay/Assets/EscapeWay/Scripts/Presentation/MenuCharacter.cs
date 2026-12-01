@@ -99,7 +99,7 @@ namespace EscapeWay.Presentation
         {
             if(Actor==null)return;
             SamplePose(seconds);
-            if(camera==null)return;
+            if(camera==null||GetComponent<RawImage>().color.a==0)return;
             var rect=((RectTransform)transform).rect;
             float aspect=rect.height>1&&rect.width>1?rect.width/rect.height:2f/3;
             int width=Mathf.Clamp(Mathf.RoundToInt(960*aspect),128,1024);

@@ -4,6 +4,7 @@ using EscapeWay.Presentation;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EscapeWay.Tests
 {
@@ -43,10 +44,42 @@ namespace EscapeWay.Tests
             Assert.That(names, Is.EqualTo(new[] { "Bootstrap", "MainMenu", "Match" }));
         }
         [TestCase("Arena")] [TestCase("Pawn")] [TestCase("Wall")] [TestCase("Dice")] [TestCase("MainMenuUI")] [TestCase("MatchUI")]
+        [TestCase("UI/Settings")] [TestCase("UI/Victory")] [TestCase("UI/Defeat")] [TestCase("UI/Pause")]
+        [TestCase("UI/Rules")] [TestCase("UI/Credits")] [TestCase("UI/Loading")]
+        [TestCase("UI/CampaignStages")] [TestCase("UI/CampaignCharacters")] [TestCase("UI/CampaignShop")] [TestCase("UI/CampaignResult")]
+        [TestCase("V04/SoloMatch")]
         public void EditablePrefabsHaveNoMissingScripts(string name)
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/EscapeWay/Prefabs/" + name + ".prefab"); Assert.That(prefab, Is.Not.Null);
             foreach (var component in prefab.GetComponentsInChildren<MonoBehaviour>(true)) Assert.That(component, Is.Not.Null);
+        }
+        [Test] public void SettingsTabsAndAllCharacterResultsCanBePreviewedInEditMode()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/EscapeWay/Settings/GameCatalog.asset");
+            Assert.That(catalog.characters.All(c => c.defeat != null), Is.True);
+            Assert.That(catalog.characters.Select(c => c.defeat).Distinct().Count(), Is.EqualTo(4));
+            var settings = Object.Instantiate(catalog.settingsUI).GetComponent<ReferenceSettings>();
+            var result = Object.Instantiate(catalog.defeatUI).GetComponent<ReferenceResults>();
+            try
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    settings.PreviewTab(i);
+                    Assert.That(settings.tabs.Count(tab => tab.activeSelf), Is.EqualTo(1));
+                    Assert.That(settings.tabs[i].activeSelf, Is.True);
+                    Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite, Is.SameAs(settings.art[i]));
+                }
+                for (int i = 0; i < 4; i++)
+                {
+                    result.PreviewCharacter(catalog, i, false);
+                    Assert.That(result.transform.Find("PortraitComposition").GetComponent<Image>().sprite, Is.SameAs(catalog.characters[i].defeat));
+                    Assert.That(result.Character.character, Is.EqualTo(i));
+                }
+                var loading = catalog.loadingUI.transform.Find("Frame");
+                Assert.That(loading.GetComponent<Image>().sprite.name, Is.EqualTo("Loading"));
+                Assert.That(loading.GetComponent<AspectRatioFitter>().aspectRatio, Is.EqualTo(1672f / 941f));
+            }
+            finally { Object.DestroyImmediate(settings.gameObject); Object.DestroyImmediate(result.gameObject); }
         }
         [TestCase(0)] [TestCase(1)] [TestCase(2)] [TestCase(3)]
         public void PawnFittingAndFacingPreserveTheImportedUpAxis(int index)

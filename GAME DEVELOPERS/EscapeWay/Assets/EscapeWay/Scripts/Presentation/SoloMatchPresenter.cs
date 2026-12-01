@@ -39,13 +39,14 @@ namespace EscapeWay.Presentation
         private int pinchFinger0,pinchFinger1;
         private readonly List<RaycastResult> cameraUiHits=new List<RaycastResult>();
         private Vector2 pointerStart,pointerLast;
-        private float nextHudRefresh;
+        private float nextHudRefresh, tiltAt;
+        public GameObject arrows;
         private WallKind wallKind;
         private BombKind bombKind;
         private WallOrientation orientation;
         private Cell target;
         private int wallId=-1,previewTurn=-1;
-        private bool selected,resultShown;
+        private bool selected,resultShown,loading;
         private MatchState State=>session!=null?session.Engine.State:previewState;
         public void BuildLayout(MatchState snapshot=null)
         {
@@ -88,6 +89,15 @@ namespace EscapeWay.Presentation
             if(controlsBound)return;
             controlsBound=true;
             safe.Find("Pause").GetComponent<Button>().onClick.AddListener(Pause);
+            if (arrows != null)
+            {
+                foreach (var button in arrows.GetComponentsInChildren<Button>(true))
+                {
+                    Vector2Int step = button.name == "Up" ? Vector2Int.up : button.name == "Down" ? Vector2Int.down :
+                        button.name == "Left" ? Vector2Int.left : Vector2Int.right;
+                    button.onClick.AddListener(() => Aim(step.x, step.y));
+                }
+            }
             overviewButton.onClick.AddListener(()=>{if(Interactive())StartCoroutine(ToggleOverview());});
             zoomInButton.onClick.AddListener(()=>ZoomCamera(.85f));zoomOutButton.onClick.AddListener(()=>ZoomCamera(1/.85f));
             angleButton.onClick.AddListener(()=>{if(!CanControlCamera())return;pointerHeld=false;board.cameraRig.SetAngledView(!board.cameraRig.AngledView);Refresh();});
@@ -134,10 +144,10 @@ namespace EscapeWay.Presentation
             for(int i=0;i<2;i++)
             {
                 int character=State.config.characters[i];var card=safe.Find(i==0?"Human":"Robot");
-                card.Find("Portrait").GetComponent<Image>().sprite=catalog.visuals.characterPortraits[character];
+                card.Find("Portrait").GetComponent<Image>().sprite=catalog.characters[character].portrait;
                 card.Find("Name").GetComponent<TMP_Text>().text=(i==0?"شما • ":"ربات • ")+catalog.characters[character].displayName;
             }
-            moveButton.transform.Find("ActionIcon").GetComponent<Image>().sprite=catalog.visuals.characterPortraits[State.config.characters[0]];
+            moveButton.transform.Find("ActionIcon").GetComponent<Image>().sprite=catalog.moveIcon;
         }
         private IEnumerator Begin(bool countdown=false)
         {
@@ -157,8 +167,8 @@ namespace EscapeWay.Presentation
             }
         }
         private IEnumerator Delay(float duration){float t=0;while(t<duration){if(!session.Paused)t+=Time.unscaledDeltaTime;yield return null;}}
-        private bool Interactive()=>session!=null&&!session.Paused&&!session.Busy&&session.ClockArmed&&session.HumanTurn&&State.phase!=MatchPhase.Finished&&modal==null;
-        private bool CanControlCamera()=>session!=null&&session.Engine!=null&&!session.Paused&&modal==null&&State.phase!=MatchPhase.Finished&&board!=null&&board.cameraRig!=null;
+        private bool Interactive()=>!loading&&session!=null&&!session.Paused&&!session.Busy&&session.ClockArmed&&session.HumanTurn&&State.phase!=MatchPhase.Finished&&modal==null;
+        private bool CanControlCamera()=>!loading&&session!=null&&session.Engine!=null&&!session.Paused&&modal==null&&State.phase!=MatchPhase.Finished&&board!=null&&board.cameraRig!=null;
         private bool CameraGesturePoint(Vector2 point)
         {
             if(!CanControlCamera()||!board.cameraRig.ContainsPlayablePoint(point)||board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(point))return false;
@@ -194,10 +204,36 @@ namespace EscapeWay.Presentation
         }
         private void Update()
         {
-            if(session==null||session.Engine==null)return;if(Time.unscaledTime>=nextHudRefresh){Refresh();nextHudRefresh=Time.unscaledTime+.1f;}
+            if(loading||session==null||session.Engine==null)return;if(Time.unscaledTime>=nextHudRefresh){Refresh();nextHudRefresh=Time.unscaledTime+.1f;}
             if(session.BackgroundPause){session.BackgroundPause=false;if(modal==null)PauseDialog();}
-            if(Input.GetKeyDown(KeyCode.Escape)){if(modal==null)Pause();return;}
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (modal == null) Pause();
+                else if (modal.GetComponentInChildren<ReferenceSettings>() == null)
+                {
+                    var store = modal.GetComponent<CampaignMenu>();
+                    if (store != null && store.IsOpen) store.Back();
+                    else
+                    {
+                        var back = modal.transform.Find("Frame/Accept") ?? modal.transform.Find("Dialog/Cancel") ??
+                            modal.transform.Find("CloseEquipment") ?? modal.transform.Find("Back") ?? modal.transform.Find("PortraitComposition/Cancel");
+                        var button = back == null ? null : back.GetComponent<Button>();
+                        if (button != null && button.interactable) button.onClick.Invoke();
+                    }
+                }
+                return;
+            }
             if(!CanControlCamera()){pointerHeld=false;pinching=false;if(Input.touchCount>0)suppressSinglePointerUntilRelease=true;return;}
+            if (GamePreferences.MoveInput == 2 && Interactive() && !precision.activeSelf && Time.unscaledTime > tiltAt)
+            {
+                Vector3 tilt = Input.acceleration;
+                if (Mathf.Abs(tilt.x) > .45f || Mathf.Abs(tilt.y) > .55f)
+                {
+                    Aim(Mathf.Abs(tilt.x) > Mathf.Abs(tilt.y) ? (int)Mathf.Sign(tilt.x) : 0,
+                        Mathf.Abs(tilt.x) > Mathf.Abs(tilt.y) ? 0 : (int)Mathf.Sign(tilt.y));
+                    tiltAt = Time.unscaledTime + .8f;
+                }
+            }
             if(Input.touchCount>1)
             {
                 if(!pinching&&!suppressSinglePointerUntilRelease)
@@ -233,7 +269,14 @@ namespace EscapeWay.Presentation
             if(!pointerHeld)return;
             if(Input.touchCount>0&&Input.GetTouch(0).phase==TouchPhase.Canceled){pointerHeld=false;return;}
             if(Vector2.Distance(p,pointerStart)>Mathf.Max(14,Screen.dpi*.075f))dragging=true;
-            if(dragging&&!pointerOnDice)board.cameraRig?.Pan(pointerLast,p);
+            bool swipe = GamePreferences.MoveInput == 0 && Interactive() && mode == InputMode.Move && State.phase == MatchPhase.Acting;
+            if(end && dragging && swipe)
+            {
+                Vector2 delta = p - pointerStart;
+                if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y)) Aim((int)Mathf.Sign(delta.x), 0);
+                else Aim(0, (int)Mathf.Sign(delta.y));
+            }
+            if(dragging&&!swipe&&!pointerOnDice)board.cameraRig?.Pan(pointerLast, GamePreferences.Reverse ? new Vector2(2 * pointerLast.x - p.x, p.y) : p);
             pointerLast=p;
             if(end){pointerHeld=false;if(!dragging)Tap(p);}
         }
@@ -258,6 +301,19 @@ namespace EscapeWay.Presentation
             else if(mode==InputMode.Wall&&board.TryAnchor(point,out var anchor)){target=anchor;Preview();}
             else if(mode==InputMode.Bomb){wallId=board.PickWall(point);selected=wallId>=0;previewTurn=State.turn;if(selected){board.PreviewBomb(State,wallId,bombKind);var w=State.walls.Find(v=>v.id==wallId);caption.text=catalog.visuals.bombNames[(int)bombKind]+" • سلامت "+w.health+" • سپر "+w.shield+(bombKind==BombKind.Magic?" • آسیب به دیوار خودی هم ممکن است":"");}ShowPrecision();}
         }
+        private void Aim(int x, int y)
+        {
+            if (!Interactive() || State.phase != MatchPhase.Acting || mode != InputMode.Move) return;
+            var from = State.players[0].position;
+            target = new Cell(from.x + x, from.y + y);
+            selected = State.config.IsCampaign ? CampaignRules.CanMove(State, target, out _) : BoardRules.CanStep(State, from, target);
+            previewTurn = State.turn;
+            board.ClearPreview();
+            board.Mark(SoloBoardView.Position(target), selected);
+            caption.text = selected ? "حرکت را تأیید کنید" : "مسیر بسته است";
+            ShowPrecision();
+        }
+
         private void Nudge(int x,int y){if(mode!=InputMode.Wall||!Interactive())return;target=new Cell(Mathf.Clamp(target.x+x,0,7),Mathf.Clamp(target.y+y,0,7));Preview();}
         private void Preview()
         {
@@ -351,21 +407,51 @@ namespace EscapeWay.Presentation
                 GamePreferences.Pulse();
                 yield break;
             }
-            modal=ReferenceResults.Open(safe,catalog,State,()=>
-            {
-                session.NewMatch(State.config.Rematch(), trackProgression: true);
-                SceneManager.LoadScene("Match");
-            },ToMenu,session.Experience).gameObject;
+            modal=ReferenceResults.Open(safe,catalog,State,LoadRematch,ToMenu,session.Experience).gameObject;
             GamePreferences.Pulse();
         }
-        private void Pause(){if(State.phase==MatchPhase.Finished||modal!=null)return;session.SetPaused(true);PauseDialog();}
+        private void Pause(){if(loading||State.phase==MatchPhase.Finished||modal!=null)return;session.SetPaused(true);PauseDialog();}
         private void PauseDialog()
         {
-            modal=UiKit.Modal(safe,"بازی متوقف است","ساعت و انیمیشن‌ها متوقف‌اند.\nبرای بازگشت، ادامه را بزنید.","ادامه",()=>{modal=null;session.SetPaused(false);},"خروج",()=>{modal=null;ConfirmExit();});
-            if (State.config.IsCampaign)
-                UiKit.ButtonAt(modal.transform, "AbandonCampaign", "ترک مرحله", .65f, .12f, .95f, .18f, false, 24)
-                    .onClick.AddListener(ConfirmAbandonCampaign);
-            UiKit.ButtonAt(modal.transform,"Sound","تنظیمات",.36f,.19f,.64f,.255f,false,25).onClick.AddListener(()=>ReferenceSettings.Open(safe,catalog,State.config.characters[0]));
+            modal = Instantiate(catalog.pauseUI, safe, false);
+            var frame = modal.transform.Find("Frame");
+            var accept = frame.Find("Accept").GetComponent<Button>();
+            accept.onClick.AddListener(() => { ClosePause(); session.SetPaused(false); });
+            frame.Find("Cancel").GetComponent<Button>().onClick.AddListener(() => { ClosePause(); ConfirmExit(); });
+            frame.Find("Sound").GetComponent<Button>().onClick.AddListener(() => ReferenceSettings.Open(modal.transform,catalog,State.config.characters[0]));
+            var pauseArt = frame.GetComponent<Image>().sprite;
+            var balance = ReferencePicture.Wallet(frame, pauseArt, new Rect(.126f, .041f, .091f, .031f));
+            void RefreshBalance() => ReferencePicture.UpdateValue(balance, session.Campaign.Profile.coins.ToString(), "1250");
+            RefreshBalance();
+            ReferencePicture.Hit(frame, "PauseIcon", new Rect(.884f, .022f, .096f, .085f), () => accept.onClick.Invoke());
+            ReferencePicture.Hit(frame, "PauseBalance", new Rect(.039f, .021f, .251f, .077f), () =>
+            {
+                if (modal != null)
+                {
+                    var shop = modal.GetComponent<CampaignMenu>() ?? modal.AddComponent<CampaignMenu>();
+                    shop.OpenShop(session, catalog, RefreshBalance);
+                }
+            });
+            var restart = frame.Find("Restart").GetComponent<Button>();
+            restart.onClick.AddListener(() =>
+            {
+                ClosePause();
+                if (State.config.IsCampaign) { ConfirmAbandonCampaign(); return; }
+                modal = UiKit.Modal(safe, "مسابقه از اول شروع شود؟", "پیشرفت این مسابقه جایگزین می‌شود.", "شروع دوباره", LoadRematch, "بازگشت", PauseDialog);
+            });
+        }
+        private void LoadRematch()
+        {
+            if (loading) return;
+            loading = true;
+            StopAllCoroutines();
+            session.NewMatch(State.config.Rematch(), trackProgression: true);
+            MatchLoading.Open(safe, catalog);
+        }
+        private void ClosePause()
+        {
+            Destroy(modal);
+            modal = null;
         }
         private void ConfirmExit(){modal=UiKit.Modal(safe,"بازگشت به منو؟","مسابقه ذخیره می‌شود و بعداً قابل ادامه است.","ذخیره و خروج",ToMenu,"ادامه",()=>{modal=null;session.SetPaused(false);});}
         private void ToMenu(){if(State.config.IsCampaign)session.ShowCampaignOnMenu=true;session.CancelBot();session.SetPaused(true);session.Save(false);StopAllCoroutines();SceneManager.LoadScene("MainMenu");}
@@ -411,6 +497,7 @@ namespace EscapeWay.Presentation
             zoomOutButton.interactable=cameraInput&&board.cameraRig.ZoomScale<ImmersiveBoardCamera.MaxZoomScale-.001f;
             bool actions=!precision.activeSelf;
             cameraHint.gameObject.SetActive(actions);
+            if (arrows != null) arrows.SetActive(actions && Interactive() && State.phase == MatchPhase.Acting && GamePreferences.MoveInput == 1);
             humanCard.anchorMin=humanMin+new Vector2(0,actions?0:.083f);humanCard.anchorMax=humanMax+new Vector2(0,actions?0:.083f);
             // The raised target caption shares the tray's vertical band. Keep it
             // to the left of the physical dice so health/shield text stays readable.
@@ -421,6 +508,7 @@ namespace EscapeWay.Presentation
             string moveLabel="حرکت";
             if(State.phase==MatchPhase.AwaitRoll)moveLabel=State.IsOpeningBombRoll?"تاس آغاز":"تاس شارژ";
             UiKit.Label(moveButton,moveLabel);
+            moveButton.transform.Find("ActionIcon").GetComponent<Image>().sprite=State.phase==MatchPhase.AwaitRoll&&catalog.diceIcon!=null?catalog.diceIcon:catalog.moveIcon;
             if (State.config.IsCampaign) RefreshCampaignControls(input, actions);
         }
         private void OnDestroy(){if(session!=null){session.Changed-=Changed;session.CancelBot();}}

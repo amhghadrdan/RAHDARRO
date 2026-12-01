@@ -35,25 +35,59 @@ namespace EscapeWay.Tests
             for(int i=0;i<keys.Length;i++){if(!existed[i])PlayerPrefs.DeleteKey(keys[i]);else if(i<5)PlayerPrefs.SetInt(keys[i],(int)values[i]);else PlayerPrefs.SetFloat(keys[i],values[i]);}
             PlayerPrefs.Save();QualitySettings.SetQualityLevel(quality,true);yield return null;
         }
-        [UnityTest]public IEnumerator SelectedCharacterTracksMenuAndSettingsAndEverySettingWorks()
+        [UnityTest]public IEnumerator ReferencePagesAreClickableAndKeepLiveSettings()
         {
-            var menu=Object.FindObjectOfType<MenuPresenter>();Assert.AreEqual(3,menu.GetComponentInChildren<MenuCharacter>().RenderedCharacter);
-            foreach(var text in menu.GetComponentsInChildren<TMPro.TMP_Text>(true))Assert.AreSame(menu.catalog.font,text.font,"All persisted menu labels must keep the Persian font");
-            var triangle=menu.startButton.GetComponentInChildren<PlayTriangleGraphic>();Assert.NotNull(triangle.GetComponent<CanvasRenderer>());
-            var ratio=menu.pages[0].GetComponentInChildren<AspectRatioFitter>();Assert.AreEqual(9f/16,ratio.aspectRatio);
-            GameAudio.Instance.Toggle();Assert.True(GameAudio.Instance.Muted);float savedVolume=GameAudio.Instance.MusicVolume;
-            Press("Settings");yield return null;var settings=Object.FindObjectOfType<ReferenceSettings>();Assert.AreEqual(3,settings.Character.RenderedCharacter);
-            Assert.True(GameAudio.Instance.Muted,"Opening settings must preserve mute");Assert.AreEqual(savedVolume,GameAudio.Instance.MusicVolume);
-            settings.music.value=.25f;settings.effects.value=.75f;Assert.AreEqual(.25f,GameAudio.Instance.MusicVolume);Assert.AreEqual(.75f,GameAudio.Instance.EffectsVolume);
-            bool vibration=settings.vibration.isOn;settings.vibration.isOn=!vibration;Assert.AreEqual(!vibration,GamePreferences.Vibration);
-            Press("Quality0");Assert.AreEqual(0,GamePreferences.Graphics);Assert.AreEqual(0,QualitySettings.GetQualityLevel());
-            Press("Language");Assert.NotNull(settings.transform.Find("PortraitComposition/LanguageSelection"));settings.Back();yield return null;
-            Press("CloseSettings");yield return null;yield return null;Assert.AreEqual(3,menu.GetComponentInChildren<MenuCharacter>().RenderedCharacter);
-            Press("StartSetup");Press("Arcade");
-            var selection=Object.FindObjectsOfType<Button>().First(b=>b.name=="Character2"&&b.transform.parent.name=="Player0Selection");selection.onClick.Invoke();
-            Press("Back");Press("Back");yield return null;Assert.AreEqual(2,menu.GetComponentInChildren<MenuCharacter>().RenderedCharacter);
-            Press("Settings");yield return null;Assert.AreEqual(2,Object.FindObjectOfType<ReferenceSettings>().Character.RenderedCharacter);
-            foreach(var icon in Object.FindObjectsOfType<ReferenceIconGraphic>())Assert.NotNull(icon.GetComponent<CanvasRenderer>());
+            var menu = Object.FindObjectOfType<MenuPresenter>();
+            var composition = menu.pages[0].transform.Find("PortraitComposition");
+            var picture = composition.GetComponent<Image>().sprite;
+            Assert.That(picture.name, Is.EqualTo("Home"));
+            Assert.That(composition.GetComponent<AspectRatioFitter>().aspectRatio, Is.EqualTo(picture.rect.width / picture.rect.height));
+            Assert.That(menu.startButton.image.color.a, Is.Zero);
+            Assert.That(menu.GetComponentInChildren<MenuCharacter>(), Is.Null);
+            foreach (var text in menu.GetComponentsInChildren<TMPro.TMP_Text>(true))
+                Assert.AreSame(menu.catalog.font, text.font, "Menu labels must render in the Persian font");
+
+            GameAudio.Instance.Toggle();
+            Assert.True(GameAudio.Instance.Muted);
+            float savedVolume = GameAudio.Instance.MusicVolume;
+            Press("Settings");
+            yield return null;
+            var settings = Object.FindObjectOfType<ReferenceSettings>();
+            Assert.That(settings.Character.gameObject.activeInHierarchy, Is.False);
+            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("General"));
+            Assert.True(GameAudio.Instance.Muted, "Opening settings must preserve mute");
+            Assert.AreEqual(savedVolume, GameAudio.Instance.MusicVolume);
+            settings.music.value = .25f;
+            settings.effects.value = .75f;
+            Assert.AreEqual(.25f, GameAudio.Instance.MusicVolume);
+            Assert.AreEqual(.75f, GameAudio.Instance.EffectsVolume);
+            bool vibration = settings.vibration.isOn;
+            settings.vibration.isOn = !vibration;
+            Assert.AreEqual(!vibration, GamePreferences.Vibration);
+            Press("Quality0");
+            Assert.AreEqual(0, GamePreferences.Graphics);
+            Assert.AreEqual(0, QualitySettings.GetQualityLevel());
+            Press("Language");
+            Assert.NotNull(settings.transform.Find("PortraitComposition/LanguageSelection"));
+            settings.Back();
+            yield return null;
+            Press("Tab1");
+            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Audio"));
+            Press("Tab2");
+            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Controls"));
+            Press("CloseSettings");
+            yield return null;
+            Press("StartSetup");
+            Press("Arcade");
+            Assert.That(menu.pages[2].GetComponent<Image>().sprite.name, Is.EqualTo("Characters"));
+            Assert.That(menu.pages[2].GetComponentsInChildren<MetalFrameGraphic>(), Is.Empty);
+            Press("Character2");
+            Press("CharactersNext");
+            Press("Character1");
+            Press("CharactersNext");
+            Assert.That(PlayerPrefs.GetInt("character1"), Is.EqualTo(2));
+            Assert.That(PlayerPrefs.GetInt("character2"), Is.EqualTo(1));
+            Assert.That(menu.pages[3].activeSelf, Is.True);
         }
         [UnityTest]public IEnumerator BothResultsUseTheActualMatchCharacterAndVictoryRowsMatchTheFinalScore()
         {
@@ -63,16 +97,20 @@ namespace EscapeWay.Tests
                 state.phase=MatchPhase.Finished;state.winner=win?0:1;state.finishReason="goal";state.players[0].secondsLeft=102;
                 state.scores[0]=MatchScoring.Breakdown(state,0).Total;
                 var view=ReferenceResults.Open(menu.transform,catalog,state,()=>replays++,()=>homes++);yield return null;
-                Assert.AreEqual(character,view.Character.RenderedCharacter);Assert.AreEqual(state.scores[0],view.DisplayedTotal);
+                var art = view.transform.Find("PortraitComposition").GetComponent<Image>().sprite;
+                Assert.AreSame(win ? catalog.winArt : catalog.characters[character].defeat, art);
+                Assert.AreEqual(character, view.Character.character);
+                Assert.That(view.Character.gameObject.activeInHierarchy, Is.False);
+                Assert.AreEqual(state.scores[0], view.DisplayedTotal);
                 Assert.AreEqual(win?"Win":"Lose",view.Character.pose);
                 if(win) {
-                    var texts=view.GetComponentsInChildren<TMPro.TMP_Text>();Assert.AreEqual("+204",texts.Single(t=>t.name=="TimePoints").text);
+                    var texts=view.GetComponentsInChildren<TMPro.TMP_Text>(true);Assert.AreEqual("+204",texts.Single(t=>t.name=="TimePoints").text);
                     Assert.AreEqual("+270",texts.Single(t=>t.name=="RemainingWallsPoints").text);Assert.AreEqual("+300",texts.Single(t=>t.name=="WinBonusPoints").text);
                     Assert.AreEqual("774",texts.Single(t=>t.name=="TotalScore").text);
                     Assert.AreEqual("01:42",texts.Single(t=>t.name=="TimeCount").text);
                 }
                 view.GetComponentsInChildren<Button>().Single(b=>b.name=="Accept").onClick.Invoke();
-                view.GetComponentsInChildren<Button>().Single(b=>b.name=="Cancel").onClick.Invoke();Object.Destroy(view.gameObject);yield return null;
+                view.GetComponentsInChildren<Button>(true).Single(b=>b.name=="Cancel").onClick.Invoke();Object.Destroy(view.gameObject);yield return null;
             }
             Assert.AreEqual(8,replays);Assert.AreEqual(8,homes);
         }
