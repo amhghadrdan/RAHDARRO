@@ -1,5 +1,6 @@
 using System;
 using EscapeWay.Infrastructure;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,120 +8,200 @@ namespace EscapeWay.Presentation
 {
     public sealed class ReferenceSettings : MonoBehaviour
     {
-        public Slider music,effects;
+        public Slider music, effects;
         public GameObject[] tabs;
         public Sprite[] art;
-        public Button[] input;
+        public Button[] input, quality;
         public Button musicSwitch, effectsSwitch, reverse, targets, master;
-        public TMPro.TMP_Text musicPercent, effectsPercent;
+        public TMP_Text musicPercent, effectsPercent;
         public Toggle vibration;
-        public Button[] quality;
         [SerializeField] private MenuCharacter characterView;
-        public MenuCharacter Character => characterView;
         [SerializeField] private RectTransform area;
+        public MenuCharacter Character => characterView;
+
+        private static readonly string[] TabNames = { "عمومی", "صدا", "کنترل" };
+        private Button[] tabButtons;
+        private ReferenceIconGraphic masterIcon;
+        private Image vibrationFace;
         private Action closed;
-        private VolumeArtwork musicArtwork, effectsArtwork;
-        private RawImage muteMusic, muteEffects, quietVibration, reverseOn, targetsOff, inputCenter, inputMarker;
-        private RawImage[] alternateQuality;
-        private TMPro.TMP_Text mediumQuality;
-        private static readonly Rect InputCheck = new Rect(.474f, .499f, .058f, .036f);
-        public static ReferenceSettings Open(Transform parent,GameCatalog catalog,int character,Action closed=null)
+        private GameObject popup;
+
+        public static ReferenceSettings Open(Transform parent, GameCatalog catalog, int character, Action closed = null)
         {
-            UiKit.Catalog=catalog;if(UnityEngine.Application.isPlaying)GameAudio.Ensure(catalog);
-            if(catalog.settingsUI!=null)
+            UiKit.Catalog = catalog;
+            if (!UnityEngine.Application.isPlaying && catalog.settingsUI != null)
             {
-                var saved=Instantiate(catalog.settingsUI,parent,false).GetComponent<ReferenceSettings>();
-                saved.Bind(catalog,character,closed);return saved;
+                var preview = Instantiate(catalog.settingsUI, parent, false).GetComponent<ReferenceSettings>();
+                if (preview.Character != null) preview.Character.Configure(catalog.visuals, character, "Idle");
+                return preview;
             }
-            var area=ReferenceSkin.Create(parent,"ReferenceSettings","Settings");
-            var view=area.parent.gameObject.AddComponent<ReferenceSettings>();view.area=area;view.Build(catalog,character,closed);return view;
+            if (UnityEngine.Application.isPlaying) GameAudio.Ensure(catalog);
+            var view = UiKit.ScreenPanel(parent, "ReferenceSettings", "تنظیمات", "تغییرها همان لحظه ذخیره می‌شوند")
+                .gameObject.AddComponent<ReferenceSettings>();
+            view.closed = closed;
+            view.area = (RectTransform)view.transform;
+            view.Build(catalog, character);
+            return view;
         }
-        private void Build(GameCatalog catalog,int character,Action closed)
+
+        private void Build(GameCatalog catalog, int character)
         {
-            RowLabel("MusicLabel","موسیقی",.611f);RowLabel("EffectsLabel","افکت‌های صوتی",.542f);
-            RowLabel("VibrationLabel","ویبره",.473f);RowLabel("LanguageLabel","زبان",.405f);RowLabel("QualityLabel","کیفیت گرافیک",.335f);
-            music=Volume("MusicVolume",.611f,GameAudio.Instance==null?.55f:GameAudio.Instance.MusicVolume);
-            effects=Volume("EffectsVolume",.542f,GameAudio.Instance==null?.9f:GameAudio.Instance.EffectsVolume);
-            var toggleRect=UiKit.Rect(area,"Vibration",.665f,.455f,.80f,.491f);
-            var track=toggleRect.gameObject.AddComponent<Image>();track.sprite=catalog.panelSprite;track.type=Image.Type.Sliced;
-            vibration=toggleRect.gameObject.AddComponent<Toggle>();vibration.targetGraphic=track;
-            var thumb=UiKit.Rect(toggleRect,"Thumb",.55f,.03f,.97f,.97f).gameObject.AddComponent<Image>();thumb.sprite=catalog.circleSprite;thumb.color=new Color(.88f,.97f,1);thumb.raycastTarget=false;
-            ReferenceSkin.ControlButton(area,"Language","فارسی  >",.58f,.386f,.80f,.425f,26);
-            quality=new Button[3];string[] names={"کم","متوسط","بالا"};
-            for(int i=0;i<3;i++) {
-                float x=.53f+i*.09f;quality[i]=ReferenceSkin.ControlButton(area,"Quality"+i,names[i],x,.316f,x+.09f,.355f,20);
-            }
-            characterView=ReferenceSkin.Character(area,catalog.visuals,character,"Idle",.015f,.015f,.30f,.30f);
-            var back=ReferenceSkin.HotButton(area,"CloseSettings","بازگشت",.30f,.193f,.72f,.266f,39);ReferenceSkin.ButtonIcon(back,ReferenceIconGraphic.Kind.Back);
-            Bind(catalog,character,closed);
-        }
-        private void Bind(GameCatalog catalog,int character,Action onClosed)
-        {
-            closed=onClosed;
-            if (characterView.gameObject.activeSelf) characterView.Configure(catalog.visuals, character, "Idle");
-            bool artwork = tabs != null && tabs.Length == 3 && !characterView.gameObject.activeSelf;
-            music.SetValueWithoutNotify(GameAudio.Instance==null?.55f:GameAudio.Instance.MusicVolume);
-            effects.SetValueWithoutNotify(GameAudio.Instance==null?.9f:GameAudio.Instance.EffectsVolume);
-            float lastMusic=music.value,lastEffects=effects.value;
-            void SaveAudio(float value){if(!UnityEngine.Application.isPlaying||GameAudio.Instance==null||Mathf.Approximately(lastMusic,music.value)&&Mathf.Approximately(lastEffects,effects.value))return;lastMusic=music.value;lastEffects=effects.value;GameAudio.Instance.SetVolumes(music.value,effects.value);}
-            music.onValueChanged.AddListener(SaveAudio);effects.onValueChanged.AddListener(SaveAudio);
-            var track=vibration.GetComponent<Image>();var thumb=vibration.transform.Find("Thumb").GetComponent<Image>();
-            void PaintVibration(bool value){track.color=value?new Color(.35f,1,.025f):new Color(.055f,.12f,.24f);thumb.rectTransform.anchorMin=new Vector2(value?.55f:.03f,.03f);thumb.rectTransform.anchorMax=new Vector2(value?.97f:.45f,.97f);}
-            vibration.SetIsOnWithoutNotify(GamePreferences.Vibration);
-            if (!artwork) PaintVibration(vibration.isOn);
-            vibration.onValueChanged.AddListener(value =>
+            tabs = new GameObject[TabNames.Length];
+            tabButtons = new Button[TabNames.Length];
+            for (int i = 0; i < tabs.Length; i++)
             {
-                GamePreferences.SetVibration(value);
-                if (artwork) Paint();
-                else PaintVibration(value);
-                if (value) GamePreferences.Pulse();
-            });
-            void PaintQuality()
-            {
-                if (artwork) Paint();
-                else
-                    for (int i = 0; i < quality.Length; i++)
-                        quality[i].image.color = i == GamePreferences.Graphics ? new Color(.65f, 1, .65f) : Color.white;
+                int index = i;
+                float x = .646f - i * .29f;
+                tabButtons[i] = UiKit.ButtonAt(area, "Tab" + i, TabNames[i], x, .731f, x + .284f, .807f, false, 32);
+                tabButtons[i].onClick.AddListener(() => ShowTab(index));
+                tabs[i] = UiKit.Rect(area, TabNames[i], .066f, .211f, .934f, .711f).gameObject;
             }
+
+            var general = tabs[0].transform;
+            UiKit.Text(general, "QualityLabel", "کیفیت گرافیک", 0, .86f, 1, .99f, 34, UiKit.Gold);
+            quality = new Button[3];
+            string[] levels = { "کم", "متوسط", "زیاد" };
             for (int i = 0; i < quality.Length; i++)
             {
-                int choice = i;
-                quality[i].onClick.AddListener(() => { GamePreferences.SetGraphics(choice); PaintQuality(); });
+                int level = i;
+                float x = .68f - .34f * i;
+                quality[i] = UiKit.ButtonAt(general, "Quality" + i, levels[i], x, .689f, x + .32f, .825f, false, 29);
+                quality[i].onClick.AddListener(() => { GamePreferences.SetGraphics(level); Paint(); });
             }
-            (area.Find("General/Language") ?? area.Find("Language")).GetComponent<Button>().onClick.AddListener(()=>{var box=UiKit.Modal(area,"زبان بازی","فارسی","انتخاب فارسی",null,"بازگشت");box.name="LanguageSelection";});
-            area.Find("CloseSettings").GetComponent<Button>().onClick.AddListener(Back);
-            if (artwork) PrepareArtwork();
-            if (tabs != null && tabs.Length > 0) BindTabs();
-            PaintQuality();
+            var vibrationRow = UiKit.PanelAt(general, "VibrationRow", 0, .425f, 1, .59f, UiKit.Panel);
+            UiKit.Text(vibrationRow.transform, "VibrationLabel", "لرزش گوشی", .44f, .10f, .96f, .90f, 30);
+            vibrationFace = UiKit.PanelAt(vibrationRow.transform, "Vibration", .055f, .13f, .40f, .87f, UiKit.Panel, false);
+            vibration = vibrationFace.gameObject.AddComponent<Toggle>();
+            vibration.targetGraphic = vibrationFace;
+            if (UnityEngine.Application.isPlaying) ButtonVisualState.SetFace(vibrationFace);
+            UiKit.Text(vibration.transform, "VibrationValue", "", .04f, .08f, .96f, .92f, 26);
+            vibration.SetIsOnWithoutNotify(GamePreferences.Vibration);
+            vibration.onValueChanged.AddListener(value => { GamePreferences.SetVibration(value); Paint(); if (value) GamePreferences.Pulse(); });
+
+            UiKit.ButtonAt(general, "Language", "زبان • فارسی", 0, .212f, 1, .37f, false, 29).onClick.AddListener(() =>
+            {
+                popup = UiKit.Notice(area, "زبان بازی", "فارسی", "بازگشت", () => popup = null);
+                popup.name = "LanguageSelection";
+            });
+
+            var sound = tabs[1].transform;
+            master = UiKit.ButtonAt(sound, "Master", "", 0, .83f, 1, .99f, false, 32);
+            masterIcon = ReferenceIconGraphic.Add(master.transform, "Speaker", ReferenceIconGraphic.Kind.Sound, .07f, .20f, .21f, .80f);
+            master.GetComponentInChildren<TMP_Text>().rectTransform.anchorMin = new Vector2(.19f, .06f);
+            master.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Paint(); });
+            music = Volume(sound, "MusicVolume", "موسیقی", .45f, out musicPercent, out musicSwitch);
+            effects = Volume(sound, "EffectsVolume", "جلوه‌های صوتی", .09f, out effectsPercent, out effectsSwitch);
+            var audio = GameAudio.Instance;
+            music.SetValueWithoutNotify(audio == null ? GameAudio.DefaultMusicVolume : audio.MusicVolume);
+            effects.SetValueWithoutNotify(audio == null ? GameAudio.DefaultEffectsVolume : audio.EffectsVolume);
+            music.onValueChanged.AddListener(_ => SaveVolume());
+            effects.onValueChanged.AddListener(_ => SaveVolume());
+            musicSwitch.onClick.AddListener(() => music.value = music.value > 0 ? 0 : GameAudio.Instance.LastMusicVolume);
+            effectsSwitch.onClick.AddListener(() => effects.value = effects.value > 0 ? 0 : GameAudio.Instance.LastEffectsVolume);
+
+            var controls = tabs[2].transform;
+            UiKit.Text(controls, "InputLabel", "کنترل حرکت", 0, .87f, 1, .99f, 34, UiKit.Gold);
+            input = new Button[3];
+            string[] methods = { "سوایپ روی میدان", "فلش‌های جهت", "کج‌کردن گوشی" };
+            for (int i = 0; i < methods.Length; i++)
+            {
+                int id = i;
+                float y = .730f - .146f * i;
+                bool available = id != 2 || SystemInfo.supportsAccelerometer;
+                input[i] = UiKit.ButtonAt(controls, "Input" + i,
+                    available ? methods[i] : methods[i] + " • حسگر در دسترس نیست", 0, y, 1, y + .125f, false, 28);
+                input[i].interactable = available;
+                input[i].onClick.AddListener(() => Option("moveInput", id));
+            }
+            reverse = UiKit.ButtonAt(controls, "Reverse", "", 0, .202f, 1, .338f, false, 27);
+            reverse.onClick.AddListener(() => Option("reversePan", GamePreferences.Reverse ? 0 : 1));
+            targets = UiKit.ButtonAt(controls, "Targets", "", 0, .049f, 1, .181f, false, 27);
+            targets.onClick.AddListener(() => Option("showTargets", GamePreferences.Targets ? 0 : 1));
+            UiKit.ButtonAt(area, "Reset", "بازنشانی تنظیمات", .06f, .111f, .94f, .182f, false, 29)
+                .onClick.AddListener(ConfirmReset);
+            UiKit.ButtonAt(area, "CloseSettings", "بستن", .06f, .026f, .94f, .095f, true, 31)
+                .onClick.AddListener(Back);
+            if (!UnityEngine.Application.isPlaying)
+                characterView = ReferenceSkin.Character(area, catalog.visuals, character, "Idle", .02f, .21f, .24f, .40f);
+            ShowTab(0);
         }
-        private void BindTabs()
+
+        private static Slider Volume(Transform parent, string name, string title, float bottom, out TMP_Text value, out Button toggle)
+        {
+            var row = UiKit.PanelAt(parent, name + "Row", 0, bottom, 1, bottom + .302f, UiKit.Panel);
+            UiKit.Text(row.transform, "VolumeLabel", title, .43f, .65f, .97f, .94f, 28, UiKit.Gold);
+            value = UiKit.Text(row.transform, "Percent", "", .047f, .09f, .212f, .53f, 29, UiKit.Cyan, false);
+            toggle = UiKit.ButtonAt(row.transform, name + "Switch", "", .055f, .633f, .34f, .92f, false, 26);
+            var hit = UiKit.Rect(row.transform, name, .229f, .11f, .944f, .61f);
+            hit.gameObject.AddComponent<Image>().color = Color.clear;
+            var slider = hit.gameObject.AddComponent<Slider>();
+            var rail = UiKit.PanelAt(hit, "Track", .05f, .37f, .95f, .63f, UiKit.Navy, false);
+            rail.raycastTarget = false;
+            var fill = UiKit.PanelAt(rail.transform, "Fill", 0, 0, 1, 1, UiKit.Cyan, false);
+            fill.raycastTarget = false;
+            var range = UiKit.Rect(hit, "HandleArea", .05f, .06f, .95f, .94f);
+            var knob = UiKit.Portrait(range, "Handle", UiKit.Catalog.circleSprite, 0, 0, 0, 1);
+            knob.rectTransform.sizeDelta = new Vector2(32, 0);
+            knob.color = UiKit.Gold;
+            knob.raycastTarget = true;
+            slider.fillRect = fill.rectTransform;
+            slider.handleRect = knob.rectTransform;
+            slider.targetGraphic = knob;
+            return slider;
+        }
+
+        private void ShowTab(int tab)
         {
             for (int i = 0; i < tabs.Length; i++)
             {
-                int tab = i;
-                for (int j = 0; j < tabs.Length; j++)
-                    tabs[j].transform.Find("Tab" + i).GetComponent<Button>().onClick.AddListener(() => ShowTab(tab));
-                tabs[i].transform.Find("Save").GetComponent<Button>().onClick.AddListener(Back);
-                tabs[i].transform.Find("Reset").GetComponent<Button>().onClick.AddListener(ResetOptions);
+                tabs[i].SetActive(i == tab);
+                UiKit.Select(tabButtons[i], i == tab);
             }
-            float m=music.value>0?music.value:GameAudio.DefaultMusicVolume;
-            float e=effects.value>0?effects.value:GameAudio.DefaultEffectsVolume;
-            musicSwitch.onClick.AddListener(()=>{if(music.value>0){m=music.value;music.value=0;}else music.value=m;});
-            effectsSwitch.onClick.AddListener(()=>{if(effects.value>0){e=effects.value;effects.value=0;}else effects.value=e;});
-            master.onClick.AddListener(() => { GameAudio.Instance?.Toggle(); Paint(); });
-            music.onValueChanged.AddListener(_ => Paint());
-            effects.onValueChanged.AddListener(_ => Paint());
-            reverse.onClick.AddListener(() => Option("reversePan", GamePreferences.Reverse ? 0 : 1));
-            targets.onClick.AddListener(() => Option("showTargets", GamePreferences.Targets ? 0 : 1));
-            for (int i = 0; i < input.Length; i++)
+            Paint();
+        }
+
+        public void PreviewTab(int tab)
+        {
+            if (UnityEngine.Application.isPlaying || tabs == null || tab < 0 || tab >= tabs.Length) return;
+            if (tabButtons != null) ShowTab(tab);
+            else
             {
-                int id = i;
-                input[i].interactable = i != 2 || SystemInfo.supportsAccelerometer;
-                if (musicArtwork == null && i == 2 && !input[i].interactable)
-                    UiKit.Label(input[i], "حرکت گوشی\nدر این دستگاه نیست");
-                input[i].onClick.AddListener(() => Option("moveInput", id));
+                area.GetComponent<Image>().sprite = art[tab];
+                for (int i = 0; i < tabs.Length; i++) tabs[i].SetActive(i == tab);
             }
-            ShowTab(0);
+        }
+
+        private void SaveVolume()
+        {
+            music.SetValueWithoutNotify(Mathf.RoundToInt(music.value * 100) / 100f);
+            effects.SetValueWithoutNotify(Mathf.RoundToInt(effects.value * 100) / 100f);
+            GameAudio.Instance?.SetVolumes(music.value, effects.value);
+            Paint();
+        }
+
+        private static string Flag(bool on) => on ? "روشن" : "خاموش";
+
+        private void Paint()
+        {
+            bool muted = GameAudio.Instance != null && GameAudio.Instance.Muted;
+            masterIcon.kind = muted ? ReferenceIconGraphic.Kind.Mute : ReferenceIconGraphic.Kind.Sound;
+            masterIcon.SetVerticesDirty();
+            UiKit.Label(master, muted ? "صدای کل: قطع" : "صدای کل: روشن");
+            UiKit.Select(master, !muted);
+            musicPercent.text = $"{Mathf.RoundToInt(music.value * 100)}%";
+            effectsPercent.text = $"{Mathf.RoundToInt(effects.value * 100)}%";
+            UiKit.Label(musicSwitch, Flag(music.value > 0));
+            UiKit.Label(effectsSwitch, Flag(effects.value > 0));
+            UiKit.Select(musicSwitch, music.value > 0);
+            UiKit.Select(effectsSwitch, effects.value > 0);
+            UiKit.Label(reverse, "معکوس کشیدن افقی دوربین: " + Flag(GamePreferences.Reverse));
+            UiKit.Label(targets, "نمایش خانه‌های مجاز: " + Flag(GamePreferences.Targets));
+            UiKit.Select(reverse, GamePreferences.Reverse);
+            UiKit.Select(targets, GamePreferences.Targets);
+            vibrationFace.color = vibration.isOn ? new Color(.52f, 1, 1) : Color.white;
+            vibration.GetComponentInChildren<TMP_Text>().text = Flag(vibration.isOn);
+            for (int i = 0; i < quality.Length; i++) UiKit.Select(quality[i], i == GamePreferences.Graphics);
+            for (int i = 0; i < input.Length; i++) UiKit.Select(input[i], i == GamePreferences.MoveInput);
         }
 
         private void Option(string key, int value)
@@ -130,189 +211,36 @@ namespace EscapeWay.Presentation
             Paint();
         }
 
-        private void ShowTab(int tab)
+        private void ConfirmReset()
         {
-            SetTab(tab);
-            Paint();
-        }
-
-        private void SetTab(int tab)
-        {
-            area.GetComponent<Image>().sprite = art[tab];
-            for (int i = 0; i < tabs.Length; i++) tabs[i].SetActive(i == tab);
-        }
-
-        public void PreviewTab(int tab)
-        {
-            if (!UnityEngine.Application.isPlaying && tabs != null && tab >= 0 && tab < tabs.Length) SetTab(tab);
-        }
-
-        private static string Flag(bool on) => on ? "روشن" : "خاموش";
-
-        private void PaintSwitch(Button b,bool on)
-        {
-            UiKit.Label(b,Flag(on));
-            b.image.color=on?new Color(.68f,1,.65f):new Color(.75f,.79f,.85f);
-        }
-        private void Paint()
-        {
-            if (musicArtwork != null)
-            {
-                PaintArtwork();
-                return;
-            }
-            PaintSwitch(musicSwitch,music.value>0);
-            PaintSwitch(effectsSwitch,effects.value>0);
-            musicPercent.text = Mathf.RoundToInt(music.value * 100) + "%";
-            effectsPercent.text = Mathf.RoundToInt(effects.value * 100) + "%";
-            PaintSwitch(master,GameAudio.Instance==null || !GameAudio.Instance.Muted);
-            PaintSwitch(reverse,GamePreferences.Reverse);
-            PaintSwitch(targets,GamePreferences.Targets);
-            for(int i=0;i<input.Length;i++)
-            {
-                bool selected=i==GamePreferences.MoveInput;
-                input[i].image.color=selected?new Color(.65f,1,.65f):Color.white;
-                input[i].transform.Find("Selected").gameObject.SetActive(selected);
-            }
-        }
-
-        private void PrepareArtwork()
-        {
-            var general = tabs[0].transform;
-            var audio = tabs[1].transform;
-            var controls = tabs[2].transform;
-            var graySwitch = new Rect(.653f, .617f, .211f, .058f);
-            var greenSwitch = new Rect(.653f, .698f, .211f, .056f);
-            muteMusic = ReferencePicture.Patch(general, "MusicOff", art[2], graySwitch, new Rect(.147f, .352f, .230f, .062f));
-            muteEffects = ReferencePicture.Patch(general, "EffectsOff", art[2], graySwitch, new Rect(.147f, .438f, .230f, .062f));
-            quietVibration = ReferencePicture.Patch(audio, "VibrationOff", art[2], graySwitch, new Rect(.619f, .656f, .226f, .062f));
-            reverseOn = ReferencePicture.Patch(controls, "ReverseOn", art[2], greenSwitch, graySwitch);
-            targetsOff = ReferencePicture.Patch(controls, "TargetsOff", art[2], graySwitch, greenSwitch);
-
-            var middle = new Rect(.325f, .577f, .202f, .068f);
-            var low = new Rect(.525f, .580f, .182f, .061f);
-            var high = new Rect(.149f, .580f, .181f, .061f);
-            mediumQuality = ReferencePicture.Value(general, "MediumQuality", art[0], middle,
-                new Rect(.528f, .584f, .052f, .056f), "متوسط", .46f, true);
-            alternateQuality = new[]
-            {
-                ReferencePicture.Patch(general, "LowSelected", art[0], low, low),
-                ReferencePicture.Patch(general, "HighSelected", art[0], high, high)
-            };
-            foreach (var selection in alternateQuality) selection.color = new Color(1f, .96f, .53f);
-
-            inputCenter = ReferencePicture.Patch(controls, "UnselectedInput", art[2], new Rect(.217f, .499f, .058f, .036f), InputCheck);
-            inputMarker = ReferencePicture.Patch(controls, "SelectedInput", art[2], InputCheck, InputCheck);
-            musicArtwork = new VolumeArtwork(audio, art[1], "Music", .389f, .611f, .70f);
-            effectsArtwork = new VolumeArtwork(audio, art[1], "Effects", .480f, .643f, .80f);
-        }
-
-        private void PaintArtwork()
-        {
-            muteMusic.gameObject.SetActive(music.value == 0);
-            muteEffects.gameObject.SetActive(effects.value == 0);
-            quietVibration.gameObject.SetActive(!vibration.isOn);
-            reverseOn.gameObject.SetActive(GamePreferences.Reverse);
-            targetsOff.gameObject.SetActive(!GamePreferences.Targets);
-            int graphics = GamePreferences.Graphics;
-            mediumQuality.transform.parent.gameObject.SetActive(graphics != 1);
-            alternateQuality[0].gameObject.SetActive(graphics == 0);
-            alternateQuality[1].gameObject.SetActive(graphics == 2);
-            int choice = GamePreferences.MoveInput;
-            inputCenter.gameObject.SetActive(choice != 1);
-            inputMarker.gameObject.SetActive(choice != 1);
-            var marker = InputCheck;
-            marker.x += (choice - 1) * .254f;
-            ReferencePicture.Place(inputMarker.rectTransform, marker);
-            musicArtwork.SetVolume(music.value);
-            effectsArtwork.SetVolume(effects.value);
-        }
-
-        private sealed class VolumeArtwork
-        {
-            private const float StartX = .274f, Width = .467f;
-            private readonly float y, originalKnobX, printed;
-            private readonly RawImage oldKnob, track, fill, knob;
-            private readonly TMPro.TMP_Text percent;
-
-            public VolumeArtwork(Transform parent, Sprite source, string name, float y, float knobX, float printed)
-            {
-                this.y = y;
-                originalKnobX = knobX;
-                this.printed = printed;
-                var circle = new Rect(knobX - .035f, y - .025f, .070f, .051f);
-                oldKnob = ReferencePicture.Patch(parent, name + "Background", source,
-                    new Rect(.681f, circle.y, .057f, circle.height), circle);
-                var strip = new Rect(StartX, y - .009f, Width, .022f);
-                track = ReferencePicture.Patch(parent, name + "Track", source,
-                    new Rect(.705f, strip.y, .017f, strip.height), strip);
-                fill = ReferencePicture.Patch(parent, name + "Fill", source,
-                    new Rect(.407f, strip.y, .060f, strip.height), strip);
-                knob = ReferencePicture.Patch(parent, name + "Knob", source, circle, circle);
-                percent = ReferencePicture.Value(parent, name + "Value", source,
-                    new Rect(.781f, y - .028f, .091f, .037f), new Rect(.782f, y + .001f, .090f, .010f), "", .87f);
-            }
-
-            public void SetVolume(float volume)
-            {
-                int value = Mathf.RoundToInt(volume * 100);
-                bool changed = value != Mathf.RoundToInt(printed * 100);
-                oldKnob.gameObject.SetActive(changed);
-                knob.gameObject.SetActive(changed);
-                float left = StartX + .013f;
-                float right = StartX + Width - .012f;
-                float position = Mathf.Clamp(StartX + Width * volume, left, right);
-                float repairLeft = Mathf.Max(left, Mathf.Min(position, originalKnobX - .035f));
-                float repairRight = Mathf.Min(right, Mathf.Max(position, originalKnobX + .035f));
-                SetStrip(fill, changed, repairLeft, position);
-                SetStrip(track, changed, position, repairRight);
-                ReferencePicture.Place(knob.rectTransform, new Rect(position - .035f, y - .025f, .070f, .051f));
-                ReferencePicture.UpdateValue(percent, value + "%", Mathf.RoundToInt(printed * 100) + "%");
-            }
-
-            private void SetStrip(RawImage strip, bool changed, float left, float right)
-            {
-                strip.gameObject.SetActive(changed && right > left);
-                ReferencePicture.Place(strip.rectTransform, new Rect(left, y - .009f, right - left, .022f));
-            }
-        }
-
-        private void ResetOptions()
-        {
-            if (GameAudio.Instance!=null && GameAudio.Instance.Muted) GameAudio.Instance.Toggle();
-            music.value = GameAudio.DefaultMusicVolume;
-            effects.value = GameAudio.DefaultEffectsVolume;
-            vibration.isOn = true;
-            quality[1].onClick.Invoke();
-            Option("reversePan", 0);
-            Option("showTargets", 1);
-            Option("moveInput", 1);
+            popup = UiKit.Modal(area, "بازنشانی تنظیمات؟",
+                "صدا، لرزش، کیفیت تصویر، روش حرکت، جهت افقی دوربین و نمایش هدف‌ها به مقدار اولیه برمی‌گردند.",
+                "بازنشانی", () =>
+                {
+                    popup = null;
+                    if (GameAudio.Instance.Muted) GameAudio.Instance.Toggle();
+                    music.SetValueWithoutNotify(GameAudio.DefaultMusicVolume);
+                    effects.SetValueWithoutNotify(GameAudio.DefaultEffectsVolume);
+                    vibration.isOn = true;
+                    GamePreferences.SetGraphics(1);
+                    Option("reversePan", 0);
+                    Option("showTargets", 1);
+                    Option("moveInput", 1);
+                    SaveVolume();
+                }, "بازگشت", () => popup = null);
         }
 
         public void Back()
         {
-            var language=area.Find("LanguageSelection");if(language!=null){Destroy(language.gameObject);return;}
-            Destroy(gameObject);closed?.Invoke();
+            if (popup != null) { Destroy(popup); popup = null; return; }
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+            closed?.Invoke();
         }
-        private void Update(){if(Input.GetKeyDown(KeyCode.Escape)&&transform.parent.GetComponent<MenuPresenter>()==null)Back();}
-        private void RowLabel(string name,string value,float center)
+
+        private void Update()
         {
-            var label=UiKit.Text(area,name,value,.30f,center-.025f,.565f,center+.025f,29,Color.white);
-            label.enableAutoSizing=true;label.fontSizeMin=23;label.fontSizeMax=29;
-        }
-        private Slider Volume(string name,float center,float value)
-        {
-            var root=UiKit.Rect(area,name,.585f,center-.018f,.80f,center+.018f);
-            var hit=root.gameObject.AddComponent<Image>();hit.color=Color.clear;
-            var trackArea=UiKit.Rect(root,"Track",0,.28f,1,.72f);
-            var track=trackArea.gameObject.AddComponent<Image>();track.sprite=UiKit.Catalog.panelSprite;track.type=Image.Type.Sliced;track.color=new Color(.01f,.045f,.15f);track.raycastTarget=false;
-            var slider=root.gameObject.AddComponent<Slider>();slider.minValue=0;slider.maxValue=1;slider.direction=Slider.Direction.LeftToRight;
-            var fill=UiKit.Rect(trackArea,"Fill",0,0,1,1).gameObject.AddComponent<Image>();fill.sprite=UiKit.Catalog.panelSprite;fill.type=Image.Type.Sliced;fill.color=new Color(0,.78f,1);fill.raycastTarget=false;
-            var handleArea=UiKit.Rect(root,"HandleArea",.035f,-.14f,.965f,1.14f);
-            var handle=UiKit.Rect(handleArea,"Handle",0,0,0,1).gameObject.AddComponent<Image>();handle.sprite=UiKit.Catalog.circleSprite;handle.preserveAspect=true;handle.color=new Color(.48f,.9f,1);handle.rectTransform.sizeDelta=new Vector2(43,0);
-            var outline=handle.gameObject.AddComponent<Outline>();outline.effectColor=new Color(.85f,1,1);outline.effectDistance=new Vector2(2,2);
-            slider.fillRect=fill.rectTransform;slider.handleRect=handle.rectTransform;slider.targetGraphic=handle;slider.SetValueWithoutNotify(value);
-            return slider;
+            if (Input.GetKeyDown(KeyCode.Escape) && transform.parent.GetComponent<MenuPresenter>() == null) Back();
         }
     }
 }

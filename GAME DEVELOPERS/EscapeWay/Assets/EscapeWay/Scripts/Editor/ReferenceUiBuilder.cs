@@ -13,6 +13,47 @@ namespace EscapeWay.Editor
 {
     public static class ReferenceUiBuilder
     {
+        [MenuItem("Escape Way/Design/Refresh Character Portraits")]
+        public static void RefreshCharacterPortraits()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/EscapeWay/Settings/GameCatalog.asset");
+            string[] names = { "Engineer", "Warrior", "Wizard", "King" };
+            const string folder = "Assets/EscapeWay/Art/UI";
+            for (int i = 0; i < names.Length; i++)
+            {
+                var root = new GameObject("PortraitRender", typeof(RectTransform));
+                ((RectTransform)root.transform).sizeDelta = new Vector2(640, 640);
+                var actor = root.AddComponent<MenuCharacter>();
+                var previous = RenderTexture.active;
+                Texture2D pixels = null;
+                try
+                {
+                    actor.Configure(catalog.visuals, i, "Idle");
+                    actor.RenderForReview();
+                    var target = (RenderTexture)root.GetComponent<UnityEngine.UI.RawImage>().texture;
+                    if (target == null) throw new InvalidOperationException("Character portraits require a graphics device.");
+                    RenderTexture.active = target;
+                    pixels = new Texture2D(target.width, target.height, TextureFormat.RGBA32, false);
+                    pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                    pixels.Apply();
+                    string path = $"{folder}/Character_{names[i]}_Portrait.png";
+                    File.WriteAllBytes(path, pixels.EncodeToPNG());
+                    AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                    catalog.characters[i].portrait = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                    catalog.visuals.characterPortraits[i] = catalog.characters[i].portrait;
+                    EditorUtility.SetDirty(catalog.characters[i]);
+                }
+                finally
+                {
+                    RenderTexture.active = previous;
+                    if (pixels != null) UnityEngine.Object.DestroyImmediate(pixels);
+                    UnityEngine.Object.DestroyImmediate(root);
+                }
+            }
+            EditorUtility.SetDirty(catalog.visuals);
+            AssetDatabase.SaveAssets();
+        }
+
         private const string Output="Documentation/CharacterMotion046";
         [Serializable] private sealed class Shot {public string file,screen;public int character,renderedCharacter,width,height,total;}
         [Serializable] private sealed class Report {public List<Shot> shots=new List<Shot>();}

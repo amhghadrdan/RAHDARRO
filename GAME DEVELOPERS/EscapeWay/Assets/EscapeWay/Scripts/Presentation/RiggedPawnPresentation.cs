@@ -46,7 +46,58 @@ namespace EscapeWay.Presentation
                 int side=bone.name=="Shin_L"?0:bone.name=="Shin_R"?1:-1;
                 if(side>=0){shins[side]=bone;shinBindRotations[side]=bone.localRotation;}
             }
+            AddCharacterDetails();
             Sample("Idle",0);
+        }
+
+        private void AddCharacterDetails()
+        {
+            if (chest == null || chest.Find("CharacterDetails") != null) return;
+            var detail = new GameObject("CharacterDetails").transform;
+            detail.SetPositionAndRotation(transform.position, transform.rotation);
+            detail.SetParent(chest, true);
+            detail.gameObject.layer = model.layer;
+            float height = catalog.presentation.pawnHeight;
+            void Piece(string name, Vector3 position, Vector3 scale, Color color, float roll = 0)
+            {
+                var part = BoardView.Cube(detail, name, position * height, scale * height, catalog.cyan);
+                part.layer = model.layer;
+                part.transform.localRotation = Quaternion.Euler(0, 0, roll);
+                var tint = new MaterialPropertyBlock();
+                tint.SetColor("_Color", color);
+                tint.SetColor("_EmissionColor", color * .23f);
+                part.GetComponent<Renderer>().SetPropertyBlock(tint);
+            }
+
+            var silver = new Color(.70f, .85f, .92f);
+            var gold = new Color(1f, .67f, .20f);
+            switch (character)
+            {
+                case 0:
+                    var amber = new Color(1f, .42f, .08f);
+                    Piece("LeftUtilityStrap", new Vector3(-.072f, .460f, .124f), new Vector3(.045f, .16f, .020f), amber, -12);
+                    Piece("RightUtilityStrap", new Vector3(.072f, .460f, .124f), new Vector3(.045f, .16f, .020f), amber, 12);
+                    Piece("ToolPouch", new Vector3(-.129f, .37f, .103f), new Vector3(.09f, .076f, .070f), new Color(.20f, .13f, .07f));
+                    Piece("WrenchHandle", new Vector3(-.157f, .415f, .149f), new Vector3(.021f, .116f, .021f), silver, -20);
+                    Piece("WrenchHead", new Vector3(-.176f, .469f, .149f), new Vector3(.062f, .027f, .025f), silver, -20);
+                    break;
+                case 1:
+                    Piece("ShieldRim", new Vector3(-.224f, .418f, .126f), new Vector3(.162f, .162f, .041f), gold, 45);
+                    Piece("ShieldFace", new Vector3(-.224f, .418f, .152f), new Vector3(.132f, .132f, .023f),
+                        new Color(.14f, .32f, .67f), 45);
+                    Piece("ShieldBoss", new Vector3(-.224f, .418f, .171f), new Vector3(.055f, .055f, .021f), silver, 45);
+                    break;
+                case 2:
+                    var purple = new Color(.58f, .32f, .96f);
+                    Piece("Spellbook", new Vector3(-.151f, .394f, .123f), new Vector3(.11f, .144f, .042f), purple, -15);
+                    Piece("SpellbookSigil", new Vector3(-.153f, .400f, .150f), new Vector3(.042f, .042f, .011f), UiKit.Cyan, 45);
+                    break;
+                case 3:
+                    Piece("RoyalSash", new Vector3(.035f, .456f, .130f), new Vector3(.069f, .201f, .024f),
+                        new Color(.76f, .15f, .24f), -28);
+                    Piece("RoyalBrooch", new Vector3(.066f, .505f, .148f), new Vector3(.061f, .061f, .027f), gold, 45);
+                    break;
+            }
         }
         public void Sample(string action,float normalizedTime)
         {

@@ -22,20 +22,15 @@ namespace EscapeWay.Presentation
                 {
                     foreach (Transform child in transform)
                         if (child.name == "HumanGoal" || child.name == "RobotGoal") child.gameObject.SetActive(false);
-                    TileAccent(new Cell(4, 4), "CenterGoal", new Color(1f, .65f, .1f), .94f);
-                }
-
-                var ring = pawns[0].transform.Find("PlayerIdentityRing")?.GetComponent<LineRenderer>();
-                if (ring != null && state.config.campaignTier > 1)
-                {
-                    ring.widthMultiplier = state.config.campaignTier == 3 ? .075f : .05f;
-                    if (state.config.campaignTier == 3) ring.sharedMaterial = catalog.gold;
+                    var center = Position(new Cell(4, 4));
+                    Outline("CenterGoal", center + Vector3.up * .045f, 24, .38f, .085f, catalog.gold);
+                    Outline("CenterGoalCore", center + Vector3.up * .05f, 4, .22f, .08f, catalog.cyan);
                 }
             }
 
             if (terrainTurn == state.turn) return;
             terrainTurn = state.turn;
-            foreach (var marker in terrainMarkers) Destroy(marker);
+            foreach (var marker in terrainMarkers) { marker.SetActive(false); Destroy(marker); }
             terrainMarkers.Clear();
             var stage = state.config.campaign;
             foreach (var tile in CampaignRules.BlockedTiles(state))
@@ -45,12 +40,14 @@ namespace EscapeWay.Presentation
 
             if (stage.environment == CampaignEnvironment.Shadow)
             {
-                terrainMarkers.Add(TileAccent(CampaignRules.PortalEntrance(state), "PortalEntrance", new Color(.75f, .14f, 1), .78f));
-                terrainMarkers.Add(TileAccent(CampaignRules.PortalExit(state), "PortalExit", new Color(.1f, .8f, 1), .66f));
+                terrainMarkers.Add(TileAccent(CampaignRules.PortalEntrance(state), "PortalEntrance", new Color(.75f, .14f, 1), .48f));
+                var exit = Position(CampaignRules.PortalExit(state)) + Vector3.up * .025f;
+                terrainMarkers.Add(Outline("PortalExit", exit, 24, .26f, .09f, catalog.cyan));
+                terrainMarkers.Add(Outline("PortalExitCore", exit, 4, .105f, .05f, catalog.cyan));
             }
             else if (stage.environment == CampaignEnvironment.Neon)
                 foreach (var tile in stage.tiles)
-                    terrainMarkers.Add(TileAccent(tile, "ElectricTrap", new Color(1, .27f, .04f), .70f));
+                    terrainMarkers.Add(TileAccent(tile, "ElectricTrap", new Color(1, .27f, .04f), .46f));
         }
 
         private GameObject TileAccent(Cell tile, string label, Color color, float size)
@@ -67,8 +64,8 @@ namespace EscapeWay.Presentation
         public void PreviewCampaignMove(Cell target, bool legal, Cell? teleport)
         {
             ClearPreview();
-            Mark(Position(target), legal);
-            if (teleport.HasValue) Mark(Position(teleport.Value));
+            if (target.IsValid) Mark(Position(target), legal);
+            if (teleport.HasValue) MarkEffect(Position(teleport.Value), true, true);
         }
     }
 }

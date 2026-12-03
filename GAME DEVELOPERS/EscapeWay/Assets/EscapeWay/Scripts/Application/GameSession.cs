@@ -15,6 +15,7 @@ namespace EscapeWay.Application
         public bool bootstrap;
         public MatchEngine Engine { get; private set; }
         public bool ShowCampaignOnMenu { get; set; }
+        public int CampaignStageToSelect { get; set; }
         public CampaignStore Campaign { get; private set; }
         public MatchSaveStore Saves { get; private set; }
         public int Experience { get; private set; }
@@ -230,24 +231,21 @@ namespace EscapeWay.Application
             }
             return result;
         }
-        public void Save(bool? running = null)
+        public bool Save(bool? running = null)
         {
-            if (Engine == null) return;
+            if (Engine == null) return false;
             var state = Engine.State;
             if (state.config.IsCampaign)
-            {
-                if (!CampaignPreview) Campaign.Save(state);
-                return;
-            }
+                return CampaignPreview || Campaign.Save(state);
             if (state.phase == MatchPhase.Finished && recordedMatchId != state.matchId)
             {
                 // Commit the result before the save store removes the active snapshot.
-                if (!history.Record(state)) return;
+                if (!history.Record(state)) return false;
                 if (MatchHistoryStore.EarnsExperience(state))
                     Experience = Math.Max(Experience, history.ReadExperience());
                 recordedMatchId = state.matchId;
             }
-            Saves.Save(state, running ?? (!Paused && !Busy && ClockArmed && !state.handoverPending));
+            return Saves.Save(state, running ?? (!Paused && !Busy && ClockArmed && !state.handoverPending));
         }
         private void OnApplicationPause(bool paused)
         {

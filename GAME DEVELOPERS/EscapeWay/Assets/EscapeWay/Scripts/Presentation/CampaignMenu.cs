@@ -1,21 +1,37 @@
 using System;
+using System.Linq;
 using EscapeWay.Application;
 using EscapeWay.Domain;
 using EscapeWay.Infrastructure;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace EscapeWay.Presentation
 {
     public sealed class CampaignMenu : MonoBehaviour
     {
+        private enum Screen { Maps, Stages, Characters, Shop }
+
+        private static readonly Rect[] MapArt =
+        {
+            new Rect(.084f, .373f, .133f, .204f), new Rect(.263f, .375f, .126f, .219f),
+            new Rect(.447f, .382f, .137f, .227f), new Rect(.635f, .381f, .127f, .209f),
+            new Rect(.803f, .380f, .112f, .198f)
+        };
+        private static readonly Color[] MapColors =
+        {
+            new Color(.56f, 1, .60f), new Color(1, .55f, .35f), new Color(.54f, .88f, 1),
+            new Color(.86f, .61f, 1), new Color(.40f, 1, .93f)
+        };
+        private static readonly int[] Times = { 180, 240, 300 };
         private GameSession session;
         private GameCatalog catalog;
         private GameObject panel, confirmation;
         private Action onClose, openAchievements, openSettings, returnFromShop;
-        private int stage, seconds, choice=-1;
+        private Screen screen;
+        private int stage, seconds, choice, map;
+        private bool shopFromPause;
         public bool IsOpen => panel != null;
 
         public void Open(GameSession game, GameCatalog data, Action closed, Action achievements, Action settings)
@@ -27,213 +43,171 @@ namespace EscapeWay.Presentation
             openAchievements = achievements;
             openSettings = settings;
             seconds = 240;
-            stage = 1;
             choice = -1;
-            while (session.Campaign.Profile.IsUnlocked(stage + 1)) stage++;
-            ShowMaps();
+            var profile = session.Campaign.Profile;
+            int selected = session.CampaignStageToSelect;
+            session.CampaignStageToSelect = 0;
+            stage = profile.IsUnlocked(selected) ? selected : 1;
+            while (selected == 0 && profile.IsUnlocked(stage + 1)) stage++;
+            map = (int)catalog.campaign.Stage(stage).environment;
+            if (selected > 0) ShowStages();
+            else ShowMaps();
+        }
+
+        private CampaignStage[] StagesForMap(int environment) => catalog.campaign.stages
+            .Where(item => (int)item.environment == environment).ToArray();
+
+        private RectTransform Show(Screen next, string name, string title, string subtitle = "")
+        {
+            RemovePanel();
+            screen = next;
+            UiKit.Catalog = catalog;
+            var root = UiKit.ScreenPanel(transform, name, title, subtitle);
+            panel = root.gameObject;
+            return root;
         }
 
         private void ShowMaps()
         {
-            if (catalog.mapArt == null)
+            var profile = session.Campaign.Profile;
+            var root = Show(Screen.Maps, "CampaignMaps", "انتخاب محیط", $"کمپین • {profile.coins} سکه");
+            var stages = StagesForMap(map);
+            bool unlocked = profile.IsUnlocked(stages[0].number);
+            var card = UiKit.PanelAt(root, "MapCard", .166f, .25f, .834f, .795f, UiKit.Panel);
+            UiKit.Accent(card, unlocked ? MapColors[map] : UiKit.Muted);
+            var art = UiKit.ArtCrop(card.transform, "EnvironmentArt", catalog.mapArt, MapArt[map], .033f, .33f, .967f, .965f);
+            if (!unlocked) art.color = new Color(.46f, .51f, .65f);
+            UiKit.Text(card.transform, "Environment", CampaignText.Environment(stages[0]), .03f, .22f, .97f, .33f, 42,
+                unlocked ? MapColors[map] : UiKit.Muted);
+            string state = unlocked
+                ? $"{stages.Count(item => profile.completed[item.number - 1])} از {stages.Length} مرحله تکمیل شده"
+                : $"قفل • مرحلهٔ {stages[0].number - 1} را کامل کنید";
+            UiKit.Text(card.transform, "MapState", state, .03f, .10f, .97f, .21f, 27, unlocked ? UiKit.Cyan : UiKit.Gold);
+            UiKit.Text(card.transform, "StageRange", $"مرحله‌های {stages[0].number} تا {stages[stages.Length - 1].number}",
+                .03f, .024f, .97f, .106f, 23, UiKit.Muted);
+
+            CharacterPicker.Arrow(root, "MapLeft", .014f, .151f, 180, () => BrowseMap(-1));
+            CharacterPicker.Arrow(root, "MapRight", .849f, .986f, 0, () => BrowseMap(1));
+            for (int i = 0; i < MapArt.Length; i++)
             {
-                ShowStages();
-                return;
+                int id = i;
+                float x = .05f + id * .181f;
+                var first = StagesForMap(id)[0];
+                var tab = UiKit.ButtonAt(root, "Map" + id, CampaignText.Environment(first),
+                    x, .178f, x + .176f, .234f, false, 24);
+                UiKit.Select(tab, id == map);
+                if (!profile.IsUnlocked(first.number))
+                    tab.GetComponentInChildren<TMP_Text>().color = UiKit.Muted;
+                tab.onClick.AddListener(() => SelectMap(id));
             }
 
-            var picture = OpenPicture("CampaignMaps", catalog.mapArt);
-            var activeStage = catalog.campaign.Stage(stage);
-            float[] positions = { .071f, .236f, .424f, .613f, .780f };
-            float[] widths = { .166f, .177f, .181f, .163f, .151f };
-            var balance = ReferencePicture.Wallet(picture, catalog.mapArt, new Rect(.097f, .057f, .058f, .040f));
-            ReferencePicture.UpdateValue(balance, session.Campaign.Profile.coins.ToString(), "1250");
-            for (int i = 0; i < positions.Length; i++)
-            {
-                int map = i;
-                int availableStage = LatestUnlockedStage(map);
-                var card = ReferencePicture.Hit(picture, "Map" + map,
-                    new Rect(positions[i], .363f, widths[i], .390f), () =>
-                    {
-                        stage = availableStage;
-                        ShowStages();
-                    });
-                card.interactable = availableStage > 0;
-                UpdateMapLock(picture, map, card.interactable);
-            }
-
-            ReferencePicture.Hit(picture, "Back", new Rect(.398f, .827f, .202f, .117f), Back);
-            ReferencePicture.Hit(picture, "MapLeft", new Rect(.006f, .496f, .063f, .131f), () => SelectAdjacentMap((int)activeStage.environment, -1));
-            ReferencePicture.Hit(picture, "MapRight", new Rect(.936f, .496f, .058f, .131f), () => SelectAdjacentMap((int)activeStage.environment, 1));
-            ReferencePicture.Hit(picture, "MapBalance", new Rect(.023f, .030f, .187f, .090f), () => ShowShopFrom(ShowMaps));
-            ReferencePicture.Hit(picture, "MapAchievements", new Rect(.818f, .023f, .086f, .108f), () => openAchievements?.Invoke());
-            ReferencePicture.Hit(picture, "MapSettings", new Rect(.904f, .023f, .078f, .108f), () => openSettings?.Invoke());
+            var open = UiKit.ButtonAt(root, "ViewStages", "دیدن مرحله‌ها", .05f, .095f, .95f, .16f, true, 34);
+            open.interactable = unlocked;
+            open.onClick.AddListener(() => SelectMap(map));
+            AddBack(root, .05f, .285f, .025f, .081f);
+            UiKit.ButtonAt(root, "MapBalance", "فروشگاه", .297f, .025f, .52f, .081f, false, 24)
+                .onClick.AddListener(() => ShowShopFrom(ShowMaps));
+            UiKit.ButtonAt(root, "MapAchievements", "دستاوردها", .532f, .025f, .752f, .081f, false, 24)
+                .onClick.AddListener(() => openAchievements?.Invoke());
+            UiKit.ButtonAt(root, "MapSettings", "تنظیمات", .764f, .025f, .95f, .081f, false, 24)
+                .onClick.AddListener(() => openSettings?.Invoke());
         }
 
-        private RectTransform OpenPicture(string screen, Sprite sprite)
+        private void BrowseMap(int direction)
         {
-            RemovePanel();
-            var picture = ReferencePicture.Create(transform, screen, sprite);
-            panel = picture.parent.gameObject;
-            return picture;
+            map = (map + direction + MapArt.Length) % MapArt.Length;
+            ShowMaps();
         }
 
-        private int LatestUnlockedStage(int environment)
+        private void SelectMap(int selection)
         {
-            var unlocked = Array.FindLast(catalog.campaign.stages,
-                candidate => (int)candidate.environment == environment && session.Campaign.Profile.IsUnlocked(candidate.number));
-            return unlocked == null ? 0 : unlocked.number;
+            map = selection;
+            var unlocked = StagesForMap(map).LastOrDefault(item => session.Campaign.Profile.IsUnlocked(item.number));
+            if (unlocked == null) { ShowMaps(); return; }
+            stage = unlocked.number;
+            ShowStages();
         }
 
-        private void SelectAdjacentMap(int origin, int direction)
-        {
-            const int count = 5;
-            for (int distance = 1; distance <= count; distance++)
-            {
-                int env = (origin + count + direction * distance) % count;
-                int available = LatestUnlockedStage(env);
-                if (available == 0) continue;
-                stage = available;
-                ShowStages();
-                return;
-            }
-        }
-
-        private void UpdateMapLock(Transform picture, int map, bool unlocked)
-        {
-            var art = catalog.mapArt;
-            var lockIcon = new Rect(.309f, .688f, .028f, .056f);
-            if (map == 2 && !unlocked)
-            {
-                ReferencePicture.Patch(picture, "IceLock", art, lockIcon, new Rect(.500f, .688f, .028f, .056f));
-            }
-            else if (unlocked && (map == 1 || map >= 3))
-            {
-                float x = map == 1 ? .309f : map == 3 ? .690f : .858f;
-                ReferencePicture.Patch(picture, "UnlockedMap", art,
-                    new Rect(x + .030f, .688f, .028f, .056f), new Rect(x, .688f, .028f, .056f));
-            }
-        }
-
-        private bool Display(GameObject prefab, string screen)
-        {
-            RemovePanel();
-            if (prefab == null)
-            {
-                Close();
-                Debug.LogError($"Missing editable campaign prefab for {screen}.");
-                return false;
-            }
-            panel = Instantiate(prefab, transform, false);
-            Button("Back").onClick.AddListener(Back);
-            return true;
-        }
-
-        private Button Button(string name) => panel.transform.Find(name).GetComponent<Button>();
-        private TMP_Text Label(string name) => panel.transform.Find(name).GetComponent<TMP_Text>();
         private bool HasActiveMatch => !string.IsNullOrEmpty(session.Campaign.Profile.activeMatch);
 
         private void ShowStages()
         {
-            if (!Display(catalog.campaignStagesUI, "stages")) return;
-            for (int i = 1; i <= CampaignRules.StageCount; i++)
-            {
-                int selected = i;
-                Button("Stage" + i).onClick.AddListener(() => { stage = selected; RefreshStages(); });
-            }
-            Button("Time").onClick.AddListener(() => { seconds = seconds >= 300 ? 180 : seconds + 60; RefreshStages(); });
-            Button("Characters").onClick.AddListener(ShowCharacters);
-            Button("Shop").onClick.AddListener(() => ShowShopFrom(ShowStages));
-            Button("Resume").onClick.AddListener(() =>
-            {
-                if (session.ResumeCampaign()) MatchLoading.Open(transform, catalog);
-                else Label("Status").text = "ادامهٔ مرحله ممکن نشد";
-            });
-            Button("Abandon").onClick.AddListener(() =>
-                Confirm("ترک مرحله؟", "مرحله بسته می‌شود و پاداشی ندارد.", "ترک مرحله", () =>
-                {
-                    if (session.AbandonCampaign()) RefreshStages();
-                    else Label("Status").text = "ذخیره ممکن نشد؛ دوباره تلاش کنید";
-                }));
-            for (int i = 0; i < 5; i++) Button("Map" + i).gameObject.SetActive(false);
-            RefreshStages();
-        }
-
-        private void RefreshStages()
-        {
+            var definition = catalog.campaign.Stage(stage);
             var profile = session.Campaign.Profile;
-            for (int i = 1; i <= CampaignRules.StageCount; i++)
+            var root = Show(Screen.Stages, "CampaignStages", CampaignText.Environment(definition),
+                HasActiveMatch ? "یک مرحلهٔ ذخیره‌شده دارید" : $"کمپین • {profile.coins} سکه");
+            var stages = StagesForMap(map);
+            for (int i = 0; i < stages.Length; i++)
             {
-                var button = Button("Stage" + i);
-                button.interactable = profile.IsUnlocked(i);
-                string state = profile.completed[i - 1] ? "تکمیل" : button.interactable ? "باز" : "قفل";
-                UiKit.Label(button, $"{i} • {CampaignText.Environment(catalog.campaign.Stage(i))} • {state}");
-                button.image.color = stage == i ? new Color(.65f,1,.65f) : Color.white;
+                int number = stages[i].number;
+                bool unlocked = profile.IsUnlocked(number);
+                float y = .695f - i * .104f;
+                string state = profile.completed[number - 1] ? "تکمیل شده" : unlocked ? "باز" : $"قفل تا برد در مرحلهٔ {number - 1}";
+                var card = UiKit.ButtonAt(root, "Stage" + number, $"مرحلهٔ {number} • {state}", .061f, y, .939f, y + .09f, false, 31);
+                card.interactable = unlocked;
+                UiKit.Select(card, number == stage);
+                card.onClick.AddListener(() => { stage = number; ShowStages(); });
             }
-            Label("Details").text = CampaignText.Stage(catalog.campaign.Stage(stage), seconds);
-            Label("Status").text = profile.completed[9] ? $"کمپین تکمیل شد • {profile.coins} سکه" : $"موجودی: {profile.coins} سکه";
-            UiKit.Label(Button("Time"), $"{seconds / 60} دقیقه");
-            Button("Resume").gameObject.SetActive(HasActiveMatch);
-            Button("Abandon").gameObject.SetActive(HasActiveMatch);
-            Button("Characters").interactable = !HasActiveMatch;
+            var detail = UiKit.PanelAt(root, "StageRules", .06f, .328f, .94f, .574f, UiKit.Panel);
+            var text = UiKit.Text(detail.transform, "Details", CampaignText.Stage(definition, seconds), .048f, .07f, .952f, .93f, 28);
+            text.enableAutoSizing = true; text.fontSizeMin = 22; text.fontSizeMax = 28;
+            UiKit.Text(root, "TimeHeading", "زمان کل مرحله • نصف برای هر طرف", .06f, .273f, .94f, .323f, 28, UiKit.Gold);
+            for (int i = 0; i < Times.Length; i++)
+            {
+                int time = Times[i];
+                float x = .06f + i * .296f;
+                var button = UiKit.ButtonAt(root, "StageTime" + i, $"{time / 60} دقیقه", x, .207f, x + .287f, .266f, false, 27);
+                UiKit.Select(button, time == seconds);
+                button.interactable = !HasActiveMatch;
+                button.onClick.AddListener(() => { seconds = time; ShowStages(); });
+            }
+            if (HasActiveMatch)
+            {
+                UiKit.ButtonAt(root, "Resume", "ادامهٔ مرحله", .47f, .122f, .94f, .189f, true, 31).onClick.AddListener(() =>
+                {
+                    if (session.ResumeCampaign()) MatchLoading.Open(transform, catalog);
+                    else UiKit.Notice(root, "ادامهٔ مرحله", "ذخیرهٔ مرحله باز نشد.", "بازگشت", null);
+                });
+                UiKit.ButtonAt(root, "Abandon", "ترک مرحله", .06f, .122f, .438f, .189f, false, 30).onClick.AddListener(() =>
+                    Confirm("ترک مرحله؟", "مرحله بسته می‌شود و پاداشی ندارد.", "ترک مرحله", () =>
+                    {
+                        if (session.AbandonCampaign()) ShowStages();
+                        else UiKit.Notice(root, "ذخیرهٔ مرحله", "دوباره تلاش کنید.", "بازگشت", null);
+                    }));
+            }
+            else
+                UiKit.ButtonAt(root, "Characters", "انتخاب شخصیت", .06f, .122f, .94f, .189f, true, 31).onClick.AddListener(ShowCharacters);
+            AddBack(root, .06f, .48f, .029f, .096f);
+            UiKit.ButtonAt(root, "Shop", "فروشگاه", .52f, .029f, .94f, .096f, false, 27)
+                .onClick.AddListener(() => ShowShopFrom(ShowStages));
         }
 
         private void ShowCharacters()
         {
-            if (catalog.characterSelectArt == null)
-            {
-                Debug.LogError("Missing campaign character selection artwork.");
-                return;
-            }
-
             var definition = catalog.campaign.Stage(stage);
-            var art = catalog.characterSelectArt;
-            var picture = OpenPicture("CampaignCharacterSelection", art);
+            var profile = session.Campaign.Profile;
+            var root = Show(Screen.Characters, "CampaignCharacterSelection", "انتخاب شخصیت شما", "مهندس");
             if (Array.IndexOf(definition.characters, choice) < 0) choice = definition.characters[0];
-            var selection = new ReferenceCharacterSelection(picture, art);
-            selection.Select(choice);
-            var balance = ReferencePicture.Wallet(picture, art, new Rect(.087f, .043f, .066f, .036f));
-            ReferencePicture.UpdateValue(balance, session.Campaign.Profile.coins.ToString(), "1250");
-
-            void Choose(int character)
-            {
-                choice = character;
-                selection.Select(choice);
-            }
-
-            for (int id = 0; id < catalog.characters.Length; id++)
-            {
-                int character = id;
-                int option = Array.IndexOf(definition.characters, character);
-                var card = new Rect(.101f + character * .202f, .309f, .186f, .437f);
-                if (option >= 0)
-                    ReferencePicture.Hit(picture, "Choice" + option, card, () => Choose(character));
-                else
-                    ReferencePicture.Patch(picture, "UnavailableCharacter", art, card, card).color = new Color(.75f, .75f, .75f);
-            }
-
-            void Cycle(int direction)
-            {
-                int index = Array.IndexOf(definition.characters, choice);
-                int count = definition.characters.Length;
-                Choose(definition.characters[(index + direction + count) % count]);
-            }
-
-            ReferencePicture.Hit(picture, "CharacterLeft", new Rect(.024f, .462f, .069f, .151f), () => Cycle(-1));
-            ReferencePicture.Hit(picture, "CharacterRight", new Rect(.906f, .462f, .069f, .151f), () => Cycle(1));
-            ReferencePicture.Hit(picture, "CharacterBalance", new Rect(.022f, .012f, .19f, .095f), () => ShowShopFrom(ShowCharacters));
-            ReferencePicture.Hit(picture, "Start", new Rect(.356f, .812f, .287f, .151f), () =>
+            var picker = new CharacterPicker(root, catalog, "Choice", id => choice = id,
+                id => Array.IndexOf(definition.characters, id) >= 0, id => $"سطح {CampaignRules.Tier(profile.experience[id])}");
+            picker.Show(choice, "انتخاب شخصیت شما");
+            UiKit.Text(root, "StageContext", $"{CampaignText.Environment(definition)} • مرحلهٔ {stage} • {seconds / 60} دقیقه زمان کل",
+                .06f, .122f, .94f, .18f, 25, UiKit.Muted);
+            AddBack(root, .06f, .35f, .035f, .108f);
+            UiKit.ButtonAt(root, "Start", "شروع مرحله", .39f, .035f, .94f, .108f, true, 32).onClick.AddListener(() =>
             {
                 if (session.StartCampaign(stage, choice, seconds)) MatchLoading.Open(transform, catalog);
-                else Confirm("شروع مرحله ممکن نشد", "", "باشه", () => {});
+                else Confirm("شروع مرحله ممکن نشد", "مرحلهٔ ذخیره‌شده یا شرایط باز شدن مرحله را بررسی کنید.", "بازگشت", () => {});
             });
         }
 
-        public void OpenShop(GameSession game, GameCatalog data, Action closed)
+        public void OpenShop(GameSession game, GameCatalog data, Action closed, bool fromPause = false)
         {
             if (panel != null) return;
             session = game;
             catalog = data;
             onClose = closed;
+            shopFromPause = fromPause;
             ShowShopFrom(Close);
         }
 
@@ -243,43 +217,44 @@ namespace EscapeWay.Presentation
             ShowShop();
         }
 
-        private void ShowShop()
+        private void ShowShop(string confirmationText = "")
         {
-            if (!Display(catalog.campaignShopUI, "shop")) return;
+            var profile = session.Campaign.Profile;
+            var root = Show(Screen.Shop, "CampaignShop", "فروشگاه", $"موجودی: {profile.coins} سکه");
+            string message = shopFromPause ? "خرید برای شروع مرحلهٔ بعدی قابل استفاده است." : confirmationText;
+            if (shopFromPause && confirmationText.Length > 0) message = confirmationText + "\n" + message;
+            UiKit.Text(root, "PurchaseStatus", message, .05f, .735f, .95f, .822f, 24, UiKit.Cyan);
             for (int i = 0; i < CampaignRules.StockSize; i++)
             {
                 int sku = CampaignRules.ShopSku(i);
-                Button("Product" + sku).onClick.AddListener(()=>{
-                    var p=session.Campaign.Profile;
-                    string t=$"{CampaignText.ProductEffect(sku)}\nقیمت: {CampaignRules.Price(sku)} سکه";
-                    if(p.coins<CampaignRules.Price(sku)||p.stock[sku]>=CampaignRules.StockLimit)
+                int price = CampaignRules.Price(sku);
+                float x = i % 2 == 0 ? .509f : .042f;
+                float y = .612f - i / 2 * .127f;
+                string unavailable = profile.stock[sku] >= CampaignRules.StockLimit ? "ظرفیت پر است" :
+                    profile.coins < price ? "سکه کافی نیست" : "خرید";
+                var card = UiKit.ButtonAt(root, "Product" + sku, CampaignText.Product(sku),
+                    x, y, x + .449f, y + .119f, false, 26);
+                var title = card.GetComponentInChildren<TMP_Text>();
+                title.rectTransform.anchorMin = new Vector2(.01f, .73f);
+                title.rectTransform.anchorMax = new Vector2(.99f, .99f);
+                title.color = UiKit.Gold;
+                var effect = UiKit.Text(card.transform, "Effect", CampaignText.ProductEffect(sku), .025f, .34f, .975f, .74f, 21, UiKit.Muted);
+                effect.enableAutoSizing = true; effect.fontSizeMin = 17; effect.fontSizeMax = 21;
+                UiKit.Text(card.transform, "Stock", $"{price} سکه • موجودی: {profile.stock[sku]}", .02f, .16f, .98f, .35f, 20);
+                UiKit.Text(card.transform, "PurchaseAction", unavailable, .02f, .01f, .98f, .17f, 19, UiKit.Cyan);
+                card.interactable = unavailable == "خرید";
+                card.onClick.AddListener(() =>
+                    Confirm(CampaignText.Product(sku), $"{CampaignText.ProductEffect(sku)}\n{price} سکه", "خرید", () =>
                     {
-                        t+=p.coins<CampaignRules.Price(sku)?"\nموجودی کافی نیست":"\nظرفیت این آیتم پر است";
-                        Confirm(CampaignText.Product(sku),t,"باشه",()=>{});
-                    }
-                    else Confirm(CampaignText.Product(sku),t,"خرید",()=>{
-                        bool b=session.Campaign.Buy(sku);
-                        RefreshShop();
-                        if(!b)Label("Status").text="خرید انجام نشد";
-                    });
-                });
+                        bool bought = session.Campaign.Buy(sku);
+                        ShowShop(bought ? $"{CampaignText.Product(sku)} به موجودی اضافه شد." : "خرید انجام نشد.");
+                    }));
             }
-            RefreshShop();
+            AddBack(root, .05f, .95f, .025f, .083f);
         }
 
-        private void RefreshShop()
-        {
-            var profile = session.Campaign.Profile;
-            Label("Status").text = $"موجودی: {profile.coins} سکه";
-            for (int sku = 0; sku < CampaignRules.StockSize; sku++)
-            {
-                var button = Button("Product" + sku);
-                UiKit.Label(button, $"{CampaignText.Product(sku)} × {profile.stock[sku]}\n{CampaignRules.Price(sku)} سکه");
-                button.interactable = true;
-                bool can=profile.coins>=CampaignRules.Price(sku)&&profile.stock[sku]<CampaignRules.StockLimit;
-                button.image.color=can?Color.white:new Color(.76f,.83f,.93f);
-            }
-        }
+        private void AddBack(Transform root, float x0, float x1, float y0, float y1) =>
+            UiKit.ButtonAt(root, "Back", "بازگشت", x0, y0, x1, y1, false, 28).onClick.AddListener(Back);
 
         private void Confirm(string title, string message, string yes, Action accept) =>
             confirmation = UiKit.Modal(panel.transform, title, message, yes, () => { confirmation = null; accept(); },
@@ -287,28 +262,34 @@ namespace EscapeWay.Presentation
 
         public void Back()
         {
-            if (confirmation != null) { Destroy(confirmation); confirmation = null; return; }
-            if (panel == null) return;
-            if (catalog.campaignShopUI != null && panel.name.StartsWith(catalog.campaignShopUI.name, StringComparison.Ordinal))
-                returnFromShop?.Invoke();
-            else if (panel.name == "CampaignCharacterSelection") ShowStages();
-            else if (panel.name == "CampaignMaps" || catalog.mapArt == null) Close();
-            else ShowMaps();
+            if (confirmation != null)
+            {
+                Destroy(confirmation);
+                confirmation = null;
+                return;
+            }
+            if (panel == null || GetComponentInChildren<MatchLoading>() != null) return;
+            switch (screen)
+            {
+                case Screen.Shop: returnFromShop?.Invoke(); break;
+                case Screen.Characters: ShowStages(); break;
+                case Screen.Stages: ShowMaps(); break;
+                default: Close(); break;
+            }
         }
 
         private void RemovePanel()
         {
-            if (panel != null)
-            {
-                panel.SetActive(false);
-                Destroy(panel);
-            }
+            if (panel == null) return;
+            panel.SetActive(false);
+            Destroy(panel);
             panel = null;
         }
 
         private void Close()
         {
             RemovePanel();
+            shopFromPause = false;
             onClose?.Invoke();
         }
     }

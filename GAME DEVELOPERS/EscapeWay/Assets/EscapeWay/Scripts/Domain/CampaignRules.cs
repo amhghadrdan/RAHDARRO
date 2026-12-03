@@ -35,7 +35,8 @@ namespace EscapeWay.Domain
         public static int Price(int sku) => Prices[sku];
         public static int ShopSku(int index) => ShopOrder[index];
         public static int DamagePercent(BombKind kind) => Percentages[(int)kind];
-        public static int Tier(int xp) => xp >= 500 ? 3 : xp >= 200 ? 2 : 1;
+        public static int ExperienceForTier(int tier) => tier >= 3 ? 500 : tier == 2 ? 200 : 0;
+        public static int Tier(int xp) => xp >= ExperienceForTier(3) ? 3 : xp >= ExperienceForTier(2) ? 2 : 1;
 
         public static int RemainingWalls(MatchState state, int player)
         {

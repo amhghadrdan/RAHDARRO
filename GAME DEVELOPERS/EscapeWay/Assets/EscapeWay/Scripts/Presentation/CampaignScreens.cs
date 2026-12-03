@@ -41,7 +41,7 @@ namespace EscapeWay.Presentation
             $"مرحلهٔ {stage.number} • {Environment(stage)} • {(stage.number <= 4 ? "مبتدی" : stage.number <= 6 ? "متوسط" : "سخت")}\n" +
             $"{Effects[(int)stage.environment]}\n" +
             "حرکت عادی: یک خانهٔ مجاور در هر نوبت\n" +
-            $"مقصد: {Goal(stage)} • {seconds / 60} دقیقه • 12 دیوار {Walls[(int)stage.environment]} ({stage.wallHealth} سلامت)";
+            $"مقصد: {Goal(stage)} • زمان کل {seconds / 60} دقیقه • {CampaignRules.WallCount} دیوار {Walls[(int)stage.environment]} ({stage.wallHealth} سلامت)";
     }
 
     public static class CampaignScreenLayout

@@ -14,7 +14,7 @@ namespace EscapeWay.Tests
 {
     public sealed class ReferenceUiFlowTests
     {
-        private readonly string[] keys={"character1","character2","muted","vibration","graphicsQuality","musicVolume","effectsVolume"};
+        private readonly string[] keys={"character1","character2","muted","vibration","graphicsQuality","musicVolume","effectsVolume","lastMusicVolume","lastEffectsVolume"};
         private bool[] existed;private float[] values;private int quality;
         private static Button Button(string name)=>Object.FindObjectsOfType<Button>().First(b=>b.name==name);
         private static void Press(string name){var button=Button(name);Assert.True(button.interactable,name);button.onClick.Invoke();}
@@ -53,8 +53,7 @@ namespace EscapeWay.Tests
             Press("Settings");
             yield return null;
             var settings = Object.FindObjectOfType<ReferenceSettings>();
-            Assert.That(settings.Character.gameObject.activeInHierarchy, Is.False);
-            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("General"));
+            Assert.That(settings.tabs[0].activeSelf, Is.True);
             Assert.True(GameAudio.Instance.Muted, "Opening settings must preserve mute");
             Assert.AreEqual(savedVolume, GameAudio.Instance.MusicVolume);
             settings.music.value = .25f;
@@ -68,20 +67,44 @@ namespace EscapeWay.Tests
             Assert.AreEqual(0, GamePreferences.Graphics);
             Assert.AreEqual(0, QualitySettings.GetQualityLevel());
             Press("Language");
-            Assert.NotNull(settings.transform.Find("PortraitComposition/LanguageSelection"));
+            Assert.NotNull(settings.transform.Find("LanguageSelection"));
             settings.Back();
             yield return null;
             Press("Tab1");
-            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Audio"));
+            Assert.That(settings.tabs[1].activeSelf, Is.True);
+            foreach (int percent in new[] { 0, 1, 69, 70, 71, 100 })
+            {
+                settings.music.value = percent / 100f;
+                Assert.That(settings.musicPercent.text, Is.EqualTo(percent + "%"));
+                Assert.That(settings.music.fillRect.anchorMax.x, Is.EqualTo(percent / 100f).Within(.001f));
+            }
+            foreach (int percent in new[] { 0, 1, 79, 80, 81, 100 })
+            {
+                settings.effects.value = percent / 100f;
+                Assert.That(settings.effectsPercent.text, Is.EqualTo(percent + "%"));
+                Assert.That(settings.effects.fillRect.anchorMax.x, Is.EqualTo(percent / 100f).Within(.001f));
+            }
+            settings.music.value = .71f;
+            Press("MusicVolumeSwitch");
+            Assert.That(GameAudio.Instance.MusicVolume, Is.Zero);
             Press("Tab2");
-            Assert.That(settings.transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Controls"));
+            Assert.That(settings.tabs[2].activeSelf, Is.True);
+            Assert.That(Button("Input2").interactable, Is.EqualTo(SystemInfo.supportsAccelerometer));
+            Press("CloseSettings");
+            yield return null;
+            Press("Settings"); Press("Tab1"); Press("MusicVolumeSwitch");
+            Assert.That(GameAudio.Instance.MusicVolume, Is.EqualTo(.71f).Within(.001f));
             Press("CloseSettings");
             yield return null;
             Press("StartSetup");
             Press("Arcade");
-            Assert.That(menu.pages[2].GetComponent<Image>().sprite.name, Is.EqualTo("Characters"));
-            Assert.That(menu.pages[2].GetComponentsInChildren<MetalFrameGraphic>(), Is.Empty);
             Press("Character2");
+            Assert.That(Button("Character2").transform.Find("SelectedMarker").gameObject.activeSelf, Is.True);
+            Assert.That(Button("Character0").transform.Find("SelectedMarker").gameObject.activeSelf, Is.False);
+            Press("CharactersNext");
+            Assert.That(menu.pages[2].transform.Find("Heading").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain("ربات"));
+            Press("Back");
+            Assert.That(menu.pages[2].transform.Find("Heading").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain("شما"));
             Press("CharactersNext");
             Press("Character1");
             Press("CharactersNext");
@@ -97,17 +120,14 @@ namespace EscapeWay.Tests
                 state.phase=MatchPhase.Finished;state.winner=win?0:1;state.finishReason="goal";state.players[0].secondsLeft=102;
                 state.scores[0]=MatchScoring.Breakdown(state,0).Total;
                 var view=ReferenceResults.Open(menu.transform,catalog,state,()=>replays++,()=>homes++);yield return null;
-                var art = view.transform.Find("PortraitComposition").GetComponent<Image>().sprite;
-                Assert.AreSame(win ? catalog.winArt : catalog.characters[character].defeat, art);
                 Assert.AreEqual(character, view.Character.character);
-                Assert.That(view.Character.gameObject.activeInHierarchy, Is.False);
+                Assert.That(view.Character.gameObject.activeInHierarchy, Is.True);
                 Assert.AreEqual(state.scores[0], view.DisplayedTotal);
                 Assert.AreEqual(win?"Win":"Lose",view.Character.pose);
                 if(win) {
-                    var texts=view.GetComponentsInChildren<TMPro.TMP_Text>(true);Assert.AreEqual("+204",texts.Single(t=>t.name=="TimePoints").text);
-                    Assert.AreEqual("+270",texts.Single(t=>t.name=="RemainingWallsPoints").text);Assert.AreEqual("+300",texts.Single(t=>t.name=="WinBonusPoints").text);
+                    var texts=view.GetComponentsInChildren<TMPro.TMP_Text>(true);
                     Assert.AreEqual("774",texts.Single(t=>t.name=="TotalScore").text);
-                    Assert.AreEqual("01:42",texts.Single(t=>t.name=="TimeCount").text);
+                    Assert.That(texts.Single(t=>t.name=="TimeCount").text, Does.Contain("01:42"));
                 }
                 view.GetComponentsInChildren<Button>().Single(b=>b.name=="Accept").onClick.Invoke();
                 view.GetComponentsInChildren<Button>(true).Single(b=>b.name=="Cancel").onClick.Invoke();Object.Destroy(view.gameObject);yield return null;

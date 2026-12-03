@@ -72,12 +72,12 @@ namespace EscapeWay.Presentation
                 var actor=new GameObject(i==0?"HumanPawn":"RobotPawn").AddComponent<RiggedPawnPresentation>();actor.transform.SetParent(transform,false);actor.Build(catalog,state.config.characters[i]);
                 actor.transform.position=Position(state.players[i].position);actor.Face(i==0?Vector3.forward:Vector3.back);pawns[i]=actor;pawnMotion[i]=new PawnMotion(actor);
                 var line=new GameObject("PlayerIdentityRing").AddComponent<LineRenderer>();line.transform.SetParent(actor.transform,false);line.useWorldSpace=false;line.loop=true;line.positionCount=48;line.widthMultiplier=.035f;line.sharedMaterial=i==0?catalog.cyan:catalog.gold;
-                for(int j=0;j<48;j++){float a=j*Mathf.PI*2/48;line.SetPosition(j,new Vector3(Mathf.Sin(a)*.38f,.018f,Mathf.Cos(a)*.38f));}
+                SetIdentity(line, i);
             }
             for(int i=0;i<9;i++)
             {
-                BoardView.Cube(transform,"HumanGoal",new Vector3(i-4,.157f,4),new Vector3(.84f,.012f,.055f),catalog.gold);
-                BoardView.Cube(transform,"RobotGoal",new Vector3(i-4,.157f,-4),new Vector3(.84f,.012f,.055f),catalog.cyan);
+                BoardView.Cube(transform,"HumanGoal",new Vector3(i-4,.202f,4.35f),new Vector3(.84f,.022f,.075f),catalog.cyan);
+                BoardView.Cube(transform,"RobotGoal",new Vector3(i-4,.202f,-4.35f),new Vector3(.84f,.022f,.075f),catalog.gold);
             }
             valid=new Material(catalog.cyan){name="ValidPreview",color=new Color(.18f,.95f,.65f)};invalid=new Material(catalog.cyan){name="InvalidPreview",color=new Color(1,.20f,.22f)};
             ownedValid=valid;ownedInvalid=invalid;
@@ -117,12 +117,33 @@ namespace EscapeWay.Presentation
                 }
                 else actor.Initialize();
                 actor.transform.position=Position(state.players[i].position);actor.Face(i==0?Vector3.forward:Vector3.back);
+                var identity = actor.transform.Find("PlayerIdentityRing")?.GetComponent<LineRenderer>();
+                if (identity != null) SetIdentity(identity, i);
                 pawnMotion[i]=new PawnMotion(actor);
+            }
+            foreach (Transform child in transform)
+            {
+                if (child.name != "HumanGoal" && child.name != "RobotGoal") continue;
+                bool human = child.name == "HumanGoal";
+                child.localPosition = new Vector3(child.localPosition.x, .202f, human ? 4.35f : -4.35f);
+                child.localScale = new Vector3(.84f, .022f, .075f);
+                child.GetComponent<Renderer>().sharedMaterial = human ? catalog.cyan : catalog.gold;
             }
             if(cameraRig!=null)cameraRig.Initialize(boardCamera,catalog.presentation,Position(state.players[0].position));
             physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
             physicalDice.ShowResult(state.die1>0?state.die1:1,state.die2>0?state.die2:1);
             Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);physicalDice.Refit();
+        }
+        private void SetIdentity(LineRenderer line, int player)
+        {
+            line.sharedMaterial = player == 0 ? catalog.cyan : catalog.gold;
+            line.widthMultiplier = .078f;
+            line.positionCount = player == 0 ? 32 : 4;
+            for (int j = 0; j < line.positionCount; j++)
+            {
+                float angle = j * Mathf.PI * 2 / line.positionCount;
+                line.SetPosition(j, new Vector3(Mathf.Sin(angle) * .475f, .055f, Mathf.Cos(angle) * .475f));
+            }
         }
         private void BuildArena(int level)
         {
@@ -232,12 +253,43 @@ namespace EscapeWay.Presentation
         public bool TryAnchor(Vector2 screen,out Cell cell){cell=default;if(!TryPoint(screen,out var p))return false;cell=new Cell(Mathf.Clamp(Mathf.RoundToInt(p.x+3.5f),0,7),Mathf.Clamp(Mathf.RoundToInt(p.z+3.5f),0,7));return true;}
         public int PickWall(Vector2 screen)
         {
+            if (!boardCamera.pixelRect.Contains(screen)) return -1;
             var ray=boardCamera.ScreenPointToRay(screen);int id=-1;float nearest=float.MaxValue;
             foreach(var pair in walls){var t=pair.Value.transform;var local=new Ray(t.InverseTransformPoint(ray.origin),t.InverseTransformDirection(ray.direction));if(new Bounds(new Vector3(0,.425f,0),new Vector3(1.9f,.85f,.32f)).IntersectRay(local,out float distance)&&distance<nearest){nearest=distance;id=pair.Key;}}
             return id;
         }
-        public void ClearPreview(){if(preview!=null)Destroy(preview);preview=null;foreach(var marker in markers)Destroy(marker);markers.Clear();}
-        public void Mark(Vector3 point, bool legal=true){markers.Add(BoardView.Cube(transform,"TargetMarker",point,new Vector3(.65f,.015f,.65f),legal?valid:invalid));}
+        public void ClearPreview()
+        {
+            if (preview != null) { preview.SetActive(false); Destroy(preview); }
+            preview = null;
+            foreach (var marker in markers) { marker.SetActive(false); Destroy(marker); }
+            markers.Clear();
+        }
+
+        private GameObject Outline(string name, Vector3 point, int sides, float radius, float width, Material material, float angleOffset = 0)
+        {
+            var line = new GameObject(name).AddComponent<LineRenderer>();
+            line.transform.SetParent(transform, false);
+            line.transform.position = point;
+            line.useWorldSpace = false; line.loop = true; line.positionCount = sides;
+            line.widthMultiplier = width;
+            line.sharedMaterial = material;
+            for (int i = 0; i < sides; i++)
+            {
+                float angle = angleOffset + i * Mathf.PI * 2 / sides;
+                line.SetPosition(i, new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * radius);
+            }
+            return line.gameObject;
+        }
+
+        public void Mark(Vector3 point, bool legal = true) =>
+            markers.Add(Outline("TargetMarker", point + Vector3.up * .037f, 4, .58f, .06f, legal ? valid : invalid, Mathf.PI / 4));
+
+        public void MarkEffect(Vector3 point, bool validTarget, bool friendly)
+        {
+            var material = !validTarget ? invalid : friendly ? catalog.cyan : catalog.gold;
+            markers.Add(Outline("EffectTarget", point + Vector3.up * .048f, friendly ? 24 : 4, .47f, .09f, material));
+        }
         public void LegalMoves(MatchState state)
         {
             ClearPreview();
@@ -256,9 +308,17 @@ namespace EscapeWay.Presentation
             preview.transform.position=new Vector3(c.x-3.5f,.16f,c.y-3.5f);preview.transform.rotation=Quaternion.Euler(0,o==WallOrientation.Horizontal?0:90,0);
             foreach(var r in preview.GetComponentsInChildren<Renderer>()){var mats=r.sharedMaterials;for(int i=0;i<mats.Length;i++)mats[i]=legal?valid:invalid;r.sharedMaterials=mats;}
         }
-        public void PreviewBomb(MatchState s,int id,BombKind kind)
+        public void PreviewBomb(MatchState state, IReadOnlyList<MatchEvent> impacts)
         {
-            ClearPreview();foreach(var w in BombDefinition.Targets(s,id,kind))Mark(Anchor(w)+Vector3.up*.90f,s.config.IsCampaign||w.owner!=0);
+            ClearPreview();
+            foreach (var hit in impacts)
+            {
+                var wall = state.walls.Find(w => w.id == hit.wallId);
+                bool own = wall.owner == state.activePlayer;
+                var point = Anchor(wall) + Vector3.up * 1.18f;
+                markers.Add(Outline(own ? "FriendlyBlast" : "OpponentBlast", point, own ? 24 : 4, .38f, .075f,
+                    own ? catalog.cyan : invalid));
+            }
         }
         private IEnumerator Wait(float duration,System.Action<float> frame = null)
         {

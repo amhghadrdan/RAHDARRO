@@ -13,9 +13,19 @@ namespace EscapeWay.Presentation
         [SerializeField] private RectTransform area;
         public MenuCharacter Character => characterView;
         public int DisplayedTotal {get;private set;}
-        public static ReferenceResults Open(Transform parent,GameCatalog catalog,MatchState state,Action replay,Action menu,int? experience=null)
+        public static ReferenceResults Open(Transform parent, GameCatalog catalog, MatchState state, Action replay, Action menu,
+            int? experience = null, CampaignReward reward = null, Action nextStage = null)
         {
             UiKit.Catalog=catalog;bool won=state.winner==0;
+            if (UnityEngine.Application.isPlaying)
+            {
+                string title = won ? "پیروزی" : "شکست";
+                if (state.config.IsCampaign) title += $" در مرحلهٔ {state.config.progressionLevel}";
+                var composition = UiKit.ScreenPanel(parent, "ReferenceResult", title, FinishReason(state));
+                var live = composition.gameObject.AddComponent<ReferenceResults>();
+                live.BuildLive(composition, catalog, state, replay, menu, experience, reward, nextStage);
+                return live;
+            }
             var prefab=won?catalog.victoryUI:catalog.defeatUI;
             if(prefab!=null)
             {
@@ -24,6 +34,98 @@ namespace EscapeWay.Presentation
             }
             var area=ReferenceSkin.Create(parent,"ReferenceResult",won?"Victory":"Defeat");
             var view=area.parent.gameObject.AddComponent<ReferenceResults>();view.Build(area,catalog,state,replay,menu,experience);return view;
+        }
+
+        private void BuildLive(RectTransform root, GameCatalog catalog, MatchState state, Action replay, Action menu,
+            int? experience, CampaignReward reward, Action nextStage)
+        {
+            area = root;
+            bool won = state.winner == 0;
+            int character = state.config.characters[0];
+            DisplayedTotal = MatchScoring.Current(state, 0);
+
+            var illustration = UiKit.PanelAt(root, "CharacterPanel", .051f, .445f, .44f, .802f, UiKit.Panel);
+            UiKit.Accent(illustration, won ? UiKit.Gold : UiKit.Cyan);
+            characterView = ReferenceSkin.Character(illustration.transform, catalog.visuals, character, won ? "Win" : "Lose",
+                .02f, .19f, .98f, .98f);
+            UiKit.Text(illustration.transform, "Name", catalog.characters[character].displayName,
+                .04f, .044f, .96f, .205f, 30, UiKit.Gold);
+
+            var metrics = UiKit.PanelAt(root, "MatchMetrics", .463f, .445f, .949f, .802f, UiKit.Panel);
+            int earnedExperience = reward?.experience ??
+                (won && experience.HasValue && state.config.progressionLevel > 0 ? PlayerProgression.ExperiencePerWin : 0);
+            Metric(metrics.transform, "TotalScore", "امتیاز شما", DisplayedTotal.ToString(), .744f);
+            Metric(metrics.transform, "RobotScore", "امتیاز ربات", MatchScoring.Current(state, 1).ToString(), .523f);
+            Metric(metrics.transform, "Experience", "تجربهٔ این بازی", "+" + earnedExperience, .302f);
+            Metric(metrics.transform, "Coins", "سکهٔ این بازی", "+" + (reward?.coins ?? 0), .081f);
+
+            var times = UiKit.PanelAt(root, "RemainingTime", .051f, .354f, .949f, .426f, UiKit.Panel);
+            UiKit.Text(times.transform, "HumanTimeLabel", "زمان شما", .02f, .51f, .48f, .97f, 24, UiKit.Cyan);
+            UiKit.Text(times.transform, "TimeCount", Clock(state, 0), .02f, .04f, .48f, .51f, 32, UiKit.Cyan, false);
+            UiKit.Text(times.transform, "RobotTimeLabel", "زمان ربات", .52f, .51f, .98f, .97f, 24, UiKit.Gold);
+            UiKit.Text(times.transform, "RobotTime", Clock(state, 1), .52f, .04f, .98f, .51f, 32, UiKit.Gold, false);
+
+            if (experience.HasValue) Progress(root, state, experience.Value, reward);
+            if (reward?.completedCampaign == true)
+                UiKit.Text(root, "CampaignComplete", "کمپین تکمیل شد", .06f, .173f, .94f, .222f, 32, UiKit.Gold);
+            else if (reward?.nextStage > 0)
+                UiKit.Text(root, "StageUnlocked", $"مرحلهٔ {reward.nextStage} باز شد", .06f, .173f, .94f, .222f, 31, UiKit.Gold);
+
+            if (nextStage != null)
+                UiKit.ButtonAt(root, "Continue", "انتخاب مرحلهٔ بعد", .053f, .106f, .947f, .169f, true, 32)
+                    .onClick.AddListener(() => nextStage());
+            if (replay != null)
+                UiKit.ButtonAt(root, "Accept", won ? "بازی دوباره" : "تلاش دوباره", .516f, .027f, .947f, .094f,
+                    nextStage == null, 31).onClick.AddListener(() => replay());
+            UiKit.ButtonAt(root, "Cancel", state.config.IsCampaign ? "بازگشت به مراحل" : "منوی اصلی",
+                .053f, .027f, replay != null ? .485f : .947f, .094f, false, 29).onClick.AddListener(() => menu?.Invoke());
+        }
+
+        private static string FinishReason(MatchState state)
+        {
+            bool won = state.winner == 0;
+            switch (state.finishReason)
+            {
+                case "timeout": return won ? "زمان ربات تمام شد" : "زمان شما تمام شد";
+                case "resign": return won ? "ربات مسابقه را واگذار کرد" : "شما مسابقه را واگذار کردید";
+                case "walls": return won ? "آخرین دیوار ربات از بین رفت" : "آخرین دیوار شما از بین رفت";
+                case "goal":
+                    string goal = state.config.goal == GoalRule.Center ? "مرکز میدان" : "لبهٔ مقابل";
+                    return won ? $"شما به {goal} رسیدید" : $"ربات زودتر به {goal} رسید";
+                default: return "مسابقه به پایان رسید";
+            }
+        }
+
+        private static string Clock(MatchState state, int player)
+        {
+            int seconds = Mathf.Max(0, Mathf.CeilToInt((float)state.players[player].secondsLeft));
+            return $"{seconds / 60:00}:{seconds % 60:00}";
+        }
+
+        private static void Metric(Transform parent, string name, string label, string value, float y)
+        {
+            UiKit.Text(parent, name + "Label", label, .35f, y, .97f, y + .175f, 26, UiKit.Muted);
+            UiKit.Text(parent, name, value, .048f, y, .39f, y + .175f, 32, UiKit.Cyan, false);
+        }
+
+        private static void Progress(Transform root, MatchState state, int xp, CampaignReward reward)
+        {
+            bool campaign = reward != null;
+            int level = campaign ? reward.tier : PlayerProgression.LevelForExperience(xp);
+            int previous = campaign ? reward.previousTier : state.config.progressionLevel;
+            bool advanced = previous > 0 && level > previous;
+            int max = campaign ? 3 : PlayerProgression.MaxLevel;
+            int low = campaign ? CampaignRules.ExperienceForTier(level) : (level - 1) * PlayerProgression.ExperiencePerLevel;
+            int high = campaign ? CampaignRules.ExperienceForTier(level + 1) : level * PlayerProgression.ExperiencePerLevel;
+            var panel = UiKit.PanelAt(root, "Progress", .051f, .226f, .949f, .338f, UiKit.Panel);
+            UiKit.Accent(panel, advanced ? UiKit.Gold : UiKit.Cyan);
+            string display = advanced ? $"ارتقا از سطح {previous} به {level}" : $"سطح {level}";
+            display += level == max ? " • بالاترین سطح" : $" • {Mathf.Max(0, high - xp)} تجربه تا سطح بعد";
+            UiKit.Text(panel.transform, "Level", display, .025f, .405f, .975f, .925f, 29, advanced ? UiKit.Gold : UiKit.Cyan);
+            var track = UiKit.PanelAt(panel.transform, "ProgressTrack", .05f, .16f, .95f, .345f, UiKit.Navy, false);
+            float value = level == max ? 1 : Mathf.InverseLerp(low, high, xp);
+            if (value > 0)
+                UiKit.PanelAt(track.transform, "ProgressFill", 0, 0, value, 1, advanced ? UiKit.Gold : UiKit.Cyan, false);
         }
         private void Build(RectTransform area,GameCatalog catalog,MatchState state,Action replay,Action menu,int? experience)
         {

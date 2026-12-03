@@ -70,8 +70,14 @@ namespace EscapeWay.Tests
             yield return null;
             Press("StartSetup");
             Press("Campaign");
+            Press("MapRight");
+            Assert.That(Button("ViewStages").interactable, Is.False);
+            Assert.That(GameObject.Find("MapState").GetComponent<TMP_Text>().text, Does.Contain("قفل"));
             Press("Map0");
             Assert.That(Button("Stage2").interactable, Is.False);
+            Assert.That(Object.FindObjectsOfType<Button>().Any(b => b.name == "Stage3"), Is.False);
+            Press("Characters");
+            Press("Back");
             Press("Characters");
             Press("Choice1");
             Press("Start");
@@ -98,15 +104,16 @@ namespace EscapeWay.Tests
             Assert.That(session.Send(CommandKind.Move, new Cell(3, 8)).accepted, Is.True);
 
             yield return WaitUntil(() => Object.FindObjectOfType<ReferenceResults>() != null);
-            Press("Accept");
-            yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Continue"));
-            var result = GameObject.Find("CampaignResult(Clone)").transform.Find("Details").GetComponent<TMP_Text>();
-            Assert.That(result.text.Normalize(NormalizationForm.FormKC), Does.Contain("زمان شما").And.Contain("زمان ربات"));
+            var result = Object.FindObjectOfType<ReferenceResults>();
+            var texts = result.GetComponentsInChildren<TMP_Text>();
+            Assert.That(texts.Single(t => t.name == "HumanTimeLabel").text.Normalize(NormalizationForm.FormKC), Does.Contain("زمان شما"));
+            Assert.That(texts.Single(t => t.name == "RobotTimeLabel").text.Normalize(NormalizationForm.FormKC), Does.Contain("زمان ربات"));
+            Assert.That(texts.Single(t => t.name == "Experience").text, Is.EqualTo("+100"));
+            Assert.That(texts.Single(t => t.name == "Coins").text, Is.EqualTo("+30"));
             Assert.That(session.Campaign.Profile.experience[1], Is.EqualTo(100));
             Assert.That(session.Campaign.Profile.coins, Is.EqualTo(30));
             Press("Continue");
-            yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Map0"));
-            Press("Map0");
+            yield return WaitUntil(() => Object.FindObjectsOfType<Button>().Any(button => button.name == "Stage2"));
             Assert.That(Button("Stage2").interactable, Is.True);
             Press("Shop");
             yield return null;
@@ -137,6 +144,52 @@ namespace EscapeWay.Tests
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.Paused);
             Assert.That(GameSession.Instance.Engine.State.matchId, Is.EqualTo(id));
             Assert.That(GameSession.Instance.Campaign.Profile.coins, Is.EqualTo(25));
+        }
+
+        [UnityTest]
+        public IEnumerator PortalLandingMatchesThePreviewAndTimeoutShowsRewards()
+        {
+            var store = new CampaignStore(directory);
+            for (int number = 1; number < 7; number++)
+            {
+                var definition = CampaignRules.DefaultStage(number);
+                var stage = new MatchEngine(CampaignRules.CreateMatch(definition, definition.characters[0], 240, 614,
+                    store.Profile.stock, 1)).State;
+                Assert.That(store.Start(stage), Is.True);
+                stage.phase = MatchPhase.Finished; stage.winner = 0; stage.finishReason = "goal";
+                Assert.That(store.Save(stage), Is.True);
+            }
+            SceneManager.LoadScene("MainMenu");
+            yield return null;
+            yield return WaitUntil(() => GameSession.Instance != null && GameSession.Instance.catalog != null);
+            yield return null;
+            Press("StartSetup"); Press("Campaign"); Press("Map3"); Press("Characters"); Press("Start");
+            var session = GameSession.Instance;
+            yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
+            Press("Move");
+            yield return WaitUntil(() => !session.Engine.State.IsOpeningBombRoll && CanAct(session));
+            var presenter = Object.FindFirstObjectByType<SoloMatchPresenter>();
+            var state = session.Engine.State;
+            Cell entry = CampaignRules.PortalEntrance(state), exit = CampaignRules.PortalExit(state);
+            state.players[0].position = new[] { new Cell(entry.x - 1, entry.y), new Cell(entry.x + 1, entry.y),
+                new Cell(entry.x, entry.y - 1), new Cell(entry.x, entry.y + 1) }
+                .First(pos => pos.IsValid && pos != exit && pos != state.players[1].position && !CampaignRules.IsBlocked(state, pos));
+            presenter.board.pawns[0].transform.position = SoloBoardView.Position(state.players[0].position);
+            presenter.board.cameraRig.Sample(true, Vector3.zero, 0, Vector3.zero);
+            presenter.Tap(presenter.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(entry)));
+            Assert.That(GameObject.Find("PortalExit"), Is.Not.Null);
+            Assert.That(GameObject.Find("EffectTarget"), Is.Not.Null);
+            Assert.That(GameObject.Find("Caption").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain("پورتال"));
+            Press("Confirm");
+            Assert.That(state.players[0].position, Is.EqualTo(exit));
+            yield return WaitUntil(() => CanAct(session));
+            state.players[0].secondsLeft = .01;
+            yield return WaitUntil(() => Object.FindFirstObjectByType<ReferenceResults>() != null);
+            var result = Object.FindFirstObjectByType<ReferenceResults>();
+            Assert.That(result.transform.Find("Subtitle").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Is.EqualTo("زمان شما تمام شد"));
+            var texts = result.GetComponentsInChildren<TMP_Text>();
+            Assert.That(texts.Single(t => t.name == "Experience").text, Is.EqualTo("+40"));
+            Assert.That(texts.Single(t => t.name == "Coins").text, Is.EqualTo("+10"));
         }
 
         [UnityTest]
@@ -174,8 +227,7 @@ namespace EscapeWay.Tests
             Assert.That(session.Send(CommandKind.Move, new Cell(4, 4)).accepted, Is.True);
 
             yield return WaitUntil(() => Object.FindObjectOfType<ReferenceResults>() != null);
-            Press("Accept");
-            yield return WaitUntil(() => Object.FindObjectsOfType<Transform>().Any(item => item.name == "CampaignResult(Clone)"));
+            Assert.That(GameObject.Find("CampaignComplete"), Is.Not.Null);
             Assert.That(session.Campaign.Profile.completed[9], Is.True);
             Assert.That(session.Campaign.Profile.lastReward.completedCampaign, Is.True);
             Assert.That(Object.FindObjectsOfType<Button>().Any(button => button.name == "Continue"), Is.False);

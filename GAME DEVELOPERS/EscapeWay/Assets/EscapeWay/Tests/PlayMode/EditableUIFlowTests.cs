@@ -49,9 +49,9 @@ namespace EscapeWay.Tests
             var state=new MatchEngine(config).State;state.phase=MatchPhase.Finished;state.winner=0;
             var result=ReferenceResults.Open(menu.transform,catalog,state,null,null,100);yield return null;
             var text = result.GetComponentsInChildren<TMPro.TMP_Text>();
-            Assert.That(text.Single(t => t.name == "ExperienceValue").text, Is.EqualTo("+25"));
-            Assert.That(text.Single(t => t.name == "PreviousLevel").text, Is.EqualTo("Lv. 1"));
-            Assert.That(text.Single(t => t.name == "CurrentLevel").text, Is.EqualTo("Lv. 2"));
+            Assert.That(text.Single(t => t.name == "Experience").text, Is.EqualTo("+25"));
+            Assert.That(((RTLTMPro.RTLTextMeshPro)text.Single(t => t.name == "Level")).OriginalText,
+                Does.Contain("ارتقا از سطح 1 به 2"));
             Object.Destroy(result.gameObject);yield return null;
         }
         [UnityTearDown]

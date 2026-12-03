@@ -10,6 +10,8 @@ namespace EscapeWay.Presentation
         public const float DefaultMusicVolume = .55f, DefaultEffectsVolume = .9f;
         public float MusicVolume => PlayerPrefs.GetFloat("musicVolume", DefaultMusicVolume);
         public float EffectsVolume => PlayerPrefs.GetFloat("effectsVolume", DefaultEffectsVolume);
+        public float LastMusicVolume => PlayerPrefs.GetFloat("lastMusicVolume", DefaultMusicVolume);
+        public float LastEffectsVolume => PlayerPrefs.GetFloat("lastEffectsVolume", DefaultEffectsVolume);
         private AudioSource music, effects, footsteps;
         private float stepRemaining;
         private float duckRemaining;
@@ -28,7 +30,17 @@ namespace EscapeWay.Presentation
         }
         public void Toggle() { PlayerPrefs.SetInt("muted", Muted ? 0 : 1); PlayerPrefs.Save(); Apply(); }
         public void SetVolumes(float musicValue, float effectsValue)
-        { PlayerPrefs.SetFloat("musicVolume", Mathf.Clamp01(musicValue)); PlayerPrefs.SetFloat("effectsVolume", Mathf.Clamp01(effectsValue)); PlayerPrefs.Save(); Apply(); }
+        {
+            musicValue = Mathf.Clamp01(musicValue);
+            effectsValue = Mathf.Clamp01(effectsValue);
+            float previousMusic = MusicVolume, previousEffects = EffectsVolume;
+            if (musicValue > 0 || previousMusic > 0) PlayerPrefs.SetFloat("lastMusicVolume", musicValue > 0 ? musicValue : previousMusic);
+            if (effectsValue > 0 || previousEffects > 0) PlayerPrefs.SetFloat("lastEffectsVolume", effectsValue > 0 ? effectsValue : previousEffects);
+            PlayerPrefs.SetFloat("musicVolume", musicValue);
+            PlayerPrefs.SetFloat("effectsVolume", effectsValue);
+            PlayerPrefs.Save();
+            Apply();
+        }
         private void Apply() { music.volume = Muted ? 0 : MusicVolume*(duckRemaining>0?.25f:1f); effects.volume = Muted ? 0 : EffectsVolume; footsteps.volume=Muted?0:EffectsVolume; }
         public void Play(string kind)
         {

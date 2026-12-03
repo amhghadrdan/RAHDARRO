@@ -282,8 +282,19 @@ namespace EscapeWay.Domain
                 return false;
             }
         }
-        public bool CanUseBomb(BombKind kind) => Enum.IsDefined(typeof(BombKind),kind) && State.config.mode==MatchMode.Arcade && !State.handoverPending && State.phase==MatchPhase.Acting &&
-            HasBombResource(kind) && State.walls.Exists(w=>w.Alive);
+        public bool CanUseBomb(BombKind kind) => BombUnavailable(kind).Length == 0;
+
+        public string BombUnavailable(BombKind kind)
+        {
+            if (!Enum.IsDefined(typeof(BombKind), kind) || State.config.mode != MatchMode.Arcade)
+                return "بمب در این حالت فعال نیست";
+            if (State.handoverPending || State.phase != MatchPhase.Acting) return "هنوز نوبت اکشن نیست";
+            var player = State.players[State.activePlayer];
+            if (State.config.useOpeningBombQuota && player.bombsRemaining == 0) return "سهمیهٔ بمب تمام شده";
+            if (State.config.IsCampaign && player.stock[(int)kind] == 0) return "از این نوع بمب ندارید";
+            if (!HasBombResource(kind)) return "شارژ این بمب کافی نیست";
+            return State.walls.Exists(wall => wall.Alive) ? "" : "دیوار سالمی برای هدف نیست";
+        }
         private int BombChargeCost(BombKind kind) => State.config.rulesVersion == 3
             ? BombDefinition.Get(kind, State.config.balanceVersion).cost : State.config.bombCost;
         private bool HasBombResource(BombKind kind)
@@ -315,11 +326,49 @@ namespace EscapeWay.Domain
         }
         private void Hit(WallState wall,int damage,bool piercing,CommandResult result)
         {
-            var e=new MatchEvent {kind="damage",player=State.activePlayer,wallId=wall.id,healthBefore=wall.health,shieldBefore=wall.shield};
-            int amount=piercing?damage:Math.Max(0,damage-(State.config.rulesVersion==3?WallDefinition.Get(wall.kind).resistance:0));
-            if(!piercing){int absorbed=Math.Min(wall.shield,amount);wall.shield-=absorbed;amount-=absorbed;}
-            wall.health=Math.Max(0,wall.health-amount);if(!wall.Alive)wall.plantTicks=0;
-            e.healthAfter=wall.health;e.shieldAfter=wall.shield;e.damage=e.healthBefore-wall.health+e.shieldBefore-wall.shield;result.events.Add(e);
+            var hit = DescribeHit(wall, damage, piercing);
+            wall.health = hit.healthAfter;
+            wall.shield = hit.shieldAfter;
+            if (!wall.Alive) wall.plantTicks = 0;
+            result.events.Add(hit);
+        }
+
+        private MatchEvent DescribeHit(WallState wall, int damage, bool piercing)
+        {
+            int amount = piercing ? damage : Math.Max(0, damage - (State.config.rulesVersion == 3 ? WallDefinition.Get(wall.kind).resistance : 0));
+            int absorbed = piercing ? 0 : Math.Min(wall.shield, amount);
+            int health = Math.Max(0, wall.health - (amount - absorbed));
+            return new MatchEvent
+            {
+                kind = "damage", player = State.activePlayer, wallId = wall.id, healthBefore = wall.health,
+                shieldBefore = wall.shield, healthAfter = health, shieldAfter = wall.shield - absorbed,
+                damage = wall.health - health + absorbed
+            };
+        }
+
+        public List<MatchEvent> PreviewBomb(int wallId, BombKind kind)
+        {
+            var impacts = new List<MatchEvent>();
+            if (!CanUseBomb(kind)) return impacts;
+            if (State.config.IsCampaign)
+            {
+                var wall = State.walls.Find(candidate => candidate.id == wallId && candidate.Alive);
+                if (wall == null) return impacts;
+                int damage = CampaignRules.BombDamage(State, wall, kind);
+                int shield = CampaignRules.HasShield(wall, State.turn) ? 1 : 0;
+                impacts.Add(new MatchEvent
+                {
+                    wallId = wall.id, healthBefore = wall.health, healthAfter = wall.health - damage,
+                    shieldBefore = shield, shieldAfter = shield, damage = damage
+                });
+                return impacts;
+            }
+            bool equipment = State.config.rulesVersion == 3;
+            var definition = BombDefinition.Get(kind, State.config.balanceVersion);
+            foreach (var wall in BombDefinition.Targets(State, wallId, equipment ? kind : BombKind.Standard))
+                impacts.Add(DescribeHit(wall, equipment ? definition.damage : State.config.arcadeBombDamage,
+                    equipment && definition.piercing));
+            return impacts;
         }
         private void EndTurn(CommandResult result)
         {

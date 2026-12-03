@@ -58,10 +58,10 @@ MonoBehaviour:
   - {fileID: -1861180328316822702, guid: 17b6b8113ec75dc9ea0630fa5be2dc24, type: 3}
   - {fileID: 1276361379984703081, guid: 17b6b8113ec75dc9ea0630fa5be2dc24, type: 3}
   characterPortraits:
-  - {fileID: 21300000, guid: c3df9a02f1e8b4ceb8865230d60a1eda, type: 3}
-  - {fileID: 21300000, guid: 6b5b013a9d763e9b3ad9c630caaf9a57, type: 3}
-  - {fileID: 21300000, guid: e3bf902c7e0e92490bab8053bc005610, type: 3}
-  - {fileID: 21300000, guid: 91ead8e223e515a00864c823ca7abbbd, type: 3}
+  - {fileID: 21300000, guid: 8ecff16b81a6503edb2835bb8048b06f, type: 3}
+  - {fileID: 21300000, guid: c5294e39e07eb3dda857abd9f1581387, type: 3}
+  - {fileID: 21300000, guid: 73e80ffc05301fdc18929a3865d54477, type: 3}
+  - {fileID: 21300000, guid: d9edabfb8d637277ba012405fa5f3caf, type: 3}
   wallIcons:
   - {fileID: 21300000, guid: be3867aead4cbdb4097345014b41caf7, type: 3}
   - {fileID: 21300000, guid: 7da7924deec0590808b5c03ad0808f27, type: 3}

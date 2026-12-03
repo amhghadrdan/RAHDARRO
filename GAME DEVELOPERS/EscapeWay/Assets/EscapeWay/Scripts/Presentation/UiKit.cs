@@ -49,7 +49,6 @@ namespace EscapeWay.Presentation
             var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
             var colors = button.colors; colors.highlightedColor = new Color(.82f, 1, 1); colors.pressedColor = new Color(.52f, .75f, .8f);
             colors.disabledColor = Color.white; button.colors = colors;
-            image.gameObject.AddComponent<ButtonVisualState>();
             if(Catalog.buttonSprite!=null)
             {
                 image.sprite=Catalog.buttonSprite;
@@ -65,6 +64,8 @@ namespace EscapeWay.Presentation
             t.enableAutoSizing=true;
             t.fontSizeMin=Mathf.Max(18,size-12);
             t.fontSizeMax=size;
+            image.gameObject.AddComponent<ButtonVisualState>();
+            if (UnityEngine.Application.isPlaying) Select(button, false, primary);
             return button;
         }
         public static Button ActionButton(Transform parent,string name,string label,Sprite icon,float x0,float y0,float x1,float y1)
@@ -76,6 +77,48 @@ namespace EscapeWay.Presentation
         public static void Accent(Image image,Color value)
         { var frame=image.GetComponentInChildren<MetalFrameGraphic>(); if(frame!=null) frame.SetAccent(value); }
         public static void Label(Button button, string text) { button.GetComponentInChildren<TMP_Text>(true).text = text; }
+        public static void Select(Button button, bool selected, bool primary = false)
+        {
+            button.image.color = selected ? new Color(.52f, 1f, 1f) :
+                primary ? new Color(1f, .90f, .54f) : new Color(.73f, .86f, 1f);
+            var label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.color = selected ? Cyan : primary ? Gold : Color.white;
+        }
+
+        public static void Square(Transform control)
+        {
+            var rect = (RectTransform)control;
+            var slot = Rect(rect.parent, control.name + "Slot", rect.anchorMin.x, rect.anchorMin.y, rect.anchorMax.x, rect.anchorMax.y);
+            slot.SetSiblingIndex(rect.GetSiblingIndex());
+            rect.SetParent(slot, false);
+            var fit = control.GetComponent<AspectRatioFitter>() ?? control.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectRatio = 1;
+            fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        }
+
+        public static RectTransform ScreenPanel(Transform parent, string name, string title, string subtitle = "")
+        {
+            var root = PanelAt(parent, name, 0, 0, 1, 1, Navy, false).rectTransform;
+            root.GetComponent<Image>().sprite = null;
+            Text(root, "Heading", title, .055f, .90f, .945f, .975f, 59, Gold);
+            if (!string.IsNullOrEmpty(subtitle)) Text(root, "Subtitle", subtitle, .06f, .842f, .94f, .895f, 29, Muted);
+            var rule = PanelAt(root, "HeaderRule", .34f, .831f, .66f, .834f, Cyan, false);
+            rule.raycastTarget = false;
+            return root;
+        }
+
+        public static RawImage ArtCrop(Transform parent, string name, Sprite art, Rect region, float x0, float y0, float x1, float y1)
+        {
+            var image = Rect(parent, name, x0, y0, x1, y1).gameObject.AddComponent<RawImage>();
+            image.raycastTarget = false;
+            if (art == null) { image.color = Color.clear; return image; }
+            image.texture = art.texture;
+            var r = art.textureRect;
+            image.uvRect = new Rect((r.x + region.x * r.width) / art.texture.width,
+                (r.y + region.y * r.height) / art.texture.height,
+                region.width * r.width / art.texture.width, region.height * r.height / art.texture.height);
+            return image;
+        }
         public static Image Portrait(Transform parent, string name, Sprite sprite, float x0, float y0, float x1, float y1)
         {
             var image = Rect(parent, name, x0, y0, x1, y1).gameObject.AddComponent<Image>(); image.sprite = sprite;
@@ -105,6 +148,20 @@ namespace EscapeWay.Presentation
             var c = ButtonAt(box.transform, "Cancel", cancel, .53f, .055f, .92f, .22f, false, 30);
             a.onClick.AddListener(() => { Object.Destroy(overlay); action?.Invoke(); });
             c.onClick.AddListener(() => { Object.Destroy(overlay); onCancel?.Invoke(); });
+            return overlay;
+        }
+        public static GameObject Notice(Transform parent, string title, string description, string action, System.Action closed)
+        {
+            var overlay = PanelAt(parent, "Notice", 0, 0, 1, 1, new Color(0, .015f, .04f, .94f), false).gameObject;
+            var box = PanelAt(overlay.transform, "Dialog", .05f, .24f, .95f, .79f, Panel);
+            Text(box.transform, "Title", title, .06f, .79f, .94f, .94f, 43, Gold);
+            var detail = Text(box.transform, "Description", description, .075f, .25f, .925f, .77f, 31);
+            detail.enableAutoSizing = true; detail.fontSizeMin = 23; detail.fontSizeMax = 31;
+            ButtonAt(box.transform, "Close", action, .15f, .075f, .85f, .20f, true, 28).onClick.AddListener(() =>
+            {
+                Object.Destroy(overlay);
+                closed?.Invoke();
+            });
             return overlay;
         }
         public static Camera BackgroundCamera()

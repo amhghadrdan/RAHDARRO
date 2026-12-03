@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,6 +13,9 @@ namespace EscapeWay.Editor
     {
         [MenuItem("Escape Way/Build/Windows 64-bit")]
         public static void BuildWindows64() => Build(BuildTarget.StandaloneWindows64, "Windows", "EscapeWay.exe");
+
+        [MenuItem("Escape Way/Build/macOS")]
+        public static void BuildMacOS() => Build(BuildTarget.StandaloneOSX, "macOS", "EscapeWay.app");
 
         [MenuItem("Escape Way/Build/Linux 64-bit")]
         public static void BuildLinux64() => Build(BuildTarget.StandaloneLinux64, "Linux", "EscapeWay.x86_64");
@@ -29,8 +33,10 @@ namespace EscapeWay.Editor
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.resizableWindow = true;
             PlayerSettings.SetUseDefaultGraphicsAPIs(target, false);
-            PlayerSettings.SetGraphicsAPIs(target, new[] { target == BuildTarget.StandaloneWindows64
-                ? GraphicsDeviceType.Direct3D11 : GraphicsDeviceType.OpenGLCore });
+            var graphics = target == BuildTarget.StandaloneWindows64 ? GraphicsDeviceType.Direct3D11 :
+                target == BuildTarget.StandaloneOSX ? GraphicsDeviceType.Metal : GraphicsDeviceType.OpenGLCore;
+            PlayerSettings.SetGraphicsAPIs(target, new[] { graphics });
+            if (target == BuildTarget.StandaloneOSX) PlayerSettings.SetArchitecture(NamedBuildTarget.Standalone, 2);
             if (EditorUserBuildSettings.activeBuildTarget != target &&
                 !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, target))
                 throw new InvalidOperationException("Could not select " + target + ". Select it in Build Settings first.");
@@ -40,13 +46,10 @@ namespace EscapeWay.Editor
             Directory.CreateDirectory(output);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = scenes, target = target, locationPathName = Path.Combine(output, executable),
-                options = BuildOptions.Development
+                options = BuildOptions.CompressWithLz4
             });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new Exception(folder + " build failed: " + report.summary.result);
-            File.WriteAllText(Path.Combine(output, "build-summary.txt"), "Target: " + target +
-                "\nResult: " + report.summary.result + "\nBytes: " + report.summary.totalSize +
-                "\nTime: " + report.summary.totalTime + "\n");
             Debug.Log("ESCAPE_DESKTOP_BUILD_SUCCESS " + target + " " + report.summary.totalSize);
         }
     }

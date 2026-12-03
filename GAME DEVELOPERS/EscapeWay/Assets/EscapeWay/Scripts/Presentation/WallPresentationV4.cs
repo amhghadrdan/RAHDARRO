@@ -7,7 +7,8 @@ namespace EscapeWay.Presentation
     public sealed class WallPresentationV4 : MonoBehaviour
     {
         private GameObject intact;
-        private GameObject health, shieldBar, plantMarker;
+        private GameObject health, healthTrack, shieldBar, plantMarker;
+        private Transform status;
         private readonly List<Transform> fragments=new List<Transform>();
         private readonly List<Vector3> directions=new List<Vector3>();
         private readonly List<LineRenderer> cracks=new List<LineRenderer>();
@@ -16,8 +17,11 @@ namespace EscapeWay.Presentation
         public void Build(VisualAssetCatalog assets,int kind)
         {
             catalog=assets;intact=Instantiate(assets.walls[kind],transform);intact.name="IntactWall";
-            BoardView.Cube(transform,"HealthTrack",new Vector3(0,.94f,0),new Vector3(.60f,.025f,.07f),assets.gold);
-            health=BoardView.Cube(transform,"HealthFill",new Vector3(0,.96f,0),new Vector3(.56f,.022f,.065f),assets.cyan);
+            status = new GameObject("WallStatus").transform;
+            status.SetParent(transform, false);
+            status.localPosition = Vector3.up * 1.06f;
+            healthTrack = BoardView.Cube(status, "HealthTrack", Vector3.zero, new Vector3(.70f, .079f, .033f), assets.damage);
+            health = BoardView.Cube(status, "HealthFill", new Vector3(0, 0, -.025f), new Vector3(.65f, .047f, .025f), assets.cyan);
             for(int side=-1;side<=1;side+=2)
             {
                 var line=new GameObject("DamageCrack").AddComponent<LineRenderer>();line.transform.SetParent(transform,false);
@@ -28,14 +32,18 @@ namespace EscapeWay.Presentation
         }
         public void SetDefense(int shield,int ticks)
         {
-            if(shieldBar==null)shieldBar=BoardView.Cube(transform,"MagicShield",new Vector3(0,1.01f,0),new Vector3(.6f,.025f,.07f),catalog.gold);
-            shieldBar.SetActive(shield>0);shieldBar.transform.localScale=new Vector3(.6f*shield/40f,.025f,.07f);
+            if (shieldBar == null)
+                shieldBar = BoardView.Cube(status, "MagicShield", new Vector3(0, .13f, -.026f), new Vector3(.62f, .050f, .025f), catalog.gold);
+            shieldBar.SetActive(shield > 0);
+            shieldBar.transform.localScale = new Vector3(.62f * shield / 40f, .05f, .025f);
             if(plantMarker==null)plantMarker=BoardView.Cube(transform,"PlantEffect",new Vector3(0,.88f,0),new Vector3(.12f,.07f,.12f),catalog.cyan);
             plantMarker.SetActive(ticks>0);var block=new MaterialPropertyBlock();block.SetColor("_Color",new Color(.2f,1,.3f));block.SetColor("_EmissionColor",new Color(.15f,.6f,.2f));plantMarker.GetComponent<Renderer>().SetPropertyBlock(block);
         }
         public void SetDamage(float remaining)
         {
-            remaining=Mathf.Clamp01(remaining);health.transform.localScale=new Vector3(.56f*remaining,.022f,.065f);
+            remaining = Mathf.Clamp01(remaining);
+            health.transform.localScale = new Vector3(.65f * remaining, .047f, .025f);
+            health.transform.localPosition = new Vector3(-.325f * (1 - remaining), 0, -.025f);
             foreach(var line in cracks) line.gameObject.SetActive(remaining<.99f&&remaining>0);
             var block=new MaterialPropertyBlock();
             foreach(var renderer in intact.GetComponentsInChildren<Renderer>())
@@ -91,7 +99,7 @@ namespace EscapeWay.Presentation
         public void SampleDestruction(float time)
         {
             if(shieldBar!=null)shieldBar.SetActive(false);if(plantMarker!=null)plantMarker.SetActive(false);
-            if(fragments.Count==0) Fracture();intact.SetActive(false);health.transform.parent.Find("HealthTrack").gameObject.SetActive(false);health.SetActive(false);
+            if(fragments.Count==0) Fracture();intact.SetActive(false);healthTrack.SetActive(false);health.SetActive(false);
             foreach(var line in cracks) line.gameObject.SetActive(false);
             for(int i=0;i<fragments.Count;i++)
             {
@@ -99,6 +107,13 @@ namespace EscapeWay.Presentation
                 f.localRotation=Quaternion.Euler(time*90*(i%2==0?1:-1),time*50,time*70);
                 f.localScale=Vector3.one*Mathf.Clamp01(1-time/.9f);
             }
+        }
+        private Camera view;
+        private void LateUpdate()
+        {
+            if (status == null) return;
+            if (view == null) view = Camera.main;
+            if (view != null) status.rotation = view.transform.rotation;
         }
         private void OnDestroy(){foreach(var mesh in ownedMeshes) if(mesh!=null) DestroyImmediate(mesh);}
     }

@@ -28,9 +28,10 @@ namespace EscapeWay.Tests
             button.onClick.Invoke();
         }
 
-        private static void Capture(string path)
+        private static void Capture(string path, int height = 960)
         {
-            const int width = 540, height = 960;
+            const int width = 540;
+            var board = UnityEngine.Object.FindObjectOfType<SoloBoardView>();
             var target = new RenderTexture(width, height, 24);
             var pixels = new Texture2D(width, height, TextureFormat.RGB24, false);
             var previous = RenderTexture.active;
@@ -48,6 +49,7 @@ namespace EscapeWay.Tests
             try
             {
                 target.Create();
+                if (board != null) board.Refit(width, height, new Rect(0, 0, width, height));
                 foreach (var camera in UnityEngine.Object.FindObjectsOfType<Camera>()
                     .Where(c => c.enabled && c.targetTexture == null).OrderBy(c => c.depth))
                 {
@@ -75,6 +77,7 @@ namespace EscapeWay.Tests
                 for (int i = 0; i < canvases.Length; i++)
                 { canvases[i].renderMode = modes[i]; canvases[i].worldCamera = cameras[i]; canvases[i].planeDistance = distances[i]; }
                 foreach (var item in layers) item.Key.gameObject.layer = item.Value;
+                if (board != null) board.Refit(Screen.width, Screen.height, Screen.safeArea);
                 RenderTexture.active = previous; overlay.targetTexture = null;
                 target.Release(); UnityEngine.Object.Destroy(target); UnityEngine.Object.Destroy(pixels);
                 UnityEngine.Object.Destroy(overlay.gameObject);
@@ -86,7 +89,9 @@ namespace EscapeWay.Tests
             string output = Path.GetFullPath("Builds/Smoke");
             Directory.CreateDirectory(output);
             SceneManager.LoadScene("Bootstrap");
-            yield return Wait(() => UnityEngine.Object.FindObjectOfType<MenuPresenter>() != null, "Bootstrap must load MainMenu");
+            yield return null;
+            yield return Wait(() => SceneManager.GetActiveScene().name == "MainMenu" &&
+                UnityEngine.Object.FindObjectOfType<MenuPresenter>() != null, "Bootstrap must load MainMenu");
             yield return null; yield return null;
             var menu = UnityEngine.Object.FindObjectOfType<MenuPresenter>();
             Assert.That(menu.pages[0].transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Home"));

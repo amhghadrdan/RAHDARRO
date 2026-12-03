@@ -45,6 +45,67 @@ namespace EscapeWay.Tests
         }
         [UnityTest]public IEnumerator CompetitiveMenuToResultAndReplay(){yield return Complete(false);}
         [UnityTest]public IEnumerator ArcadeMenuToResultAndReplay(){yield return Complete(true);}
+        [UnityTest]
+        public IEnumerator LiveTargetsRequireASelectionAndCancelClearsTheirFeedback()
+        {
+            yield return Setup(true);
+            var session = GameSession.Instance;
+            Press("Move");
+            yield return HumanOrFinish();
+            var presenter = Object.FindFirstObjectByType<SoloMatchPresenter>();
+            var board = presenter.board;
+            var state = session.Engine.State;
+            board.cameraRig.Sample(true, Vector3.zero, 0, Vector3.zero);
+
+            presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(1, 4))));
+            Assert.False(Button("Confirm").interactable);
+            Press("Cancel");
+            presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(4, 1))));
+            Assert.True(Button("Confirm").interactable);
+            Press("Cancel");
+
+            Press("Wall");
+            Assert.That(GameObject.Find("PickerActiveTime"), Is.Not.Null);
+            Press("WallType0");
+            Assert.False(Button("Confirm").interactable);
+            Assert.False(Button("Rotate").interactable);
+            Vector3 anchor = new Vector3(-.5f, .16f, -.5f);
+            presenter.Tap(board.boardCamera.WorldToScreenPoint(anchor));
+            Assert.True(Button("Rotate").interactable);
+            Press("Rotate");
+            Press("Confirm");
+            yield return HumanOrFinish();
+
+            var wall = state.walls.First(w => w.owner == 0 && w.Alive);
+            int health = wall.health;
+            state.players[0].bombsRemaining = 2;
+            Press("Bomb");
+            Assert.That(GameObject.Find("PickerActiveTime"), Is.Not.Null);
+            Press("BombType0");
+            Vector3 wallPoint = board.boardCamera.WorldToScreenPoint(board.WallAimPoint(wall.id));
+            presenter.Tap(wallPoint);
+            Assert.True(Button("Confirm").interactable);
+            Assert.That(GameObject.Find("FriendlyBlast"), Is.Not.Null);
+            Assert.That(GameObject.Find("BombPreview").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain(health.ToString()));
+            presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(1, 1))));
+            Assert.False(Button("Confirm").interactable);
+            Assert.That(GameObject.Find("FriendlyBlast"), Is.Null);
+            Assert.That(GameObject.Find("BombPreview"), Is.Null);
+            presenter.Tap(wallPoint);
+            Press("Confirm");
+            yield return HumanOrFinish();
+            Assert.That(wall.health, Is.LessThan(health));
+            Assert.That(state.players[0].bombsRemaining, Is.EqualTo(1));
+
+            Press("Pause");
+            Assert.True(session.Paused);
+            Press("Cancel");
+            yield return null;
+            Press("Cancel");
+            Assert.True(session.Paused);
+            Press("Accept");
+            Assert.False(session.Paused);
+        }
         [UnityTest]public IEnumerator FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds()
         {
             yield return Setup();var session=GameSession.Instance;var state=session.Engine.State;
@@ -175,10 +236,10 @@ namespace EscapeWay.Tests
         [UnityTest]public IEnumerator AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds()
         {
             yield return Setup();var session=GameSession.Instance;var ui=Object.FindObjectOfType<SoloMatchPresenter>();var rig=ui.board.cameraRig;
-            Assert.AreEqual("زاویه 45°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
+            Assert.AreEqual("زاویه 78°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
             Press("ZoomIn");float zoom=rig.ZoomScale;string before=JsonUtility.ToJson(session.Engine.State);
             Press("CameraAngle");Assert.True(rig.AngledView);Assert.That(ui.board.boardCamera.transform.eulerAngles.x,Is.EqualTo(45).Within(.001f));
-            Assert.AreEqual("زاویه 78°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
+            Assert.AreEqual("زاویه 45°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
             Assert.AreEqual(zoom,rig.ZoomScale);Assert.AreEqual(before,JsonUtility.ToJson(session.Engine.State));
             var cell=new Cell(4,1);Assert.True(ui.board.TryCell(ui.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(cell)),out var picked));Assert.AreEqual(cell,picked);
             Assert.True(session.Send(CommandKind.Move,cell).accepted);Press("CameraAngle");Assert.False(rig.AngledView);Press("CameraAngle");
@@ -212,7 +273,11 @@ namespace EscapeWay.Tests
             yield return Setup(true);var state=GameSession.Instance.Engine.State;Press("Move");yield return HumanOrFinish();
             Assert.AreEqual(1,state.stepsLeft);Assert.AreEqual(0,state.players[0].charge);
             int quota=state.players[0].bombsRemaining;Assert.That(quota,Is.InRange(0,5));
-            Press("Wall");Press("WallType1");Press("Rotate");Press("ColumnPlus");Press("Cancel");
+            Press("Wall");Press("WallType1");
+            Assert.False(Button("Rotate").interactable);
+            var presenter = Object.FindFirstObjectByType<SoloMatchPresenter>();
+            presenter.Tap(presenter.board.boardCamera.WorldToScreenPoint(new Vector3(-.5f, .16f, -.5f)));
+            Press("Rotate");Press("ColumnPlus");Press("Cancel");
             Assert.AreEqual(1,state.turn);Assert.AreEqual(6,state.players[0].wallsLeft);
             Assert.AreEqual(quota,state.players[0].bombsRemaining);Assert.IsEmpty(state.walls);
         }

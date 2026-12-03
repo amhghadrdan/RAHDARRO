@@ -9,25 +9,28 @@ namespace EscapeWay.Presentation
 {
     public sealed class MatchLoading : MonoBehaviour
     {
-        private RawImage progressArt;
+        private RectTransform fill;
         private TMP_Text progressValue;
-        private static readonly Rect Bar = new Rect(.281f, .842f, .444f, .041f);
 
         public static void Open(Transform parent, GameCatalog catalog)
         {
             if (parent.GetComponentInChildren<MatchLoading>() != null) return;
-            Instantiate(catalog.loadingUI, parent, false);
+            UiKit.Catalog = catalog;
+            var page = UiKit.ScreenPanel(parent, "MatchLoading", "آماده‌سازی مسابقه");
+            var loading = page.gameObject.AddComponent<MatchLoading>();
+            var art = catalog.loadingUI?.transform.Find("Frame")?.GetComponent<Image>()?.sprite;
+            UiKit.ArtCrop(page, "ArenaArtwork", art, new Rect(.233f, .238f, .535f, .748f), .04f, .31f, .96f, .805f);
+            var track = UiKit.PanelAt(page, "EmptyTrack", .085f, .199f, .915f, .242f, UiKit.Panel);
+            var well = UiKit.PanelAt(track.transform, "Well", .022f, .17f, .978f, .83f, UiKit.Navy, false);
+            var progress = UiKit.PanelAt(well.transform, "Fill", 0, 0, 0, 1, UiKit.Gold, false);
+            progress.sprite = null;
+            loading.fill = progress.rectTransform;
+            loading.progressValue = UiKit.Text(page, "LoadingValue", "", .25f, .108f, .75f, .184f, 52, UiKit.Cyan, false);
+            loading.SetProgress(0);
         }
 
         private IEnumerator Start()
         {
-            var frame = transform.Find("Frame");
-            var art = frame.GetComponent<Image>().sprite;
-            ReferencePicture.Patch(frame, "EmptyTrack", art, new Rect(.647f, .842f, .044f, .041f), Bar);
-            progressArt = ReferencePicture.Patch(frame, "ProgressArt", art, new Rect(.412f, .842f, .081f, .041f), Bar);
-            progressValue = ReferencePicture.Value(frame, "LoadingValue", art,
-                new Rect(.473f, .899f, .057f, .041f), new Rect(.538f, .899f, .057f, .041f), "", .95f);
-            SetProgress(0);
             yield return null;
             var load = SceneManager.LoadSceneAsync("Match");
             load.allowSceneActivation = false;
@@ -43,9 +46,10 @@ namespace EscapeWay.Presentation
 
         private void SetProgress(float value)
         {
-            progressArt.gameObject.SetActive(value > 0);
-            ReferencePicture.Place(progressArt.rectTransform, new Rect(Bar.x, Bar.y, Bar.width * value, Bar.height));
-            ReferencePicture.UpdateValue(progressValue, Mathf.RoundToInt(value * 100) + "%", "");
+            value = Mathf.Clamp01(value);
+            fill.gameObject.SetActive(value > 0);
+            fill.anchorMax = new Vector2(value, 1);
+            progressValue.text = $"{Mathf.RoundToInt(value * 100)}%";
         }
     }
 }

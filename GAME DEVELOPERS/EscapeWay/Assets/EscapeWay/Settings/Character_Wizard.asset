@@ -16,6 +16,6 @@ MonoBehaviour:
   displayName: "\u062C\u0627\u062F\u0648\u06AF\u0631"
   bombDamage: 50
   model: {fileID: 2381579693508377935, guid: 4d5f82540e0decd27b3e634f04bef419, type: 3}
-  portrait: {fileID: 21300050, guid: 44640b22e88a553db82eee59513265f9, type: 3}
+  portrait: {fileID: 21300000, guid: 73e80ffc05301fdc18929a3865d54477, type: 3}
   defeat: {fileID: 21300000, guid: 4fb45ed6c9148c2d1983ac3ad6888708, type: 3}
   modelEuler: {x: 0, y: 0, z: 0}

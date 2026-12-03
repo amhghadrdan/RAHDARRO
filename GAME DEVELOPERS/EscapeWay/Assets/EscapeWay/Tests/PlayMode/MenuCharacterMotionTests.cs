@@ -166,7 +166,7 @@ namespace EscapeWay.Tests
                 yield return null;
                 var settings = Object.FindObjectOfType<ReferenceSettings>();
                 Assert.That(settings, Is.Not.Null);
-                Assert.That(settings.Character.gameObject.activeInHierarchy, Is.False);
+                Assert.That(settings.Character, Is.Null);
                 Assert.That(ActiveStages(), Is.Empty);
                 settings.Back();
                 yield return null;
