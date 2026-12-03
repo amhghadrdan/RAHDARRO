@@ -25,8 +25,8 @@ namespace EscapeWay.Editor
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
                 throw new InvalidOperationException("Install " + folder + " Build Support (Mono) for this Editor in Unity Hub.");
             ProjectBuilder.ConfigurePlayer();
-            PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, ScriptingImplementation.Mono2x);
-            PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.Standalone, ApiCompatibilityLevel.NET_Standard_2_0);
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
+            PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Standard);
             PlayerSettings.defaultIsNativeResolution = false;
             PlayerSettings.defaultScreenWidth = 540;
             PlayerSettings.defaultScreenHeight = 960;
@@ -36,10 +36,11 @@ namespace EscapeWay.Editor
             var graphics = target == BuildTarget.StandaloneWindows64 ? GraphicsDeviceType.Direct3D11 :
                 target == BuildTarget.StandaloneOSX ? GraphicsDeviceType.Metal : GraphicsDeviceType.OpenGLCore;
             PlayerSettings.SetGraphicsAPIs(target, new[] { graphics });
-            if (target == BuildTarget.StandaloneOSX) PlayerSettings.SetArchitecture(NamedBuildTarget.Standalone, 2);
             if (EditorUserBuildSettings.activeBuildTarget != target &&
                 !EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, target))
                 throw new InvalidOperationException("Could not select " + target + ". Select it in Build Settings first.");
+            if (target == BuildTarget.StandaloneOSX)
+                EditorUserBuildSettings.SetPlatformSettings(BuildPipeline.GetBuildTargetName(target), "Architecture", OSArchitecture.x64ARM64.ToString());
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             if (scenes.Length == 0) throw new InvalidOperationException("No enabled scenes in Build Settings.");
             string output = Path.Combine("Builds", folder);

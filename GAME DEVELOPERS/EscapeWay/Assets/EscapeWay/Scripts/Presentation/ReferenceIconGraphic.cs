@@ -6,7 +6,7 @@ namespace EscapeWay.Presentation
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ReferenceIconGraphic : MaskableGraphic
     {
-        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Pause,Dice,Sound,Mute,Diamond}
+        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Pause,Dice,Sound,Mute,Diamond,Bars,Bag}
         public Kind kind;
         protected override void OnPopulateMesh(VertexHelper vh)
         {
@@ -15,6 +15,23 @@ namespace EscapeWay.Presentation
             void Triangle(Vector2 a,Vector2 b,Vector2 c){int n=vh.currentVertCount;vh.AddVert(a,color,Vector2.zero);vh.AddVert(b,color,Vector2.zero);vh.AddVert(c,color,Vector2.zero);vh.AddTriangle(n,n+1,n+2);}
             void Quad(Vector2 a,Vector2 b,Vector2 c,Vector2 d){Triangle(a,b,c);Triangle(a,c,d);}
             if(kind==Kind.Play){Triangle(Point(-.3f,-.44f),Point(.4f,0),Point(-.3f,.44f));return;}
+            if (kind == Kind.Bars)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    float x = -.43f + i * .30f, top = .02f + .19f * i;
+                    Quad(Point(x, -.36f), Point(x + .22f, -.36f), Point(x + .22f, top), Point(x, top));
+                }
+                return;
+            }
+            if (kind == Kind.Bag)
+            {
+                Quad(Point(-.47f, -.43f), Point(.47f, -.43f), Point(.35f, .22f), Point(-.35f, .22f));
+                Quad(Point(-.20f, .22f), Point(-.11f, .22f), Point(-.11f, .44f), Point(-.20f, .44f));
+                Quad(Point(.11f, .22f), Point(.20f, .22f), Point(.20f, .44f), Point(.11f, .44f));
+                Quad(Point(-.20f, .35f), Point(.20f, .35f), Point(.20f, .44f), Point(-.20f, .44f));
+                return;
+            }
             if (kind == Kind.Diamond)
             {
                 Quad(Point(-.45f,0),Point(0,.45f),Point(.45f,0),Point(0,-.45f));

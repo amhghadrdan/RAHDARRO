@@ -16,7 +16,15 @@ namespace EscapeWay.Tests
         private static Button Button(string name)=>Object.FindObjectsOfType<Button>().First(b=>b.name==name);
         private static void Press(string name){var b=Button(name);Assert.True(b.interactable,name);b.onClick.Invoke();}
         private static IEnumerator Wait(System.Func<bool> condition,float timeout=20)
-        {float until=Time.realtimeSinceStartup+timeout;while(Time.realtimeSinceStartup<until){if(condition())yield break;yield return null;}Assert.Fail("Timed out waiting for real solo flow");}
+        {
+            float until = Time.realtimeSinceStartup + timeout;
+            while (Time.realtimeSinceStartup < until) { if (condition()) yield break; yield return null; }
+            var session = GameSession.Instance;
+            var state = session?.Engine?.State;
+            Assert.Fail($"Timed out in {SceneManager.GetActiveScene().name}, turn {state?.turn}, phase {state?.phase}, " +
+                $"player {state?.activePlayer}, handoff {state?.handoverPending}, paused {session?.Paused}, busy {session?.Busy}, " +
+                $"clock {session?.ClockArmed}, bot {session?.BotThinking}");
+        }
         private static IEnumerator HumanOrFinish()=>Wait(()=>GameSession.Instance.Engine.State.phase==MatchPhase.Finished||(!GameSession.Instance.Busy&&GameSession.Instance.ClockArmed&&GameSession.Instance.HumanTurn&&!GameSession.Instance.Paused));
         private static IEnumerator Setup(bool arcade=false)
         {
@@ -79,6 +87,7 @@ namespace EscapeWay.Tests
             var wall = state.walls.First(w => w.owner == 0 && w.Alive);
             int health = wall.health;
             state.players[0].bombsRemaining = 2;
+            yield return Wait(() => Button("Bomb").interactable);
             Press("Bomb");
             Assert.That(GameObject.Find("PickerActiveTime"), Is.Not.Null);
             Press("BombType0");
@@ -259,7 +268,9 @@ namespace EscapeWay.Tests
             string score=human.OriginalText;yield return new WaitForSecondsRealtime(.2f);Assert.AreEqual(score,human.OriginalText);
             session.SetPaused(false);Assert.True(session.Send(CommandKind.Resign).accepted);
             Assert.AreEqual("امتیاز شما: "+state.scores[0],human.OriginalText);Assert.AreEqual("امتیاز ربات: "+state.scores[1],robot.OriginalText);Assert.GreaterOrEqual(state.scores[1],300);
-            var panel=(RectTransform)human.transform.parent;Assert.Greater(panel.anchorMin.y,ImmersiveBoardCamera.PlayableRegion.yMax);
+            var panel = (RectTransform)human.transform.parent;
+            var area = Rect.MinMaxRect(panel.anchorMin.x, panel.anchorMin.y, panel.anchorMax.x, panel.anchorMax.y);
+            Assert.That(area.Overlaps(ui.board.cameraRig.PlayableViewport), Is.False);
             yield return Wait(()=>ui.HasModal); // Let the result presentation finish before destroying the session.
         }
         [UnityTest]public IEnumerator RestoreWaitsForExplicitResumeAndKeepsFixedHumanView()

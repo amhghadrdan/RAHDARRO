@@ -19,10 +19,14 @@ namespace EscapeWay.Presentation
         private bool review;
         private int stageLayer;
         private static int stages;
+        private static Material portraitSurface;
         private float elapsed;
+        private float reaction;
+        private Canvas canvas;
         private Bounds frame;
+        private static readonly Dictionary<(VisualAssetCatalog, int, string), Bounds> frames = new Dictionary<(VisualAssetCatalog, int, string), Bounds>();
+        private static readonly float[] Turns = { -.22f, .41f, -.34f, .29f };
         private readonly List<Vector3> bakedVertices=new List<Vector3>();
-        private readonly List<UnityEngine.Object> ownedVisuals=new List<UnityEngine.Object>();
         private Light[] otherLights;
         public void Configure(VisualAssetCatalog catalog,int index,string action)
         {
@@ -41,22 +45,29 @@ namespace EscapeWay.Presentation
         private void Rebuild()
         {
             Dispose();if(visuals==null)return;elapsed=0;
+            reaction = 0;
             var image=GetComponent<RawImage>();image.raycastTarget=false;
+            if (portraitSurface == null)
+            {
+                var shader = Resources.Load<Shader>("PortalTheme/PortraitSurface");
+                if (shader != null) portraitSurface = new Material(shader) { name = "Smooth portrait edges" };
+            }
+            if (portraitSurface != null) image.material = portraitSurface;
+            canvas = GetComponentInParent<Canvas>();
             int slot=++stages;stageLayer=24+slot%6;
             stage=new GameObject("SelectedCharacterStage_"+character);stage.transform.position=new Vector3(1000+slot*10,1000,1000);
             Actor=new GameObject("UserCharacter_"+character).AddComponent<RiggedPawnPresentation>();Actor.transform.SetParent(stage.transform,false);Actor.Build(visuals,character);
             Actor.Face(new Vector3(.25f,0,-1));
             foreach(var t in Actor.GetComponentsInChildren<Transform>(true))t.gameObject.layer=stageLayer;
             foreach(var renderer in Actor.GetComponentsInChildren<Renderer>()){renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;}
-            Polish();
             MeasureFrame();
             SamplePose(0);
             // Headless logic tests still instantiate the selected model; raster previews use the OpenGL capture job.
             if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
             var cameraObject=new GameObject("CharacterCamera");cameraObject.transform.SetParent(stage.transform,false);camera=cameraObject.AddComponent<Camera>();
             camera.orthographic=true;camera.cullingMask=1<<stageLayer;camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=Color.clear;camera.nearClipPlane=.01f;camera.farClipPlane=20;camera.allowHDR=false;camera.enabled=false;
-            Light("Key",new Vector3(35,-30,0),new Color(.75f,.9f,1),1.7f);
-            Light("WarmRim",new Vector3(15,140,0),new Color(1,.65f,.22f),1.4f);
+            Light("Key",new Vector3(35,-30,0),new Color(.84f,.94f,1),1.12f);
+            Light("WarmRim",new Vector3(15,140,0),new Color(1,.72f,.42f),.75f);
             var lights=new List<Light>();foreach(var light in FindObjectsOfType<Light>())if(light.type==LightType.Directional&&!light.transform.IsChildOf(stage.transform))lights.Add(light);otherLights=lights.ToArray();
             // Runtime rendering starts in LateUpdate, after scene activation has
             // finished. Camera.Render inside OnEnable can invalidate the loader's
@@ -72,12 +83,23 @@ namespace EscapeWay.Presentation
             float duration=pose=="Idle"?2.8f:pose=="Walk"?.9f:1.1f;
             return pose=="Idle"||pose=="Walk"?Mathf.Repeat(seconds,duration)/duration:Mathf.Clamp01(seconds/duration);
         }
-        private void SamplePose(float seconds){Actor.Sample(pose,Phase(seconds));}
+        public void ReactToSelection() => reaction = .57f;
+
+        private void SamplePose(float seconds)
+        {
+            Actor.Sample(pose, Phase(seconds));
+            float pulse = reaction > 0 ? Mathf.Sin((1 - reaction / .57f) * Mathf.PI) : 0;
+            var turn = Turns[character] * pulse;
+            Actor.Face(new Vector3(.255f + turn, 0, -1));
+            Actor.transform.localPosition = Vector3.up * (pulse * pulse) * (character == 2 ? .11f : .038f);
+        }
         private static readonly Quaternion ViewRotation=Quaternion.Euler(4,0,0);
         private void MeasureFrame()
         {
             // Measure the actual skinned mesh across the entire pose once. Neither
             // breathing nor a jump may move the camera or change the character size.
+            var key = (visuals, character, pose);
+            if (!review && frames.TryGetValue(key, out frame)) return;
             var mesh=new Mesh();bool first=true;var inverse=Quaternion.Inverse(ViewRotation);
             try {
                 for(int sample=0;sample<=12;sample++) {
@@ -94,6 +116,7 @@ namespace EscapeWay.Presentation
                 }
             } finally {if(UnityEngine.Application.isPlaying)Destroy(mesh);else DestroyImmediate(mesh);bakedVertices.Clear();}
             if(first)frame=new Bounds(Vector3.up*visuals.presentation.pawnHeight*.5f,Vector3.one*visuals.presentation.pawnHeight);
+            else if (!review) frames[key] = frame;
         }
         private void Render(float seconds)
         {
@@ -102,10 +125,11 @@ namespace EscapeWay.Presentation
             if(camera==null||GetComponent<RawImage>().color.a==0)return;
             var rect=((RectTransform)transform).rect;
             float aspect=rect.height>1&&rect.width>1?rect.width/rect.height:2f/3;
-            int width=Mathf.Clamp(Mathf.RoundToInt(960*aspect),128,1024);
-            if(texture==null||texture.width!=width) {
+            int height = review ? 960 : Mathf.Clamp(Mathf.RoundToInt(rect.height * (canvas == null ? 1 : canvas.scaleFactor) / 32) * 32, 192, 768);
+            int width=Mathf.Clamp(Mathf.RoundToInt(height*aspect),96,1024);
+            if(texture==null||texture.width!=width||texture.height!=height) {
                 ReleaseTexture();
-                texture=new RenderTexture(width,960,24,RenderTextureFormat.ARGB32){name="SelectedCharacterPreview"};texture.Create();camera.targetTexture=texture;GetComponent<RawImage>().texture=texture;
+                texture=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32){name="SelectedCharacterPreview"};texture.Create();camera.targetTexture=texture;GetComponent<RawImage>().texture=texture;
             }
             camera.aspect=aspect;camera.orthographicSize=Mathf.Max(frame.extents.y,frame.extents.x/aspect)*1.09f;
             camera.transform.rotation=ViewRotation;
@@ -114,23 +138,7 @@ namespace EscapeWay.Presentation
             for(int i=0;i<otherLights.Length;i++)if(otherLights[i]!=null){masks[i]=otherLights[i].cullingMask;otherLights[i].cullingMask&=~(1<<stageLayer);}
             try{camera.Render();}finally{for(int i=0;i<otherLights.Length;i++)if(otherLights[i]!=null)otherLights[i].cullingMask=masks[i];}
         }
-        private void Polish()
-        {
-            var shader=Resources.Load<Shader>("ReferenceUI/CharacterPolish");if(shader==null)return;
-            foreach(var skin in Actor.model.GetComponentsInChildren<SkinnedMeshRenderer>()) {
-                var mesh=Instantiate(skin.sharedMesh);ownedVisuals.Add(mesh);var vertices=mesh.vertices;var colors=new Color[vertices.Length];
-                float low=float.MaxValue,high=float.MinValue;
-                for(int i=0;i<vertices.Length;i++){float y=skin.transform.TransformPoint(vertices[i]).y;low=Mathf.Min(low,y);high=Mathf.Max(high,y);}
-                for(int i=0;i<vertices.Length;i++){float height=(skin.transform.TransformPoint(vertices[i]).y-low)/Mathf.Max(.00001f,high-low);colors[i]=new Color(height,0,0,1);}
-                mesh.colors=colors;skin.sharedMesh=mesh;
-                var materials=skin.sharedMaterials;
-                for(int i=0;i<materials.Length;i++) {
-                    var material=new Material(shader){name="UI_"+materials[i].name,mainTexture=materials[i].mainTexture};material.SetFloat("_SkinCutoff",new[]{.80f,.72f,.45f,.65f}[character]);ownedVisuals.Add(material);materials[i]=material;
-                }
-                skin.sharedMaterials=materials;
-            }
-        }
-        private void LateUpdate(){if(Actor!=null){elapsed+=Time.unscaledDeltaTime;Render(elapsed);}}
+        private void LateUpdate(){if(Actor!=null){elapsed+=Time.unscaledDeltaTime;reaction=Mathf.Max(0,reaction-Time.unscaledDeltaTime);Render(elapsed);}}
         private void OnDisable(){Dispose();}
         private void OnDestroy(){Dispose();}
         private void Dispose()
@@ -140,7 +148,6 @@ namespace EscapeWay.Presentation
             if(image!=null&&image.texture==texture)image.texture=null;
             ReleaseTexture();
             if(stage!=null){if(UnityEngine.Application.isPlaying){stage.SetActive(false);Destroy(stage);}else DestroyImmediate(stage);stage=null;}
-            foreach(var asset in ownedVisuals)if(asset!=null){if(UnityEngine.Application.isPlaying)Destroy(asset);else DestroyImmediate(asset);}ownedVisuals.Clear();
             Actor=null;camera=null;
         }
         private void ReleaseTexture()

@@ -25,6 +25,7 @@ namespace EscapeWay.Presentation
         private Image vibrationFace;
         private Action closed;
         private GameObject popup;
+        private int currentTab = -1;
 
         public static ReferenceSettings Open(Transform parent, GameCatalog catalog, int character, Action closed = null)
         {
@@ -36,7 +37,7 @@ namespace EscapeWay.Presentation
                 return preview;
             }
             if (UnityEngine.Application.isPlaying) GameAudio.Ensure(catalog);
-            var view = UiKit.ScreenPanel(parent, "ReferenceSettings", "تنظیمات", "تغییرها همان لحظه ذخیره می‌شوند")
+            var view = UiKit.ScreenPanel(parent, "ReferenceSettings", "تنظیمات", "تغییرها همان لحظه ذخیره می‌شوند", "Settings")
                 .gameObject.AddComponent<ReferenceSettings>();
             view.closed = closed;
             view.area = (RectTransform)view.transform;
@@ -48,6 +49,8 @@ namespace EscapeWay.Presentation
         {
             tabs = new GameObject[TabNames.Length];
             tabButtons = new Button[TabNames.Length];
+            var glass = UiKit.PanelAt(area, "OptionsGlass", .050f, .205f, .950f, .718f, PortalTheme.Ink);
+            glass.raycastTarget = false;
             for (int i = 0; i < tabs.Length; i++)
             {
                 int index = i;
@@ -117,12 +120,24 @@ namespace EscapeWay.Presentation
             reverse.onClick.AddListener(() => Option("reversePan", GamePreferences.Reverse ? 0 : 1));
             targets = UiKit.ButtonAt(controls, "Targets", "", 0, .049f, 1, .181f, false, 27);
             targets.onClick.AddListener(() => Option("showTargets", GamePreferences.Targets ? 0 : 1));
-            UiKit.ButtonAt(area, "Reset", "بازنشانی تنظیمات", .06f, .111f, .94f, .182f, false, 29)
-                .onClick.AddListener(ConfirmReset);
-            UiKit.ButtonAt(area, "CloseSettings", "بستن", .06f, .026f, .94f, .095f, true, 31)
-                .onClick.AddListener(Back);
-            if (!UnityEngine.Application.isPlaying)
-                characterView = ReferenceSkin.Character(area, catalog.visuals, character, "Idle", .02f, .21f, .24f, .40f);
+            var reset = UiKit.ButtonAt(area, "Reset", "بازنشانی تنظیمات", .06f, .111f, .94f, .182f, false, 29);
+            reset.onClick.AddListener(ConfirmReset);
+            var close = UiKit.ButtonAt(area, "CloseSettings", "بستن", .06f, .026f, .94f, .095f, true, 31);
+            close.onClick.AddListener(Back);
+            characterView = ReferenceSkin.Character(area, catalog.visuals, character, "Idle", .042f, .188f, .287f, .714f);
+            PortalTheme.Responsive(area, wide =>
+            {
+                characterView.gameObject.SetActive(wide);
+                PortalTheme.Place(glass, wide ? .31f : .05f, .205f, .95f, .718f);
+                for (int i = 0; i < tabs.Length; i++)
+                {
+                    float x = wide ? .733f - i * .211f : .646f - i * .29f;
+                    PortalTheme.Place(tabButtons[i], x, .731f, x + (wide ? .197f : .284f), .807f);
+                    PortalTheme.Place(tabs[i].transform, wide ? .327f : .066f, .211f, .934f, .711f);
+                }
+                PortalTheme.Place(reset, wide ? .327f : .06f, .111f, .94f, .182f);
+                PortalTheme.Place(close, wide ? .327f : .06f, .026f, .94f, .095f);
+            });
             ShowTab(0);
         }
 
@@ -135,16 +150,16 @@ namespace EscapeWay.Presentation
             var hit = UiKit.Rect(row.transform, name, .229f, .11f, .944f, .61f);
             hit.gameObject.AddComponent<Image>().color = Color.clear;
             var slider = hit.gameObject.AddComponent<Slider>();
-            var rail = UiKit.PanelAt(hit, "Track", .05f, .37f, .95f, .63f, UiKit.Navy, false);
+            var rail = UiKit.PanelAt(hit, "Track", .05f, .36f, .95f, .64f, new Color(.022f,.075f,.13f), false);
             rail.raycastTarget = false;
-            var fill = UiKit.PanelAt(rail.transform, "Fill", 0, 0, 1, 1, UiKit.Cyan, false);
-            fill.raycastTarget = false;
+            var fill = UiKit.Rect(rail.transform, "Fill", 0, 0, 1, 1);
+            PortalTheme.Shade(fill, "Signal", 0, 1, new Color(.16f,.53f,.67f), new Color(.42f,1f,.89f));
             var range = UiKit.Rect(hit, "HandleArea", .05f, .06f, .95f, .94f);
             var knob = UiKit.Portrait(range, "Handle", UiKit.Catalog.circleSprite, 0, 0, 0, 1);
             knob.rectTransform.sizeDelta = new Vector2(32, 0);
             knob.color = UiKit.Gold;
             knob.raycastTarget = true;
-            slider.fillRect = fill.rectTransform;
+            slider.fillRect = fill;
             slider.handleRect = knob.rectTransform;
             slider.targetGraphic = knob;
             return slider;
@@ -157,6 +172,8 @@ namespace EscapeWay.Presentation
                 tabs[i].SetActive(i == tab);
                 UiKit.Select(tabButtons[i], i == tab);
             }
+            if (currentTab != tab) PortalTheme.Entrance((RectTransform)tabs[tab].transform, 5);
+            currentTab = tab;
             Paint();
         }
 

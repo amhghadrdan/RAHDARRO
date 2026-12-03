@@ -26,7 +26,7 @@ namespace EscapeWay.Presentation
         {
             Root = UiKit.Rect(parent, "ModeSelection", 0, 0, 1, 1);
             var baseColor = Root.gameObject.AddComponent<Image>();
-            baseColor.color = UiKit.Navy;
+            baseColor.color = PortalTheme.Ink;
             Artwork(Root, "Courtyard", 0, -.09f, 1, 1, cover: true);
             Artwork(Root, "Logo", .066f, .799f, .934f, .985f);
 
@@ -54,6 +54,28 @@ namespace EscapeWay.Presentation
             Sound = Footer("Sound", "صدا روشن", .645f, .935f);
             speaker = ReferenceIconGraphic.Add(Sound.transform, "Speaker", ReferenceIconGraphic.Kind.Sound, .083f, .24f, .296f, .76f);
             Sound.GetComponentInChildren<TMP_Text>().rectTransform.anchorMin = new Vector2(.29f, .12f);
+            PortalTheme.Responsive(Root, wide =>
+            {
+                var cards = new[] { Arcade, Competitive, Campaign };
+                for (int i = 0; i < cards.Length; i++)
+                {
+                    var card = cards[i];
+                    float x = .647f - .302f * i;
+                    float y = .553f - .166f * i;
+                    PortalTheme.Place(card, wide ? x : .065f, wide ? .294f : y,
+                        wide ? x + .272f : .935f, wide ? .702f : y + .151f);
+                    var art = card.transform.Find(card.name + "Slot");
+                    if (art != null) PortalTheme.Place(art, wide ? .10f : .043f, wide ? .360f : .085f,
+                        wide ? .90f : .407f, .931f);
+                    PortalTheme.Place(card.transform.Find("Label"), wide ? .048f : .419f, wide ? .242f : .585f,
+                        .972f, wide ? .398f : .907f);
+                    PortalTheme.Place(card.transform.Find("Mechanics"), wide ? .048f : .398f, wide ? .118f : .309f,
+                        .978f, wide ? .252f : .566f);
+                    PortalTheme.Place(card.transform.Find("Rules"), wide ? .048f : .394f, wide ? .025f : .115f,
+                        .981f, wide ? .135f : .346f);
+                }
+                PortalTheme.Place(QuickStart, wide ? .34f : .232f, .111f, wide ? .66f : .768f, .19f);
+            });
         }
 
         public void SetMuted(bool muted)
@@ -124,6 +146,7 @@ namespace EscapeWay.Presentation
             var art = Resources.Load<Texture2D>("ModeSelection/" + name);
             if (art == null) return;
             var slot = UiKit.Rect(parent, name + "Slot", x0, y0, x1, y1);
+            if (cover) slot.gameObject.AddComponent<RectMask2D>();
             var area = UiKit.Rect(slot, name + "Art", 0, 0, 1, 1);
             var image = area.gameObject.AddComponent<RawImage>();
             image.texture = art;

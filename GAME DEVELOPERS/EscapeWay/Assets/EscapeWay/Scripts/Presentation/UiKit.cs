@@ -39,17 +39,21 @@ namespace EscapeWay.Presentation
             TMP_Text text = rtl ? (TMP_Text)r.gameObject.AddComponent<RTLTextMeshPro>() : r.gameObject.AddComponent<TextMeshProUGUI>();
             text.font = Catalog.font; text.fontSize = size; text.alignment = TextAlignmentOptions.Center;
             text.color = color ?? Color.white; text.raycastTarget = false; text.textWrappingMode = TMPro.TextWrappingModes.Normal;
-            text.overflowMode = TextOverflowModes.Ellipsis; text.margin = new Vector4(8, 0, 8, 0);
+            text.overflowMode = Catalog.font.HasCharacter('…') ? TextOverflowModes.Ellipsis : TextOverflowModes.Truncate;
+            text.margin = new Vector4(8, 0, 8, 0);
             if (text is RTLTextMeshPro right) { right.Farsi = true; right.PreserveNumbers = true; }
             text.text = value; return text;
         }
         public static Button ButtonAt(Transform parent, string name, string label, float x0, float y0, float x1, float y1, bool primary = false, float size = 32)
         {
-            var image = PanelAt(parent, name, x0, y0, x1, y1, primary ? Gold : Panel);
+            bool runtime = UnityEngine.Application.isPlaying;
+            var image = PanelAt(parent, name, x0, y0, x1, y1, Color.white, !runtime);
             var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image;
-            var colors = button.colors; colors.highlightedColor = new Color(.82f, 1, 1); colors.pressedColor = new Color(.52f, .75f, .8f);
-            colors.disabledColor = Color.white; button.colors = colors;
-            if(Catalog.buttonSprite!=null)
+            var colors = button.colors; colors.highlightedColor = new Color(.87f, 1, 1); colors.pressedColor = new Color(.48f, .72f, .78f);
+            colors.selectedColor = new Color(.72f, 1, .95f); colors.fadeDuration = .055f;
+            colors.disabledColor = new Color(.56f, .67f, .75f); button.colors = colors;
+            if (runtime) ButtonVisualState.SetFace(image, primary);
+            else if(Catalog.buttonSprite!=null)
             {
                 image.sprite=Catalog.buttonSprite;
                 image.color=primary?new Color(.8f,1,.72f):Color.white;
@@ -65,7 +69,7 @@ namespace EscapeWay.Presentation
             t.fontSizeMin=Mathf.Max(18,size-12);
             t.fontSizeMax=size;
             image.gameObject.AddComponent<ButtonVisualState>();
-            if (UnityEngine.Application.isPlaying) Select(button, false, primary);
+            if (runtime) Select(button, false, primary);
             return button;
         }
         public static Button ActionButton(Transform parent,string name,string label,Sprite icon,float x0,float y0,float x1,float y1)
@@ -79,8 +83,19 @@ namespace EscapeWay.Presentation
         public static void Label(Button button, string text) { button.GetComponentInChildren<TMP_Text>(true).text = text; }
         public static void Select(Button button, bool selected, bool primary = false)
         {
-            button.image.color = selected ? new Color(.52f, 1f, 1f) :
-                primary ? new Color(1f, .90f, .54f) : new Color(.73f, .86f, 1f);
+            button.image.color = selected ? new Color(.66f, 1f, .84f) :
+                primary ? new Color(1f, .96f, .77f) : new Color(.91f, .97f, 1f);
+            if (UnityEngine.Application.isPlaying && button.GetComponent<ButtonVisualState>() != null)
+            {
+                var focus = button.transform.Find("SelectionRim")?.GetComponent<MetalFrameGraphic>();
+                if (selected && focus == null)
+                {
+                    focus = Rect(button.transform, "SelectionRim", 0, 0, 1, 1).gameObject.AddComponent<MetalFrameGraphic>();
+                    focus.raycastTarget = false;
+                    focus.SetAccent(Gold);
+                }
+                if (focus != null) focus.gameObject.SetActive(selected);
+            }
             var label = button.GetComponentInChildren<TMP_Text>(true);
             if (label != null) label.color = selected ? Cyan : primary ? Gold : Color.white;
         }
@@ -91,32 +106,40 @@ namespace EscapeWay.Presentation
             var slot = Rect(rect.parent, control.name + "Slot", rect.anchorMin.x, rect.anchorMin.y, rect.anchorMax.x, rect.anchorMax.y);
             slot.SetSiblingIndex(rect.GetSiblingIndex());
             rect.SetParent(slot, false);
-            var fit = control.GetComponent<AspectRatioFitter>() ?? control.gameObject.AddComponent<AspectRatioFitter>();
+            var fit = control.GetComponent<AspectRatioFitter>();
+            if (fit == null) fit = control.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectRatio = 1;
             fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         }
 
-        public static RectTransform ScreenPanel(Transform parent, string name, string title, string subtitle = "")
+        public static RectTransform ScreenPanel(Transform parent, string name, string title, string subtitle = "", string background = "Home")
         {
-            var root = PanelAt(parent, name, 0, 0, 1, 1, Navy, false).rectTransform;
+            var root = PanelAt(parent, name, 0, 0, 1, 1, PortalTheme.Ink, false).rectTransform;
             root.GetComponent<Image>().sprite = null;
-            Text(root, "Heading", title, .055f, .90f, .945f, .975f, 59, Gold);
-            if (!string.IsNullOrEmpty(subtitle)) Text(root, "Subtitle", subtitle, .06f, .842f, .94f, .895f, 29, Muted);
-            var rule = PanelAt(root, "HeaderRule", .34f, .831f, .66f, .834f, Cyan, false);
-            rule.raycastTarget = false;
+            PortalTheme.Background(root, background);
+            PortalTheme.Shade(root, "TopVignette", .66f, 1, Color.clear, new Color(.02f, .105f, .18f, .87f));
+            PortalTheme.Shade(root, "FootVignette", 0, .38f, new Color(.014f, .055f, .10f, .93f), Color.clear);
+            PortalTheme.Title(root, title);
+            if (!string.IsNullOrEmpty(subtitle))
+            {
+                var pill = PanelAt(root, "SubtitlePlate", .165f, .844f, .835f, .89f, PortalTheme.Ink, false);
+                pill.raycastTarget = false;
+                var text = Text(root, "Subtitle", subtitle, .17f, .844f, .83f, .89f, 30, PortalTheme.Mist);
+                text.enableAutoSizing = true; text.fontSizeMin = 22; text.fontSizeMax = 30;
+            }
+            PortalTheme.Entrance(root, 0);
             return root;
         }
 
         public static RawImage ArtCrop(Transform parent, string name, Sprite art, Rect region, float x0, float y0, float x1, float y1)
         {
-            var image = Rect(parent, name, x0, y0, x1, y1).gameObject.AddComponent<RawImage>();
-            image.raycastTarget = false;
-            if (art == null) { image.color = Color.clear; return image; }
-            image.texture = art.texture;
+            var image = PortalTheme.Picture(parent, name, art == null ? null : art.texture, x0, y0, x1, y1, false);
+            if (art == null) return image;
             var r = art.textureRect;
             image.uvRect = new Rect((r.x + region.x * r.width) / art.texture.width,
                 (r.y + region.y * r.height) / art.texture.height,
                 region.width * r.width / art.texture.width, region.height * r.height / art.texture.height);
+            PortalTheme.Fit(image, (r.width * region.width) / (r.height * region.height), false);
             return image;
         }
         public static Image Portrait(Transform parent, string name, Sprite sprite, float x0, float y0, float x1, float y1)
@@ -130,6 +153,7 @@ namespace EscapeWay.Presentation
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080, 1920); scaler.matchWidthOrHeight = 0;
+            canvas.gameObject.AddComponent<PortalCanvas>();
             var safe = Rect(canvas.transform, "SafeArea", 0, 0, 1, 1); safe.gameObject.AddComponent<SafeAreaFitter>();
             Rect(canvas.transform, "Stars", 0, 0, 1, 1).gameObject.AddComponent<StarGraphic>().raycastTarget = false;
             safe.SetAsLastSibling(); return safe;
@@ -140,25 +164,33 @@ namespace EscapeWay.Presentation
         }
         public static GameObject Modal(Transform parent, string title, string description, string accept, System.Action action, string cancel = "بازگشت", System.Action onCancel = null)
         {
-            var overlay = PanelAt(parent, "ModalOverlay", 0, 0, 1, 1, new Color(0, .015f, .04f, .92f), false).gameObject;
+            var overlay = PanelAt(parent, "ModalOverlay", 0, 0, 1, 1, new Color(.012f, .045f, .065f, .80f), false).gameObject;
             var box = PanelAt(overlay.transform, "Dialog", .07f, .29f, .93f, .75f, Panel);
+            PortalTheme.Responsive(overlay.transform, wide => PortalTheme.Place(box, wide ? .25f : .07f, .29f, wide ? .75f : .93f, .75f));
+            PortalTheme.Entrance(box.rectTransform);
+            Accent(box, Gold);
             Text(box.transform, "Title", title, .05f, .76f, .95f, .94f, 48, Gold);
-            Text(box.transform, "Description", description, .06f, .28f, .94f, .74f, 31);
+            var detail = Text(box.transform, "Description", description, .06f, .28f, .94f, .74f, 33, PortalTheme.Mist);
+            detail.enableAutoSizing = true; detail.fontSizeMin = 22; detail.fontSizeMax = 33;
             var a = ButtonAt(box.transform, "Accept", accept, .08f, .055f, .49f, .22f, true, 30);
             var c = ButtonAt(box.transform, "Cancel", cancel, .53f, .055f, .92f, .22f, false, 30);
-            a.onClick.AddListener(() => { Object.Destroy(overlay); action?.Invoke(); });
-            c.onClick.AddListener(() => { Object.Destroy(overlay); onCancel?.Invoke(); });
+            a.onClick.AddListener(() => { overlay.SetActive(false); Object.Destroy(overlay); action?.Invoke(); });
+            c.onClick.AddListener(() => { overlay.SetActive(false); Object.Destroy(overlay); onCancel?.Invoke(); });
             return overlay;
         }
         public static GameObject Notice(Transform parent, string title, string description, string action, System.Action closed)
         {
-            var overlay = PanelAt(parent, "Notice", 0, 0, 1, 1, new Color(0, .015f, .04f, .94f), false).gameObject;
+            var overlay = PanelAt(parent, "Notice", 0, 0, 1, 1, new Color(.012f, .045f, .065f, .80f), false).gameObject;
             var box = PanelAt(overlay.transform, "Dialog", .05f, .24f, .95f, .79f, Panel);
+            PortalTheme.Responsive(overlay.transform, wide => PortalTheme.Place(box, wide ? .25f : .05f, .24f, wide ? .75f : .95f, .79f));
+            PortalTheme.Entrance(box.rectTransform);
+            Accent(box, Gold);
             Text(box.transform, "Title", title, .06f, .79f, .94f, .94f, 43, Gold);
             var detail = Text(box.transform, "Description", description, .075f, .25f, .925f, .77f, 31);
             detail.enableAutoSizing = true; detail.fontSizeMin = 23; detail.fontSizeMax = 31;
             ButtonAt(box.transform, "Close", action, .15f, .075f, .85f, .20f, true, 28).onClick.AddListener(() =>
             {
+                overlay.SetActive(false);
                 Object.Destroy(overlay);
                 closed?.Invoke();
             });

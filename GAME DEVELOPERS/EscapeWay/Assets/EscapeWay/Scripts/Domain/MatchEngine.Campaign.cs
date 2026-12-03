@@ -176,6 +176,7 @@ namespace EscapeWay.Domain
                 case CampaignItem.Shield:
                     if (wall != null) wall.shieldUntil = State.turn + 2;
                     else pawn.shieldUntil = State.turn + 2;
+                    result.events.Add(new MatchEvent { kind = "shield", player = player, wallId = command.wallId });
                     break;
                 case CampaignItem.Portal:
                     pawn.position = command.target;
@@ -183,11 +184,14 @@ namespace EscapeWay.Domain
                     break;
                 case CampaignItem.Repair:
                     pawn.maintenanceUsed = true;
+                    int previousHealth = wall.health;
                     wall.health = State.config.campaign.wallHealth;
-                    result.events.Add(new MatchEvent { kind = "wall", player = player, wallId = wall.id });
+                    result.events.Add(new MatchEvent { kind = "wall", player = player, wallId = wall.id,
+                        item = CampaignItem.Repair, healthBefore = previousHealth, healthAfter = wall.health });
                     break;
                 case CampaignItem.Shock:
                     State.players[1 - player].skipTurn = true;
+                    result.events.Add(new MatchEvent { kind = "shock", player = 1 - player });
                     break;
             }
 

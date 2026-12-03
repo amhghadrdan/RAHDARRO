@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using EscapeWay.Domain;
 using EscapeWay.Infrastructure;
 using TMPro;
@@ -21,7 +22,7 @@ namespace EscapeWay.Presentation
             {
                 string title = won ? "پیروزی" : "شکست";
                 if (state.config.IsCampaign) title += $" در مرحلهٔ {state.config.progressionLevel}";
-                var composition = UiKit.ScreenPanel(parent, "ReferenceResult", title, FinishReason(state));
+                var composition = UiKit.ScreenPanel(parent, "ReferenceResult", title, FinishReason(state), won ? "Victory" : "Defeat");
                 var live = composition.gameObject.AddComponent<ReferenceResults>();
                 live.BuildLive(composition, catalog, state, replay, menu, experience, reward, nextStage);
                 return live;
@@ -44,14 +45,19 @@ namespace EscapeWay.Presentation
             int character = state.config.characters[0];
             DisplayedTotal = MatchScoring.Current(state, 0);
 
-            var illustration = UiKit.PanelAt(root, "CharacterPanel", .051f, .445f, .44f, .802f, UiKit.Panel);
-            UiKit.Accent(illustration, won ? UiKit.Gold : UiKit.Cyan);
-            characterView = ReferenceSkin.Character(illustration.transform, catalog.visuals, character, won ? "Win" : "Lose",
-                .02f, .19f, .98f, .98f);
-            UiKit.Text(illustration.transform, "Name", catalog.characters[character].displayName,
-                .04f, .044f, .96f, .205f, 30, UiKit.Gold);
+            var illustration = UiKit.Rect(root, "CharacterPanel", won ? .051f : .499f, .424f, won ? .525f : .949f, .818f);
+            var light = UiKit.Rect(illustration, "PedestalAura", .038f, .08f, .965f, .36f).gameObject.AddComponent<PortalLight>();
+            light.raycastTarget = false;
+            light.shadow = !won;
+            characterView = ReferenceSkin.Character(illustration, catalog.visuals, character, won ? "Win" : "Lose",
+                .02f, won ? .117f : .08f, .98f, .99f);
+            var nameCard = UiKit.PanelAt(illustration, "CharacterName", .092f, .027f, .908f, .166f, PortalTheme.Ink);
+            UiKit.Accent(nameCard, won ? UiKit.Gold : UiKit.Cyan);
+            UiKit.Text(nameCard.transform, "Name", catalog.characters[character].displayName,
+                .052f, .04f, .948f, .96f, 34, won ? UiKit.Gold : PortalTheme.Mist);
 
-            var metrics = UiKit.PanelAt(root, "MatchMetrics", .463f, .445f, .949f, .802f, UiKit.Panel);
+            var metrics = UiKit.PanelAt(root, "MatchMetrics", won ? .538f : .051f, .447f, won ? .949f : .481f, .805f, PortalTheme.Ink);
+            UiKit.Accent(metrics, won ? UiKit.Gold : UiKit.Cyan);
             int earnedExperience = reward?.experience ??
                 (won && experience.HasValue && state.config.progressionLevel > 0 ? PlayerProgression.ExperiencePerWin : 0);
             Metric(metrics.transform, "TotalScore", "امتیاز شما", DisplayedTotal.ToString(), .744f);
@@ -79,6 +85,13 @@ namespace EscapeWay.Presentation
                     nextStage == null, 31).onClick.AddListener(() => replay());
             UiKit.ButtonAt(root, "Cancel", state.config.IsCampaign ? "بازگشت به مراحل" : "منوی اصلی",
                 .053f, .027f, replay != null ? .485f : .947f, .094f, false, 29).onClick.AddListener(() => menu?.Invoke());
+            PortalTheme.Responsive(root, wide =>
+            {
+                PortalTheme.Place(illustration, won ? wide ? .094f : .051f : .499f, .424f,
+                    won ? .525f : wide ? .896f : .949f, .818f);
+                PortalTheme.Place(metrics, won ? .538f : wide ? .142f : .051f, .447f, won ? wide ? .855f : .949f : .481f, .805f);
+                PortalTheme.Place(times, wide ? .142f : .051f, .354f, wide ? .855f : .949f, .426f);
+            });
         }
 
         private static string FinishReason(MatchState state)
@@ -108,7 +121,7 @@ namespace EscapeWay.Presentation
             UiKit.Text(parent, name, value, .048f, y, .39f, y + .175f, 32, UiKit.Cyan, false);
         }
 
-        private static void Progress(Transform root, MatchState state, int xp, CampaignReward reward)
+        private void Progress(Transform root, MatchState state, int xp, CampaignReward reward)
         {
             bool campaign = reward != null;
             int level = campaign ? reward.tier : PlayerProgression.LevelForExperience(xp);
@@ -122,10 +135,24 @@ namespace EscapeWay.Presentation
             string display = advanced ? $"ارتقا از سطح {previous} به {level}" : $"سطح {level}";
             display += level == max ? " • بالاترین سطح" : $" • {Mathf.Max(0, high - xp)} تجربه تا سطح بعد";
             UiKit.Text(panel.transform, "Level", display, .025f, .405f, .975f, .925f, 29, advanced ? UiKit.Gold : UiKit.Cyan);
-            var track = UiKit.PanelAt(panel.transform, "ProgressTrack", .05f, .16f, .95f, .345f, UiKit.Navy, false);
+            var track = UiKit.PanelAt(panel.transform, "ProgressTrack", .05f, .16f, .95f, .345f, PortalTheme.Ink, false);
             float value = level == max ? 1 : Mathf.InverseLerp(low, high, xp);
             if (value > 0)
-                UiKit.PanelAt(track.transform, "ProgressFill", 0, 0, value, 1, advanced ? UiKit.Gold : UiKit.Cyan, false);
+            {
+                var fill = UiKit.Rect(track.transform, "ProgressFill", 0, 0, 0, 1);
+                PortalTheme.Shade(fill, "ProgressLight", 0, 1, new Color(.32f,.63f,.63f), advanced ? UiKit.Gold : UiKit.Cyan);
+                StartCoroutine(Reveal(fill, value, advanced ? .94f : .44f));
+            }
+        }
+
+        private static IEnumerator Reveal(RectTransform fill, float width, float duration)
+        {
+            for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
+            {
+                fill.anchorMax = new Vector2(Mathf.SmoothStep(0, width, time / duration), 1);
+                yield return null;
+            }
+            fill.anchorMax = new Vector2(width, 1);
         }
         private void Build(RectTransform area,GameCatalog catalog,MatchState state,Action replay,Action menu,int? experience)
         {

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace EscapeWay.Presentation
 {
-    public sealed class MenuPresenter : MonoBehaviour
+    public sealed partial class MenuPresenter : MonoBehaviour
     {
         private const string ArcadeLabel = "آرکید • پیش‌فرض\nسهمیهٔ بمب با تاس آغاز";
         public GameCatalog catalog;
@@ -26,12 +26,13 @@ namespace EscapeWay.Presentation
         public Button stats, shop, guide, credits, exit, achievements;
         public TMP_Text coins;
         private CampaignMenu campaignMenu;
-        private bool referenceLayout, pickingOpponent;
-        private TMP_Text homeCoins;
+        private bool pickingOpponent;
         private CharacterPicker characterSelection;
         private ModeSelectionView modeSelection;
         private Button[] timeChoices, starterChoices;
         private int[] timeOptions;
+        private readonly Image[] setupPortraits = new Image[2];
+        private readonly TMP_Text[] setupNames = new TMP_Text[2];
 
         public void BuildLayout(GameCatalog data)
         {
@@ -126,24 +127,16 @@ namespace EscapeWay.Presentation
             secondCharacter = Mathf.Clamp(PlayerPrefs.GetInt("character2", 0), 0, catalog.characters.Length - 1);
             secondsPerPlayer = catalog.balance.secondsPerPlayer;
 
-            var home = pages[0].transform.Find("PortraitComposition");
-            settingsButton = home.Find("Settings")?.GetComponent<Button>();
-            menuCharacter = home.GetComponentInChildren<MenuCharacter>(true);
-            referenceLayout = pages[2].GetComponent<Image>()?.sprite == catalog.characterSelectArt && catalog.characterSelectArt != null;
-            if (referenceLayout)
-            {
-                homeCoins = ReferencePicture.Wallet(home, home.GetComponent<Image>().sprite, new Rect(.126f, .039f, .091f, .026f));
-                pages[0].GetComponent<Image>().color = UiKit.Navy;
-                UiKit.Text(pages[0].transform, "PlayableModes", "دوئل آفلاین با ربات • کمپین", .06f, .912f, .94f, .972f, 35, UiKit.Cyan);
-            }
-
+            var canvas = GetComponentInParent<Canvas>();
+            if (canvas.GetComponent<PortalCanvas>() == null) canvas.gameObject.AddComponent<PortalCanvas>();
+            BuildHome();
             BuildSetupPages();
             startButton.onClick.AddListener(OpenStart);
             competitiveButton.onClick.AddListener(() => { mode = MatchMode.Competitive; ShowPage(2); });
             arcadeButton.onClick.AddListener(() => { mode = MatchMode.Arcade; ShowPage(2); });
             charactersNext.onClick.AddListener(() => ShowPage(pickingOpponent ? 3 : 2, !pickingOpponent));
             pages[3].transform.Find("StartMatch").GetComponent<Button>().onClick.AddListener(StartRequested);
-            resumeButton.onClick.AddListener(() => { if (session.Resume()) MatchLoading.Open(transform, catalog); else Refresh(); });
+            resumeButton.onClick.AddListener(ResumeSavedGame);
             configurationBack.onClick.AddListener(BackSetup);
             helpButton.onClick.AddListener(OpenRules);
             soundButton.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
@@ -152,7 +145,7 @@ namespace EscapeWay.Presentation
             {
                 stats.onClick.AddListener(OpenStats);
                 achievements.onClick.AddListener(OpenAchievements);
-                coins.GetComponentInParent<Button>().onClick.AddListener(OpenShop);
+                coins.GetComponentInParent<Button>(true).onClick.AddListener(OpenShop);
                 shop.onClick.AddListener(OpenShop);
                 guide.onClick.AddListener(OpenRules);
                 credits.onClick.AddListener(OpenCredits);
@@ -182,10 +175,12 @@ namespace EscapeWay.Presentation
 
         private void ShowPage(int value, bool opponent = false)
         {
+            bool animate = page != value || pickingOpponent != opponent;
             page = Mathf.Clamp(value, 0, pages.Length - 1);
             pickingOpponent = opponent;
             for (int i = 0; i < pages.Length; i++) pages[i].SetActive(i == page);
             Refresh();
+            if (animate) PortalTheme.Entrance((RectTransform)pages[page].transform, 0);
         }
 
         private void BackSetup()
@@ -196,19 +191,25 @@ namespace EscapeWay.Presentation
 
         private void OpenStart()
         {
-            if (!referenceLayout || !session.HasSavedMatch)
+            ShowPage(1);
+        }
+
+        private bool HasCampaignSave => !string.IsNullOrEmpty(session.Campaign.Profile.activeMatch);
+
+        private void ResumeSavedGame()
+        {
+            void Load(bool campaign)
             {
-                ShowPage(1);
-                return;
+                modal = null;
+                bool resumed = campaign ? session.ResumeCampaign() : session.Resume();
+                if (resumed) MatchLoading.Open(transform, catalog);
+                else modal = UiKit.Notice(transform, "ادامهٔ بازی", "ذخیرهٔ بازی باز نشد.", "بازگشت", () => { modal = null; Refresh(); });
             }
 
-            modal = UiKit.Modal(transform, "مسابقهٔ ذخیره‌شده", "مسابقه را ادامه می‌دهید یا بازی تازه‌ای شروع می‌کنید؟",
-                "ادامهٔ مسابقه", () =>
-                {
-                    modal = null;
-                    if (session.Resume()) MatchLoading.Open(transform, catalog);
-                    else ShowPage(1);
-                }, "بازی تازه", () => { modal = null; ShowPage(1); });
+            if (session.HasSavedMatch && HasCampaignSave)
+                modal = UiKit.Modal(transform, "ادامهٔ بازی", "یک مسابقه و یک مرحلهٔ کمپین ذخیره شده‌اند.",
+                    "ادامهٔ دوئل", () => Load(false), "ادامهٔ مرحله", () => Load(true));
+            else Load(HasCampaignSave);
         }
 
         private void BuildSetupPages()
@@ -226,20 +227,30 @@ namespace EscapeWay.Presentation
             arcadeButton = modeSelection.Arcade;
             competitiveButton = modeSelection.Competitive;
 
-            var characters = ReplacePage(2, "انتخاب شخصیت شما", "مهندس");
+            var characters = ReplacePage(2, "انتخاب شخصیت شما", "مهندس", "Characters");
             characterSelection = new CharacterPicker(characters, catalog, "Character", SelectCharacter);
             playerOneChoices = playerTwoChoices = characterSelection.Cards;
             charactersNext = UiKit.ButtonAt(characters, "CharactersNext", "انتخاب ربات", .40f, .045f, .94f, .112f, true, 31);
 
-            var setup = ReplacePage(3, "تنظیم مسابقه", "دوئل آفلاین با ربات");
-            var rules = UiKit.PanelAt(setup, "RulesPanel", .06f, .544f, .94f, .795f, UiKit.Panel);
+            var setup = ReplacePage(3, "تنظیم مسابقه", "دوئل آفلاین با ربات", "Settings");
+            var sides = UiKit.PanelAt(setup, "MatchCast", .06f, .692f, .94f, .82f, PortalTheme.Ink);
+            for (int i = 0; i < setupPortraits.Length; i++)
+            {
+                float x = i * .50f;
+                setupPortraits[i] = UiKit.Portrait(sides.transform, "SidePortrait" + i, catalog.characters[i].portrait, x + .012f, .10f, x + .19f, .926f);
+                setupNames[i] = UiKit.Text(sides.transform, "SideName" + i, "", x + .187f, .07f, x + .492f, .93f, 27,
+                    i == 0 ? UiKit.Cyan : UiKit.Gold);
+                setupNames[i].enableAutoSizing = true; setupNames[i].fontSizeMin = 18; setupNames[i].fontSizeMax = 27;
+            }
+            var rules = UiKit.PanelAt(setup, "RulesPanel", .06f, .544f, .94f, .679f, PortalTheme.Ink);
             modeDescription = UiKit.Text(rules.transform, "ModeRules", "", .05f, .09f, .95f, .92f, 35, UiKit.Cyan);
-            UiKit.Text(setup, "TimeHeading", "زمان هر نفر", .06f, .48f, .94f, .533f, 34, UiKit.Gold);
+            modeDescription.enableAutoSizing = true; modeDescription.fontSizeMin = 24; modeDescription.fontSizeMax = 35;
+            var timeHeading = UiKit.Text(setup, "TimeHeading", "زمان هر نفر", .06f, .48f, .94f, .533f, 34, UiKit.Gold);
             timeOptions = defaultSeconds == 180 || defaultSeconds == 300
                 ? new[] { 120, 180, 300 } : new[] { defaultSeconds, 180, 300 };
             timeChoices = new Button[timeOptions.Length];
             starterChoices = new Button[3];
-            UiKit.Text(setup, "FirstHeading", "شروع‌کننده", .06f, .327f, .94f, .381f, 34, UiKit.Gold);
+            var firstHeading = UiKit.Text(setup, "FirstHeading", "شروع‌کننده", .06f, .327f, .94f, .381f, 34, UiKit.Gold);
             string[] starters = { "شما", "ربات", "تصادفی" };
             for (int i = 0; i < 3; i++)
             {
@@ -252,7 +263,28 @@ namespace EscapeWay.Presentation
                     x, .248f, x + .284f, .316f, false, 29);
                 starterChoices[i].onClick.AddListener(() => { starting = index == 2 ? -1 : index; Refresh(); });
             }
-            UiKit.ButtonAt(setup, "StartMatch", "شروع مسابقه", .06f, .135f, .94f, .222f, true, 41);
+            var ready = UiKit.ButtonAt(setup, "StartMatch", "شروع مسابقه", .06f, .135f, .94f, .222f, true, 41);
+            PortalTheme.Responsive(setup, wide =>
+            {
+                PortalTheme.Place(sides, .06f, wide ? .255f : .692f, wide ? .364f : .94f, .82f);
+                PortalTheme.Place(rules, wide ? .392f : .06f, .544f, .94f, wide ? .82f : .679f);
+                PortalTheme.Place(timeHeading, wide ? .392f : .06f, .48f, .94f, .533f);
+                PortalTheme.Place(firstHeading, wide ? .392f : .06f, .327f, .94f, .381f);
+                PortalTheme.Place(ready, wide ? .392f : .06f, .135f, .94f, .222f);
+                for (int i = 0; i < 3; i++)
+                {
+                    float x = wide ? .762f - i * .183f : .65f - i * .292f;
+                    float width = wide ? .172f : .284f;
+                    PortalTheme.Place(timeChoices[i], x, .399f, x + width, .468f);
+                    PortalTheme.Place(starterChoices[i], x, .248f, x + width, .316f);
+                }
+                for (int i = 0; i < setupPortraits.Length; i++)
+                {
+                    float x = i * .50f;
+                    PortalTheme.Place(setupPortraits[i], x + .012f, wide ? .22f : .10f, x + (wide ? .485f : .19f), .926f);
+                    PortalTheme.Place(setupNames[i], x + (wide ? .025f : .187f), .07f, x + .492f, wide ? .224f : .93f);
+                }
+            });
             if (configurationBack != null) configurationBack.gameObject.SetActive(false);
             if (helpButton != null) helpButton.gameObject.SetActive(false);
             if (soundButton != null) soundButton.gameObject.SetActive(false);
@@ -262,9 +294,9 @@ namespace EscapeWay.Presentation
             summary.gameObject.SetActive(false);
         }
 
-        private RectTransform ReplacePage(int index, string title, string subtitle)
+        private RectTransform ReplacePage(int index, string title, string subtitle, string background = "Home")
         {
-            var root = UiKit.ScreenPanel(transform, pages[index].name + "Live", title, subtitle);
+            var root = UiKit.ScreenPanel(transform, pages[index].name + "Live", title, subtitle, background);
             UseSetupPage(index, root);
             return root;
         }
@@ -297,14 +329,17 @@ namespace EscapeWay.Presentation
         private void Refresh()
         {
             if (characterSelection == null) return;
-            if (homeCoins != null) ReferencePicture.UpdateValue(homeCoins, session.Campaign.Profile.coins.ToString(), "1250");
-            else if (menuCharacter != null && page == 0) menuCharacter.Configure(catalog.visuals, firstCharacter, "Idle");
+            if (menuCharacter != null && page == 0) menuCharacter.Configure(catalog.visuals, firstCharacter, "Idle");
             if (coins != null) coins.text = session.Campaign.Profile.coins.ToString();
 
             characterSelection.Show(pickingOpponent ? secondCharacter : firstCharacter,
                 pickingOpponent ? "انتخاب شخصیت ربات" : "انتخاب شخصیت شما");
             UiKit.Label(charactersNext, pickingOpponent ? "تنظیم مسابقه" : "انتخاب ربات");
             var config = catalog.balance.CreateConfig(mode);
+            setupPortraits[0].sprite = catalog.characters[firstCharacter].portrait;
+            setupPortraits[1].sprite = catalog.characters[secondCharacter].portrait;
+            setupNames[0].text = "شما\n" + catalog.characters[firstCharacter].displayName;
+            setupNames[1].text = "ربات\n" + catalog.characters[secondCharacter].displayName;
             modeDescription.text = (mode == MatchMode.Arcade ? "آرکید • تاس آغاز برای سهمیهٔ بمب" : "رقابتی • بدون تاس و بمب")
                 + $"\nمقصد: لبهٔ مقابل\n{config.initialWalls} دیوار برای هر نفر • یک حرکت یا دیوار در هر نوبت";
             for (int i = 0; i < timeChoices.Length; i++)
@@ -318,7 +353,10 @@ namespace EscapeWay.Presentation
             bool muted = GameAudio.Instance.Muted;
             modeSelection.SetMuted(muted);
             UiKit.Label(soundButton, muted ? "صدا: خاموش" : "صدا: روشن");
-            resumeButton.gameObject.SetActive(!referenceLayout && session.HasSavedMatch);
+            bool duelSave = session.HasSavedMatch;
+            bool campaignSave = HasCampaignSave;
+            resumeButton.gameObject.SetActive(duelSave || campaignSave);
+            UiKit.Label(resumeButton, duelSave && campaignSave ? "ادامهٔ بازی" : campaignSave ? "ادامهٔ مرحله" : "ادامهٔ مسابقه");
         }
 
         private void OpenAchievements()

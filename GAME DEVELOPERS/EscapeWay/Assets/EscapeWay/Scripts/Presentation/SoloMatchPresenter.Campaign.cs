@@ -34,7 +34,16 @@ namespace EscapeWay.Presentation
             int items = 0;
             for (int sku = CampaignRules.BombTypes; sku < player.stock.Length; sku++) items += player.stock[sku];
             bool pass = actions && input && State.phase == MatchPhase.Acting && !session.Engine.CanMove;
-            Place(campaignItems.transform, .620f, .253f, pass ? .79f : .98f, .321f);
+            if (desktopHud)
+            {
+                Place(campaignItems.transform, .806f, .211f, .975f, .286f);
+                Place(campaignPass.transform, .806f, .120f, .975f, .198f);
+            }
+            else
+            {
+                Place(campaignItems.transform, .620f, .253f, pass ? .79f : .98f, .321f);
+                Place(campaignPass.transform, .800f, .253f, .98f, .321f);
+            }
             campaignItems.gameObject.SetActive(actions);
             campaignItems.interactable = input && State.phase == MatchPhase.Acting && items > 0;
             UiKit.Label(campaignItems, $"آیتم‌ها ({items})");
@@ -119,6 +128,8 @@ namespace EscapeWay.Presentation
                 int count = stock[(int)item];
                 var button = UiKit.ButtonAt(picker, name, $"{label} • موجودی: {count}",
                     .07f, y, .93f, y + .099f, false, 29);
+                PortalTheme.Picture(button.transform, "ItemArtwork", PortalTheme.Item(item), .04f, .048f, .24f, .952f, false);
+                PortalTheme.Place(button.GetComponentInChildren<TMP_Text>(), .24f, .05f, .98f, .95f);
                 button.interactable = count > 0;
                 button.onClick.AddListener(() => { ClosePicker(); if (Interactive()) onClick(); });
             }
@@ -219,6 +230,7 @@ namespace EscapeWay.Presentation
 
         private void ReturnToCampaignMenu()
         {
+            if (session.CampaignStageToSelect == 0) session.CampaignStageToSelect = State.config.campaign.number;
             session.CancelBot();
             session.ShowCampaignOnMenu = true;
             StopAllCoroutines();

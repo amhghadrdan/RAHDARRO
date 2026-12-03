@@ -94,8 +94,9 @@ namespace EscapeWay.Tests
                 UnityEngine.Object.FindObjectOfType<MenuPresenter>() != null, "Bootstrap must load MainMenu");
             yield return null; yield return null;
             var menu = UnityEngine.Object.FindObjectOfType<MenuPresenter>();
-            Assert.That(menu.pages[0].transform.Find("PortraitComposition").GetComponent<Image>().sprite.name, Is.EqualTo("Home"));
-            Assert.IsNull(UnityEngine.Object.FindObjectOfType<MenuCharacter>());
+            var scenery = menu.pages[0].transform.Find("Environment/Artwork").GetComponent<RawImage>();
+            Assert.That(scenery.texture.name, Is.EqualTo("Home").Or.EqualTo("HomeWide"));
+            Assert.That(menu.pages[0].GetComponentInChildren<MenuCharacter>().RenderedCharacter, Is.InRange(0, 3));
             Assert.IsTrue(GameSession.Instance.Saves.PathName.StartsWith(
                 Path.GetFullPath(Environment.GetEnvironmentVariable("ESCAPEWAY_TEST_DATA_DIR") ?? UnityEngine.Application.persistentDataPath)));
             Capture(Path.Combine(output, "menu.png"));

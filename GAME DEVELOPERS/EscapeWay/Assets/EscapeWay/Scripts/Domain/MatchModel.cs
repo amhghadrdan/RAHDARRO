@@ -141,6 +141,7 @@ namespace EscapeWay.Domain
         public List<Cell> path;
         public BombKind bombKind;
         public int healthBefore, healthAfter, shieldBefore, shieldAfter, damage;
+        public CampaignItem? item;
     }
     public sealed class CommandResult
     {

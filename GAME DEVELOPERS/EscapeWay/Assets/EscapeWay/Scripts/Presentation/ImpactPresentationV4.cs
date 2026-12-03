@@ -7,6 +7,7 @@ namespace EscapeWay.Presentation
 {
     public sealed class ImpactPresentationV4 : MonoBehaviour
     {
+        public float effectRadius = .70f;
         private readonly List<Transform> sparks=new List<Transform>();
         private Transform flash;
         private LineRenderer shock;
@@ -63,7 +64,7 @@ namespace EscapeWay.Presentation
                 sparks[i].localPosition=direction*time*2.2f-Vector3.up*time*time;
                 sparks[i].localScale=Vector3.one*.12f*(1-t);sparks[i].localRotation=Quaternion.Euler(i*30+time*120,i*40,time*170);
             }
-            for(int i=0;i<48;i++) {float a=i*Mathf.PI*2/48;shock.SetPosition(i,new Vector3(Mathf.Sin(a),.015f,Mathf.Cos(a))*(.12f+time*2.8f));}
+            for(int i=0;i<48;i++) {float a=i*Mathf.PI*2/48;shock.SetPosition(i,new Vector3(Mathf.Sin(a),.015f,Mathf.Cos(a))*Mathf.Lerp(.12f,effectRadius,Mathf.SmoothStep(0,1,t)));}
             shock.widthMultiplier=.04f*(1-t);
         }
         private void OnDestroy(){if(smoke!=null){if(UnityEngine.Application.isPlaying)Destroy(smoke);else DestroyImmediate(smoke);}}

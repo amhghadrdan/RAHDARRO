@@ -157,17 +157,18 @@ namespace EscapeWay.Tests
             }
         }
 
-        [UnityTest] public IEnumerator RepeatedSettingsNavigationLeavesTheReferenceArtworkUnobstructed()
+        [UnityTest] public IEnumerator RepeatedSettingsNavigationReleasesThePreviousCharacterStage()
         {
             for (int visit = 0; visit < 4; visit++)
             {
-                Assert.That(ActiveStages(), Is.Empty);
+                var home = ActiveStages().Single();
                 Object.FindObjectsOfType<Button>().Single(button => button.name == "Settings").onClick.Invoke();
                 yield return null;
                 var settings = Object.FindObjectOfType<ReferenceSettings>();
                 Assert.That(settings, Is.Not.Null);
-                Assert.That(settings.Character, Is.Null);
-                Assert.That(ActiveStages(), Is.Empty);
+                Assert.That(settings.Character, Is.Not.Null);
+                Assert.That(ActiveStages().Contains(home), Is.False);
+                Assert.That(ActiveStages().Length, Is.EqualTo(settings.Character.gameObject.activeInHierarchy ? 1 : 0));
                 settings.Back();
                 yield return null;
                 yield return null;

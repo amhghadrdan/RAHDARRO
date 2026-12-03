@@ -91,7 +91,11 @@ namespace EscapeWay.Application
             lastTick = Time.realtimeSinceStartupAsDouble;
             Screen.orientation = ScreenOrientation.Portrait;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+#if UNITY_EDITOR
+            UnityEngine.Application.runInBackground = !string.IsNullOrWhiteSpace(testDirectory);
+#else
             UnityEngine.Application.runInBackground = false;
+#endif
             UnityEngine.Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
         }

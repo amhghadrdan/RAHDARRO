@@ -38,12 +38,12 @@ namespace EscapeWay.Tests
         [UnityTest]public IEnumerator ReferencePagesAreClickableAndKeepLiveSettings()
         {
             var menu = Object.FindObjectOfType<MenuPresenter>();
-            var composition = menu.pages[0].transform.Find("PortraitComposition");
-            var picture = composition.GetComponent<Image>().sprite;
-            Assert.That(picture.name, Is.EqualTo("Home"));
-            Assert.That(composition.GetComponent<AspectRatioFitter>().aspectRatio, Is.EqualTo(picture.rect.width / picture.rect.height));
-            Assert.That(menu.startButton.image.color.a, Is.Zero);
-            Assert.That(menu.GetComponentInChildren<MenuCharacter>(), Is.Null);
+            var composition = menu.pages[0].transform.Find("Environment/Artwork");
+            var picture = composition.GetComponent<RawImage>().texture;
+            Assert.That(picture.name, Is.EqualTo("Home").Or.EqualTo("HomeWide"));
+            Assert.That(composition.GetComponent<AspectRatioFitter>().aspectRatio, Is.EqualTo((float)picture.width / picture.height));
+            Assert.That(menu.startButton.image.color.a, Is.EqualTo(1));
+            Assert.That(menu.GetComponentInChildren<MenuCharacter>().RenderedCharacter, Is.EqualTo(3));
             foreach (var text in menu.GetComponentsInChildren<TMPro.TMP_Text>(true))
                 Assert.AreSame(menu.catalog.font, text.font, "Menu labels must render in the Persian font");
 

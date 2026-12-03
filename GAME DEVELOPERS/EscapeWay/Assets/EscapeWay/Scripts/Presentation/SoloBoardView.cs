@@ -24,8 +24,12 @@ namespace EscapeWay.Presentation
         [SerializeField] private Material valid,invalid;
         [SerializeField] private int arenaLevel;
         private Material ownedValid,ownedInvalid;
+        private Material ghost;
+        private Material horizonMaterial;
+        private Transform horizon;
+        private Mesh horizonMesh;
         private int lastWidth,lastHeight;private Rect lastSafe;
-        private const float IdleDuration=.8f,PoseBlendDuration=.06f,TurnDuration=.065f;
+        private const float IdleDuration=.8f,PoseBlendDuration=.085f,TurnDuration=.105f;
         private readonly PawnMotion[] pawnMotion=new PawnMotion[2];
         private sealed class PawnMotion
         {
@@ -60,7 +64,7 @@ namespace EscapeWay.Presentation
             catalog=assets;QualitySettings.antiAliasing=2;QualitySettings.shadowDistance=40;QualitySettings.pixelLightCount=2;
             RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.55f,.61f,.70f);RenderSettings.skybox=null;RenderSettings.fog=false;
             RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;RenderSettings.customReflection=catalog.environment;RenderSettings.reflectionIntensity=1;
-            BuildArena(state.config.progressionLevel);
+            BuildArena(state.config);
             boardCamera=new GameObject("BoardCamera").AddComponent<Camera>();boardCamera.transform.SetParent(transform,false);
             boardCamera.tag="MainCamera";boardCamera.orthographic=true;boardCamera.clearFlags=CameraClearFlags.SolidColor;boardCamera.backgroundColor=UiKit.Navy;
             boardCamera.cullingMask=~(1<<31);boardCamera.nearClipPlane=.1f;boardCamera.farClipPlane=100;boardCamera.gameObject.AddComponent<AudioListener>();
@@ -91,6 +95,7 @@ namespace EscapeWay.Presentation
             physicalDice.Build(catalog,boardCamera);physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
             if(state.die1>0&&state.die2>0)physicalDice.ShowResult(state.die1,state.die2);
             else physicalDice.ShowResult(1,1);
+            SetHorizon(state);
             Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);physicalDice.Refit();
         }
         // Reconnect a saved scene without replacing the arena, lights, dice or UI.
@@ -100,7 +105,7 @@ namespace EscapeWay.Presentation
             {
                 var previous=transform.Find("SharedGameArena");
                 if(previous!=null){previous.gameObject.SetActive(false);Destroy(previous.gameObject);}
-                frontScenery.Clear();frontSceneryHidden=false;BuildArena(state.config.progressionLevel);
+                frontScenery.Clear();frontSceneryHidden=false;BuildArena(state.config);
             }
             else
             {
@@ -132,6 +137,7 @@ namespace EscapeWay.Presentation
             if(cameraRig!=null)cameraRig.Initialize(boardCamera,catalog.presentation,Position(state.players[0].position));
             physicalDice.SetVisible(state.config.mode==MatchMode.Arcade);
             physicalDice.ShowResult(state.die1>0?state.die1:1,state.die2>0?state.die2:1);
+            SetHorizon(state);
             Sync(state);Refit(Screen.width,Screen.height,Screen.safeArea);physicalDice.Refit();
         }
         private void SetIdentity(LineRenderer line, int player)
@@ -145,13 +151,14 @@ namespace EscapeWay.Presentation
                 line.SetPosition(j, new Vector3(Mathf.Sin(angle) * .475f, .055f, Mathf.Cos(angle) * .475f));
             }
         }
-        private void BuildArena(int level)
+        private void BuildArena(MatchConfig config)
         {
+            int level = config.progressionLevel;
             arenaLevel=level;
             GameObject progressionArena=null;
-            if(level>=1&&level<=PlayerProgression.MaxLevel)
+            if(config.IsCampaign || level>=1&&level<=PlayerProgression.MaxLevel)
             {
-                string environment=ProgressionArenas[PlayerProgression.EnvironmentForLevel(level)];
+                string environment = ProgressionArenas[config.IsCampaign ? (int)config.campaign.environment : PlayerProgression.EnvironmentForLevel(level)];
                 progressionArena=Resources.Load<GameObject>($"ProgressionArenas/{environment}/{environment}");
             }
             var arena=Instantiate(progressionArena!=null?progressionArena:catalog.arena,transform);
@@ -199,6 +206,48 @@ namespace EscapeWay.Presentation
                 }
             }
         }
+
+        private void SetHorizon(MatchState state)
+        {
+            var shader = Resources.Load<Shader>("PortalTheme/ArenaSky");
+            if (shader == null) return;
+            if (horizon == null)
+            {
+                horizon = new GameObject("ArenaHorizon", typeof(MeshFilter), typeof(MeshRenderer)).transform;
+                horizon.SetParent(boardCamera.transform, false);
+                horizon.localPosition = Vector3.forward * (boardCamera.farClipPlane * .91f);
+                horizonMesh = new Mesh { name = "Arena horizon quad" };
+                horizonMesh.vertices = new[]
+                {
+                    new Vector3(-.5f,-.5f,0), new Vector3(-.5f,.5f,0),
+                    new Vector3(.5f,.5f,0), new Vector3(.5f,-.5f,0)
+                };
+                horizonMesh.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
+                horizonMesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                horizon.GetComponent<MeshFilter>().sharedMesh = horizonMesh;
+                horizonMaterial = new Material(shader);
+                var plane = horizon.GetComponent<MeshRenderer>();
+                plane.sharedMaterial = horizonMaterial;
+                plane.shadowCastingMode = ShadowCastingMode.Off;
+                plane.receiveShadows = false;
+            }
+            int current = state.config.IsCampaign ? (int)state.config.campaign.environment :
+                PlayerProgression.EnvironmentForLevel(Mathf.Clamp(state.config.progressionLevel, 1, PlayerProgression.MaxLevel));
+            horizonMaterial.mainTexture = PortalTheme.World((CampaignEnvironment)current);
+        }
+
+        private void LateUpdate()
+        {
+            if (horizon == null || horizonMaterial.mainTexture == null) return;
+            float aspect = boardCamera.aspect;
+            var art = horizonMaterial.mainTexture;
+            float artRatio = (float)art.width / art.height;
+            float size = boardCamera.orthographicSize * 2.015f;
+            horizon.localScale = new Vector3(size * aspect, size, 1);
+            var crop = new Vector2(Mathf.Min(1, aspect / artRatio), Mathf.Min(1, artRatio / aspect));
+            horizonMaterial.mainTextureScale = crop;
+            horizonMaterial.mainTextureOffset = (Vector2.one - crop) * .5f;
+        }
         private void BeginPawnAction(int player)
         {
             var motion=pawnMotion[player];motion.Capture();motion.acting=true;motion.settling=false;
@@ -230,12 +279,23 @@ namespace EscapeWay.Presentation
             foreach(var w in state.walls)
             {
                 if(!w.Alive){if(walls.TryGetValue(w.id,out var old)){Destroy(old.gameObject);walls.Remove(w.id);}continue;}
-                if(!walls.TryGetValue(w.id,out var view))
-                {
-                    view=new GameObject("Wall_"+w.id+"_"+w.kind).AddComponent<WallPresentationV4>();view.transform.SetParent(transform,false);view.transform.position=Anchor(w);view.transform.rotation=Quaternion.Euler(0,w.orientation==WallOrientation.Horizontal?0:90,0);view.Build(catalog,(int)w.kind);walls.Add(w.id,view);
-                }
-                view.SetDamage(w.health/(float)InitialHealth(state,w));view.SetDefense(state.config.IsCampaign && CampaignRules.HasShield(w, state.turn) ? 40 : w.shield,w.plantTicks);
+                var view = EnsureWall(state, w);
+                view.SetDamage(w.health/(float)InitialHealth(state,w), w.health);
+                view.SetDefense(state.config.IsCampaign && CampaignRules.HasShield(w, state.turn) ? 40 : w.shield,w.plantTicks);
             }
+        }
+
+        private WallPresentationV4 EnsureWall(MatchState state, WallState wall)
+        {
+            if (walls.TryGetValue(wall.id, out var view)) return view;
+            view = new GameObject("Wall_" + wall.id + "_" + wall.kind).AddComponent<WallPresentationV4>();
+            view.transform.SetParent(transform, false);
+            view.transform.position = Anchor(wall);
+            view.transform.rotation = Quaternion.Euler(0, wall.orientation == WallOrientation.Horizontal ? 0 : 90, 0);
+            view.Build(catalog, (int)wall.kind);
+            if (state.config.IsCampaign) view.SetWorldStyle(state.config.campaign.environment);
+            walls.Add(wall.id, view);
+            return view;
         }
         public Vector3 WallAimPoint(int id)
         {
@@ -306,7 +366,23 @@ namespace EscapeWay.Presentation
         {
             ClearPreview();preview=Instantiate(catalog.walls[(int)kind],transform);preview.name="EquipmentPreview";
             preview.transform.position=new Vector3(c.x-3.5f,.16f,c.y-3.5f);preview.transform.rotation=Quaternion.Euler(0,o==WallOrientation.Horizontal?0:90,0);
-            foreach(var r in preview.GetComponentsInChildren<Renderer>()){var mats=r.sharedMaterials;for(int i=0;i<mats.Length;i++)mats[i]=legal?valid:invalid;r.sharedMaterials=mats;}
+            if (ghost == null)
+            {
+                var shader = Resources.Load<Shader>("PortalTheme/Hologram");
+                if (shader != null) ghost = new Material(shader);
+            }
+            var tint = legal ? new Color(.26f, 1, .84f, .43f) : new Color(1f, .23f, .21f, .48f);
+            var values = new MaterialPropertyBlock();
+            values.SetColor("_Color", tint);
+            foreach (var renderer in preview.GetComponentsInChildren<Renderer>())
+            {
+                var materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++) materials[i] = ghost != null ? ghost : legal ? valid : invalid;
+                renderer.sharedMaterials = materials;
+                renderer.SetPropertyBlock(values);
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+            }
+            MarkEffect(preview.transform.position, legal, true);
         }
         public void PreviewBomb(MatchState state, IReadOnlyList<MatchEvent> impacts)
         {
@@ -336,34 +412,12 @@ namespace EscapeWay.Presentation
         public IEnumerator Play(MatchEvent e,MatchState state)
         {
             while(Paused)yield return null;
-            if(e.kind=="move")
-            {
-                var pawn=pawns[e.player];BeginPawnAction(e.player);float actionElapsed=0;
-                foreach(var c in e.path){var from=pawn.transform.position;var to=Position(c);var facing=pawn.transform.rotation;float phase=pawnMotion[e.player].walkPhase;
-                    cameraRig?.FocusAction(to,.3f);
-                    GameAudio.Instance?.Play("move");yield return Wait(MatchPacing.Move,t=>{
-                        Turn(pawn,facing,to-from,t*MatchPacing.Move);pawn.transform.position=Vector3.Lerp(from,to,t);
-                        if(e.player==0)cameraRig?.FollowHuman(pawn.transform.position);
-                        // One recovery step per cell, with alternating feet across moves.
-                        SamplePawnAction(e.player,"Walk",Mathf.Repeat(phase+t*.5f,1),actionElapsed+t*MatchPacing.Move);
-                    });pawn.transform.position=to;pawnMotion[e.player].walkPhase=Mathf.Repeat(phase+.5f,1);actionElapsed+=MatchPacing.Move;}
-                if(e.player==0)cameraRig?.FollowHuman(pawn.transform.position);
-                EndPawnAction(e.player);
-            }
-            else if (e.kind == "teleport")
-            {
-                var pawn = pawns[e.player];
-                var to = Position(e.path[0]);
-                pawn.transform.position = to;
-                if (e.player == 0) cameraRig?.FollowHuman(to);
-                yield return Wait(.2f);
-            }
-            else if(e.kind=="wall")
-            {
-                var wall=state.walls.Find(w=>w.id==e.wallId);var pawn=pawns[e.player];var facing=pawn.transform.rotation;var direction=Anchor(wall)-pawn.transform.position;BeginPawnAction(e.player);
-                cameraRig?.FocusAction(Anchor(wall),.45f);
-                GameAudio.Instance?.Play("wall");yield return Wait(MatchPacing.Wall,t=>{Turn(pawn,facing,direction,t*MatchPacing.Wall);SamplePawnAction(e.player,"Interact",t,t*MatchPacing.Wall);});EndPawnAction(e.player);Sync(state);
-            }
+            if(e.kind=="move") yield return WalkTo(e);
+            else if (e.kind == "teleport") yield return Passage(e);
+            else if (e.kind == "wall") yield return RaiseWall(e, state);
+            else if (e.kind == "shield") yield return CastShield(e, state);
+            else if (e.kind == "shock" || e.kind == "trap") yield return ElectricStrike(e);
+            else if (e.kind == "skip") yield return Echo("LostTurn", pawns[e.player].transform.position, .42f, catalog.gold);
             else if(e.kind=="bomb"&&walls.ContainsKey(e.wallId))
             {
                 var pawn=pawns[e.player];var to=WallAimPoint(e.wallId);var facing=pawn.transform.rotation;var direction=to-pawn.transform.position;BeginPawnAction(e.player);
@@ -374,13 +428,22 @@ namespace EscapeWay.Presentation
                 GameAudio.Instance?.Play("bomb");
                 var impact=new GameObject("BombImpact_"+e.bombKind).AddComponent<ImpactPresentationV4>();impact.transform.SetParent(transform,false);impact.transform.position=to;impact.Build(catalog);impact.SetStyle(e.bombKind);
                 // Leave the first impact frame visible while damage events begin.
+                impact.effectRadius = state.config.IsCampaign || e.bombKind != BombKind.Magic ? .70f : 1.33f;
                 yield return Wait(MatchPacing.ImpactLead,t=>impact.Sample(t*.15f));StartCoroutine(FadeImpact(impact));
             }
             else if(e.kind=="damage"&&walls.TryGetValue(e.wallId,out var view))
             {
                 cameraRig?.FocusAction(view.transform.position,.85f);
                 if(e.healthAfter==0){yield return Wait(MatchPacing.Destruction,t=>view.SampleDestruction(t*.75f));Destroy(view.gameObject);walls.Remove(e.wallId);}
-                else {var w=state.walls.Find(v=>v.id==e.wallId);yield return Wait(MatchPacing.Damage,t=>view.SetDamage(Mathf.Lerp(e.healthBefore,e.healthAfter,t)/InitialHealth(state,w)));}
+                else
+                {
+                    var wall = state.walls.Find(v => v.id == e.wallId);
+                    yield return Wait(MatchPacing.Damage, t =>
+                    {
+                        float value = Mathf.Lerp(e.healthBefore, e.healthAfter, t);
+                        view.SetDamage(value / InitialHealth(state, wall), Mathf.RoundToInt(value));
+                    });
+                }
             }
             else if(e.kind=="roll")
             {
@@ -394,6 +457,61 @@ namespace EscapeWay.Presentation
                     if(!state.IsOpeningBombRoll)physicalDice.SetVisible(false);
                 }
             }
+        }
+
+        private IEnumerator WalkTo(MatchEvent move)
+        {
+            int player = move.player;
+            var pawn = pawns[player];
+            var motion = pawnMotion[player];
+            BeginPawnAction(player);
+            float actionElapsed = 0;
+            foreach (var cell in move.path)
+            {
+                var from = pawn.transform.position;
+                var to = Position(cell);
+                var facing = pawn.transform.rotation;
+                float phase = motion.walkPhase;
+                bool landed = false;
+                cameraRig?.FocusAction(to, .25f);
+                yield return Wait(MatchPacing.Move, t =>
+                {
+                    Turn(pawn, facing, to - from, t * MatchPacing.Move);
+                    float stride = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.08f, .94f, t));
+                    pawn.transform.position = Vector3.Lerp(from, to, stride);
+                    if (player == 0) cameraRig?.FollowHuman(pawn.transform.position);
+                    SamplePawnAction(player, "Walk", Mathf.Repeat(phase + stride * .5f, 1),
+                        actionElapsed + t * MatchPacing.Move);
+                    float weight = -.018f * Mathf.Sin(Mathf.PI * Mathf.InverseLerp(0, .22f, t))
+                        + .037f * Mathf.Sin(Mathf.PI * Mathf.InverseLerp(.18f, .84f, t))
+                        - .017f * Mathf.Sin(Mathf.PI * Mathf.InverseLerp(.78f, 1, t));
+                    pawn.ShiftWeight(weight);
+                    if (!landed && t >= .80f)
+                    {
+                        landed = true;
+                        GameAudio.Instance?.Play("move");
+                        StartCoroutine(StepDust(to, player));
+                    }
+                });
+                pawn.transform.position = to;
+                motion.walkPhase = Mathf.Repeat(phase + .5f, 1);
+                actionElapsed += MatchPacing.Move;
+            }
+            if (player == 0) cameraRig?.FollowHuman(pawn.transform.position);
+            EndPawnAction(player);
+        }
+
+        private IEnumerator StepDust(Vector3 position, int player)
+        {
+            var dust = Outline("FootContact", position + Vector3.up * .037f, 16, .16f, .018f,
+                player == 0 ? catalog.cyan : catalog.gold);
+            var stroke = dust.GetComponent<LineRenderer>();
+            yield return Wait(.18f, t =>
+            {
+                dust.transform.localScale = Vector3.one * Mathf.Lerp(.55f, 1.65f, t);
+                stroke.widthMultiplier = .018f * (1 - t);
+            });
+            Destroy(dust);
         }
         public IEnumerator ReturnCamera()
         {
@@ -410,8 +528,9 @@ namespace EscapeWay.Presentation
         }
         private void OnDestroy()
         {
-            foreach(var material in new[]{ownedValid,ownedInvalid})
+            foreach(var material in new[]{ownedValid,ownedInvalid,ghost,horizonMaterial})
                 if(material!=null){if(UnityEngine.Application.isPlaying)Destroy(material);else DestroyImmediate(material);}
+            if (horizonMesh != null) { if (UnityEngine.Application.isPlaying) Destroy(horizonMesh); else DestroyImmediate(horizonMesh); }
         }
     }
 }

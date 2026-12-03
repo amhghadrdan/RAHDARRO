@@ -185,7 +185,7 @@ namespace EscapeWay.Presentation
                     for(int y=0;y<9;y++)for(int x=0;x<9;x++){var p=solo.board.boardCamera.WorldToScreenPoint(new Vector3(x-4,.16f,y-4));data.cells.Add(new BoardPoint {x=x,y=y,screenX=p.x,screenY=Screen.height-p.y});}
                     for(int y=0;y<8;y++)for(int x=0;x<8;x++){var p=solo.board.boardCamera.WorldToScreenPoint(new Vector3(x-3.5f,.16f,y-3.5f));data.anchors.Add(new BoardPoint {x=x,y=y,screenX=p.x,screenY=Screen.height-p.y});}
                 }
-                string telemetryPath = Path.Combine(UnityEngine.Application.persistentDataPath, "telemetry.json");
+                string telemetryPath = Path.Combine(DebugDirectory(), "telemetry.json");
                 File.WriteAllText(telemetryPath + ".tmp", JsonUtility.ToJson(data));
                 if (File.Exists(telemetryPath)) File.Replace(telemetryPath + ".tmp", telemetryPath, null); else File.Move(telemetryPath + ".tmp", telemetryPath);
             }
@@ -199,7 +199,14 @@ namespace EscapeWay.Presentation
             var data = new Performance { frames = sorted.Length, seconds = frameSeconds, meanFps = sorted.Length / frameSeconds,
                 p95FrameMs = sorted[(int)(sorted.Length * .95)] * 1000, p99FrameMs = sorted[(int)(sorted.Length * .99)] * 1000,
                 maxFrameMs = sorted[sorted.Length - 1] * 1000, managedBytes = GC.GetTotalMemory(false), framesOver33ms = over33, framesOver50ms = over50 };
-            File.WriteAllText(Path.Combine(UnityEngine.Application.persistentDataPath, "performance.json"), JsonUtility.ToJson(data));
+            File.WriteAllText(Path.Combine(DebugDirectory(), "performance.json"), JsonUtility.ToJson(data));
+        }
+        private static string DebugDirectory()
+        {
+            var testDirectory = Environment.GetEnvironmentVariable("ESCAPEWAY_TEST_DATA_DIR");
+            string directory = string.IsNullOrWhiteSpace(testDirectory) ? UnityEngine.Application.persistentDataPath : testDirectory;
+            Directory.CreateDirectory(directory);
+            return directory;
         }
         private void OnApplicationPause(bool paused) { if (paused) WritePerformance(); }
         private void OnDestroy() { if (instance == this) { WritePerformance(); instance = null; } }

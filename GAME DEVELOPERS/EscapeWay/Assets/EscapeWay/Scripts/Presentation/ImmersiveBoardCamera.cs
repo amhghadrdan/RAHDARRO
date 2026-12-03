@@ -7,9 +7,11 @@ namespace EscapeWay.Presentation
     // Straight board view with user zoom, manual pan and forward visibility after each human step.
     public sealed class ImmersiveBoardCamera : MonoBehaviour
     {
-        public const float MinZoomScale=.48f, MaxZoomScale=1f, DefaultZoomScale=.75f;
+        public const float MinZoomScale=.48f, MaxZoomScale=1f, DefaultZoomScale=.88f;
         // Also clears the raised confirmation/caption panels, not just the normal toolbar.
-        public static readonly Rect PlayableRegion=new Rect(.04f,.34f,.92f,.43f);
+        public static readonly Rect PlayableRegion=new Rect(.04f,.345f,.92f,.475f);
+        private static readonly Rect DesktopRegion=new Rect(.216f,.212f,.568f,.673f);
+        public Rect PlayableViewport => aspect > 1.16f ? DesktopRegion : PlayableRegion;
         public Camera Camera { get; private set; }
         public bool Overview { get; private set; }
         public bool Moving => Mathf.Abs(viewBlend-(Overview?1:0))>.001f || Mathf.Abs(action-desiredAction)>.001f;
@@ -65,7 +67,7 @@ namespace EscapeWay.Presentation
         public bool ContainsPlayablePoint(Vector2 screen)
         {
             if(Camera==null||!Camera.pixelRect.Contains(screen))return false;
-            return PlayableRegion.Contains(Camera.ScreenToViewportPoint(screen));
+            return PlayableViewport.Contains(Camera.ScreenToViewportPoint(screen));
         }
         public void Pan(Vector2 previous,Vector2 current)
         {
@@ -101,13 +103,14 @@ namespace EscapeWay.Presentation
                 var p=inverse*new Vector3(xi==0?-5.3f:5.3f,hi==0?-.8f:2.4f,zi==0?-5.3f:5.3f);
                 minX=Mathf.Min(minX,p.x);maxX=Mathf.Max(maxX,p.x);minY=Mathf.Min(minY,p.y);maxY=Mathf.Max(maxY,p.y);
             }
-            float overviewSize=Mathf.Max((maxX-minX)/(2*aspect*PlayableRegion.width),(maxY-minY)/(2*PlayableRegion.height))*1.035f;
+            var region = PlayableViewport;
+            float overviewSize=Mathf.Max((maxX-minX)/(2*aspect*region.width),(maxY-minY)/(2*region.height))*1.035f;
             float size=overviewSize*ZoomScale;
             var closeCenter=inverse*Vector3.Lerp(pan,new Vector3(focus.x,.7f,focus.z),action*.35f);
             if(followHuman)closeCenter=KeepForwardRouteVisible(closeCenter,inverse,size);
             var center=Vector3.Lerp(closeCenter,new Vector3((minX+maxX)*.5f,(minY+maxY)*.5f,0),Mathf.SmoothStep(0,1,viewBlend));
-            center.x-=(PlayableRegion.center.x-.5f)*2*size*aspect;
-            center.y-=(PlayableRegion.center.y-.5f)*2*size;
+            center.x-=(region.center.x-.5f)*2*size*aspect;
+            center.y-=(region.center.y-.5f)*2*size;
             Camera.orthographicSize=size;
             Camera.transform.SetPositionAndRotation(rotation*new Vector3(center.x,center.y,-30),rotation);
         }
@@ -120,7 +123,8 @@ namespace EscapeWay.Presentation
                 var p=inverse*new Vector3(human.x+(x==0?-1.1f:1.1f),human.y+(y==0?0:settings.pawnHeight+.15f),z==0?rear:front);
                 if(first){bounds=new Bounds(p,Vector3.zero);first=false;}else bounds.Encapsulate(p);
             }
-            float halfWidth=size*aspect*PlayableRegion.width-.12f,halfHeight=size*PlayableRegion.height-.12f;
+            var region = PlayableViewport;
+            float halfWidth=size*aspect*region.width-.12f,halfHeight=size*region.height-.12f;
             center.x=Fit(center.x,bounds.min.x,bounds.max.x,halfWidth);
             center.y=Fit(center.y,bounds.min.y,bounds.max.y,halfHeight);
             return center;

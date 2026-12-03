@@ -37,9 +37,12 @@ namespace EscapeWay.Presentation
 
         public static string Environment(CampaignStage stage) => Environments[(int)stage.environment];
         public static string Goal(CampaignStage stage) => stage.goal == GoalRule.Center ? "مرکز صفحه" : "لبهٔ مقابل";
+        public static string Effect(CampaignStage stage) => Effects[(int)stage.environment];
+        public static string Wall(CampaignStage stage) => $"دیوار {Walls[(int)stage.environment]}";
+        public static string Difficulty(CampaignStage stage) => stage.number <= 4 ? "مبتدی" : stage.number <= 6 ? "متوسط" : "سخت";
         public static string Stage(CampaignStage stage, int seconds) =>
-            $"مرحلهٔ {stage.number} • {Environment(stage)} • {(stage.number <= 4 ? "مبتدی" : stage.number <= 6 ? "متوسط" : "سخت")}\n" +
-            $"{Effects[(int)stage.environment]}\n" +
+            $"مرحلهٔ {stage.number} • {Environment(stage)} • {Difficulty(stage)}\n" +
+            $"{Effect(stage)}\n" +
             "حرکت عادی: یک خانهٔ مجاور در هر نوبت\n" +
             $"مقصد: {Goal(stage)} • زمان کل {seconds / 60} دقیقه • {CampaignRules.WallCount} دیوار {Walls[(int)stage.environment]} ({stage.wallHealth} سلامت)";
     }

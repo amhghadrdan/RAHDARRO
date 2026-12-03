@@ -72,8 +72,10 @@ namespace EscapeWay.Tests
             Press("Campaign");
             Press("MapRight");
             Assert.That(Button("ViewStages").interactable, Is.False);
-            Assert.That(GameObject.Find("MapState").GetComponent<TMP_Text>().text, Does.Contain("قفل"));
+            Assert.That(GameObject.Find("MapState").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain("قفل"));
             Press("Map0");
+            Assert.That(GameObject.Find("CampaignMaps"), Is.Not.Null);
+            Press("ViewStages");
             Assert.That(Button("Stage2").interactable, Is.False);
             Assert.That(Object.FindObjectsOfType<Button>().Any(b => b.name == "Stage3"), Is.False);
             Press("Characters");
@@ -139,7 +141,6 @@ namespace EscapeWay.Tests
             yield return null;
             Press("StartSetup");
             Press("Campaign");
-            Press("Map0");
             Press("Resume");
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.Paused);
             Assert.That(GameSession.Instance.Engine.State.matchId, Is.EqualTo(id));
@@ -163,7 +164,7 @@ namespace EscapeWay.Tests
             yield return null;
             yield return WaitUntil(() => GameSession.Instance != null && GameSession.Instance.catalog != null);
             yield return null;
-            Press("StartSetup"); Press("Campaign"); Press("Map3"); Press("Characters"); Press("Start");
+            Press("StartSetup"); Press("Campaign"); Press("Map3"); Press("ViewStages"); Press("Characters"); Press("Start");
             var session = GameSession.Instance;
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
             Press("Move");
@@ -214,6 +215,7 @@ namespace EscapeWay.Tests
             Press("StartSetup");
             Press("Campaign");
             Press("Map4");
+            Press("ViewStages");
             Assert.That(Button("Stage10").interactable, Is.True);
             Press("Stage10");
             Press("Characters");
