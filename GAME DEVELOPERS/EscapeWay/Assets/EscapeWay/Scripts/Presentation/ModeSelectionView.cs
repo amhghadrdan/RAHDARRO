@@ -152,8 +152,8 @@ namespace EscapeWay.Presentation
             image.texture = art;
             image.raycastTarget = false;
             var fit = area.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectRatio = (float)art.width / art.height;
             fit.aspectMode = cover ? AspectRatioFitter.AspectMode.EnvelopeParent : AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = (float)art.width / art.height;
         }
     }
 }

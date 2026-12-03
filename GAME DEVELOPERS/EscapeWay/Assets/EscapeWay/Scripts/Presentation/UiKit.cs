@@ -108,8 +108,8 @@ namespace EscapeWay.Presentation
             rect.SetParent(slot, false);
             var fit = control.GetComponent<AspectRatioFitter>();
             if (fit == null) fit = control.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectRatio = 1;
             fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = 1;
         }
 
         public static RectTransform ScreenPanel(Transform parent, string name, string title, string subtitle = "", string background = "Home")

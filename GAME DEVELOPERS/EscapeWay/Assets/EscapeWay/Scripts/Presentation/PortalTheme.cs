@@ -42,8 +42,8 @@ namespace EscapeWay.Presentation
         {
             var fit = image.GetComponent<AspectRatioFitter>();
             if (fit == null) fit = image.gameObject.AddComponent<AspectRatioFitter>();
-            fit.aspectRatio = ratio;
             fit.aspectMode = cover ? AspectRatioFitter.AspectMode.EnvelopeParent : AspectRatioFitter.AspectMode.FitInParent;
+            fit.aspectRatio = ratio;
         }
 
         public static RawImage Background(Transform parent, string name)
