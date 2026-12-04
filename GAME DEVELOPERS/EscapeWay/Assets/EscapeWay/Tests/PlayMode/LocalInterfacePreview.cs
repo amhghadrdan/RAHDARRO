@@ -313,6 +313,7 @@ namespace EscapeWay.Tests
             yield return ClickInGameView("Shop");
             yield return CaptureSettled(view, "Shop-Stocked-9x16");
             int balance = GameSession.Instance.Campaign.Profile.coins;
+            yield return ClickInGameView("ShopItems");
             yield return ClickInGameView("Product" + (int)CampaignItem.Portal);
             yield return CaptureSettled(view, "Purchase-Confirm-9x16");
             yield return ClickInGameView("Accept");
@@ -340,7 +341,8 @@ namespace EscapeWay.Tests
                     yield return null;
                     var stage = GameSession.Instance.catalog.campaign.Stage(number);
                     var details = GameObject.Find("Details").GetComponent<RTLTMPro.RTLTextMeshPro>();
-                    Assert.That(details.OriginalText, Does.Contain(stage.wallHealth.ToString()));
+                    var durability = GameObject.Find("WallHealth").GetComponent<RTLTMPro.RTLTextMeshPro>();
+                    Assert.That(durability.OriginalText, Does.Contain(stage.wallHealth.ToString()));
                     Assert.That(details.OriginalText, Does.Contain(CampaignText.Goal(stage)));
                 }
                 yield return CaptureSettled(view, $"StagePair-{world + 1}-9x16");
@@ -348,6 +350,7 @@ namespace EscapeWay.Tests
                 yield return null;
             }
             yield return ClickInGameView("Map3");
+            yield return WaitFor(() => GameObject.Find("Map3").transform.Find("SelectionRim")?.gameObject.activeSelf == true);
             yield return ClickInGameView("ViewStages");
             yield return null;
             yield return ClickInGameView("Stage7");
@@ -358,7 +361,7 @@ namespace EscapeWay.Tests
             yield return CaptureMotion(view, "02-Character", .68f);
             yield return ClickInGameView("Back");
             yield return null;
-            Assert.That(GameObject.Find("Details").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText,
+            Assert.That(GameObject.Find("WallHealth").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText,
                 Does.Contain(GameSession.Instance.catalog.campaign.Stage(7).wallHealth.ToString()));
             yield return ClickInGameView("Characters");
             yield return null;

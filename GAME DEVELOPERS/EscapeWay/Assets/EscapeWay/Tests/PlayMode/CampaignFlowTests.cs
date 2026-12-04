@@ -62,6 +62,9 @@ namespace EscapeWay.Tests
         private static bool CanAct(GameSession session) =>
             session.ClockArmed && !session.Busy && !session.Paused && session.Engine.State.activePlayer == 0;
 
+        private static bool WorldSelected(int index) =>
+            Button("Map" + index).transform.Find("SelectionRim")?.gameObject.activeSelf == true;
+
         [UnityTest]
         public IEnumerator WinUnlocksStageAndPurchaseSurvivesSceneReloadAndResume()
         {
@@ -71,23 +74,28 @@ namespace EscapeWay.Tests
             Press("StartSetup");
             Press("Campaign");
             Press("MapRight");
+            yield return WaitUntil(() => WorldSelected(1));
             Assert.That(Button("ViewStages").interactable, Is.False);
             Assert.That(GameObject.Find("MapState").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Does.Contain("قفل"));
             Press("Map0");
+            yield return WaitUntil(() => WorldSelected(0));
             Assert.That(GameObject.Find("CampaignMaps"), Is.Not.Null);
             Press("ViewStages");
             Assert.That(Button("Stage2").interactable, Is.False);
             Assert.That(Object.FindObjectsOfType<Button>().Any(b => b.name == "Stage3"), Is.False);
-            Press("Characters");
-            Press("Back");
+            Press("StageTime0");
             Press("Characters");
             Press("Choice1");
+            Press("Back");
+            Press("Characters");
+            Assert.That(Button("Choice1").transform.Find("SelectedMarker").gameObject.activeSelf, Is.True);
             Press("Start");
 
             var session = GameSession.Instance;
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
             Assert.That(session.Engine.State.config.IsCampaign, Is.True);
             Assert.That(session.Engine.State.config.characters[0], Is.EqualTo(1));
+            Assert.That(session.Engine.State.config.totalSeconds, Is.EqualTo(180));
             Assert.That(session.Engine.State.IsOpeningBombRoll, Is.True);
             var board = Object.FindObjectOfType<SoloBoardView>();
             Assert.That(board.physicalDice.Visible, Is.True);
@@ -130,10 +138,28 @@ namespace EscapeWay.Tests
             Press("Start");
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
             Assert.That(session.Engine.State.config.progressionLevel, Is.EqualTo(2));
+            Assert.That(session.Engine.State.config.characters[0], Is.EqualTo(1));
+            Assert.That(session.Engine.State.config.totalSeconds, Is.EqualTo(180));
             Assert.That(session.Engine.State.players[0].stock[0], Is.EqualTo(1));
 
             string id = session.Engine.State.matchId;
-            session.Save(false);
+            Press("Pause");
+            Press("PauseShop");
+            var shop = GameObject.Find("CampaignShop").transform;
+            Assert.That(shop.Find("Activation").GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText,
+                Does.Contain("مرحلهٔ تازه"));
+            Press("Product0");
+            shop.Find("ModalOverlay/Dialog/Accept").GetComponent<Button>().onClick.Invoke();
+            Assert.That(session.Campaign.Profile.stock[0], Is.EqualTo(2));
+            Assert.That(session.Engine.State.players[0].stock[0], Is.EqualTo(1));
+            Assert.That(session.Paused, Is.True);
+            Press("Back");
+            Press("Cancel");
+            Press("Accept");
+            yield return WaitUntil(() => GameObject.Find("CampaignStages") != null);
+            Assert.That(GameObject.Find("Stage2").transform.Find("StatePlaque/StageState")
+                .GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText, Is.EqualTo("ذخیره‌شده"));
+
             Object.Destroy(session.gameObject);
             yield return null;
             SceneManager.LoadScene("MainMenu");
@@ -144,7 +170,8 @@ namespace EscapeWay.Tests
             Press("Resume");
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.Paused);
             Assert.That(GameSession.Instance.Engine.State.matchId, Is.EqualTo(id));
-            Assert.That(GameSession.Instance.Campaign.Profile.coins, Is.EqualTo(25));
+            Assert.That(GameSession.Instance.Campaign.Profile.coins, Is.EqualTo(20));
+            Assert.That(GameSession.Instance.Engine.State.players[0].stock[0], Is.EqualTo(1));
         }
 
         [UnityTest]
@@ -164,7 +191,9 @@ namespace EscapeWay.Tests
             yield return null;
             yield return WaitUntil(() => GameSession.Instance != null && GameSession.Instance.catalog != null);
             yield return null;
-            Press("StartSetup"); Press("Campaign"); Press("Map3"); Press("ViewStages"); Press("Characters"); Press("Start");
+            Press("StartSetup"); Press("Campaign"); Press("Map3");
+            yield return WaitUntil(() => WorldSelected(3));
+            Press("ViewStages"); Press("Characters"); Press("Start");
             var session = GameSession.Instance;
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
             Press("Move");
@@ -215,6 +244,7 @@ namespace EscapeWay.Tests
             Press("StartSetup");
             Press("Campaign");
             Press("Map4");
+            yield return WaitUntil(() => WorldSelected(4));
             Press("ViewStages");
             Assert.That(Button("Stage10").interactable, Is.True);
             Press("Stage10");
