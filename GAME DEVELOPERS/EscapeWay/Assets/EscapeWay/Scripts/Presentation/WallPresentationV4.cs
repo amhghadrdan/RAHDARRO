@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using EscapeWay.Domain;
 using EscapeWay.Infrastructure;
 using TMPro;
+using Unity.Profiling;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace EscapeWay.Presentation
 {
@@ -14,15 +16,35 @@ namespace EscapeWay.Presentation
         private TMP_Text numbers;
         private int displayedHealth = -1, displayedShield;
         private Color worldTint = Color.white;
-        private float wallLight;
+        private Color worldGlow;
+        private float polish = .32f;
+        private float paintedHealth = -1;
+        private Surface[] surfaces;
+        private MaterialPropertyBlock paint;
+        private static readonly ProfilerMarker FractureMesh = new ProfilerMarker("EscapeWay.WallFracture");
         private readonly List<Transform> fragments=new List<Transform>();
         private readonly List<Vector3> directions=new List<Vector3>();
         private readonly List<LineRenderer> cracks=new List<LineRenderer>();
         private readonly List<Mesh> ownedMeshes=new List<Mesh>();
         private VisualAssetCatalog catalog;
+
+        private readonly struct Surface
+        {
+            public readonly Renderer Renderer;
+            public readonly Material[] Materials;
+            public Surface(Renderer renderer)
+            {
+                Renderer = renderer;
+                Materials = renderer.sharedMaterials;
+            }
+        }
+
         public void Build(VisualAssetCatalog assets,int kind)
         {
             catalog=assets;intact=Instantiate(assets.walls[kind],transform);intact.name="IntactWall";
+            var renderers = intact.GetComponentsInChildren<Renderer>(true);
+            surfaces = new Surface[renderers.Length];
+            for (int i = 0; i < renderers.Length; i++) surfaces[i] = new Surface(renderers[i]);
             status = new GameObject("WallStatus").transform;
             status.SetParent(transform, false);
             status.localPosition = Vector3.up * 1.06f;
@@ -50,30 +72,84 @@ namespace EscapeWay.Presentation
                 line.SetPositions(points);line.gameObject.SetActive(false);cracks.Add(line);
             }
         }
-        public void SetWorldStyle(CampaignEnvironment world)
+        public static Color SurfaceColor(CampaignEnvironment world)
         {
             switch (world)
             {
-                case CampaignEnvironment.Forest: worldTint = new Color(.86f, .94f, .77f); break;
-                case CampaignEnvironment.Volcano: worldTint = new Color(1f, .56f, .36f); wallLight = .10f; break;
-                case CampaignEnvironment.Ice: worldTint = new Color(.43f, .83f, 1f); wallLight = .19f; break;
-                case CampaignEnvironment.Shadow: worldTint = new Color(.74f, .57f, 1f); wallLight = .15f; break;
-                case CampaignEnvironment.Neon: worldTint = new Color(.32f, 1f, .99f); wallLight = .18f; break;
+                case CampaignEnvironment.Forest: return new Color(.90f,.92f,.72f);
+                case CampaignEnvironment.Volcano: return new Color(.87f,.49f,.31f);
+                case CampaignEnvironment.Ice: return new Color(.57f,.87f,1f);
+                case CampaignEnvironment.Shadow: return new Color(.75f,.63f,.99f);
+                default: return new Color(.45f,.94f,.99f);
             }
         }
+
+        public void SetWorldStyle(CampaignEnvironment world)
+        {
+            worldTint = SurfaceColor(world);
+            switch (world)
+            {
+                case CampaignEnvironment.Forest: polish=.31f; worldGlow=Color.black; break;
+                case CampaignEnvironment.Volcano: polish=.27f; worldGlow = new Color(.24f,.050f,.018f); break;
+                case CampaignEnvironment.Ice: polish=.63f; worldGlow = new Color(.033f,.13f,.24f); break;
+                case CampaignEnvironment.Shadow: polish=.40f; worldGlow = new Color(.12f,.050f,.24f); break;
+                default: polish=.59f; worldGlow=new Color(.030f,.18f,.24f); break;
+            }
+            if (paintedHealth >= 0)
+                foreach (var surface in surfaces) PaintSurface(surface,paintedHealth);
+        }
+
+        public static void PaintPreview(GameObject preview, Material shaderMaterial, Material fallback, CampaignEnvironment world, bool legal)
+        {
+            var block = new MaterialPropertyBlock();
+            var tint = legal ? new Color(.28f,.99f,.79f,.76f) : new Color(1f,.28f,.24f,.71f);
+            var stone = SurfaceColor(world);
+            foreach (var renderer in preview.GetComponentsInChildren<Renderer>())
+            {
+                var source = renderer.sharedMaterials;
+                var destination = new Material[source.Length];
+                for (int i=0; i<destination.Length; i++) destination[i]=shaderMaterial != null ? shaderMaterial : fallback;
+                renderer.sharedMaterials=destination;
+                renderer.shadowCastingMode=ShadowCastingMode.Off;
+                renderer.receiveShadows=false;
+                for (int i=0; i<source.Length; i++)
+                {
+                    var original=source[i];
+                    block.Clear();
+                    block.SetColor("_Color",tint);
+                    if (original!=null && original.HasProperty("_Color")) block.SetColor("_SurfaceColor",original.color*stone);
+                    if (original!=null && original.HasProperty("_MainTex") && original.mainTexture!=null)
+                    {
+                        block.SetTexture("_MainTex",original.mainTexture);
+                        var scale=original.mainTextureScale;
+                        var offset=original.mainTextureOffset;
+                        block.SetVector("_MainTex_ST",new Vector4(scale.x,scale.y,offset.x,offset.y));
+                    }
+                    renderer.SetPropertyBlock(block,i);
+                }
+            }
+        }
+
         public void SetDefense(int shield,int ticks)
         {
-            if (shieldBar == null)
-                shieldBar = BoardView.Cube(status, "MagicShield", new Vector3(0, .13f, -.026f), new Vector3(.62f, .050f, .025f), catalog.gold);
-            shieldBar.SetActive(shield > 0);
-            shieldBar.transform.localScale = new Vector3(.62f * shield / 40f, .05f, .025f);
+            if (shieldBar == null && shield > 0)
+                shieldBar = BoardView.Cube(status, "MagicShield", new Vector3(0, .13f, -.026f), new Vector3(.62f, .05f, .025f), catalog.gold);
+            if (shieldBar != null)
+            {
+                shieldBar.SetActive(shield > 0);
+                shieldBar.transform.localScale = new Vector3(.62f * shield / 40f, .05f, .025f);
+            }
             if (displayedShield != shield)
             {
                 displayedShield = shield;
                 PaintValues();
             }
-            if(plantMarker==null)plantMarker=BoardView.Cube(transform,"PlantEffect",new Vector3(0,.88f,0),new Vector3(.12f,.07f,.12f),catalog.cyan);
-            plantMarker.SetActive(ticks>0);var block=new MaterialPropertyBlock();block.SetColor("_Color",new Color(.2f,1,.3f));block.SetColor("_EmissionColor",new Color(.15f,.6f,.2f));plantMarker.GetComponent<Renderer>().SetPropertyBlock(block);
+            if (plantMarker == null && ticks > 0)
+            {
+                plantMarker=BoardView.Cube(transform,"PlantEffect",new Vector3(0,.88f,0),new Vector3(.12f,.07f,.12f),catalog.cyan);
+                MatchActionVfx.Paint(plantMarker.GetComponent<Renderer>(),new Color(.25f,.96f,.37f));
+            }
+            if (plantMarker != null) plantMarker.SetActive(ticks>0);
         }
         public void SetDamage(float remaining, int hitPoints = -1)
         {
@@ -86,21 +162,25 @@ namespace EscapeWay.Presentation
             health.transform.localScale = new Vector3(.65f * remaining, .047f, .025f);
             health.transform.localPosition = new Vector3(-.325f * (1 - remaining), 0, -.025f);
             foreach(var line in cracks) line.gameObject.SetActive(remaining<.99f&&remaining>0);
-            var block=new MaterialPropertyBlock();
-            foreach(var renderer in intact.GetComponentsInChildren<Renderer>())
+            if (Mathf.Abs(remaining-paintedHealth)<.002f) return;
+            paintedHealth=remaining;
+            foreach(var surface in surfaces) PaintSurface(surface,remaining);
+        }
+
+        private void PaintSurface(Surface surface,float remaining)
+        {
+            paint ??= new MaterialPropertyBlock();
+            var wear = Color.Lerp(new Color(.54f,.34f,.27f),Color.white,remaining);
+            for (int i=0; i<surface.Materials.Length; i++)
             {
-                // Preserve each supplied material's color; a white property override erased the purple/crystal identity.
-                renderer.SetPropertyBlock(null);
-                var materials=renderer.sharedMaterials;
-                for(int i=0;i<materials.Length;i++)
-                {
-                    if(remaining>=.999f && worldTint == Color.white){renderer.SetPropertyBlock(null,i);continue;}
-                    block.Clear();var material=materials[i];
-                    var original=material.HasProperty("_Color")?material.color:Color.white;
-                    block.SetColor("_Color",original*worldTint*Color.Lerp(new Color(.65f,.40f,.30f),Color.white,remaining));
-                    if (wallLight > 0) block.SetColor("_EmissionColor", worldTint * wallLight * remaining);
-                    renderer.SetPropertyBlock(block,i);
-                }
+                var material=surface.Materials[i];
+                if (material==null) continue;
+                paint.Clear();
+                var original=material.HasProperty("_Color")?material.color:Color.white;
+                paint.SetColor("_Color",original*worldTint*wear);
+                if (worldGlow.maxColorComponent>0) paint.SetColor("_EmissionColor",worldGlow*(.38f+.62f*remaining));
+                if (material.HasProperty("_Glossiness")) paint.SetFloat("_Glossiness",Mathf.Lerp(.14f,polish,remaining));
+                surface.Renderer.SetPropertyBlock(paint,i);
             }
         }
 
@@ -115,8 +195,9 @@ namespace EscapeWay.Presentation
         public void SamplePlacement(float time)
         {
             float t = Mathf.SmoothStep(0, 1, time);
-            intact.transform.localPosition = Vector3.up * (-.60f * (1 - t));
-            intact.transform.localScale = new Vector3(Mathf.Lerp(.91f, 1, t), Mathf.Lerp(.28f, 1, t), Mathf.Lerp(.91f, 1, t));
+            float seat = t < .76f ? Mathf.Lerp(.48f,1.04f,t/.76f) : Mathf.Lerp(1.04f,1f,(t-.76f)/.24f);
+            intact.transform.localPosition = Vector3.up * (.24f * (1 - t));
+            intact.transform.localScale = new Vector3(Mathf.Lerp(.90f,1,t),seat,Mathf.Lerp(.90f,1,t));
             status.gameObject.SetActive(time > .72f);
         }
 
@@ -128,46 +209,100 @@ namespace EscapeWay.Presentation
             health.SetActive(true);
             PaintValues();
         }
+
+        private sealed class WallPiece
+        {
+            public readonly List<Vector3> Vertices = new List<Vector3>();
+            public readonly List<Vector3> Normals = new List<Vector3>();
+            public readonly List<Vector2> Uv = new List<Vector2>();
+            public readonly Dictionary<Material,List<int>> Triangles = new Dictionary<Material,List<int>>();
+
+            public void AddTriangle(Material material, Matrix4x4 toWall, Vector3[] vertices, Vector3[] normals,
+                Vector2[] uv, int a, int b, int c)
+            {
+                if (!Triangles.TryGetValue(material,out var indices))
+                {
+                    indices=new List<int>();
+                    Triangles.Add(material,indices);
+                }
+                AddVertex(a); AddVertex(b); AddVertex(c);
+
+                void AddVertex(int index)
+                {
+                    indices.Add(Vertices.Count);
+                    Vertices.Add(toWall.MultiplyPoint3x4(vertices[index]));
+                    Normals.Add(index < normals.Length ? toWall.MultiplyVector(normals[index]).normalized : Vector3.up);
+                    Uv.Add(index < uv.Length ? uv[index] : Vector2.zero);
+                }
+            }
+        }
+
         private void Fracture()
         {
-            // Divide the actual supplied geometry into eight pieces, retaining its UVs and materials.
-            var groups=new Dictionary<int,List<CombineInstance>>();var materials=new Dictionary<int,List<Material>>();
-            foreach(var filter in intact.GetComponentsInChildren<MeshFilter>())
+            // Partition the actual wall, retaining each material and its UVs.
+            var groups=new WallPiece[8];
+            foreach (var filter in intact.GetComponentsInChildren<MeshFilter>(true))
             {
-                var source=filter.sharedMesh;var renderer=filter.GetComponent<MeshRenderer>();if(source==null||renderer==null) continue;
-                var verts=source.vertices;var uv=source.uv;var normals=source.normals;
-                Matrix4x4 matrix=transform.worldToLocalMatrix*filter.transform.localToWorldMatrix;
-                for(int sub=0;sub<source.subMeshCount;sub++)
+                var source=filter.sharedMesh;
+                var renderer=filter.GetComponent<MeshRenderer>();
+                if (source==null || renderer==null) continue;
+                var materials=renderer.sharedMaterials;
+                var vertices=source.vertices;
+                var uv=source.uv;
+                var normals=source.normals;
+                var matrix=transform.worldToLocalMatrix*filter.transform.localToWorldMatrix;
+                for (int sub=0;sub<source.subMeshCount;sub++)
                 {
-                    var triangles=source.GetTriangles(sub);var buckets=new Dictionary<int,List<int>>();
-                    for(int i=0;i<triangles.Length;i+=3)
+                    var triangles=source.GetTriangles(sub);
+                    var material=materials.Length>0?materials[Mathf.Min(sub,materials.Length-1)]:null;
+                    if (material==null) material=catalog.damage;
+                    for (int i=0;i<triangles.Length;i+=3)
                     {
-                        var center=matrix.MultiplyPoint3x4((verts[triangles[i]]+verts[triangles[i+1]]+verts[triangles[i+2]])/3);
+                        int a=triangles[i],b=triangles[i+1],c=triangles[i+2];
+                        var center=matrix.MultiplyPoint3x4((vertices[a]+vertices[b]+vertices[c])/3);
                         int key=Mathf.Clamp(Mathf.FloorToInt((center.x+.95f)/.475f),0,3)+4*(center.y>.425f?1:0);
-                        if(!buckets.ContainsKey(key)) buckets[key]=new List<int>();buckets[key].AddRange(new[]{triangles[i],triangles[i+1],triangles[i+2]});
-                    }
-                    foreach(var bucket in buckets)
-                    {
-                        var piece=new Mesh {name="WallFragmentSource",vertices=verts,uv=uv,normals=normals,triangles=bucket.Value.ToArray()};ownedMeshes.Add(piece);
-                        if(!groups.ContainsKey(bucket.Key)) {groups[bucket.Key]=new List<CombineInstance>();materials[bucket.Key]=new List<Material>();}
-                        groups[bucket.Key].Add(new CombineInstance {mesh=piece,transform=matrix});
-                        materials[bucket.Key].Add(renderer.sharedMaterials[Mathf.Min(sub,renderer.sharedMaterials.Length-1)]);
+                        var piece=groups[key]??(groups[key]=new WallPiece());
+                        piece.AddTriangle(material,matrix,vertices,normals,uv,a,b,c);
                     }
                 }
             }
-            foreach(var group in groups)
+            for (int key=0; key<groups.Length; key++)
             {
-                var mesh=new Mesh {name="WallFragment_"+group.Key};mesh.CombineMeshes(group.Value.ToArray(),false,true);ownedMeshes.Add(mesh);
-                var obj=new GameObject(mesh.name,typeof(MeshFilter),typeof(MeshRenderer));obj.transform.SetParent(transform,false);
-                obj.GetComponent<MeshFilter>().sharedMesh=mesh;obj.GetComponent<MeshRenderer>().sharedMaterials=materials[group.Key].ToArray();
-                fragments.Add(obj.transform);directions.Add(new Vector3((group.Key%4-1.5f)*.7f,1.2f+(group.Key/4)*.5f,group.Key%2==0?.8f:-.8f));
+                var group=groups[key];
+                if (group==null) continue;
+                var mesh=new Mesh {name="WallFragment_"+key};
+                if (group.Vertices.Count>65535) mesh.indexFormat=IndexFormat.UInt32;
+                mesh.SetVertices(group.Vertices);
+                mesh.SetNormals(group.Normals);
+                mesh.SetUVs(0,group.Uv);
+                mesh.subMeshCount=group.Triangles.Count;
+                var materials=new Material[group.Triangles.Count];
+                int slot=0;
+                foreach (var submesh in group.Triangles)
+                {
+                    mesh.SetTriangles(submesh.Value,slot,false);
+                    materials[slot++]=submesh.Key;
+                }
+                mesh.RecalculateBounds();
+                mesh.UploadMeshData(true);
+                ownedMeshes.Add(mesh);
+                var obj=new GameObject(mesh.name,typeof(MeshFilter),typeof(MeshRenderer));
+                obj.transform.SetParent(transform,false);
+                obj.GetComponent<MeshFilter>().sharedMesh=mesh;
+                var renderer=obj.GetComponent<MeshRenderer>();
+                renderer.sharedMaterials=materials;
+                renderer.shadowCastingMode=ShadowCastingMode.Off;
+                PaintSurface(new Surface(renderer),.39f);
+                fragments.Add(obj.transform);
+                directions.Add(new Vector3((key%4-1.5f)*.74f,1.15f+(key/4)*.54f,key%2==0?.8f:-.8f));
             }
         }
         public void SampleDestruction(float time)
         {
             if (numbers != null) numbers.enabled = false;
             if(shieldBar!=null)shieldBar.SetActive(false);if(plantMarker!=null)plantMarker.SetActive(false);
-            if(fragments.Count==0) Fracture();intact.SetActive(false);healthTrack.SetActive(false);health.SetActive(false);
+            if(fragments.Count==0){using (FractureMesh.Auto()) Fracture();}
+            intact.SetActive(false);healthTrack.SetActive(false);health.SetActive(false);
             foreach(var line in cracks) line.gameObject.SetActive(false);
             for(int i=0;i<fragments.Count;i++)
             {
@@ -184,6 +319,14 @@ namespace EscapeWay.Presentation
             if (view == null) view = Camera.main;
             if (view != null) status.rotation = view.transform.rotation;
         }
-        private void OnDestroy(){foreach(var mesh in ownedMeshes) if(mesh!=null) DestroyImmediate(mesh);}
+        private void OnDestroy()
+        {
+            foreach (var mesh in ownedMeshes)
+                if (mesh!=null)
+                {
+                    if (UnityEngine.Application.isPlaying) Destroy(mesh);
+                    else DestroyImmediate(mesh);
+                }
+        }
     }
 }

@@ -52,6 +52,9 @@ namespace EscapeWay.Presentation
         private Button[] wallControls;
         private TMP_Text bombDetails, pickerClock, pickerClockLabel;
         private ReferenceIconGraphic diceIcon;
+        private readonly Queue<(MatchState state, CommandResult result)> presentationQueue =
+            new Queue<(MatchState, CommandResult)>();
+        private bool presentingCommands;
         private MatchState State => session != null ? session.Engine?.State : previewState;
         public void BuildLayout(MatchState snapshot=null)
         {
@@ -105,7 +108,15 @@ namespace EscapeWay.Presentation
             }
             overviewButton.onClick.AddListener(()=>{if(Interactive())StartCoroutine(ToggleOverview());});
             zoomInButton.onClick.AddListener(()=>ZoomCamera(.85f));zoomOutButton.onClick.AddListener(()=>ZoomCamera(1/.85f));
-            angleButton.onClick.AddListener(()=>{if(!CanControlCamera())return;pointerHeld=false;board.cameraRig.SetAngledView(!board.cameraRig.AngledView);Refresh();});
+            angleButton.onClick.AddListener(()=>
+            {
+                if(!CanControlCamera())return;
+                pointerHeld=false;
+                HidePressMarker();
+                board.cameraRig.NotifyManualControl();
+                board.cameraRig.SetAngledView(!board.cameraRig.AngledView);
+                Refresh();
+            });
             moveButton.onClick.AddListener(()=>{if(!Interactive())return;if(State.phase==MatchPhase.AwaitRoll){session.Send(CommandKind.Roll);return;}CancelPreview();});
             bombButton.onClick.AddListener(()=>Equipment(true));wallButton.onClick.AddListener(()=>Equipment(false));
             precision.transform.Find("ColumnMinus").GetComponent<Button>().onClick.AddListener(()=>Nudge(-1,0));
@@ -131,13 +142,13 @@ namespace EscapeWay.Presentation
             if (canvas.GetComponent<PortalCanvas>() == null) canvas.gameObject.AddComponent<PortalCanvas>();
             var oldTitle = safe.Find("Title");
             if (oldTitle != null) oldTitle.gameObject.SetActive(false);
-            PortalTheme.Shade(safe, "ActionShade", 0, .386f, new Color(.015f, .077f, .103f, .98f), Color.clear);
+            PortalTheme.Shade(safe, "ActionShade", 0, .343f, new Color(.015f, .059f, .084f, .94f), Color.clear);
             safe.Find("ActionShade").SetAsFirstSibling();
-            PortalTheme.Shade(safe, "HeaderShade", .803f, 1, Color.clear, new Color(.015f, .077f, .103f, .95f));
+            PortalTheme.Shade(safe, "HeaderShade", .813f, 1, Color.clear, new Color(.015f, .059f, .084f, .94f));
             safe.Find("HeaderShade").SetAsFirstSibling();
             bool useDefaultHumanLayout = humanCard.anchorMin == new Vector2(.015f, .112f) && humanCard.anchorMax == new Vector2(.985f, .174f);
             if (useDefaultHumanLayout)
-                Place(humanCard, .019f, .916f, .425f, .988f);
+                Place(humanCard, .019f, .904f, .425f, .988f);
             Place(safe.Find("Robot"), .435f, .916f, .844f, .988f);
             Place(safe.Find("MatchLevel"), .713f, .868f, .828f, .904f);
             Place(title.transform, .412f, .869f, .714f, .91f);
@@ -148,9 +159,17 @@ namespace EscapeWay.Presentation
             Place(zoomOutButton.transform, .924f, .864f, .984f, .910f);
             Place(scores[0].transform.parent, .019f, .822f, .536f, .859f);
             Place(caption.transform, .024f, .153f, .976f, .240f);
-            caption.enableAutoSizing = true; caption.fontSizeMin = 23; caption.fontSizeMax = 31;
+            Fit(caption, 22, 32);
+            Fit(title, 23, 35);
+            title.fontStyle = FontStyles.Bold;
+            Fit(cameraHint, 19, 28);
+            Fit(safe.Find("MatchLevel").GetComponent<TMP_Text>(), 17, 25);
+            captionPanel = UiKit.PanelAt(safe, "ActionStatusGlass", .024f, .153f, .976f, .240f,
+                new Color(.028f, .097f, .135f, .92f), false);
+            captionPanel.raycastTarget = false;
+            captionPanel.transform.SetSiblingIndex(caption.transform.GetSiblingIndex());
             bombDetails = UiKit.Text(safe, "BombPreview", "", .022f, .181f, .978f, .331f, 27, UiKit.Gold);
-            bombDetails.enableAutoSizing = true; bombDetails.fontSizeMin = 17; bombDetails.fontSizeMax = 27;
+            Fit(bombDetails, 17, 27);
             bombDetails.gameObject.SetActive(false);
             humanMin = humanCard.anchorMin; humanMax = humanCard.anchorMax;
             captionMin = caption.rectTransform.anchorMin; captionMax = caption.rectTransform.anchorMax;
@@ -191,81 +210,97 @@ namespace EscapeWay.Presentation
                 ReferenceIconGraphic.Add(button.transform, "Direction", ReferenceIconGraphic.Kind.Arrow, .20f, .20f, .80f, .80f, rotations[i]);
                 UiKit.Square(button.transform);
             }
-            diceIcon = ReferenceIconGraphic.Add(moveButton.transform, "DiceIcon", ReferenceIconGraphic.Kind.Dice, .25f, .36f, .75f, .88f);
-            ReferenceIconGraphic.Add(moveButton.transform, "MoveIcon", ReferenceIconGraphic.Kind.Arrow, .29f, .38f, .71f, .89f, 90);
-            wallButton.transform.Find("ActionIcon").GetComponent<Image>().sprite = catalog.visuals.wallIcons[0];
-            bombButton.transform.Find("ActionIcon").GetComponent<Image>().sprite = catalog.visuals.bombIcons[0];
+            diceIcon = ReferenceIconGraphic.Add(moveButton.transform, "DiceIcon", ReferenceIconGraphic.Kind.Dice, .071f, .20f, .31f, .80f);
+            ReferenceIconGraphic.Add(moveButton.transform, "MoveIcon", ReferenceIconGraphic.Kind.Arrow, .071f, .20f, .31f, .80f, 90);
+            FitAction(moveButton, null);
+            FitAction(wallButton, catalog.visuals.wallIcons[0]);
+            FitAction(bombButton, catalog.visuals.bombIcons[0]);
             for (int player = 0; player < 2; player++)
             {
                 var card = safe.Find(player == 0 ? "Human" : "Robot");
                 playerCards[player] = card.GetComponent<Image>();
-                var badge = UiKit.Portrait(card, "SideBadge", catalog.circleSprite, .123f, .33f, .183f, .68f);
-                badge.color = player == 0 ? UiKit.Cyan : UiKit.Gold;
+                playerCards[player].raycastTarget = false;
+                var tint = player == 0 ? UiKit.Cyan : UiKit.Gold;
+                sideBadges[player] = UiKit.Portrait(card, "SideBadge", catalog.circleSprite, .070f, .706f, .175f, .962f);
                 if (player == 1)
                 {
-                    badge.enabled = false;
-                    var diamond = ReferenceIconGraphic.Add(card, "SideDiamond", ReferenceIconGraphic.Kind.Diamond, .126f, .30f, .178f, .69f);
-                    diamond.color = UiKit.Gold;
+                    sideBadges[player].enabled = false;
+                    ReferenceIconGraphic.Add(card, "SideDiamond", ReferenceIconGraphic.Kind.Diamond, .070f, .706f, .175f, .962f).color = tint;
                 }
-                var name = card.Find("Name").GetComponent<TMP_Text>();
-                Place(name.transform, .18f, .53f, .76f, .985f);
-                name.enableAutoSizing = true; name.fontSizeMin = 17; name.fontSizeMax = 26;
-                var info = card.Find("Resources").GetComponent<TMP_Text>();
-                Place(info.transform, .04f, .025f, .975f, .45f);
-                info.enableAutoSizing = true; info.fontSizeMin = 16; info.fontSizeMax = 23;
-                Place(card.Find("Portrait"), .012f, .30f, .164f, .98f);
-                Place(clocks[player].transform, .706f, .49f, .994f, .985f);
-                clocks[player].enableAutoSizing = true; clocks[player].fontSizeMin = 22; clocks[player].fontSizeMax = 42;
+                sideBadges[player].color = tint;
+                clockRails[player] = ClockRail(card, tint);
+                shieldStatus[player] = Fit(UiKit.Text(card, "PawnShieldStatus", "سپر", .756f, .30f, .97f, .61f,
+                    22, tint), 18, 24);
+                shieldStatus[player].gameObject.SetActive(false);
+                Fit(card.Find("Name").GetComponent<TMP_Text>(), 18, 29);
+                Fit(resources[player], 17, 25);
+                Fit(clocks[player], 25, 48);
             }
+            scores[0].transform.parent.GetComponent<Image>().raycastTarget = false;
+            foreach (var score in scores) Fit(score, 17, 27);
+            PrepareBoardFeedback();
             var phoneHumanMin = humanMin;
             var phoneHumanMax = humanMax;
             PortalTheme.Responsive(safe, wide =>
             {
                 desktopHud = wide;
-                humanMin = wide && useDefaultHumanLayout ? new Vector2(.022f, .644f) : phoneHumanMin;
+                humanMin = wide && useDefaultHumanLayout ? new Vector2(.022f, .677f) : phoneHumanMin;
                 humanMax = wide && useDefaultHumanLayout ? new Vector2(.195f, .984f) : phoneHumanMax;
                 humanCard.anchorMin = humanMin;
                 humanCard.anchorMax = humanMax;
-                Place(safe.Find("Robot"), wide ? .805f : .435f, wide ? .644f : .916f,
+                Place(safe.Find("Robot"), wide ? .805f : .435f, wide ? .677f : .904f,
                     wide ? .978f : .844f, .988f);
-                Place(title.transform, wide ? .227f : .412f, wide ? .908f : .869f,
-                    wide ? .693f : .714f, wide ? .983f : .910f);
+                Place(title.transform, wide ? .225f : .022f, wide ? .930f : .859f,
+                    wide ? .693f : .486f, wide ? .981f : .899f);
                 Place(pause.transform.parent, wide ? .706f : .86f, .916f, wide ? .788f : .985f, .985f);
-                Place(overviewButton.transform, .018f, wide ? .549f : .864f, .199f, wide ? .614f : .908f);
-                Place(angleButton.transform, wide ? .018f : .210f, wide ? .463f : .864f,
-                    wide ? .199f : .405f, wide ? .528f : .908f);
-                Place(zoomInButton.transform.parent, wide ? .026f : .854f, wide ? .381f : .864f,
-                    wide ? .103f : .914f, wide ? .447f : .910f);
-                Place(zoomOutButton.transform.parent, wide ? .119f : .924f, wide ? .381f : .864f,
-                    wide ? .196f : .984f, wide ? .447f : .910f);
+                Place(overviewButton.transform, .018f, wide ? .549f : .823f, wide ? .199f : .174f, wide ? .614f : .857f);
+                Place(angleButton.transform, wide ? .018f : .184f, wide ? .463f : .823f,
+                    wide ? .199f : .358f, wide ? .528f : .857f);
+                Place(zoomInButton.transform.parent, wide ? .026f : .375f, wide ? .381f : .823f,
+                    wide ? .103f : .444f, wide ? .447f : .857f);
+                Place(zoomOutButton.transform.parent, wide ? .119f : .454f, wide ? .381f : .823f,
+                    wide ? .196f : .523f, wide ? .447f : .857f);
                 Place(scores[0].transform.parent, .019f, wide ? .271f : .822f,
-                    wide ? .199f : .536f, wide ? .364f : .859f);
+                    wide ? .199f : .984f, wide ? .364f : .856f);
+                if (!wide) Place(scores[0].transform.parent, .542f, .823f, .984f, .857f);
                 Place(scores[0].transform, .012f, wide ? .517f : .12f, wide ? .988f : .50f, wide ? .972f : .88f);
                 Place(scores[1].transform, wide ? .012f : .50f, wide ? .03f : .12f, .988f, wide ? .484f : .88f);
-                Place(cameraHint.transform, wide ? .805f : .537f, wide ? .550f : .822f, .985f, wide ? .629f : .862f);
-                Place(safe.Find("MatchLevel"), wide ? .806f : .713f, wide ? .483f : .868f,
-                    wide ? .980f : .828f, wide ? .544f : .904f);
+                Place(cameraHint.transform, wide ? .225f : .488f, wide ? .886f : .859f,
+                    wide ? .693f : .789f, wide ? .931f : .899f);
+                Place(safe.Find("MatchLevel"), wide ? .708f : .799f, wide ? .882f : .859f,
+                    wide ? .79f : .984f, wide ? .917f : .899f);
                 Place(arrows.transform, wide ? .789f : .02f, wide ? .302f : .251f,
                     wide ? .986f : .605f, wide ? .412f : .33f);
-                Place(caption.transform, wide ? .213f : .024f, wide ? .112f : .153f,
-                    wide ? .787f : .976f, wide ? .174f : .240f);
-                Place(bombDetails.transform, wide ? .214f : .022f, wide ? .108f : .181f,
-                    wide ? .786f : .978f, wide ? .202f : .331f);
+                Place(caption.transform, wide ? .217f : .024f, wide ? .116f : .134f,
+                    wide ? .783f : .976f, wide ? .204f : .223f);
+                Place(bombDetails.transform, wide ? .217f : .031f, wide ? .108f : .128f,
+                    wide ? .783f : .969f, wide ? .203f : .328f);
                 captionMin = caption.rectTransform.anchorMin;
                 captionMax = caption.rectTransform.anchorMax;
                 for (int side = 0; side < 2; side++)
                 {
                     var card = playerCards[side].transform;
-                    Place(card.Find("Portrait"), wide ? .15f : .012f, wide ? .39f : .30f,
-                        wide ? .85f : .164f, wide ? .83f : .98f);
-                    Place(card.Find("Name"), wide ? .041f : .18f, wide ? .835f : .53f,
-                        wide ? .959f : .76f, .985f);
-                    Place(card.Find("Resources"), .04f, .025f, .975f, wide ? .219f : .45f);
-                    Place(clocks[side].transform, wide ? .06f : .706f, wide ? .221f : .49f,
-                        .994f, wide ? .40f : .985f);
+                    Place(card.Find("Portrait"), wide ? .13f : .055f, wide ? .42f : .289f,
+                        wide ? .87f : .264f, wide ? .83f : .806f);
+                    Place(card.Find("Name"), wide ? .16f : .28f, .714f + (wide ? .115f : 0), .968f, .984f);
+                    Place(card.Find("Resources"), .04f, .075f, .966f, wide ? .215f : .28f);
+                    Place(clocks[side].transform, wide ? .12f : .28f, wide ? .219f : .305f,
+                        wide ? .88f : .742f, wide ? .417f : .731f);
+                    var badge = side == 0 ? sideBadges[side].transform : card.Find("SideDiamond");
+                    Place(badge, .053f, wide ? .819f : .689f, .158f, .970f);
+                    Place(shieldStatus[side].transform, wide ? .72f : .741f, wide ? .417f : .30f,
+                        .974f, wide ? .552f : .65f);
                 }
                 if (precision.activeSelf) ShowPrecision();
             });
+        }
+
+        private static void FitAction(Button button, Sprite icon)
+        {
+            Place(button.transform.Find("Label"), .30f, .07f, .976f, .93f);
+            var image = button.transform.Find("ActionIcon").GetComponent<Image>();
+            Place(image.transform, .058f, .14f, .312f, .86f);
+            if (icon != null) image.sprite = icon;
         }
 
         private static void StyleButton(Button button, bool primary = false)
@@ -340,19 +375,18 @@ namespace EscapeWay.Presentation
         private bool CameraGesturePoint(Vector2 point)
         {
             if(!CanControlCamera()||!board.cameraRig.ContainsPlayablePoint(point)||board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(point))return false;
-            if(EventSystem.current==null)return true;
-            cameraUiHits.Clear();
-            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current){position=point},cameraUiHits);
-            return cameraUiHits.Count==0;
+            return !PointerHitsHud(point);
         }
         private void ZoomCamera(float factor)
         {
             if(!CanControlCamera())return;
+            board.cameraRig.NotifyManualControl();
             board.cameraRig.ZoomBy(factor);Refresh();
         }
         // Shared touch entry points keep platform input and PlayMode gesture checks on the same route.
         public bool BeginPinch(Vector2 first,Vector2 second)
         {
+            HidePressMarker();
             pointerHeld=false;dragging=false;suppressSinglePointerUntilRelease=true;pinching=false;
             if(!CameraGesturePoint(first)||!CameraGesturePoint(second))return false;
             pinchDistance=Vector2.Distance(first,second);pinching=pinchDistance>1;return pinching;
@@ -362,6 +396,7 @@ namespace EscapeWay.Presentation
             if(!pinching||!CanControlCamera()){pinching=false;return;}
             float distance=Vector2.Distance(first,second);
             if(distance<=1)return;
+            board.cameraRig.NotifyManualControl();
             board.cameraRig.ZoomBy(pinchDistance/distance);pinchDistance=distance;
         }
         public void EndPinch(){pinching=false;pointerHeld=false;}
@@ -380,7 +415,7 @@ namespace EscapeWay.Presentation
                 else if (modal == null) Pause();
                 else if (modal.GetComponentInChildren<ReferenceSettings>() == null)
                 {
-                    var store = modal.GetComponent<CampaignMenu>();
+                    var store = modal.GetComponentInChildren<CampaignMenu>();
                     if (store != null && store.IsOpen) store.Back();
                     else
                     {
@@ -393,7 +428,20 @@ namespace EscapeWay.Presentation
                 }
                 return;
             }
-            if(!CanControlCamera()){pointerHeld=false;pinching=false;if(Input.touchCount>0)suppressSinglePointerUntilRelease=true;return;}
+            if(!CanControlCamera())
+            {
+                HidePressMarker();
+                pointerHeld = pinching = false;
+                if (Input.touchCount > 0) suppressSinglePointerUntilRelease = true;
+                return;
+            }
+            if (Interactive() && State.phase == MatchPhase.Acting && mode == InputMode.Move)
+            {
+                if (Input.GetKeyDown(KeyCode.LeftArrow)) Aim(-1, 0);
+                else if (Input.GetKeyDown(KeyCode.RightArrow)) Aim(1, 0);
+                else if (Input.GetKeyDown(KeyCode.UpArrow)) Aim(0, 1);
+                else if (Input.GetKeyDown(KeyCode.DownArrow)) Aim(0, -1);
+            }
             if (GamePreferences.MoveInput == 2 && Interactive() && mode == InputMode.Move && Time.unscaledTime > tiltAt)
             {
                 Vector3 tilt = Input.acceleration;
@@ -432,13 +480,26 @@ namespace EscapeWay.Presentation
             bool end=Input.touchCount>0?Input.GetTouch(0).phase==TouchPhase.Ended:Input.GetMouseButtonUp(0);
             if(begin)
             {
-                if(EventSystem.current!=null&&(Input.touchCount>0?EventSystem.current.IsPointerOverGameObject(Input.GetTouch(0).fingerId):EventSystem.current.IsPointerOverGameObject()))return;
-                pointerHeld=true;dragging=false;pointerStart=pointerLast=p;
-                pointerOnDice=board.physicalDice!=null&&board.physicalDice.ContainsScreenPoint(p);
+                if (PointerHitsHud(p)) return;
+                pointerOnDice = board.physicalDice != null && board.physicalDice.ContainsScreenPoint(p);
+                if (!pointerOnDice && !board.cameraRig.ContainsPlayablePoint(p)) return;
+                pointerHeld = true;
+                dragging = false;
+                pointerStart = pointerLast = p;
+                if (!pointerOnDice) ShowPressMarker(p);
             }
             if(!pointerHeld)return;
-            if(Input.touchCount>0&&Input.GetTouch(0).phase==TouchPhase.Canceled){pointerHeld=false;return;}
-            if(Vector2.Distance(p,pointerStart)>Mathf.Max(14,Screen.dpi*.075f))dragging=true;
+            if(Input.touchCount>0&&Input.GetTouch(0).phase==TouchPhase.Canceled)
+            {
+                pointerHeld = false;
+                HidePressMarker();
+                return;
+            }
+            if (!dragging && Vector2.Distance(p, pointerStart) > Mathf.Max(14, Screen.dpi * .075f))
+            {
+                dragging = true;
+                HidePressMarker();
+            }
             bool swipe = GamePreferences.MoveInput == 0 && Interactive() && mode == InputMode.Move && State.phase == MatchPhase.Acting;
             if(end && dragging && swipe)
             {
@@ -448,7 +509,12 @@ namespace EscapeWay.Presentation
             }
             if(dragging&&!swipe&&!pointerOnDice)board.cameraRig?.Pan(pointerLast, GamePreferences.Reverse ? new Vector2(2 * pointerLast.x - p.x, p.y) : p);
             pointerLast=p;
-            if(end){pointerHeld=false;if(!dragging)Tap(p);}
+            if (end)
+            {
+                pointerHeld = false;
+                HidePressMarker();
+                if (!dragging && !PointerHitsHud(p)) Tap(p);
+            }
         }
         private IEnumerator ToggleOverview()
         {
@@ -468,6 +534,7 @@ namespace EscapeWay.Presentation
                 return;
             }
             if (State.phase != MatchPhase.Acting) return;
+            ClearRejection();
             switch (mode)
             {
                 case InputMode.Move:
@@ -501,16 +568,21 @@ namespace EscapeWay.Presentation
             PreviewMove(new Cell(from.x + x, from.y + y));
         }
 
-        private void PreviewMove(Cell cell)
+        private void PreviewMove(Cell cell, bool feedback = true)
         {
+            ClearRejection();
             target = cell;
             previewTurn = State.turn;
             var from = State.players[0].position;
             Cell? portal = null;
             selected = State.config.IsCampaign ? CampaignRules.CanMove(State, target, out portal) : BoardRules.CanStep(State, from, target);
-            board.PreviewCampaignMove(target, selected, portal);
+            board.PreviewCampaignMove(from, target, selected, portal);
             if (!target.IsValid) board.MarkEffect(SoloBoardView.Position(from), false, true);
-            if (!selected) caption.text = InvalidMove(from, target);
+            if (!selected)
+            {
+                caption.text = InvalidMove(from, target);
+                RejectTarget(SoloBoardView.Position(target.IsValid ? target : from), caption.text);
+            }
             else if (portal.HasValue)
                 caption.text = $"پورتال • خروجی در ردیف {portal.Value.y + 1}، ستون {portal.Value.x + 1}";
             else if (State.config.IsCampaign && CampaignRules.IsTrap(State, target))
@@ -519,8 +591,8 @@ namespace EscapeWay.Presentation
                 bool active = CampaignRules.TriggersTrap(State, target) && !CampaignRules.HasShield(pawn, State.turn);
                 caption.text = active ? "تله فعال است • نوبت بعدی رد می‌شود" : "این بار تله اثری ندارد";
             }
-            else caption.text = "حرکت یک خانه • مقصد مشخص شده";
-            if (!selected) GameAudio.Instance?.Play("error");
+            else caption.text = $"حرکت یک خانه • ردیف {target.y + 1}، ستون {target.x + 1}";
+            if (!selected && feedback) GameAudio.Instance?.Play("error");
             ShowPrecision();
         }
 
@@ -550,18 +622,21 @@ namespace EscapeWay.Presentation
         private void Preview()
         {
             if (!wallAnchorChosen) return;
+            ClearRejection();
             var error = session.Engine.CanPlace(target.x, target.y, orientation, wallKind);
             selected = error.Length == 0;
             previewTurn = State.turn;
-            board.PreviewWall(target, orientation, wallKind, selected);
+            board.PreviewWall(target, orientation, wallKind, selected, State);
             string coordinates = $"ردیف {target.y + 1} • ستون {target.x + 1}";
             string name = State.config.IsCampaign ? $"سلامت {State.config.campaign.wallHealth}" : catalog.visuals.wallNames[(int)wallKind];
             caption.text = selected ? $"{name} • {coordinates}" : $"{coordinates}\n{error}";
+            if (!selected) RejectTarget(new Vector3(target.x - 3.5f, .22f, target.y - 3.5f), error);
             ShowPrecision();
         }
 
         private void AimBomb(int id)
         {
+            ClearRejection();
             wallId = id;
             previewTurn = State.turn;
             var impacts = session.Engine.PreviewBomb(id, bombKind);
@@ -599,7 +674,8 @@ namespace EscapeWay.Presentation
         {
             precision.SetActive(true);
             bool wall = mode == InputMode.Wall;
-            Place(precision.transform, desktopHud ? .214f : .015f, .013f, desktopHud ? .786f : .985f, wall ? .133f : .103f);
+            Place(precision.transform, desktopHud ? .216f : .015f, .013f, desktopHud ? .784f : .985f,
+                wall ? desktopHud ? .128f : .164f : .105f);
             for (int i = 0; i < wallControls.Length; i++)
             {
                 wallControls[i].gameObject.SetActive(wall);
@@ -608,7 +684,7 @@ namespace EscapeWay.Presentation
             var cancel = precision.transform.Find("Cancel");
             if (wall)
             {
-                Place(cancel, .345f, .04f, .645f, .473f);
+                Place(cancel, .337f, .04f, .645f, .473f);
                 Place(confirm.transform, .665f, .04f, .982f, .473f);
             }
             else
@@ -634,6 +710,8 @@ namespace EscapeWay.Presentation
             selected = wallAnchorChosen = false;
             target = default;
             wallId = previewTurn = -1;
+            ClearRejection();
+            HidePressMarker();
             precision.SetActive(false);
             bombDetails.text = "";
             board.ClearPreview();
@@ -658,9 +736,17 @@ namespace EscapeWay.Presentation
             var kind = mode == InputMode.Move ? CommandKind.Move : mode == InputMode.Wall ? CommandKind.PlaceWall :
                 mode == InputMode.Bomb ? CommandKind.Bomb : CommandKind.UseItem;
             var result = session.Send(kind, target, wallId, orientation, wallKind, bombKind, campaignItem);
-            if (result.accepted) return;
+            if (result.accepted)
+            {
+                GameAudio.Instance?.Play("ui");
+                return;
+            }
+            if (State.phase == MatchPhase.Finished) return;
             caption.text = result.error;
+            selected = false;
+            if (target.IsValid && mode == InputMode.Move) RejectTarget(SoloBoardView.Position(target), result.error);
             if (mode == InputMode.Bomb) bombDetails.text = "";
+            Refresh();
         }
 
         private void SelectWall(WallKind kind)
@@ -670,6 +756,8 @@ namespace EscapeWay.Presentation
             mode = InputMode.Wall;
             orientation = WallOrientation.Horizontal;
             wallAnchorChosen = selected = false;
+            previewTurn = State.turn;
+            ClearRejection();
             board.ClearPreview();
             caption.text = "اول تقاطع نصب دیوار را لمس کنید";
             ShowPrecision();
@@ -689,14 +777,12 @@ namespace EscapeWay.Presentation
             string supplies = campaign ? $"موجودی: {BombStock(player)} بمب • سهمیه: {player.bombsRemaining}" :
                 State.config.useOpeningBombQuota ? $"سهمیهٔ بمب: {player.bombsRemaining}" : $"شارژ: {player.charge}";
             if (!bombs) supplies = $"دیوار برای نصب: {player.wallsLeft}";
-            UiKit.Text(picker, "Supplies", supplies, .04f, .776f, .96f, .835f, 27, UiKit.Cyan);
+            Fit(UiKit.Text(picker, "Supplies", supplies, .04f, .763f, .96f, .84f, 26, UiKit.Cyan), 19, 26);
             int count = bombs ? 6 : 4;
-            int rows = count / 2;
+            var choices = new Button[count];
             for (int i = 0; i < count; i++)
             {
                 int index = i;
-                float x = .035f + i % 2 * .475f;
-                float top = .768f - i / 2 * (.635f / rows);
                 string label, unavailable;
                 if (bombs)
                 {
@@ -717,8 +803,12 @@ namespace EscapeWay.Presentation
                     unavailable = player.wallInventory[i] == 0 ? "موجود نیست" : "";
                 }
                 if (unavailable.Length > 0) label += "\n" + unavailable;
-                var button = UiKit.ButtonAt(picker, (bombs ? "BombType" : "WallType") + i, label,
-                    x, top - .635f / rows + .015f, x + .453f, top, false, 25);
+                var button = UiKit.ButtonAt(picker, (bombs ? "BombType" : "WallType") + i, label, 0, 0, 1, 1, false, 25);
+                choices[i] = button;
+                var sprite = bombs ? catalog.visuals.bombIcons[i] : catalog.visuals.wallIcons[i];
+                UiKit.Portrait(button.transform, "EquipmentArtwork", sprite, .05f, .13f, .29f, .87f);
+                var choiceLabel = Fit(button.GetComponentInChildren<TMP_Text>(), 16, 25);
+                Place(choiceLabel.transform, .28f, .04f, .984f, .96f);
                 button.interactable = unavailable.Length == 0;
                 button.onClick.AddListener(() =>
                 {
@@ -729,27 +819,33 @@ namespace EscapeWay.Presentation
                     mode = InputMode.Bomb;
                     selected = false;
                     wallId = -1;
+                    previewTurn = State.turn;
+                    ClearRejection();
                     board.ClearPreview();
                     caption.text = "دیوار هدف را لمس کنید";
                     ShowPrecision();
                 });
             }
-            UiKit.ButtonAt(picker, "CloseEquipment", "بازگشت", .06f, .025f, .94f, .112f, false, 30)
+            PortalTheme.Responsive(picker, wide =>
+            {
+                for (int i = 0; i < choices.Length; i++) PutChoice(choices[i], i, choices.Length, wide);
+            });
+            UiKit.ButtonAt(picker, "CloseEquipment", "بازگشت", .052f, .025f, .948f, .142f, false, 29)
                 .onClick.AddListener(ClosePicker);
         }
 
         private RectTransform OpenPicker(string name, string heading)
         {
-            var surface = UiKit.PanelAt(safe, name, .035f, .092f, .965f, .901f, PortalTheme.Ink);
+            var surface = UiKit.PanelAt(safe, name, .020f, .015f, .985f, .339f, new Color(.028f, .10f, .142f, .97f));
             var picker = surface.rectTransform;
             UiKit.Accent(surface, UiKit.Cyan);
-            PortalTheme.Responsive(picker, wide => PortalTheme.Place(picker, wide ? .22f : .035f, .092f, wide ? .78f : .965f, .901f));
-            PortalTheme.Entrance(picker);
+            PortalTheme.Responsive(picker, wide => ReflowPicker(picker, wide));
+            PortalTheme.Entrance(picker, 7);
             modal = picker.gameObject;
-            UiKit.Text(picker, "Heading", heading, .045f, .906f, .955f, .981f, 41, UiKit.Gold);
-            pickerClock = UiKit.Text(picker, "PickerActiveTime", "", .11f, .836f, .45f, .900f, 34, UiKit.Cyan, false);
-            pickerClockLabel = UiKit.Text(picker, "PickerActiveLabel", "", .46f, .836f, .91f, .900f, 29);
-            RefreshPickerClock();
+            Fit(UiKit.Text(picker, "Heading", heading, .407f, .844f, .972f, .979f, 36, UiKit.Gold), 24, 36);
+            pickerClock = Fit(UiKit.Text(picker, "PickerActiveTime", "", .028f, .864f, .282f, .969f, 31, UiKit.Cyan, false), 23, 31);
+            pickerClockLabel = Fit(UiKit.Text(picker, "PickerActiveLabel", "", .027f, .785f, .395f, .856f, 24), 17, 24);
+            Refresh();
             return picker;
         }
 
@@ -777,40 +873,68 @@ namespace EscapeWay.Presentation
             if (pickerClock != null) ClosePicker();
             ResetPreview();
             Refresh();
-            StartCoroutine(Animate(result));
+            presentationQueue.Enqueue((State, result));
+            if (!presentingCommands) StartCoroutine(DrainPresentation());
         }
-        private IEnumerator Animate(CommandResult result)
+
+        private IEnumerator DrainPresentation()
         {
-            var state = State;
-            foreach(var e in result.events)
+            presentingCommands = true;
+            while (presentationQueue.Count > 0)
             {
-                if (session == null || session.Engine?.State != state) yield break;
+                var (state, result) = presentationQueue.Dequeue();
+                if (State != state) continue;
+                yield return Animate(state, result);
+                if (State != state)
+                {
+                    board.CancelPresentation();
+                    continue;
+                }
+                board.CompletePresentation(state);
+                if (state.phase == MatchPhase.Finished)
+                {
+                    presentationQueue.Clear();
+                    yield return Finish();
+                    break;
+                }
+                if (presentationQueue.Count == 0) yield return Begin();
+            }
+            presentingCommands = false;
+        }
+
+        private IEnumerator Animate(MatchState state, CommandResult result)
+        {
+            for (int i = 0; i < result.events.Count && State == state; i++)
+            {
+                var e = result.events[i];
                 if (state.config.IsCampaign && (e.kind == "skip" || e.kind == "trap"))
                 {
                     string side = e.player == 0 ? "شما" : "ربات";
                     caption.text = e.kind == "skip" ? $"نوبت {side} رد شد" : $"تله: نوبت بعدی {side} رد می‌شود";
-                    yield return board.Play(e, state);
-                    continue;
                 }
                 if(e.kind=="turn"||e.kind=="finish")continue;
-                if(e.kind=="roll"&&state.config.useOpeningBombQuota)
-                    caption.text=e.player==0?"پرتاب تاس شما":"پرتاب تاس ربات";
+                if(e.kind=="roll") caption.text=e.player==0?"پرتاب تاس شما":"پرتاب تاس ربات";
+                if(e.kind=="move") caption.text=e.player==0?"حرکت شما":"حرکت ربات";
                 if (e.kind == "teleport") caption.text = "گذر از پورتال";
                 if (e.kind == "shield") caption.text = "سپر تا نوبت بعدی فعال شد";
                 if (e.kind == "shock") caption.text = "شوک • نوبت بعدی حریف رد می‌شود";
                 if (e.item == CampaignItem.Repair) caption.text = $"بازسازی • {e.healthAfter} سلامت";
+                if (e.kind == "bomb" && e.followingImpactCount > 0)
+                {
+                    caption.text = e.player == 0 ? "پرتاب شما" : "پرتاب ربات";
+                    var impacts = result.events.GetRange(i + 1, e.followingImpactCount);
+                    yield return board.Play(e, state, impacts);
+                    if (State == state) yield return board.PlayDamage(state, impacts);
+                    i += impacts.Count;
+                    continue;
+                }
                 yield return board.Play(e,state);
                 if (e.kind == "roll" && state.config.useOpeningBombQuota)
                 {
                     caption.text = $"{e.die1} و {e.die2} • سهمیهٔ {SideName(e.player)}: {state.players[e.player].bombsRemaining}";
-                    yield return Delay(.4f);
+                    yield return Delay(MatchPacing.OpeningQuotaHold);
                 }
             }
-            yield return board.ReturnCamera();
-            if (session == null || session.Engine?.State != state) yield break;
-            board.Sync(state);
-            if(state.phase==MatchPhase.Finished){yield return Finish();yield break;}
-            yield return Begin();
         }
         private IEnumerator Finish()
         {
@@ -835,7 +959,7 @@ namespace EscapeWay.Presentation
 
         private void PauseDialog()
         {
-            var root = UiKit.PanelAt(safe, "PauseMenu", 0, 0, 1, 1, new Color(.015f, .05f, .08f, .78f), false).rectTransform;
+            var root = UiKit.PanelAt(safe, "PauseMenu", 0, 0, 1, 1, new Color(.015f, .05f, .08f, .61f), false).rectTransform;
             modal = root.gameObject;
             var card = UiKit.PanelAt(root, "PauseGlass", .071f, .133f, .929f, .86f, PortalTheme.Ink);
             UiKit.Accent(card, UiKit.Cyan);
@@ -862,7 +986,7 @@ namespace EscapeWay.Presentation
             {
                 ClosePause();
                 session.SetPaused(false);
-                if (!precision.activeSelf) IdleCaption();
+                RefreshPausePreview();
                 Refresh();
             });
             UiKit.ButtonAt(frame, "Cancel", "ذخیره و خروج", 0, .537f, 1, .665f, false, 35).onClick.AddListener(() =>
@@ -881,7 +1005,11 @@ namespace EscapeWay.Presentation
             });
 
             UiKit.ButtonAt(frame, "Sound", "تنظیمات", 0, .225f, .484f, .349f, false, 30)
-                .onClick.AddListener(() => ReferenceSettings.Open(root, catalog, State.config.characters[0], Refresh));
+                .onClick.AddListener(() =>
+                {
+                    var settings = ReferenceSettings.Open(root, catalog, State.config.characters[0], Refresh);
+                    FitPauseSubpage(settings.transform);
+                });
             var shop = UiKit.ButtonAt(frame, "PauseShop", $"فروشگاه • {session.Campaign.Profile.coins} سکه", .516f, .225f, 1, .349f, false, 28);
             var store = root.gameObject.AddComponent<CampaignMenu>();
             shop.onClick.AddListener(() => store.OpenShop(session, catalog,
@@ -899,6 +1027,7 @@ namespace EscapeWay.Presentation
             if (loading) return;
             loading = true;
             StopAllCoroutines();
+            board.CancelPresentation();
             session.NewMatch(State.config.Rematch(), trackProgression: true);
             MatchLoading.Open(safe, catalog);
         }
@@ -933,6 +1062,7 @@ namespace EscapeWay.Presentation
             session.CancelBot();
             session.SetPaused(true);
             StopAllCoroutines();
+            board.CancelPresentation();
             SceneManager.LoadScene("MainMenu");
         }
 
@@ -955,6 +1085,7 @@ namespace EscapeWay.Presentation
                 clocks[i].color = active ? sec <= 10 ? TimeWarning : side : UiKit.Muted;
                 clocks[i].fontStyle = active ? FontStyles.Bold : FontStyles.Normal;
                 if (playerCards[i] != null) UiKit.Accent(playerCards[i], active ? side : UiKit.Muted);
+                UpdateCardStatus(i,active,sec);
                 if (state.config.IsCampaign)
                 {
                     resources[i].text = CampaignResources(i);
@@ -998,6 +1129,13 @@ namespace EscapeWay.Presentation
             humanCard.anchorMax = humanMax;
             caption.rectTransform.anchorMin = captionMin + Vector2.up * (walls ? .026f : 0);
             caption.rectTransform.anchorMax = captionMax + Vector2.up * (walls ? .026f : 0);
+            if (captionPanel != null)
+            {
+                var panelBounds = blastReport ? bombDetails.rectTransform : caption.rectTransform;
+                captionPanel.rectTransform.anchorMin = panelBounds.anchorMin;
+                captionPanel.rectTransform.anchorMax = panelBounds.anchorMax;
+                captionPanel.gameObject.SetActive(blastReport || caption.text.Length > 0);
+            }
             moveButton.gameObject.SetActive(actions);
             wallButton.gameObject.SetActive(actions);
             bombButton.gameObject.SetActive(actions && hasBomb);

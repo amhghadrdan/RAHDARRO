@@ -44,7 +44,7 @@ namespace EscapeWay.Presentation
                 Place(campaignItems.transform, .620f, .253f, pass ? .79f : .98f, .321f);
                 Place(campaignPass.transform, .800f, .253f, .98f, .321f);
             }
-            campaignItems.gameObject.SetActive(actions);
+            campaignItems.gameObject.SetActive(actions && State.phase == MatchPhase.Acting);
             campaignItems.interactable = input && State.phase == MatchPhase.Acting && items > 0;
             UiKit.Label(campaignItems, $"آیتم‌ها ({items})");
             campaignPass.gameObject.SetActive(pass);
@@ -106,7 +106,8 @@ namespace EscapeWay.Presentation
                     break;
                 case CampaignItem.Repair:
                     var rebuilt = State.walls.Find(w => w.id == wall);
-                    board.PreviewWall(new Cell(rebuilt.x, rebuilt.y), rebuilt.orientation, rebuilt.kind, selected);
+                    if (rebuilt == null) { effect = error; break; }
+                    board.PreviewWall(new Cell(rebuilt.x, rebuilt.y), rebuilt.orientation, rebuilt.kind, selected, State);
                     effect = $"بازسازی با سلامت {State.config.campaign.wallHealth} • ردیف {rebuilt.y + 1}، ستون {rebuilt.x + 1}";
                     break;
                 default:

@@ -15,7 +15,7 @@ namespace EscapeWay.Tests
 #if UNITY_EDITOR
         [UnityTest] public IEnumerator StrongerDefaultsDuckMusicAndRespectSavedMuteAndVolumes()
         {
-            var keys=new[]{"musicVolume","effectsVolume","muted"};
+            var keys=new[]{"musicVolume","effectsVolume","muted","lastMusicVolume","lastEffectsVolume"};
             var existed=new bool[keys.Length];var values=new float[keys.Length];
             for(int i=0;i<keys.Length;i++){existed[i]=PlayerPrefs.HasKey(keys[i]);values[i]=i==2?PlayerPrefs.GetInt(keys[i]):PlayerPrefs.GetFloat(keys[i]);PlayerPrefs.DeleteKey(keys[i]);}
             if(GameAudio.Instance!=null)UnityEngine.Object.Destroy(GameAudio.Instance.gameObject);
@@ -25,11 +25,24 @@ namespace EscapeWay.Tests
                 GameAudio.Ensure(catalog);var audio=GameAudio.Instance;var sources=audio.GetComponents<AudioSource>();
                 Assert.AreEqual(.55f,audio.MusicVolume);Assert.AreEqual(.9f,audio.EffectsVolume);
                 Assert.AreEqual(.55f,sources[0].volume);
-                audio.Play("bomb");Assert.AreSame(catalog.bomb,sources[1].clip);Assert.LessOrEqual(sources[0].volume,.221f);
+                audio.Play("bomb");
+                Assert.AreSame(catalog.bomb,sources[1].clip);
+                Assert.AreEqual(.55f,sources[0].volume,"Music should ramp into the effect");
+                yield return new WaitForSecondsRealtime(.12f);
+                Assert.LessOrEqual(sources[0].volume,.35f);
                 audio.SetVolumes(.7f,.8f);Assert.AreEqual(.7f,audio.MusicVolume);Assert.AreEqual(.8f,sources[1].volume);
-                Assert.LessOrEqual(sources[0].volume,.281f,"Changing volume must preserve foreground headroom");
+                Assert.LessOrEqual(sources[0].volume,.45f,"Changing volume must preserve foreground headroom");
                 audio.Toggle();foreach(var source in sources)Assert.AreEqual(0,source.volume);
                 audio.Toggle();Assert.AreEqual(.8f,sources[1].volume);
+                yield return new WaitForSecondsRealtime(.44f);
+                Assert.AreEqual(.7f,sources[0].volume,.015f);
+                var cues=new System.Collections.Generic.HashSet<AudioClip>();
+                foreach (string cue in new[]{"portal-in","portal-out","shield","shock","repair"})
+                {
+                    audio.Play(cue);
+                    Assert.That(sources[1].clip.name, Is.EqualTo(cue));
+                    Assert.True(cues.Add(sources[1].clip));
+                }
                 UnityEngine.Object.Destroy(audio.gameObject);yield return null;
                 GameAudio.Ensure(catalog);Assert.AreEqual(.7f,GameAudio.Instance.MusicVolume);Assert.AreEqual(.8f,GameAudio.Instance.EffectsVolume);
             } finally {

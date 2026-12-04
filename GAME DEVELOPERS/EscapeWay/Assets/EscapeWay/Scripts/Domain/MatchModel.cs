@@ -142,6 +142,9 @@ namespace EscapeWay.Domain
         public BombKind bombKind;
         public int healthBefore, healthAfter, shieldBefore, shieldAfter, damage;
         public CampaignItem? item;
+        // A bomb is immediately followed by its own damage events. Turn-end
+        // effects can append additional damage to the same command result.
+        public int followingImpactCount;
     }
     public sealed class CommandResult
     {
