@@ -8,62 +8,97 @@ namespace EscapeWay.Presentation
         private void BuildHome()
         {
             var home = UiKit.Rect(transform, "HomeLive", 0, 0, 1, 1);
-            var background = PortalTheme.Background(home, "Home");
-            PortalTheme.Shade(home, "TopShade", .66f, 1, Color.clear, new Color(.028f, .11f, .20f, .65f));
-            PortalTheme.Shade(home, "GroundShade", 0, .53f, new Color(.017f, .079f, .105f, .96f), Color.clear);
+            var courtyard = PortalCourtyard.Build(home);
+            PortalTheme.Shade(home, "SkyVignette", .77f, 1, Color.clear, new Color(.02f, .07f, .12f, .55f));
+            PortalTheme.Shade(home, "CourtyardVignette", 0, .47f, new Color(.015f, .047f, .051f, .86f), Color.clear);
+            PortalTheme.Logo(home, .1f, .745f, .90f, .924f);
+            var logo = home.Find("Logo");
 
-            var aura = UiKit.Rect(home, "PortalLight", .32f, .39f, .68f, .72f).gameObject.AddComponent<PortalLight>();
-            aura.raycastTarget = false;
-            PortalTheme.Logo(home, .13f, .718f, .87f, .937f);
-            var shadow = UiKit.Rect(home, "ContactShadow", .095f, .181f, .464f, .23f).gameObject.AddComponent<PortalLight>();
+            var shadow = UiKit.Rect(home, "ContactShadow", .07f, .205f, .40f, .251f).gameObject.AddComponent<PortalLight>();
             shadow.raycastTarget = false;
             shadow.shadow = true;
-            menuCharacter = ReferenceSkin.Character(home, catalog.visuals, firstCharacter, "Idle", .03f, .189f, .53f, .607f);
+            menuCharacter = ReferenceSkin.Character(home, catalog.visuals, firstCharacter, "Idle", .015f, .20f, .45f, .575f);
+            courtyard.Character = menuCharacter;
 
-            var wallet = UiKit.ButtonAt(home, "Wallet", "", .047f, .931f, .252f, .98f, false, 32);
+            var wallet = UiKit.ButtonAt(home, "Wallet", "", .047f, .932f, .265f, .981f, false, 32);
             coins = wallet.GetComponentInChildren<TMPro.TMP_Text>();
-            PortalTheme.Place(coins, .25f, .06f, .99f, .95f);
-            AddIcon(wallet, ReferenceIconGraphic.Kind.Diamond, UiKit.Gold, 0, .033f, .25f);
-            settingsButton = UiKit.ButtonAt(home, "Settings", "", .85f, .914f, .967f, .984f);
+            PortalTheme.Place(coins, .25f, .06f, .97f, .95f);
+            AddIcon(wallet, ReferenceIconGraphic.Kind.Diamond, UiKit.Gold, .06f, .29f);
+            settingsButton = UiKit.ButtonAt(home, "Settings", "", .851f, .915f, .967f, .986f);
+            settingsButton.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Compact);
             UiKit.Square(settingsButton.transform);
-            AddIcon(settingsButton, ReferenceIconGraphic.Kind.Gear, PortalTheme.Mist, 0, .19f, .81f);
-            achievements = UiKit.ButtonAt(home, "Achievements", "", .722f, .914f, .84f, .984f);
+            AddIcon(settingsButton, ReferenceIconGraphic.Kind.Gear, PortalTheme.Mist, .19f, .81f);
+            achievements = UiKit.ButtonAt(home, "Achievements", "", .720f, .915f, .836f, .986f);
+            achievements.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Compact);
             UiKit.Square(achievements.transform);
-            AddIcon(achievements, ReferenceIconGraphic.Kind.Star, UiKit.Gold, 0, .18f, .82f);
+            AddIcon(achievements, ReferenceIconGraphic.Kind.Star, UiKit.Gold, .19f, .81f);
 
-            var actions = UiKit.Rect(home, "MainActions", .45f, .196f, .945f, .5f);
-            startButton = UiKit.ButtonAt(actions, "StartSetup", "شروع بازی", .035f, .71f, .995f, .99f, true, 48);
-            PortalTheme.Place(startButton.GetComponentInChildren<TMPro.TMP_Text>(), .18f, .04f, .98f, .96f);
-            AddIcon(startButton, ReferenceIconGraphic.Kind.Play, new Color(.94f, 1, .77f), 0, .045f, .23f);
-            resumeButton = UiKit.ButtonAt(actions, "ResumeMatch", "ادامهٔ مسابقه", .035f, .477f, .995f, .683f, false, 35);
-            shop = UiKit.ButtonAt(actions, "Shop", "فروشگاه", .035f, .247f, .995f, .453f, false, 34);
-            AddIcon(shop, ReferenceIconGraphic.Kind.Bag, UiKit.Gold, 0, .057f, .24f);
-            stats = UiKit.ButtonAt(actions, "Stats", "آمار بازیکن", .035f, .015f, .995f, .223f, false, 32);
-            AddIcon(stats, ReferenceIconGraphic.Kind.Bars, UiKit.Cyan, 0, .06f, .23f);
-            PortalTheme.Place(stats.GetComponentInChildren<TMPro.TMP_Text>(), .20f, .03f, .99f, .97f);
-            PortalTheme.Place(shop.GetComponentInChildren<TMPro.TMP_Text>(), .20f, .03f, .99f, .97f);
+            var actions = UiKit.Rect(home, "MainActions", .431f, .175f, .954f, .476f);
+            startButton = UiKit.ButtonAt(actions, "StartSetup", "شروع بازی", 0, .681f, 1, 1, true, 60);
+            LabelAndIcon(startButton, ReferenceIconGraphic.Kind.Play, new Color(.95f, 1, .74f));
+            resumeButton = UiKit.ButtonAt(actions, "ResumeMatch", "ادامهٔ مسابقه", 0, .462f, 1, .665f, false, 39);
+            LabelAndIcon(resumeButton, ReferenceIconGraphic.Kind.Arrow, UiKit.Cyan);
+            shop = UiKit.ButtonAt(actions, "Shop", "فروشگاه", 0, .231f, 1, .434f, false, 39);
+            LabelAndIcon(shop, ReferenceIconGraphic.Kind.Bag, UiKit.Gold);
+            stats = UiKit.ButtonAt(actions, "Stats", "آمار بازیکن", 0, 0, 1, .203f, false, 39);
+            LabelAndIcon(stats, ReferenceIconGraphic.Kind.Bars, UiKit.Cyan);
+            // Give the secondary actions the same vertical rhythm when no save is present.
+            var secondary = actions.gameObject.AddComponent<HomeActionLayout>();
+            secondary.Configure(resumeButton, shop, stats);
 
-            var footer = UiKit.Rect(home, "FooterLinks", .055f, .047f, .945f, .124f);
-            guide = UiKit.ButtonAt(footer, "Guide", "راهنما", .686f, 0, 1, 1, false, 31);
-            credits = UiKit.ButtonAt(footer, "Credits", "سازندگان", .343f, 0, .657f, 1, false, 31);
-            exit = UiKit.ButtonAt(footer, "Exit", "خروج", 0, 0, .314f, 1, false, 31);
+            var footer = UiKit.Rect(home, "FooterLinks", .045f, .045f, .955f, .117f);
+            guide = UiKit.ButtonAt(footer, "Guide", "راهنما", .684f, 0, 1, 1, false, 34);
+            credits = UiKit.ButtonAt(footer, "Credits", "سازندگان", .343f, 0, .657f, 1, false, 34);
+            exit = UiKit.ButtonAt(footer, "Exit", "خروج", 0, 0, .316f, 1, false, 34);
+            exit.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Danger);
+            LabelAndIcon(exit, ReferenceIconGraphic.Kind.Exit, new Color(.99f, .75f, .58f));
 
             PortalTheme.Responsive(home, wide =>
             {
-                var art = PortalTheme.Texture(wide ? "HomeWide" : "Home");
-                if (art != null) PortalTheme.SetPicture(background, art);
-                PortalTheme.Place(menuCharacter, wide ? .09f : .03f, .189f, wide ? .477f : .53f, wide ? .711f : .607f);
-                PortalTheme.Place(shadow, wide ? .165f : .095f, .181f, wide ? .402f : .464f, .23f);
-                PortalTheme.Place(actions, wide ? .546f : .45f, .196f, wide ? .88f : .945f, wide ? .597f : .5f);
-                PortalTheme.Place(footer, wide ? .224f : .055f, .047f, wide ? .776f : .945f, .124f);
+                courtyard.Frame(wide);
+                PortalTheme.Place(logo, wide ? .236f : .1f, wide ? .792f : .745f, wide ? .652f : .90f, wide ? .985f : .924f);
+                PortalTheme.Place(menuCharacter, wide ? .12f : .015f, wide ? .17f : .20f, wide ? .437f : .45f, wide ? .662f : .575f);
+                PortalTheme.Place(shadow, wide ? .189f : .084f, wide ? .166f : .195f, wide ? .36f : .382f, wide ? .215f : .241f);
+                PortalTheme.Place(actions, wide ? .686f : .431f, wide ? .225f : .175f, wide ? .952f : .954f, wide ? .682f : .476f);
+                PortalTheme.Place(footer, wide ? .668f : .045f, .048f, .954f, wide ? .140f : .117f);
+                PortalTheme.Place(wallet, .047f, wide ? .90f : .932f, wide ? .158f : .265f, .981f);
+                PortalTheme.Place(settingsButton.transform.parent, wide ? .905f : .851f, wide ? .887f : .915f, .967f, .986f);
+                PortalTheme.Place(achievements.transform.parent, wide ? .834f : .720f, wide ? .887f : .915f, wide ? .898f : .836f, .986f);
             });
-            PortalTheme.Entrance(actions);
             UseSetupPage(0, home);
         }
 
-        private static void AddIcon(Button button, ReferenceIconGraphic.Kind kind, Color color, float angle, float x0, float x1)
+        private static void LabelAndIcon(Button button, ReferenceIconGraphic.Kind kind, Color color)
         {
-            ReferenceIconGraphic.Add(button.transform, "Symbol", kind, x0, .22f, x1, .78f, angle).color = color;
+            PortalTheme.Place(button.GetComponentInChildren<TMPro.TMP_Text>(), .208f, .045f, .967f, .975f);
+            AddIcon(button, kind, color, .055f, .232f);
+        }
+
+        private static void AddIcon(Button button, ReferenceIconGraphic.Kind kind, Color color, float x0, float x1)
+        {
+            ReferenceIconGraphic.Add(button.transform, "Symbol", kind, x0, .245f, x1, .825f).color = color;
+        }
+    }
+
+    internal sealed class HomeActionLayout : MonoBehaviour
+    {
+        private Button resume, shop, stats;
+        private bool? hasSave;
+
+        public void Configure(Button resume, Button shop, Button stats)
+        {
+            this.resume = resume;
+            this.shop = shop;
+            this.stats = stats;
+        }
+
+        private void LateUpdate()
+        {
+            bool visible = resume.gameObject.activeSelf;
+            if (hasSave == visible) return;
+            hasSave = visible;
+            PortalTheme.Place(shop, 0, visible ? .231f : .452f, 1, visible ? .434f : .656f);
+            PortalTheme.Place(stats, 0, visible ? 0 : .223f, 1, visible ? .203f : .427f);
         }
     }
 

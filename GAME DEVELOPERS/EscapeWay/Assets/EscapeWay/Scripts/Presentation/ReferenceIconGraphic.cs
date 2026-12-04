@@ -6,7 +6,7 @@ namespace EscapeWay.Presentation
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ReferenceIconGraphic : MaskableGraphic
     {
-        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Pause,Dice,Sound,Mute,Diamond,Bars,Bag}
+        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Pause,Dice,Sound,Mute,Diamond,Bars,Bag,Exit,Lock}
         public Kind kind;
         protected override void OnPopulateMesh(VertexHelper vh)
         {
@@ -15,6 +15,26 @@ namespace EscapeWay.Presentation
             void Triangle(Vector2 a,Vector2 b,Vector2 c){int n=vh.currentVertCount;vh.AddVert(a,color,Vector2.zero);vh.AddVert(b,color,Vector2.zero);vh.AddVert(c,color,Vector2.zero);vh.AddTriangle(n,n+1,n+2);}
             void Quad(Vector2 a,Vector2 b,Vector2 c,Vector2 d){Triangle(a,b,c);Triangle(a,c,d);}
             if(kind==Kind.Play){Triangle(Point(-.3f,-.44f),Point(.4f,0),Point(-.3f,.44f));return;}
+            if (kind == Kind.Exit)
+            {
+                Quad(Point(-.42f, -.44f), Point(-.30f, -.44f), Point(-.30f, .44f), Point(-.42f, .44f));
+                Quad(Point(-.42f, .32f), Point(.12f, .32f), Point(.12f, .44f), Point(-.42f, .44f));
+                Quad(Point(-.42f, -.44f), Point(.12f, -.44f), Point(.12f, -.32f), Point(-.42f, -.32f));
+                Quad(Point(-.20f, -.09f), Point(.22f, -.09f), Point(.22f, .09f), Point(-.20f, .09f));
+                Triangle(Point(.16f, -.27f), Point(.48f, 0), Point(.16f, .27f));
+                return;
+            }
+            if (kind == Kind.Lock)
+            {
+                Quad(Point(-.37f, -.45f), Point(.37f, -.45f), Point(.37f, .06f), Point(-.37f, .06f));
+                for (int i = 0; i < 12; i++)
+                {
+                    float a = i * Mathf.PI / 12, b = (i + 1) * Mathf.PI / 12;
+                    Vector2 Arc(float angle, float radius) => Point(Mathf.Cos(angle) * radius, .06f + Mathf.Sin(angle) * radius);
+                    Quad(Arc(a, .16f), Arc(b, .16f), Arc(b, .30f), Arc(a, .30f));
+                }
+                return;
+            }
             if (kind == Kind.Bars)
             {
                 for (int i = 0; i < 3; i++)

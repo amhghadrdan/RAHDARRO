@@ -90,7 +90,7 @@ namespace EscapeWay.Presentation
             if (!UnityEngine.Application.isPlaying || !target.gameObject.activeInHierarchy) return;
             var motion = target.GetComponent<PortalMotion>();
             if (motion == null) motion = target.gameObject.AddComponent<PortalMotion>();
-            motion.Animate(Vector2.up * pixels, .22f);
+            motion.Animate(Vector2.up * pixels, .18f);
         }
 
         public static void Slide(RectTransform target, int direction)
@@ -169,7 +169,7 @@ namespace EscapeWay.Presentation
             {
                 float t = Mathf.SmoothStep(0, 1, elapsed / duration);
                 rect.anchoredPosition = rest + (1 - t) * offset;
-                face.alpha = Mathf.Lerp(.55f, 1, t);
+                face.alpha = Mathf.Lerp(.90f, 1, t);
                 yield return null;
             }
             ResetPose();
