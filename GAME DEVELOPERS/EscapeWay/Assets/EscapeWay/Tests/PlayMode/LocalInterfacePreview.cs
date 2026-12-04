@@ -472,6 +472,10 @@ namespace EscapeWay.Tests
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu"));
             using var gameView = new GameViewReview();
             yield return gameView.Resize(540, 960);
+            Canvas.ForceUpdateCanvases();
+            var startRect = (RectTransform)menu.startButton.transform;
+            Assert.That(HitButton(startRect, startRect.rect.min + Vector2.one * 3), Is.Null);
+            Assert.That(HitButton(startRect, startRect.rect.center), Is.SameAs(menu.startButton));
             Press("StartSetup");
             yield return null;
 

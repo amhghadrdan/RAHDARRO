@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using EscapeWay.Infrastructure;
 using TMPro;
 using UnityEngine;
@@ -26,6 +27,7 @@ namespace EscapeWay.Presentation
         private Action closed;
         private GameObject popup;
         private int currentTab = -1;
+        private bool closingFromKeyboard;
 
         public static ReferenceSettings Open(Transform parent, GameCatalog catalog, int character, Action closed = null)
         {
@@ -42,6 +44,7 @@ namespace EscapeWay.Presentation
             view.closed = closed;
             view.area = (RectTransform)view.transform;
             view.Build(catalog, character);
+            if (UnityEngine.Application.isPlaying) view.gameObject.AddComponent<PortalFocusScope>().Capture(view.tabButtons[0]);
             return view;
         }
 
@@ -49,51 +52,88 @@ namespace EscapeWay.Presentation
         {
             tabs = new GameObject[TabNames.Length];
             tabButtons = new Button[TabNames.Length];
-            var glass = UiKit.PanelAt(area, "OptionsGlass", .050f, .205f, .950f, .718f, PortalTheme.Ink);
+            var environment = area.Find("Environment");
+            var glass = UiKit.PanelAt(area, "OptionsGlass", .064f, .179f, .936f, .818f, new Color(.033f, .107f, .15f));
             glass.raycastTarget = false;
+            UiKit.Accent(glass, UiKit.Gold);
+            PortalTheme.Shade(glass.transform, "ReflectedLight", .48f, .98f, Color.clear, new Color(.14f, .34f, .40f, .40f), .015f, .985f);
+            var tabRail = UiKit.Rect(glass.transform, "TabRail", .035f, .828f, .965f, .974f);
+            var divider = UiKit.Rect(glass.transform, "TabDivider", .044f, .802f, .956f, .807f).gameObject.AddComponent<Image>();
+            divider.color = new Color(.42f, .63f, .62f, .64f);
+            divider.raycastTarget = false;
+            var tabIcons = new[] { ReferenceIconGraphic.Kind.Gear, ReferenceIconGraphic.Kind.Sound, ReferenceIconGraphic.Kind.Arrow };
             for (int i = 0; i < tabs.Length; i++)
             {
                 int index = i;
-                float x = .646f - i * .29f;
-                tabButtons[i] = UiKit.ButtonAt(area, "Tab" + i, TabNames[i], x, .731f, x + .284f, .807f, false, 32);
+                float x = .677f - i * .338f;
+                tabButtons[i] = UiKit.ButtonAt(tabRail, "Tab" + i, TabNames[i], x, 0, x + .322f, 1, false, 37);
+                PortalTheme.Place(tabButtons[i].GetComponentInChildren<TMP_Text>(), .075f, .06f, .716f, .94f);
+                ReferenceIconGraphic.Add(tabButtons[i].transform, "TabIcon", tabIcons[i], .705f, .26f, .91f, .74f).color = UiKit.Gold;
                 tabButtons[i].onClick.AddListener(() => ShowTab(index));
-                tabs[i] = UiKit.Rect(area, TabNames[i], .066f, .211f, .934f, .711f).gameObject;
+                tabs[i] = UiKit.Rect(glass.transform, TabNames[i], .042f, .037f, .958f, .777f).gameObject;
             }
 
-            var general = tabs[0].transform;
-            UiKit.Text(general, "QualityLabel", "کیفیت گرافیک", 0, .86f, 1, .99f, 34, UiKit.Gold);
+            BuildGeneral(tabs[0].transform);
+            BuildSound(tabs[1].transform);
+            BuildControls(tabs[2].transform);
+            var reset = UiKit.ButtonAt(area, "Reset", "بازنشانی تنظیمات", .064f, .075f, .546f, .143f, false, 31);
+            reset.onClick.AddListener(ConfirmReset);
+            var close = UiKit.ButtonAt(area, "CloseSettings", "بستن تنظیمات", .567f, .075f, .936f, .143f, true, 34);
+            close.onClick.AddListener(Back);
+            characterView = ReferenceSkin.Character(area, catalog.visuals, character, "Idle", .046f, .135f, .378f, .795f);
+            PortalTheme.Responsive(area, wide =>
+            {
+                characterView.gameObject.SetActive(wide);
+                if (environment != null) PortalTheme.Place(environment, 0, 0, wide ? .545f : 1f, 1);
+                PortalTheme.Place(glass, wide ? .386f : .064f, .179f, wide ? .958f : .936f, .818f);
+                PortalTheme.Place(reset, wide ? .386f : .064f, .075f, wide ? .706f : .546f, .143f);
+                PortalTheme.Place(close, wide ? .725f : .567f, .075f, wide ? .958f : .936f, .143f);
+            });
+            ShowTab(0);
+        }
+
+        private void BuildGeneral(Transform general)
+        {
+            var graphics = Row(general, "Graphics", .622f, .977f);
+            RowLabel(graphics, "QualityLabel", "کیفیت گرافیک", .43f, .595f, .96f, .914f);
             quality = new Button[3];
             string[] levels = { "کم", "متوسط", "زیاد" };
             for (int i = 0; i < quality.Length; i++)
             {
                 int level = i;
-                float x = .68f - .34f * i;
-                quality[i] = UiKit.ButtonAt(general, "Quality" + i, levels[i], x, .689f, x + .32f, .825f, false, 29);
+                float x = .660f - .306f * i;
+                quality[i] = UiKit.ButtonAt(graphics, "Quality" + i, levels[i], x, .10f, x + .295f, .518f, false, 34);
                 quality[i].onClick.AddListener(() => { GamePreferences.SetGraphics(level); Paint(); });
             }
-            var vibrationRow = UiKit.PanelAt(general, "VibrationRow", 0, .425f, 1, .59f, UiKit.Panel);
-            UiKit.Text(vibrationRow.transform, "VibrationLabel", "لرزش گوشی", .44f, .10f, .96f, .90f, 30);
-            vibrationFace = UiKit.PanelAt(vibrationRow.transform, "Vibration", .055f, .13f, .40f, .87f, UiKit.Panel, false);
-            vibration = vibrationFace.gameObject.AddComponent<Toggle>();
+            var vibrationRow = Row(general, "VibrationRow", .342f, .573f);
+            RowLabel(vibrationRow, "VibrationLabel", "لرزش گوشی", .43f, .10f, .96f, .90f);
+            vibrationFace = UiKit.PanelAt(vibrationRow, "Vibration", .045f, .15f, .37f, .85f, UiKit.Panel, false);
+            vibration = vibrationFace.gameObject.AddComponent<FacetedToggle>();
             vibration.targetGraphic = vibrationFace;
             if (UnityEngine.Application.isPlaying) ButtonVisualState.SetFace(vibrationFace);
-            UiKit.Text(vibration.transform, "VibrationValue", "", .04f, .08f, .96f, .92f, 26);
+            UiKit.Text(vibration.transform, "VibrationValue", "", .04f, .08f, .96f, .92f, 35);
             vibration.SetIsOnWithoutNotify(GamePreferences.Vibration);
             vibration.onValueChanged.AddListener(value => { GamePreferences.SetVibration(value); Paint(); if (value) GamePreferences.Pulse(); });
 
-            UiKit.ButtonAt(general, "Language", "زبان • فارسی", 0, .212f, 1, .37f, false, 29).onClick.AddListener(() =>
+            var languageRow = Row(general, "LanguageRow", .063f, .295f);
+            RowLabel(languageRow, "LanguageLabel", "زبان بازی", .43f, .10f, .96f, .90f);
+            UiKit.ButtonAt(languageRow, "Language", "فارسی", .045f, .15f, .37f, .85f, false, 35).onClick.AddListener(() =>
             {
-                popup = UiKit.Notice(area, "زبان بازی", "فارسی", "بازگشت", () => popup = null);
-                popup.name = "LanguageSelection";
+                if (popup != null) return;
+                var dialog = new PortalDialog(area, "LanguageSelection", "زبان بازی", ReferenceIconGraphic.Kind.Diamond, UiKit.Cyan);
+                dialog.Description("فارسی");
+                popup = dialog.CloseAction("بازگشت", () => popup = null);
             });
+        }
 
-            var sound = tabs[1].transform;
-            master = UiKit.ButtonAt(sound, "Master", "", 0, .83f, 1, .99f, false, 32);
-            masterIcon = ReferenceIconGraphic.Add(master.transform, "Speaker", ReferenceIconGraphic.Kind.Sound, .07f, .20f, .21f, .80f);
-            master.GetComponentInChildren<TMP_Text>().rectTransform.anchorMin = new Vector2(.19f, .06f);
+        private void BuildSound(Transform sound)
+        {
+            master = UiKit.ButtonAt(sound, "Master", "", 0, .797f, 1, .985f, false, 35);
+            masterIcon = ReferenceIconGraphic.Add(master.transform, "Speaker", ReferenceIconGraphic.Kind.Sound, .735f, .235f, .895f, .765f);
+            PortalTheme.Place(master.GetComponentInChildren<TMP_Text>(), .10f, .06f, .737f, .94f);
             master.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Paint(); });
-            music = Volume(sound, "MusicVolume", "موسیقی", .45f, out musicPercent, out musicSwitch);
-            effects = Volume(sound, "EffectsVolume", "جلوه‌های صوتی", .09f, out effectsPercent, out effectsSwitch);
+            music = Volume(sound, "MusicVolume", "موسیقی", .416f, out musicPercent, out musicSwitch);
+            effects = Volume(sound, "EffectsVolume", "جلوه‌های صوتی", .039f, out effectsPercent, out effectsSwitch);
             var audio = GameAudio.Instance;
             music.SetValueWithoutNotify(audio == null ? GameAudio.DefaultMusicVolume : audio.MusicVolume);
             effects.SetValueWithoutNotify(audio == null ? GameAudio.DefaultEffectsVolume : audio.EffectsVolume);
@@ -101,64 +141,78 @@ namespace EscapeWay.Presentation
             effects.onValueChanged.AddListener(_ => SaveVolume());
             musicSwitch.onClick.AddListener(() => music.value = music.value > 0 ? 0 : GameAudio.Instance.LastMusicVolume);
             effectsSwitch.onClick.AddListener(() => effects.value = effects.value > 0 ? 0 : GameAudio.Instance.LastEffectsVolume);
+        }
 
-            var controls = tabs[2].transform;
-            UiKit.Text(controls, "InputLabel", "کنترل حرکت", 0, .87f, 1, .99f, 34, UiKit.Gold);
+        private void BuildControls(Transform controls)
+        {
+            RowLabel(controls, "InputLabel", "روش حرکت روی میدان", .10f, .882f, .96f, .993f);
             input = new Button[3];
-            string[] methods = { "سوایپ روی میدان", "فلش‌های جهت", "کج‌کردن گوشی" };
+            string[] methods = { "کشیدن روی میدان", "فلش‌های روی صفحه", "کج‌کردن گوشی" };
             for (int i = 0; i < methods.Length; i++)
             {
                 int id = i;
-                float y = .730f - .146f * i;
+                float y = .750f - .128f * i;
                 bool available = id != 2 || SystemInfo.supportsAccelerometer;
                 input[i] = UiKit.ButtonAt(controls, "Input" + i,
-                    available ? methods[i] : methods[i] + " • حسگر در دسترس نیست", 0, y, 1, y + .125f, false, 28);
+                    available ? methods[i] : methods[i] + " • حسگر در دسترس نیست", 0, y, 1, y + .111f, false, 32);
                 input[i].interactable = available;
+                if (!available)
+                {
+                    PortalTheme.Place(input[i].GetComponentInChildren<TMP_Text>(), .055f, .06f, .87f, .94f);
+                    ReferenceIconGraphic.Add(input[i].transform, "SensorLock", ReferenceIconGraphic.Kind.Lock,
+                        .875f, .24f, .95f, .78f).color = UiKit.Muted;
+                }
                 input[i].onClick.AddListener(() => Option("moveInput", id));
             }
-            reverse = UiKit.ButtonAt(controls, "Reverse", "", 0, .202f, 1, .338f, false, 27);
+            reverse = UiKit.ButtonAt(controls, "Reverse", "", 0, .333f, 1, .444f, false, 30);
             reverse.onClick.AddListener(() => Option("reversePan", GamePreferences.Reverse ? 0 : 1));
-            targets = UiKit.ButtonAt(controls, "Targets", "", 0, .049f, 1, .181f, false, 27);
+            targets = UiKit.ButtonAt(controls, "Targets", "", 0, .205f, 1, .316f, false, 30);
             targets.onClick.AddListener(() => Option("showTargets", GamePreferences.Targets ? 0 : 1));
-            var reset = UiKit.ButtonAt(area, "Reset", "بازنشانی تنظیمات", .06f, .111f, .94f, .182f, false, 29);
-            reset.onClick.AddListener(ConfirmReset);
-            var close = UiKit.ButtonAt(area, "CloseSettings", "بستن", .06f, .026f, .94f, .095f, true, 31);
-            close.onClick.AddListener(Back);
-            characterView = ReferenceSkin.Character(area, catalog.visuals, character, "Idle", .042f, .188f, .287f, .714f);
-            PortalTheme.Responsive(area, wide =>
-            {
-                characterView.gameObject.SetActive(wide);
-                PortalTheme.Place(glass, wide ? .31f : .05f, .205f, .95f, .718f);
-                for (int i = 0; i < tabs.Length; i++)
-                {
-                    float x = wide ? .733f - i * .211f : .646f - i * .29f;
-                    PortalTheme.Place(tabButtons[i], x, .731f, x + (wide ? .197f : .284f), .807f);
-                    PortalTheme.Place(tabs[i].transform, wide ? .327f : .066f, .211f, .934f, .711f);
-                }
-                PortalTheme.Place(reset, wide ? .327f : .06f, .111f, .94f, .182f);
-                PortalTheme.Place(close, wide ? .327f : .06f, .026f, .94f, .095f);
-            });
-            ShowTab(0);
+            var device = Row(controls, "SupportedInput", .006f, .168f);
+            string pointers = Input.touchSupported && Input.mousePresent ? "ماوس و لمس" : Input.touchSupported ? "لمس" : "ماوس";
+            RowLabel(device, "PointerStatus", "ورودی میدان • " + pointers, .027f, .525f, .956f, .967f, 27);
+            RowLabel(device, "KeyboardStatus", "صفحه‌کلید • جهت‌ها در منو، تأیید با اینتر، بازگشت با اسکیپ",
+                .027f, .046f, .956f, .506f, 26, PortalTheme.Mist);
+        }
+
+        private static RectTransform Row(Transform parent, string name, float bottom, float top)
+        {
+            var row = UiKit.PanelAt(parent, name, 0, bottom, 1, top, new Color(.038f, .155f, .195f));
+            row.raycastTarget = false;
+            UiKit.Accent(row, new Color(.34f, .69f, .67f));
+            return row.rectTransform;
+        }
+
+        private static void RowLabel(Transform parent, string name, string title, float x0, float y0, float x1, float y1,
+            float size = 38, Color? color = null)
+        {
+            var label = UiKit.Text(parent, name, title, x0, y0, x1, y1, size, color ?? UiKit.Gold);
+            label.alignment = TextAlignmentOptions.Right;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = size * .72f;
+            label.fontSizeMax = size;
         }
 
         private static Slider Volume(Transform parent, string name, string title, float bottom, out TMP_Text value, out Button toggle)
         {
-            var row = UiKit.PanelAt(parent, name + "Row", 0, bottom, 1, bottom + .302f, UiKit.Panel);
-            UiKit.Text(row.transform, "VolumeLabel", title, .43f, .65f, .97f, .94f, 28, UiKit.Gold);
-            value = UiKit.Text(row.transform, "Percent", "", .047f, .09f, .212f, .53f, 29, UiKit.Cyan, false);
-            toggle = UiKit.ButtonAt(row.transform, name + "Switch", "", .055f, .633f, .34f, .92f, false, 26);
-            var hit = UiKit.Rect(row.transform, name, .229f, .11f, .944f, .61f);
+            var row = Row(parent, name + "Row", bottom, bottom + .342f);
+            RowLabel(row, "VolumeLabel", title, .403f, .59f, .959f, .94f);
+            value = UiKit.Text(row, "Percent", "", .048f, .075f, .246f, .54f, 41, UiKit.Cyan, false);
+            value.fontStyle = FontStyles.Bold;
+            toggle = UiKit.ButtonAt(row, name + "Switch", "", .05f, .568f, .333f, .90f, false, 31);
+            var hit = UiKit.Rect(row, name, .259f, .08f, .95f, .548f);
             hit.gameObject.AddComponent<Image>().color = Color.clear;
             var slider = hit.gameObject.AddComponent<Slider>();
-            var rail = UiKit.PanelAt(hit, "Track", .05f, .36f, .95f, .64f, new Color(.022f,.075f,.13f), false);
+            var rail = UiKit.PanelAt(hit, "Track", .05f, .368f, .95f, .632f, new Color(.012f, .043f, .077f), false);
             rail.raycastTarget = false;
             var fill = UiKit.Rect(rail.transform, "Fill", 0, 0, 1, 1);
-            PortalTheme.Shade(fill, "Signal", 0, 1, new Color(.16f,.53f,.67f), new Color(.42f,1f,.89f));
-            var range = UiKit.Rect(hit, "HandleArea", .05f, .06f, .95f, .94f);
+            PortalTheme.Shade(fill, "Signal", 0, 1, new Color(.10f, .46f, .55f), new Color(.46f, 1f, .83f));
+            var range = UiKit.Rect(hit, "HandleArea", .05f, .10f, .95f, .90f);
             var knob = UiKit.Portrait(range, "Handle", UiKit.Catalog.circleSprite, 0, 0, 0, 1);
-            knob.rectTransform.sizeDelta = new Vector2(32, 0);
-            knob.color = UiKit.Gold;
+            knob.rectTransform.sizeDelta = new Vector2(48, 0);
+            knob.color = new Color(1f, .77f, .41f);
             knob.raycastTarget = true;
+            ReferenceIconGraphic.Add(knob.transform, "CrystalCore", ReferenceIconGraphic.Kind.Diamond, .20f, .20f, .80f, .80f).color = new Color(.20f, .46f, .47f);
             slider.fillRect = fill;
             slider.handleRect = knob.rectTransform;
             slider.targetGraphic = knob;
@@ -188,11 +242,13 @@ namespace EscapeWay.Presentation
             }
         }
 
-        private void SaveVolume()
+        private void SaveVolume(bool force = false)
         {
             music.SetValueWithoutNotify(Mathf.RoundToInt(music.value * 100) / 100f);
             effects.SetValueWithoutNotify(Mathf.RoundToInt(effects.value * 100) / 100f);
-            GameAudio.Instance?.SetVolumes(music.value, effects.value);
+            var audio = GameAudio.Instance;
+            if (audio != null && (force || music.value != audio.MusicVolume || effects.value != audio.EffectsVolume))
+                audio.SetVolumes(music.value, effects.value);
             Paint();
         }
 
@@ -202,8 +258,9 @@ namespace EscapeWay.Presentation
         {
             bool muted = GameAudio.Instance != null && GameAudio.Instance.Muted;
             masterIcon.kind = muted ? ReferenceIconGraphic.Kind.Mute : ReferenceIconGraphic.Kind.Sound;
+            masterIcon.color = muted ? UiKit.Gold : UiKit.Cyan;
             masterIcon.SetVerticesDirty();
-            UiKit.Label(master, muted ? "صدای کل: قطع" : "صدای کل: روشن");
+            UiKit.Label(master, muted ? "بی‌صدا • فعال" : "صدای کل • روشن");
             UiKit.Select(master, !muted);
             musicPercent.text = $"{Mathf.RoundToInt(music.value * 100)}%";
             effectsPercent.text = $"{Mathf.RoundToInt(effects.value * 100)}%";
@@ -211,8 +268,8 @@ namespace EscapeWay.Presentation
             UiKit.Label(effectsSwitch, Flag(effects.value > 0));
             UiKit.Select(musicSwitch, music.value > 0);
             UiKit.Select(effectsSwitch, effects.value > 0);
-            UiKit.Label(reverse, "معکوس کشیدن افقی دوربین: " + Flag(GamePreferences.Reverse));
-            UiKit.Label(targets, "نمایش خانه‌های مجاز: " + Flag(GamePreferences.Targets));
+            UiKit.Label(reverse, "کشیدن معکوس دوربین • " + Flag(GamePreferences.Reverse));
+            UiKit.Label(targets, "نمایش خانه‌های مجاز • " + Flag(GamePreferences.Targets));
             UiKit.Select(reverse, GamePreferences.Reverse);
             UiKit.Select(targets, GamePreferences.Targets);
             vibrationFace.color = vibration.isOn ? new Color(.52f, 1, 1) : Color.white;
@@ -230,26 +287,36 @@ namespace EscapeWay.Presentation
 
         private void ConfirmReset()
         {
-            popup = UiKit.Modal(area, "بازنشانی تنظیمات؟",
+            if (popup != null) return;
+            popup = PortalDialog.Confirm(area, "بازنشانی تنظیمات؟",
                 "صدا، لرزش، کیفیت تصویر، روش حرکت، جهت افقی دوربین و نمایش هدف‌ها به مقدار اولیه برمی‌گردند.",
-                "بازنشانی", () =>
-                {
-                    popup = null;
-                    if (GameAudio.Instance.Muted) GameAudio.Instance.Toggle();
-                    music.SetValueWithoutNotify(GameAudio.DefaultMusicVolume);
-                    effects.SetValueWithoutNotify(GameAudio.DefaultEffectsVolume);
-                    vibration.isOn = true;
-                    GamePreferences.SetGraphics(1);
-                    Option("reversePan", 0);
-                    Option("showTargets", 1);
-                    Option("moveInput", 1);
-                    SaveVolume();
-                }, "بازگشت", () => popup = null);
+                "بازنشانی", ResetPreferences, "بازگشت", () => popup = null, ReferenceIconGraphic.Kind.Gear, caution: true);
+        }
+
+        private void ResetPreferences()
+        {
+            popup = null;
+            PlayerPrefs.SetInt("reversePan", 0);
+            PlayerPrefs.SetInt("showTargets", 1);
+            PlayerPrefs.SetInt("moveInput", 1);
+            vibration.SetIsOnWithoutNotify(true);
+            GamePreferences.SetVibration(true);
+            GamePreferences.SetGraphics(1);
+            if (GameAudio.Instance.Muted) GameAudio.Instance.Toggle();
+            music.SetValueWithoutNotify(GameAudio.DefaultMusicVolume);
+            effects.SetValueWithoutNotify(GameAudio.DefaultEffectsVolume);
+            SaveVolume(force: true);
         }
 
         public void Back()
         {
-            if (popup != null) { Destroy(popup); popup = null; return; }
+            if (popup != null)
+            {
+                popup.SetActive(false);
+                Destroy(popup);
+                popup = null;
+                return;
+            }
             gameObject.SetActive(false);
             Destroy(gameObject);
             closed?.Invoke();
@@ -257,7 +324,17 @@ namespace EscapeWay.Presentation
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && transform.parent.GetComponent<MenuPresenter>() == null) Back();
+            if (!closingFromKeyboard && Input.GetKeyDown(KeyCode.Escape) && transform.parent.GetComponent<MenuPresenter>() == null)
+                StartCoroutine(BackAfterPauseInput());
+        }
+
+        private IEnumerator BackAfterPauseInput()
+        {
+            // Keep the settings panel visible to the pause presenter for the rest of this input frame.
+            closingFromKeyboard = true;
+            yield return null;
+            closingFromKeyboard = false;
+            Back();
         }
     }
 }
