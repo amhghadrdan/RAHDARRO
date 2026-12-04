@@ -25,6 +25,10 @@ namespace EscapeWay.Presentation
         [SerializeField] private Camera boardCamera;
         [SerializeField] private Transform tray;
         private Mesh bodyMesh, pipMesh;
+        private Vector2 portraitAnchor;
+        private float portraitWidth, lastSample;
+        private int contactMask;
+        private bool docked;
         private const float TrayWidth = 2.72f;
         private const float DieSize = .86f;
         private static readonly Vector3[] FaceNormals =
@@ -103,27 +107,54 @@ namespace EscapeWay.Presentation
         public void SampleRoll(float normalized, int first, int second)
         {
             float t = Mathf.Clamp01(normalized);
+            if (t <= 0 || !IsRolling || t < lastSample) contactMask = 0;
+            SampleContacts(t);
+            lastSample = t;
             if (t >= 1) { ShowResult(first, second); return; }
             FirstValue = Mathf.Clamp(first, 1, 6);
             SecondValue = Mathf.Clamp(second, 1, 6);
             IsRolling = true;
             for (int i = 0; i < 2; i++)
             {
-                float phase = i == 0 ? 0 : .31f;
-                float settle = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.48f, .96f, t));
+                float phase = Mathf.Clamp01(t * (i == 0 ? 1.09f : 1.06f) - .035f * i);
+                float settle = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.55f, .98f, phase));
                 var final = SettledRotation(i == 0 ? FirstValue : SecondValue, i);
-                // Several visibly independent turns, then a controlled settle to the authoritative face.
-                var tumble = Quaternion.Euler((1 - t) * 820 + i * 61,
-                    (1 - t) * (i == 0 ? 630 : -710), (1 - t) * 540 + i * 29);
+                float spin = 1 - Mathf.SmoothStep(0, 1, phase);
+                var axis = new Vector3(.82f, i == 0 ? .46f : -.58f, .44f);
+                var tumble = Quaternion.AngleAxis(930 * spin + i * 41, axis) *
+                    Quaternion.AngleAxis(205 * spin, Vector3.up);
                 dice[i].localRotation = Quaternion.Slerp(tumble * final, final, settle);
-                float bounce = Mathf.Abs(Mathf.Sin((t * 3.2f + phase) * Mathf.PI)) * .35f * (1 - t);
-                float slide = Mathf.Sin(t * Mathf.PI * 4 + phase) * .13f * (1 - settle);
+                float bounce = Hop(phase, 0, .35f, .43f) + Hop(phase, .35f, .57f, .16f) +
+                    Hop(phase, .57f, .73f, .047f);
+                float slide = (i == 0 ? -.24f : .24f) * (1 - settle) +
+                    Mathf.Sin(phase * 11 + i) * .12f * phase * (1 - settle);
                 var rotation = dice[i].localRotation;
                 float support = DieSize * .5f * (Mathf.Abs((rotation * Vector3.right).y) +
                     Mathf.Abs((rotation * Vector3.up).y) + Mathf.Abs((rotation * Vector3.forward).y)) + .01f;
                 dice[i].localPosition = RestPosition(i) + new Vector3(slide, Mathf.Max(0, support - .44f) + bounce,
-                    Mathf.Sin(t * Mathf.PI * 3 + i) * .10f * (1 - settle));
+                    Mathf.Lerp(-.21f, .025f, phase) * (1 - settle));
             }
+        }
+
+        private static float Hop(float time, float start, float end, float height)
+        {
+            float t = Mathf.InverseLerp(start,end,time);
+            return 4 * height * t * (1 - t);
+        }
+
+        private void SampleContacts(float time)
+        {
+            PlayContact(time,.323f,1,"dice-contact");
+            PlayContact(time,.364f,2,"dice-contact");
+            PlayContact(time,.524f,4,"dice-contact");
+            PlayContact(time,.75f,8,"dice-settle");
+        }
+
+        private void PlayContact(float time, float at, int flag, string cue)
+        {
+            if (time < at || (contactMask & flag) != 0) return;
+            contactMask |= flag;
+            if (time - at <= .095f && UnityEngine.Application.isPlaying) GameAudio.Instance?.Play(cue);
         }
 
         public Transform DieTransform(int dieIndex) => dice[Mathf.Clamp(dieIndex, 0, 1)];
@@ -160,6 +191,18 @@ namespace EscapeWay.Presentation
         }
 
         private void LateUpdate() { if (Visible) Refit(); }
+
+        public void Dock(bool wide)
+        {
+            if (!docked)
+            {
+                portraitAnchor = ViewportAnchor;
+                portraitWidth = ViewportWidth;
+                docked = true;
+            }
+            ViewportAnchor = wide ? new Vector2(.891f,.208f) : portraitAnchor;
+            ViewportWidth = wide ? .145f : portraitWidth;
+        }
 
         public void Refit()
         {

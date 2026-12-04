@@ -123,7 +123,10 @@ namespace EscapeWay.Domain
             int before = wall.health;
             int damage = CampaignRules.BombDamage(State, wall, kind);
             wall.health -= damage;
-            result.events.Add(new MatchEvent { kind = "bomb", player = State.activePlayer, bombKind = kind, wallId = id });
+            result.events.Add(new MatchEvent
+            {
+                kind = "bomb", player = State.activePlayer, bombKind = kind, wallId = id, followingImpactCount = 1
+            });
             result.events.Add(new MatchEvent { kind = "damage", player = State.activePlayer, wallId = id, healthBefore = before, healthAfter = wall.health, damage = damage });
 
             if (!wall.Alive && CampaignRules.RemainingWalls(State, wall.owner) == 0)

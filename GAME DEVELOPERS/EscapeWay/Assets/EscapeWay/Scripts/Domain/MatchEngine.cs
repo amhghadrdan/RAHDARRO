@@ -316,7 +316,11 @@ namespace EscapeWay.Domain
             if (State.config.useOpeningBombQuota) player.bombsRemaining--;
             else player.charge -= State.config.rulesVersion == 3 ? definition.cost : State.config.bombCost;
             State.telemetry.bombs++;
-            result.events.Add(new MatchEvent {kind="bomb",player=State.activePlayer,wallId=id,bombKind=kind});
+            result.events.Add(new MatchEvent
+            {
+                kind = "bomb", player = State.activePlayer, wallId = id, bombKind = kind,
+                followingImpactCount = targets.Count
+            });
             foreach(var wall in targets)
             {
                 Hit(wall,State.config.rulesVersion==3?definition.damage:State.config.arcadeBombDamage,State.config.rulesVersion==3&&definition.piercing,result);

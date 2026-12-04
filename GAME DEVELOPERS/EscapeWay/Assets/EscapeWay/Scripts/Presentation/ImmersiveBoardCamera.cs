@@ -1,5 +1,6 @@
 using EscapeWay.Application;
 using EscapeWay.Infrastructure;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace EscapeWay.Presentation
@@ -14,21 +15,28 @@ namespace EscapeWay.Presentation
         public Rect PlayableViewport => aspect > 1.16f ? DesktopRegion : PlayableRegion;
         public Camera Camera { get; private set; }
         public bool Overview { get; private set; }
-        public bool Moving => Mathf.Abs(viewBlend-(Overview?1:0))>.001f || Mathf.Abs(action-desiredAction)>.001f;
+        public bool Moving => ViewTransitioning || Mathf.Abs(action-desiredAction)>.001f ||
+            (pan-wantedPan).sqrMagnitude>.00001f || action>.001f && (focus-wantedFocus).sqrMagnitude>.00001f;
+        private bool ViewTransitioning => Mathf.Abs(viewBlend-(Overview?1:0))>.001f;
         public float ActionWeight => action;
         public bool AngledView { get; private set; }
         public float Elevation => AngledView?45f:settings.elevation;
         public float ZoomScale => Mathf.Lerp(closeZoomScale,MaxZoomScale,Mathf.SmoothStep(0,1,viewBlend));
         private BoardPresentationSettings settings;
         private float viewBlend,action,desiredAction,aspect,closeZoomScale=DefaultZoomScale;
-        private Vector3 pan,focus,human;
+        private static readonly ProfilerMarker Framing = new ProfilerMarker("EscapeWay.CameraFrame");
+        private Vector3 pan, wantedPan, focus, wantedFocus, human;
         private bool followHuman;
+        private float manualTime, fitAspect, fitElevation, fullSize;
+        private Vector3 fullCenter;
+        private Quaternion rotation, inverse;
         private bool Paused => GameSession.Instance!=null && GameSession.Instance.Paused;
 
         public void Initialize(Camera camera,BoardPresentationSettings presentation,Vector3 humanPosition)
         {
             Camera=camera;settings=presentation;aspect=camera.aspect;
             Overview=false;AngledView=false;viewBlend=action=desiredAction=0;closeZoomScale=DefaultZoomScale;
+            manualTime=0;fitAspect=0;focus=wantedFocus=humanPosition;
             FollowHuman(humanPosition);
         }
         public void Refit(float value)
@@ -42,14 +50,32 @@ namespace EscapeWay.Presentation
             if(Camera==null||Paused)return;
             AngledView=value;Apply();
         }
-        public void FocusAction(Vector3 point,float strength){focus=point;desiredAction=Mathf.Clamp01(strength);}
+        public void FocusAction(Vector3 point,float strength)
+        {
+            if (manualTime>0) return;
+            if (action < .001f) focus=point;
+            wantedFocus=point;
+            desiredAction=Mathf.Clamp01(strength);
+        }
         public void EndAction(){desiredAction=0;}
         public void FollowHuman(Vector3 point)
         {
-            human=point;followHuman=true;
-            float ahead=Mathf.Min(2f,Mathf.Max(0,(4f-point.z)*.5f));
-            pan=Clamp(point+Vector3.forward*ahead);
+            followHuman=true;
+            TrackHuman(point);
+            pan=wantedPan;
             if(Camera!=null)Apply();
+        }
+        public void TrackHuman(Vector3 point)
+        {
+            human=point;
+            if (!followHuman) return;
+            float ahead=Mathf.Min(2f,Mathf.Max(0,(4f-point.z)*.5f));
+            wantedPan=Clamp(point+Vector3.forward*ahead);
+        }
+        public void NotifyManualControl()
+        {
+            manualTime=.35f;
+            desiredAction=0;
         }
         public bool ZoomBy(float scaleFactor)
         {
@@ -71,48 +97,67 @@ namespace EscapeWay.Presentation
         }
         public void Pan(Vector2 previous,Vector2 current)
         {
-            if(Overview||Moving||Camera==null||Paused)return;
+            if(Overview||ViewTransitioning||Camera==null||Paused)return;
             var plane=new Plane(Vector3.up,new Vector3(0,.17f,0));
             var a=Camera.ScreenPointToRay(previous);var b=Camera.ScreenPointToRay(current);
             if(!plane.Raycast(a,out float da)||!plane.Raycast(b,out float db))return;
-            pan=Clamp(pan+a.GetPoint(da)-b.GetPoint(db));followHuman=false;Apply();
+            NotifyManualControl();
+            pan=wantedPan=Clamp(pan+a.GetPoint(da)-b.GetPoint(db));
+            followHuman=false;
+            Apply();
         }
         private static Vector3 Clamp(Vector3 p)=>new Vector3(Mathf.Clamp(p.x,-4.25f,4.25f),.7f,Mathf.Clamp(p.z,-4.25f,4.25f));
         private static bool Finite(float v)=>!float.IsNaN(v)&&!float.IsInfinity(v);
         private void LateUpdate(){if(!Paused)Advance(Time.unscaledDeltaTime);}
         public void Advance(float seconds)
         {
-            if(Camera==null||!Moving)return;
+            if(Camera==null||Paused)return;
+            manualTime=Mathf.Max(0,manualTime-seconds);
+            if(!Moving)return;
             viewBlend=Mathf.MoveTowards(viewBlend,Overview?1:0,seconds*2f);
-            action=Mathf.MoveTowards(action,desiredAction,seconds*MatchPacing.CameraActionSpeed);
+            float response=desiredAction>action?MatchPacing.CameraActionSpeed:9f;
+            action=Mathf.Lerp(action,desiredAction,1-Mathf.Exp(-response*seconds));
+            if(Mathf.Abs(action-desiredAction)<.001f)action=desiredAction;
+            float easing=1-Mathf.Exp(-16*seconds);
+            pan=Vector3.Lerp(pan,wantedPan,easing);
+            focus=Vector3.Lerp(focus,wantedFocus,easing);
             Apply();
         }
         // Deterministic camera sampling for real Unity render fixtures.
         public void Sample(bool overview,Vector3 center,float actionWeight,Vector3 actionTarget)
         {
-            Overview=overview;viewBlend=overview?1:0;pan=Clamp(center);focus=actionTarget;
+            Overview=overview;viewBlend=overview?1:0;pan=wantedPan=Clamp(center);focus=wantedFocus=actionTarget;
             action=desiredAction=Mathf.Clamp01(actionWeight);followHuman=false;Apply();
         }
         private void Apply()
         {
-            // Only the angle control changes pitch; actions, pan and zoom keep the selected angle and zero yaw.
-            var rotation=Quaternion.Euler(Elevation,0,0);
-            var inverse=Quaternion.Inverse(rotation);
-            float minX=float.MaxValue,maxX=float.MinValue,minY=float.MaxValue,maxY=float.MinValue;
-            for(int xi=0;xi<2;xi++)for(int zi=0;zi<2;zi++)for(int hi=0;hi<2;hi++) {
-                var p=inverse*new Vector3(xi==0?-5.3f:5.3f,hi==0?-.8f:2.4f,zi==0?-5.3f:5.3f);
-                minX=Mathf.Min(minX,p.x);maxX=Mathf.Max(maxX,p.x);minY=Mathf.Min(minY,p.y);maxY=Mathf.Max(maxY,p.y);
+            using (Framing.Auto())
+            {
+                var region=PlayableViewport;
+                if (fitAspect!=aspect || fitElevation!=Elevation) FitWholeBoard(region);
+                float size=fullSize*ZoomScale;
+                float pull=.23f*Mathf.SmoothStep(0,1,action);
+                var closeCenter=inverse*Vector3.Lerp(pan,new Vector3(focus.x,.7f,focus.z),pull);
+                if(followHuman)closeCenter=KeepForwardRouteVisible(closeCenter,inverse,size);
+                var center=Vector3.Lerp(closeCenter,fullCenter,Mathf.SmoothStep(0,1,viewBlend));
+                center.x-=(region.center.x-.5f)*2*size*aspect;
+                center.y-=(region.center.y-.5f)*2*size;
+                Camera.orthographicSize=size;
+                Camera.transform.SetPositionAndRotation(rotation*new Vector3(center.x,center.y,-30),rotation);
             }
-            var region = PlayableViewport;
-            float overviewSize=Mathf.Max((maxX-minX)/(2*aspect*region.width),(maxY-minY)/(2*region.height))*1.035f;
-            float size=overviewSize*ZoomScale;
-            var closeCenter=inverse*Vector3.Lerp(pan,new Vector3(focus.x,.7f,focus.z),action*.35f);
-            if(followHuman)closeCenter=KeepForwardRouteVisible(closeCenter,inverse,size);
-            var center=Vector3.Lerp(closeCenter,new Vector3((minX+maxX)*.5f,(minY+maxY)*.5f,0),Mathf.SmoothStep(0,1,viewBlend));
-            center.x-=(region.center.x-.5f)*2*size*aspect;
-            center.y-=(region.center.y-.5f)*2*size;
-            Camera.orthographicSize=size;
-            Camera.transform.SetPositionAndRotation(rotation*new Vector3(center.x,center.y,-30),rotation);
+        }
+        private void FitWholeBoard(Rect region)
+        {
+            // Pitch changes only at the angle control. All other camera operations stay straight.
+            fitElevation=Elevation;
+            fitAspect=aspect;
+            rotation=Quaternion.Euler(fitElevation,0,0);
+            inverse=Quaternion.Inverse(rotation);
+            var bounds=new Bounds(inverse*new Vector3(-5.3f,-.8f,-5.3f),Vector3.zero);
+            for(int x=0;x<2;x++)for(int z=0;z<2;z++)for(int h=0;h<2;h++)
+                bounds.Encapsulate(inverse*new Vector3(x==0?-5.3f:5.3f,h==0?-.8f:2.4f,z==0?-5.3f:5.3f));
+            fullCenter=new Vector3(bounds.center.x,bounds.center.y,0);
+            fullSize=Mathf.Max(bounds.size.x/(2*aspect*region.width),bounds.size.y/(2*region.height))*1.035f;
         }
         private Vector3 KeepForwardRouteVisible(Vector3 center,Quaternion inverse,float size)
         {

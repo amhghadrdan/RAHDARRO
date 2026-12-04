@@ -6,9 +6,23 @@ namespace EscapeWay.Presentation
 {
     public sealed partial class SoloBoardView
     {
-        private readonly List<GameObject> terrainMarkers = new List<GameObject>();
+        private sealed class TerrainTile
+        {
+            public Cell Cell;
+            public ArenaLight Shape;
+            public MeshRenderer Sigil;
+            public Transform Obstacle;
+            public float Previous, Current, Target;
+            public Color Quiet, Active;
+        }
+
+        private readonly List<TerrainTile> terrainTiles = new List<TerrainTile>();
+        private CampaignStage terrainStage;
+        private Transform terrainRoot, portalLink, goalRoot;
+        private Transform[] portalStitches;
         private int terrainTurn;
-        private bool campaignGoalDrawn;
+        private float terrainBlend = 1;
+        private GoalRule? visibleGoal;
 
         private static int InitialHealth(MatchState state, WallState wall) =>
             state.config.IsCampaign ? state.config.campaign.wallHealth : WallDefinition.Get(wall.kind).health;
@@ -16,105 +30,179 @@ namespace EscapeWay.Presentation
         private void SyncCampaignBoard(MatchState state)
         {
             SyncCampaignDefense(state);
-            if (!campaignGoalDrawn)
-            {
-                campaignGoalDrawn = true;
-                if (state.config.goal == GoalRule.Center)
-                {
-                    foreach (Transform child in transform)
-                        if (child.name == "HumanGoal" || child.name == "RobotGoal") child.gameObject.SetActive(false);
-                    var center = Position(new Cell(4, 4));
-                    Outline("CenterGoal", center + Vector3.up * .045f, 24, .38f, .085f, catalog.gold);
-                    Outline("CenterGoalCore", center + Vector3.up * .05f, 4, .22f, .08f, catalog.cyan);
-                }
-            }
-
-            if (terrainTurn == state.turn) return;
-            terrainTurn = state.turn;
-            foreach (var marker in terrainMarkers) { marker.SetActive(false); Destroy(marker); }
-            terrainMarkers.Clear();
+            SyncGoal(state.config.goal);
             var stage = state.config.campaign;
-            foreach (var tile in CampaignRules.BlockedTiles(state))
-                DrawBlock(tile, stage.environment);
-
-            if (stage.environment == CampaignEnvironment.Volcano)
+            if (terrainStage != stage)
             {
-                foreach (var tile in stage.tiles)
-                    if (!CampaignRules.IsBlocked(state, tile))
-                        terrainMarkers.Add(TileAccent(tile, "CooledLava", new Color(.38f, .19f, .13f), .30f));
+                ClearTerrainTiles();
+                terrainStage = stage;
+                BuildTerrainTiles(stage);
             }
-            else if (stage.environment == CampaignEnvironment.Shadow)
+            if (terrainTurn == state.turn) return;
+
+            var world = stage.environment;
+            Cell entry = world == CampaignEnvironment.Shadow ? CampaignRules.PortalEntrance(state) : default;
+            Cell exit = world == CampaignEnvironment.Shadow ? CampaignRules.PortalExit(state) : default;
+            bool first = terrainTurn == 0;
+            bool changes = false;
+            foreach (var tile in terrainTiles)
             {
-                var entry = Position(CampaignRules.PortalEntrance(state)) + Vector3.up * .036f;
-                var exit = Position(CampaignRules.PortalExit(state)) + Vector3.up * .025f;
-                var gate = Outline("PortalEntrance", entry, 6, .31f, .065f, catalog.cyan);
-                gate.GetComponent<LineRenderer>().SetPropertyBlock(ColorBlock(new Color(.65f, .21f, 1)));
-                terrainMarkers.Add(gate);
-                terrainMarkers.Add(Outline("PortalExit", exit, 24, .26f, .09f, catalog.cyan));
-                terrainMarkers.Add(Outline("PortalExitCore", exit, 4, .105f, .05f, catalog.cyan));
-                for (int mark = 1; mark < 8; mark++)
-                {
-                    var point = Vector3.Lerp(entry, exit, mark / 8f) + Vector3.up * .009f;
-                    terrainMarkers.Add(Outline("PortalLink", point, 4, .036f, .021f, catalog.cyan));
-                }
+                bool active;
+                if (world == CampaignEnvironment.Shadow)
+                    active = tile.Shape == ArenaLight.Entrance ? tile.Cell == entry : tile.Cell == exit;
+                else if (world == CampaignEnvironment.Neon)
+                    active = CampaignRules.TriggersTrap(state, tile.Cell);
+                else
+                    active = CampaignRules.IsBlocked(state, tile.Cell);
+                tile.Previous = tile.Current;
+                changes |= tile.Target != (active ? 1 : 0);
+                tile.Target = active ? 1 : 0;
+                if (first) ApplyTerrainTile(tile, tile.Target);
             }
-            else if (stage.environment == CampaignEnvironment.Neon)
-                foreach (var tile in stage.tiles)
-                {
-                    bool triggers = CampaignRules.TriggersTrap(state, tile);
-                    var glow = triggers ? new Color(1f, .33f, .13f) : new Color(.61f, .36f, .79f);
-                    var shape = Outline("ElectricTrap", Position(tile) + Vector3.up * .035f, 4, .243f,
-                        triggers ? .069f : .039f, catalog.gold);
-                    shape.GetComponent<LineRenderer>().SetPropertyBlock(ColorBlock(glow));
-                    terrainMarkers.Add(shape);
-                    terrainMarkers.Add(TileAccent(tile, "TrapCore", glow * .51f, .15f));
-                }
+            if (!first && changes) terrainBlend = 0;
+            terrainTurn = state.turn;
+            if (portalLink != null) SetPortalLink(entry, exit);
         }
 
-        private void DrawBlock(Cell tile, CampaignEnvironment environment)
+        private void BuildTerrainTiles(CampaignStage stage)
         {
-            var color = environment == CampaignEnvironment.Ice ? new Color(.29f, .77f, 1) :
-                environment == CampaignEnvironment.Volcano ? new Color(1, .26f, .084f) : new Color(.39f, .44f, .42f);
-            var fill = TileAccent(tile, "BlockedTile", color * .67f, .83f);
-            terrainMarkers.Add(fill);
-            var edge = Outline("TerrainEdge", Position(tile) + Vector3.up * .024f, 4, .59f, .047f,
-                environment == CampaignEnvironment.Volcano ? catalog.gold : catalog.cyan, Mathf.PI / 4);
-            edge.GetComponent<LineRenderer>().SetPropertyBlock(ColorBlock(color));
-            terrainMarkers.Add(edge);
-            if (environment == CampaignEnvironment.Volcano) return;
-            for (int stone = 0; stone < 3; stone++)
+            terrainRoot = ArenaGroup("CampaignTerrain", transform, Vector3.zero);
+            switch (stage.environment)
             {
-                bool ice = environment == CampaignEnvironment.Ice;
-                var point = Position(tile) + new Vector3(.21f * (stone - 1), ice ? .15f : .079f, .16f * (stone % 2 - .5f));
-                var shard = BoardView.Cube(transform, ice ? "IceSpire" : "StoneBlock", point,
-                    ice ? new Vector3(.18f, .36f - stone * .07f, .16f) :
-                        new Vector3(.28f, .20f + (stone % 2) * .06f, .32f), catalog.cyan);
-                shard.transform.localRotation = Quaternion.Euler(ice ? 22 : 14, stone * 44, -15 + stone * 17);
-                shard.GetComponent<Renderer>().SetPropertyBlock(ColorBlock(color));
-                terrainMarkers.Add(shard);
+                case CampaignEnvironment.Forest:
+                    foreach (var cell in stage.tiles) BuildObstruction(cell, false);
+                    break;
+                case CampaignEnvironment.Volcano:
+                    foreach (var cell in stage.tiles)
+                        TerrainSigil(cell, "LavaTile", ArenaLight.Fissure, .88f,
+                            new Color(.32f,.22f,.22f,.55f), new Color(1f,.35f,.078f,.94f));
+                    break;
+                case CampaignEnvironment.Ice:
+                    foreach (var cell in stage.tiles) BuildObstruction(cell, true);
+                    foreach (var cell in stage.alternateTiles)
+                        if (!System.Array.Exists(stage.tiles, existing=>existing==cell)) BuildObstruction(cell, true);
+                    break;
+                case CampaignEnvironment.Shadow:
+                    foreach (var cell in stage.tiles)
+                        TerrainSigil(cell, "PortalEntrance", ArenaLight.Entrance, .88f,
+                            Color.clear, new Color(.82f,.47f,1f,.93f));
+                    foreach (var cell in stage.alternateTiles)
+                        TerrainSigil(cell, "PortalExit", ArenaLight.Relic, .83f,
+                            Color.clear, new Color(.26f,.96f,.99f,.91f));
+                    portalLink = ArenaGroup("PortalLink", terrainRoot, Vector3.zero);
+                    portalStitches = new Transform[7];
+                    for (int i = 0; i < portalStitches.Length; i++)
+                        portalStitches[i] = ProjectArenaLight(portalLink, "Portal route inlay", Vector3.zero,
+                            Vector2.one * .21f, ArenaLight.Relic, new Color(.55f,.80f,.99f,.52f)).transform;
+                    break;
+                case CampaignEnvironment.Neon:
+                    foreach (var cell in stage.tiles)
+                        TerrainSigil(cell, "ElectricTrap", ArenaLight.Circuit, .89f,
+                            new Color(.51f,.35f,.80f,.39f), new Color(1f,.51f,.22f,.96f));
+                    break;
             }
         }
 
-        private GameObject TileAccent(Cell tile, string label, Color color, float size)
+        private TerrainTile TerrainSigil(Cell cell, string name, ArenaLight shape, float size, Color quiet, Color active)
         {
-            var marker = BoardView.Cube(transform, label, Position(tile) - Vector3.up * .008f,
-                new Vector3(size, .015f, size), catalog.cyan);
-            marker.GetComponent<Renderer>().SetPropertyBlock(ColorBlock(color));
-            return marker;
+            var tile = new TerrainTile
+            {
+                Cell = cell, Shape = shape, Quiet = quiet, Active = active,
+                Sigil = ProjectArenaLight(terrainRoot, name, Position(cell) + Vector3.up * .016f,
+                    Vector2.one * size, shape, quiet)
+            };
+            terrainTiles.Add(tile);
+            return tile;
         }
 
-        private static MaterialPropertyBlock ColorBlock(Color color)
+        private void BuildObstruction(Cell cell, bool ice)
         {
-            var properties = new MaterialPropertyBlock();
-            properties.SetColor("_Color", color);
-            properties.SetColor("_EmissionColor", color * .46f);
-            return properties;
+            var tile = TerrainSigil(cell, "BlockedTile", ArenaLight.Obstruction, .90f, Color.clear,
+                ice ? new Color(.25f,.76f,.99f,.87f) : new Color(.32f,.54f,.41f,.84f));
+            var group = ArenaGroup(ice ? "IceBlock" : "ForestBlock", terrainRoot, Position(cell));
+            for (int i = 0; i < 3; i++)
+            {
+                var point = new Vector3(.21f * (i - 1), .018f, (i % 2 - .5f) * .19f);
+                var scale = ice ? new Vector3(.26f,.29f + .065f * i,.22f) : new Vector3(.31f,.19f + .035f * i,.30f);
+                ArenaShard(group, ice ? "IceSpire" : "StoneBlock", point, scale, i * 51, ice);
+            }
+            tile.Obstacle = group;
         }
 
-        public void PreviewCampaignMove(Cell target, bool legal, Cell? teleport)
+        private void SetPortalLink(Cell entry, Cell exit)
+        {
+            var from = Position(entry);
+            var to = Position(exit);
+            for (int i = 0; i < portalStitches.Length; i++)
+                portalStitches[i].localPosition = Vector3.Lerp(from,to,(i+1f)/(portalStitches.Length+1)) + Vector3.up * .013f;
+        }
+
+        private void SampleTerrainTransition(float seconds)
+        {
+            if (terrainBlend >= 1) return;
+            terrainBlend = Mathf.Min(1, terrainBlend + seconds / .23f);
+            float blend = Mathf.SmoothStep(0,1,terrainBlend);
+            foreach (var tile in terrainTiles)
+                if (tile.Current != tile.Target) ApplyTerrainTile(tile, Mathf.Lerp(tile.Previous,tile.Target,blend));
+        }
+
+        private void ApplyTerrainTile(TerrainTile tile, float strength)
+        {
+            tile.Current = strength;
+            var tint = Color.Lerp(tile.Quiet,tile.Active,strength);
+            bool luminous = tint.a > .01f;
+            if (tile.Sigil.gameObject.activeSelf != luminous) tile.Sigil.gameObject.SetActive(luminous);
+            if (luminous) SetArenaLight(tile.Sigil,tint,tile.Shape,strength);
+            if (tile.Obstacle == null) return;
+            bool visible = strength > .02f;
+            if (tile.Obstacle.gameObject.activeSelf != visible) tile.Obstacle.gameObject.SetActive(visible);
+            if (visible) tile.Obstacle.localScale = new Vector3(.75f + .25f * strength,strength,.75f + .25f * strength);
+        }
+
+        private void SyncGoal(GoalRule goal)
+        {
+            if (visibleGoal == goal) return;
+            visibleGoal = goal;
+            bool center = goal == GoalRule.Center;
+            foreach (Transform child in transform)
+                if (child.name == "HumanGoal" || child.name == "RobotGoal") child.gameObject.SetActive(!center);
+            if (center && goalRoot == null)
+            {
+                goalRoot = ArenaGroup("CenterGoal", transform, Position(new Cell(4,4)));
+                ProjectArenaLight(goalRoot, "CenterGoalCore", Vector3.up * .018f, Vector2.one * .95f,
+                    ArenaLight.Relic, new Color(1f,.80f,.35f,.96f));
+            }
+            if (goalRoot != null) goalRoot.gameObject.SetActive(center);
+        }
+
+        private void ClearTerrainTiles()
+        {
+            DisposeArenaObject(terrainRoot?.gameObject);
+            terrainRoot = portalLink = null;
+            portalStitches = null;
+            terrainTiles.Clear();
+            terrainStage = null;
+            terrainTurn = 0;
+            terrainBlend = 1;
+        }
+
+        private void ClearTerrainPresentation()
+        {
+            ClearTerrainTiles();
+            DisposeArenaObject(goalRoot?.gameObject);
+            goalRoot = null;
+            visibleGoal = null;
+        }
+
+        public void PreviewCampaignMove(Cell target, bool legal, Cell? teleport) =>
+            PreviewCampaignMove(pawns[0] != null ? new Cell(Mathf.RoundToInt(pawns[0].transform.position.x + 4),
+                Mathf.RoundToInt(pawns[0].transform.position.z + 4)) : target, target, legal, teleport);
+
+        public void PreviewCampaignMove(Cell from, Cell target, bool legal, Cell? teleport)
         {
             ClearPreview();
             if (target.IsValid) Mark(Position(target), legal);
+            if (legal && target.IsValid) MarkMoveDirection(from,target);
             if (teleport.HasValue) MarkEffect(Position(teleport.Value), true, true);
         }
     }
