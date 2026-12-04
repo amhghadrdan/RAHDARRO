@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.IO;
+using EscapeWay.Application;
 using EscapeWay.Domain;
 using EscapeWay.Infrastructure;
 using TMPro;
@@ -20,11 +22,10 @@ namespace EscapeWay.Presentation
             UiKit.Catalog=catalog;bool won=state.winner==0;
             if (UnityEngine.Application.isPlaying)
             {
-                string title = won ? "پیروزی" : "شکست";
-                if (state.config.IsCampaign) title += $" در مرحلهٔ {state.config.progressionLevel}";
-                var composition = UiKit.ScreenPanel(parent, "ReferenceResult", title, FinishReason(state), won ? "Victory" : "Defeat");
+                var composition = UiKit.PanelAt(parent, "ReferenceResult", 0, 0, 1, 1, PortalTheme.Ink, false);
+                composition.sprite = null;
                 var live = composition.gameObject.AddComponent<ReferenceResults>();
-                live.BuildLive(composition, catalog, state, replay, menu, experience, reward, nextStage);
+                live.BuildLive(composition.rectTransform, catalog, state, replay, menu, experience, reward, nextStage);
                 return live;
             }
             var prefab=won?catalog.victoryUI:catalog.defeatUI;
@@ -43,55 +44,135 @@ namespace EscapeWay.Presentation
             area = root;
             bool won = state.winner == 0;
             int character = state.config.characters[0];
+            if (!state.config.IsCampaign || reward?.matchId != state.matchId) reward = null;
             DisplayedTotal = MatchScoring.Current(state, 0);
 
-            var illustration = UiKit.Rect(root, "CharacterPanel", won ? .051f : .499f, .424f, won ? .525f : .949f, .818f);
-            var light = UiKit.Rect(illustration, "PedestalAura", .038f, .08f, .965f, .36f).gameObject.AddComponent<PortalLight>();
+            var accent = won ? UiKit.Gold : new Color(.59f, .77f, 1f);
+            var glass = won ? new Color(.063f, .14f, .19f, .96f) : new Color(.046f, .077f, .17f, .96f);
+            PortalTheme.Background(root, won ? "Victory" : "Defeat");
+            PortalTheme.Shade(root, "TitleVignette", .71f, 1, Color.clear, new Color(.017f, .049f, .10f, .92f));
+            PortalTheme.Shade(root, "FootVignette", 0, .56f, new Color(.012f, .027f, .064f, .98f), Color.clear);
+
+            var illustration = UiKit.Rect(root, "CharacterPanel", 0, 0, 1, 1);
+            var light = UiKit.Rect(illustration, "PedestalAura", .04f, .01f, .96f, .80f).gameObject.AddComponent<ResultGlow>();
             light.raycastTarget = false;
-            light.shadow = !won;
-            characterView = ReferenceSkin.Character(illustration, catalog.visuals, character, won ? "Win" : "Lose",
-                .02f, won ? .117f : .08f, .98f, .99f);
-            var nameCard = UiKit.PanelAt(illustration, "CharacterName", .092f, .027f, .908f, .166f, PortalTheme.Ink);
-            UiKit.Accent(nameCard, won ? UiKit.Gold : UiKit.Cyan);
-            UiKit.Text(nameCard.transform, "Name", catalog.characters[character].displayName,
-                .052f, .04f, .948f, .96f, 34, won ? UiKit.Gold : PortalTheme.Mist);
+            light.color = won ? new Color(1f, .69f, .23f, .42f) : new Color(.31f, .44f, .96f, .26f);
+            characterView = UiKit.Rect(illustration, "SelectedCharacter", 0, .083f, 1, 1).gameObject.AddComponent<MenuCharacter>();
+            characterView.SetPresentation(true, won ? .22f : .28f);
+            characterView.Configure(catalog.visuals, character, won ? "Win" : "Lose");
 
-            var metrics = UiKit.PanelAt(root, "MatchMetrics", won ? .538f : .051f, .447f, won ? .949f : .481f, .805f, PortalTheme.Ink);
-            UiKit.Accent(metrics, won ? UiKit.Gold : UiKit.Cyan);
-            int earnedExperience = reward?.experience ??
-                (won && experience.HasValue && state.config.progressionLevel > 0 ? PlayerProgression.ExperiencePerWin : 0);
-            Metric(metrics.transform, "TotalScore", "امتیاز شما", DisplayedTotal.ToString(), .744f);
-            Metric(metrics.transform, "RobotScore", "امتیاز ربات", MatchScoring.Current(state, 1).ToString(), .523f);
-            Metric(metrics.transform, "Experience", "تجربهٔ این بازی", "+" + earnedExperience, .302f);
-            Metric(metrics.transform, "Coins", "سکهٔ این بازی", "+" + (reward?.coins ?? 0), .081f);
+            var nameCard = UiKit.PanelAt(illustration, "CharacterName", .25f, .015f, .75f, .159f, glass, false);
+            nameCard.raycastTarget = false;
+            var name = UiKit.Text(nameCard.transform, "Name", catalog.characters[character].displayName,
+                .02f, .04f, .98f, .96f, 31, PortalTheme.Mist);
+            Fit(name, 19, 31);
 
-            var times = UiKit.PanelAt(root, "RemainingTime", .051f, .354f, .949f, .426f, UiKit.Panel);
-            UiKit.Text(times.transform, "HumanTimeLabel", "زمان شما", .02f, .51f, .48f, .97f, 24, UiKit.Cyan);
-            UiKit.Text(times.transform, "TimeCount", Clock(state, 0), .02f, .04f, .48f, .51f, 32, UiKit.Cyan, false);
-            UiKit.Text(times.transform, "RobotTimeLabel", "زمان ربات", .52f, .51f, .98f, .97f, 24, UiKit.Gold);
-            UiKit.Text(times.transform, "RobotTime", Clock(state, 1), .52f, .04f, .98f, .51f, 32, UiKit.Gold, false);
+            string title = won ? "پیروزی" : "شکست";
+            if (state.config.IsCampaign) title += $" در مرحلهٔ {state.config.progressionLevel}";
+            var heading = UiKit.Text(root, "Heading", title, 0, 0, 1, 1, 68, accent);
+            heading.fontStyle = FontStyles.Bold;
+            Fit(heading, 36, 68);
+            var subtitle = UiKit.Text(root, "Subtitle", FinishReason(state), 0, 0, 1, 1, 31, PortalTheme.Mist);
+            Fit(subtitle, 21, 31);
 
-            if (experience.HasValue) Progress(root, state, experience.Value, reward);
-            if (reward?.completedCampaign == true)
-                UiKit.Text(root, "CampaignComplete", "کمپین تکمیل شد", .06f, .173f, .94f, .222f, 32, UiKit.Gold);
-            else if (reward?.nextStage > 0)
-                UiKit.Text(root, "StageUnlocked", $"مرحلهٔ {reward.nextStage} باز شد", .06f, .173f, .94f, .222f, 31, UiKit.Gold);
+            var metrics = UiKit.PanelAt(root, "MatchMetrics", 0, 0, 1, 1, glass);
+            UiKit.Accent(metrics, accent);
+            var divider = new Color(.58f, .74f, .85f, .22f);
+            PortalTheme.Shade(metrics.transform, "ScoreDivider", .08f, .92f, divider, divider, .499f, .501f);
+            Metric(metrics.transform, "TotalScore", "امتیاز شما", DisplayedTotal.ToString(), .51f, .97f, .35f, .93f, UiKit.Cyan, 47);
+            Metric(metrics.transform, "RobotScore", "امتیاز ربات", MatchScoring.Current(state, 1).ToString(), .03f, .49f, .35f, .93f, new Color(.99f, .78f, .50f), 43);
+            var times = UiKit.Rect(metrics.transform, "RemainingTime", .04f, .065f, .96f, .36f);
+            var timeTint = new Color(.80f, .89f, .94f);
+            var humanTime = UiKit.Text(times, "TimeCount", Clock(state, 0), .52f, 0, .73f, 1, 26, timeTint, false);
+            var humanLabel = UiKit.Text(times, "HumanTimeLabel", "زمان شما", .73f, 0, 1, 1, 23, PortalTheme.Mist);
+            var robotTime = UiKit.Text(times, "RobotTime", Clock(state, 1), 0, 0, .21f, 1, 26, timeTint, false);
+            var robotLabel = UiKit.Text(times, "RobotTimeLabel", "زمان ربات", .21f, 0, .48f, 1, 23, PortalTheme.Mist);
+            Fit(humanTime, 18, 26);
+            Fit(humanLabel, 16, 23);
+            Fit(robotTime, 18, 26);
+            Fit(robotLabel, 16, 23);
 
-            if (nextStage != null)
-                UiKit.ButtonAt(root, "Continue", "انتخاب مرحلهٔ بعد", .053f, .106f, .947f, .169f, true, 32)
+            int earnedExperience = reward?.experience ?? RecordedSoloExperience(state, experience);
+            var rewards = UiKit.PanelAt(root, "MatchRewards", 0, 0, 1, 1, glass, false);
+            PortalTheme.Shade(rewards.transform, "RewardDivider", .14f, .86f, divider, divider, .499f, .501f);
+            Metric(rewards.transform, "Experience", "تجربهٔ این بازی", "+" + earnedExperience, .51f, .98f, .05f, .95f, UiKit.Cyan, 34);
+            Metric(rewards.transform, "Coins", "سکهٔ این بازی", "+" + (reward?.coins ?? 0), .02f, .49f, .05f, .95f, UiKit.Gold, 34);
+
+            float settle = won ? .14f : .08f;
+            bool showProgress = experience.HasValue && (reward != null || !state.config.IsCampaign && state.config.progressionLevel > 0);
+            var progress = showProgress ? Progress(root, experience.Value, earnedExperience, reward, glass, settle + .25f) : null;
+            bool hasNext = nextStage != null;
+            var stageStatus = reward?.completedCampaign == true
+                ? UiKit.Text(root, "CampaignComplete", "کمپین تکمیل شد", 0, 0, 1, 1, 30, UiKit.Gold)
+                : reward?.nextStage > 0
+                    ? UiKit.Text(root, "StageUnlocked", $"مرحلهٔ {reward.nextStage} باز شد", 0, 0, 1, 1, 29, UiKit.Gold)
+                    : null;
+            if (stageStatus != null) Fit(stageStatus, 22, 30);
+
+            var actions = UiKit.Rect(root, "ResultActions", 0, 0, 1, 1);
+            if (hasNext)
+                UiKit.ButtonAt(actions, "Continue", "انتخاب مرحلهٔ بعد", 0, .51f, 1, 1, true, 32)
                     .onClick.AddListener(() => nextStage());
+            float actionTop = hasNext ? .44f : 1;
             if (replay != null)
-                UiKit.ButtonAt(root, "Accept", won ? "بازی دوباره" : "تلاش دوباره", .516f, .027f, .947f, .094f,
-                    nextStage == null, 31).onClick.AddListener(() => replay());
-            UiKit.ButtonAt(root, "Cancel", state.config.IsCampaign ? "بازگشت به مراحل" : "منوی اصلی",
-                .053f, .027f, replay != null ? .485f : .947f, .094f, false, 29).onClick.AddListener(() => menu?.Invoke());
+                UiKit.ButtonAt(actions, "Accept", won ? "بازی دوباره" : "تلاش دوباره", .518f, 0, 1, actionTop, !hasNext, 31)
+                    .onClick.AddListener(() => replay());
+            UiKit.ButtonAt(actions, "Cancel", state.config.IsCampaign ? "بازگشت به مراحل" : "منوی اصلی",
+                0, 0, replay != null ? .482f : 1, actionTop, false, 29).onClick.AddListener(() => menu?.Invoke());
+
+            float heroBottom = showProgress ? .474f : .415f;
+            float metricsBottom = showProgress ? .319f : .264f;
+            float rewardsBottom = showProgress ? .231f : .178f;
+            var typography = root.GetComponentsInChildren<TMP_Text>(true);
+            var fontCaps = new Vector2[typography.Length];
+            for (int i = 0; i < typography.Length; i++)
+                fontCaps[i] = new Vector2(typography[i].fontSizeMin, typography[i].fontSizeMax);
             PortalTheme.Responsive(root, wide =>
             {
-                PortalTheme.Place(illustration, won ? wide ? .094f : .051f : .499f, .424f,
-                    won ? .525f : wide ? .896f : .949f, .818f);
-                PortalTheme.Place(metrics, won ? .538f : wide ? .142f : .051f, .447f, won ? wide ? .855f : .949f : .481f, .805f);
-                PortalTheme.Place(times, wide ? .142f : .051f, .354f, wide ? .855f : .949f, .426f);
+                PortalTheme.Place(illustration, wide ? .071f : .066f, wide ? .123f : heroBottom,
+                    wide ? .524f : .934f, wide ? .937f : .851f);
+                PortalTheme.Place(heading, wide ? .548f : .045f, wide ? .818f : .893f, wide ? .928f : .955f, wide ? .936f : .976f);
+                PortalTheme.Place(subtitle, wide ? .548f : .07f, wide ? .76f : .849f, wide ? .928f : .93f, wide ? .818f : .896f);
+                PortalTheme.Place(metrics, wide ? .548f : .053f, wide ? .524f : metricsBottom,
+                    wide ? .928f : .947f, wide ? .746f : heroBottom - .006f);
+                PortalTheme.Place(rewards, wide ? .548f : .053f, wide ? .394f : rewardsBottom,
+                    wide ? .928f : .947f, wide ? .511f : metricsBottom - .01f);
+                if (progress != null)
+                    PortalTheme.Place(progress, wide ? .548f : .053f, wide ? .279f : .153f, wide ? .928f : .947f, wide ? .382f : .219f);
+                if (stageStatus != null)
+                    PortalTheme.Place(stageStatus, wide ? .548f : .053f, wide ? .219f : .114f, wide ? .928f : .947f, wide ? .274f : .151f);
+                PortalTheme.Place(actions, wide ? .548f : .053f, wide ? .07f : .021f,
+                    wide ? .928f : .947f, wide ? (hasNext ? .21f : .151f) : (hasNext ? .11f : .084f));
+                for (int i = 0; i < typography.Length; i++)
+                {
+                    float scale = wide && typography[i] != heading ? 1.43f : 1f;
+                    var limits = fontCaps[i] * scale;
+                    Fit(typography[i], limits.x, limits.y);
+                }
             });
+
+            StartCoroutine(FadeIn(metrics, settle, .24f));
+            StartCoroutine(FadeIn(rewards, settle + .15f, .24f));
+            if (stageStatus != null) StartCoroutine(FadeIn(stageStatus, settle + .39f, .22f));
+            StartCoroutine(FadeIn(actions, hasNext ? settle + .43f : settle + .22f, .2f, true));
+            if (won) StartCoroutine(Pulse(light, 0, .83f, .37f, .24f));
+        }
+
+        private static int RecordedSoloExperience(MatchState state, int? experience)
+        {
+            if (state.config.IsCampaign || state.phase != MatchPhase.Finished || state.winner != 0 ||
+                state.config.progressionLevel < 1 || state.config.progressionLevel > PlayerProgression.MaxLevel ||
+                experience.GetValueOrDefault() < PlayerProgression.ExperiencePerWin)
+                return 0;
+            var session = GameSession.Instance;
+            if (session?.Engine?.State == state)
+            {
+                // A failed history write must not report a reward funded by a prior match's experience.
+                if (!MatchHistoryStore.EarnsExperience(state)) return 0;
+                string directory = Path.GetDirectoryName(session.Saves.PathName);
+                if (!new MatchHistoryStore(directory).Contains(state.matchId)) return 0;
+            }
+            return PlayerProgression.ExperiencePerWin;
         }
 
         private static string FinishReason(MatchState state)
@@ -115,44 +196,98 @@ namespace EscapeWay.Presentation
             return $"{seconds / 60:00}:{seconds % 60:00}";
         }
 
-        private static void Metric(Transform parent, string name, string label, string value, float y)
+        private static void Fit(TMP_Text text, float minimum, float maximum)
         {
-            UiKit.Text(parent, name + "Label", label, .35f, y, .97f, y + .175f, 26, UiKit.Muted);
-            UiKit.Text(parent, name, value, .048f, y, .39f, y + .175f, 32, UiKit.Cyan, false);
+            text.enableAutoSizing = true;
+            text.fontSizeMin = minimum;
+            text.fontSizeMax = maximum;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
-        private void Progress(Transform root, MatchState state, int xp, CampaignReward reward)
+        private static void Metric(Transform parent, string name, string label, string value,
+            float left, float right, float bottom, float top, Color accent, float size)
+        {
+            float split = Mathf.Lerp(bottom, top, .56f);
+            var caption = UiKit.Text(parent, name + "Label", label, left, split, right, top, 24, PortalTheme.Mist);
+            var number = UiKit.Text(parent, name, value, left, bottom, right, split, size, accent, false);
+            number.fontStyle = FontStyles.Bold;
+            Fit(caption, 18, 24);
+            Fit(number, 24, size);
+        }
+
+        private Image Progress(Transform root, int xp, int earnedExperience, CampaignReward reward, Color glass, float delay)
         {
             bool campaign = reward != null;
             int level = campaign ? reward.tier : PlayerProgression.LevelForExperience(xp);
-            int previous = campaign ? reward.previousTier : state.config.progressionLevel;
-            bool advanced = previous > 0 && level > previous;
+            int previous = campaign ? reward.previousTier : PlayerProgression.LevelForExperience(xp - earnedExperience);
+            bool advanced = earnedExperience > 0 && previous > 0 && level > previous;
             int max = campaign ? 3 : PlayerProgression.MaxLevel;
             int low = campaign ? CampaignRules.ExperienceForTier(level) : (level - 1) * PlayerProgression.ExperiencePerLevel;
             int high = campaign ? CampaignRules.ExperienceForTier(level + 1) : level * PlayerProgression.ExperiencePerLevel;
-            var panel = UiKit.PanelAt(root, "Progress", .051f, .226f, .949f, .338f, UiKit.Panel);
-            UiKit.Accent(panel, advanced ? UiKit.Gold : UiKit.Cyan);
-            string display = advanced ? $"ارتقا از سطح {previous} به {level}" : $"سطح {level}";
-            display += level == max ? " • بالاترین سطح" : $" • {Mathf.Max(0, high - xp)} تجربه تا سطح بعد";
-            UiKit.Text(panel.transform, "Level", display, .025f, .405f, .975f, .925f, 29, advanced ? UiKit.Gold : UiKit.Cyan);
-            var track = UiKit.PanelAt(panel.transform, "ProgressTrack", .05f, .16f, .95f, .345f, PortalTheme.Ink, false);
-            float value = level == max ? 1 : Mathf.InverseLerp(low, high, xp);
-            if (value > 0)
+            var panel = UiKit.PanelAt(root, "Progress", 0, 0, 1, 1, glass, advanced);
+            if (advanced)
             {
-                var fill = UiKit.Rect(track.transform, "ProgressFill", 0, 0, 0, 1);
-                PortalTheme.Shade(fill, "ProgressLight", 0, 1, new Color(.32f,.63f,.63f), advanced ? UiKit.Gold : UiKit.Cyan);
-                StartCoroutine(Reveal(fill, value, advanced ? .94f : .44f));
+                UiKit.Accent(panel, UiKit.Gold);
+                var gleam = UiKit.Rect(panel.transform, "PromotionLight", .09f, 0, .91f, 1).gameObject.AddComponent<ResultGlow>();
+                gleam.color = new Color(1f, .65f, .22f, .06f);
+                gleam.raycastTarget = false;
+                StartCoroutine(Pulse(gleam, delay + .12f, .68f, .46f, .09f));
             }
+            string display = advanced ? $"ارتقا از سطح {previous} به {level}" : $"سطح {level}";
+            if (!advanced) display += level == max ? " • بالاترین سطح" : $" • {Mathf.Max(0, high - xp)} تجربه تا سطح بعد";
+            var detail = UiKit.Text(panel.transform, "Level", display, .025f, .35f, .975f, .94f, 28, advanced ? UiKit.Gold : PortalTheme.Mist);
+            Fit(detail, 18, 28);
+            var track = UiKit.PanelAt(panel.transform, "ProgressTrack", .06f, .14f, .94f, .28f, new Color(.018f, .034f, .065f), false);
+            var fill = UiKit.Rect(track.transform, "ProgressFill", 1, 0, 1, 1);
+            PortalTheme.Shade(fill, "ProgressLight", 0, 1, new Color(.19f, .46f, .56f), advanced ? UiKit.Gold : UiKit.Cyan);
+            float value = level == max ? 1 : Mathf.InverseLerp(low, high, xp);
+            StartCoroutine(FadeIn(panel, delay, .24f));
+            StartCoroutine(Reveal(fill, value, delay + .08f, advanced ? .63f : .30f));
+            return panel;
         }
 
-        private static IEnumerator Reveal(RectTransform fill, float width, float duration)
+        private static IEnumerator FadeIn(Component part, float delay, float duration, bool interactive = false)
         {
+            var group = part.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0;
+            group.blocksRaycasts = false;
+            group.interactable = false;
+            yield return new WaitForSecondsRealtime(delay);
             for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
             {
-                fill.anchorMax = new Vector2(Mathf.SmoothStep(0, width, time / duration), 1);
+                group.alpha = Mathf.SmoothStep(0, 1, time / duration);
+                if (interactive && group.alpha >= .65f) group.blocksRaycasts = group.interactable = true;
                 yield return null;
             }
-            fill.anchorMax = new Vector2(width, 1);
+            group.alpha = 1;
+            group.blocksRaycasts = group.interactable = interactive;
+        }
+
+        private static IEnumerator Reveal(RectTransform fill, float width, float delay, float duration)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
+            {
+                fill.anchorMin = new Vector2(Mathf.SmoothStep(1, 1 - width, time / duration), 0);
+                yield return null;
+            }
+            fill.anchorMin = new Vector2(1 - width, 0);
+        }
+
+        private static IEnumerator Pulse(ResultGlow light, float delay, float duration, float peak, float rest)
+        {
+            if (delay > 0) yield return new WaitForSecondsRealtime(delay);
+            var tint = light.color;
+            for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
+            {
+                var frame = tint;
+                float phase = time / duration;
+                frame.a = Mathf.Lerp(Mathf.Lerp(tint.a, rest, phase), peak, Mathf.Sin(Mathf.PI * phase));
+                light.color = frame;
+                yield return null;
+            }
+            tint.a = rest;
+            light.color = tint;
         }
         private void Build(RectTransform area,GameCatalog catalog,MatchState state,Action replay,Action menu,int? experience)
         {
@@ -292,6 +427,43 @@ namespace EscapeWay.Presentation
             UiKit.Text(area,name+"Count",count,.603f,center-.023f,.693f,center+.023f,25,Color.white,false);
             var pointsText=UiKit.Text(area,name+"Points","+"+points,.69f,center-.023f,.767f,center+.023f,24,Color.white,false);pointsText.enableAutoSizing=true;pointsText.fontSizeMin=18;pointsText.fontSizeMax=24;
             var star=UiKit.Rect(area,name+"Star",.77f,center-.012f,.802f,center+.012f).gameObject.AddComponent<ReferenceIconGraphic>();star.kind=ReferenceIconGraphic.Kind.Star;star.color=UiKit.Gold;star.raycastTarget=false;
+        }
+    }
+
+    [RequireComponent(typeof(CanvasRenderer))]
+    internal sealed class ResultGlow : MaskableGraphic
+    {
+        protected override void OnPopulateMesh(VertexHelper mesh)
+        {
+            mesh.Clear();
+            var bounds = rectTransform.rect;
+            const int segments = 32;
+            const int rings = 4;
+            mesh.AddVert(bounds.center, color, Vector2.zero);
+            for (int ring = 1; ring <= rings; ring++)
+            {
+                float radius = ring / (float)rings;
+                var tint = color;
+                tint.a *= (1 - radius) * (1 - radius);
+                for (int i = 0; i < segments; i++)
+                {
+                    float angle = 2 * Mathf.PI * i / segments;
+                    var direction = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+                    mesh.AddVert(bounds.center + Vector2.Scale(direction, bounds.size) * (.5f * radius), tint, Vector2.zero);
+                }
+            }
+            for (int i = 0; i < segments; i++)
+            {
+                int next = (i + 1) % segments;
+                mesh.AddTriangle(0, 1 + i, 1 + next);
+                for (int ring = 1; ring < rings; ring++)
+                {
+                    int inner = 1 + (ring - 1) * segments;
+                    int outer = inner + segments;
+                    mesh.AddTriangle(inner + i, outer + i, outer + next);
+                    mesh.AddTriangle(inner + i, outer + next, inner + next);
+                }
+            }
         }
     }
 }

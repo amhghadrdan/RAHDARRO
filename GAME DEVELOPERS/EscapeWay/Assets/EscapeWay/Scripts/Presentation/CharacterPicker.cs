@@ -14,7 +14,9 @@ namespace EscapeWay.Presentation
         private readonly Image[] portraits;
         private readonly MenuCharacter[] cast;
         private readonly GameObject[] diamonds;
-        private readonly RectTransform root, stage, cardsStrip;
+        private readonly TMP_Text[] names, availability;
+        private readonly PortalShade[] glass;
+        private readonly RectTransform root;
         private readonly MenuCharacter hero;
         private readonly TMP_Text title, detailText;
         private readonly Func<int, bool> available;
@@ -32,70 +34,109 @@ namespace EscapeWay.Presentation
             this.detail = detail;
             this.changed = changed;
             title = parent.Find("Subtitle").GetComponent<TMP_Text>();
-            stage = UiKit.Rect(parent, "CharacterStage", .14f, .355f, .86f, .826f);
-            var light = UiKit.Rect(stage, "SelectionLight", .16f, .035f, .84f, .32f).gameObject.AddComponent<PortalLight>();
+            var stage = UiKit.Rect(parent, "CharacterStage", .12f, .346f, .88f, .845f);
+            var light = UiKit.Rect(stage, "SelectionLight", .13f, .035f, .87f, .53f).gameObject.AddComponent<PortalLight>();
             light.raycastTarget = false;
-            var contact = UiKit.Rect(stage, "StageContact", .20f, .021f, .80f, .113f).gameObject.AddComponent<PortalLight>();
-            contact.shadow = true;
-            contact.raycastTarget = false;
-            hero = ReferenceSkin.Character(stage, catalog.visuals, 0, "Idle", .03f, .033f, .97f, .99f);
-            var banner = UiKit.PanelAt(parent, "CharacterIdentity", .168f, .294f, .832f, .363f, PortalTheme.Ink);
+            light.color = new Color(.30f, .77f, 1, .53f);
+            hero = CreatePreview(stage, 0, true, 0, 0, 1, 1);
+            var banner = UiKit.PanelAt(parent, "CharacterIdentity", .105f, .296f, .895f, .350f,
+                new Color(.023f, .080f, .115f, .97f));
             banner.raycastTarget = false;
-            detailText = UiKit.Text(banner.transform, "CharacterDetail", "", .055f, .06f, .945f, .94f, 27, PortalTheme.Mist);
-            detailText.enableAutoSizing = true; detailText.fontSizeMin = 20; detailText.fontSizeMax = 27;
+            detailText = UiKit.Text(banner.transform, "CharacterDetail", "", .035f, .06f, .965f, .94f, 30, PortalTheme.Mist);
 
             var arrows = UiKit.Rect(parent, "CharacterArrows", 0, 0, 1, 1);
             PortalTheme.SwipeSurface(arrows, "SwipeStage", Cycle, .142f, .363f, .858f, .821f);
             Arrow(arrows, "CharacterLeft", .017f, .137f, 180, () => Cycle(-1));
             Arrow(arrows, "CharacterRight", .863f, .983f, 0, () => Cycle(1));
-            cardsStrip = UiKit.Rect(parent, "CastCards", .048f, .195f, .952f, .288f);
+
+            var cardsStrip = UiKit.Rect(parent, "CastCards", .048f, .186f, .952f, .286f);
             cards = new Button[catalog.characters.Length];
             portraits = new Image[cards.Length];
             cast = new MenuCharacter[cards.Length];
             diamonds = new GameObject[cards.Length];
+            names = new TMP_Text[cards.Length];
+            availability = new TMP_Text[cards.Length];
+            glass = new PortalShade[cards.Length];
             for (int id = 0; id < cards.Length; id++)
             {
                 int index = id;
-                var button = UiKit.ButtonAt(cardsStrip, prefix + id, catalog.characters[id].displayName,
+                var definition = catalog.characters[id];
+                var button = UiKit.ButtonAt(cardsStrip, prefix + id, definition.displayName,
                     0, 0, 1, 1, false, 26);
-                button.onClick.AddListener(() => Select(index, Direction(index)));
+                button.onClick.AddListener(() => Select(index));
                 button.interactable = IsAvailable(id);
-                var label = button.GetComponentInChildren<TMP_Text>();
-                PortalTheme.Place(label, .26f, .02f, .99f, .98f);
-                portraits[id] = UiKit.Portrait(button.transform, "Portrait", catalog.characters[id].portrait, .025f, .14f, .36f, .96f);
-                cast[id] = ReferenceSkin.Character(button.transform, catalog.visuals, id, "Idle", .02f, .15f, .98f, .978f);
-                cast[id].gameObject.SetActive(false);
+                button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+                names[id] = button.GetComponentInChildren<TMP_Text>();
+                names[id].fontStyle = FontStyles.Bold;
+                var pane = UiKit.Rect(button.transform, "Glass", .022f, .022f, .978f, .978f);
+                pane.SetAsFirstSibling();
+                glass[id] = pane.gameObject.AddComponent<PortalShade>();
+                glass[id].raycastTarget = false;
+                portraits[id] = UiKit.Portrait(button.transform, "Portrait", definition.portrait, .10f, .29f, .90f, .96f);
+                cast[id] = CreatePreview(button.transform, id, false, .02f, .148f, .98f, .971f);
                 diamonds[id] = ReferenceIconGraphic.Add(button.transform, "SelectedMarker", ReferenceIconGraphic.Kind.Diamond,
                     .41f, .88f, .59f, 1.09f).gameObject;
                 diamonds[id].GetComponent<Graphic>().color = UiKit.Gold;
                 if (!button.interactable)
-                {
-                    var lockText = UiKit.Text(button.transform, "Availability", "خارج از ترکیب مرحله", .04f, .778f, .96f, .985f, 20, PortalTheme.Mist);
-                    lockText.enableAutoSizing = true; lockText.fontSizeMin = 14; lockText.fontSizeMax = 20;
-                }
+                    availability[id] = UiKit.Text(button.transform, "Availability", "خارج از ترکیب مرحله",
+                        .025f, .80f, .975f, .975f, 20, PortalTheme.Mist);
+                names[id].transform.SetAsLastSibling();
                 cards[id] = button;
             }
 
             PortalTheme.Responsive(parent, wide =>
             {
                 expanded = wide;
+                stage.gameObject.SetActive(!wide);
                 hero.gameObject.SetActive(!wide);
                 arrows.gameObject.SetActive(!wide);
-                stage.gameObject.SetActive(!wide);
-                PortalTheme.Place(cardsStrip, .048f, wide ? .255f : .195f, .952f, wide ? .82f : .288f);
-                PortalTheme.Place(banner, wide ? .22f : .168f, wide ? .184f : .294f, wide ? .78f : .832f, wide ? .244f : .363f);
+                PortalTheme.Place(cardsStrip, .048f, wide ? .248f : .186f, .952f, wide ? .826f : .286f);
+                PortalTheme.Place(banner, wide ? .17f : .105f, wide ? .173f : .296f, wide ? .83f : .895f, wide ? .238f : .350f);
+                Fit(title, wide ? 44 : 33);
+                Fit(detailText, wide ? 46 : 30);
+                FitAction(parent, "CharactersNext", wide);
+                FitAction(parent, "Start", wide);
                 for (int i = 0; i < cards.Length; i++)
                 {
                     float x = 1f - (i + 1f) / cards.Length;
                     PortalTheme.Place(cards[i], x + .008f, 0, x + 1f / cards.Length - .008f, 1);
                     portraits[i].gameObject.SetActive(!wide);
                     cast[i].gameObject.SetActive(wide);
-                    PortalTheme.Place(cards[i].GetComponentInChildren<TMP_Text>(), wide ? .04f : .26f, .025f, .985f, wide ? .145f : .97f);
-                    var lockText = cards[i].transform.Find("Availability");
-                    if (lockText != null)
-                        PortalTheme.Place(lockText, .035f, wide ? .84f : .64f, .975f, wide ? .962f : .984f);
+                    PortalTheme.Place(names[i], .035f, .015f, .965f, wide ? .164f : .36f);
+                    PortalTheme.Place(diamonds[i].transform, .41f, wide ? .90f : .86f, .59f, wide ? 1.07f : 1.06f);
+                    Fit(names[i], wide ? 50 : 26);
+                    if (availability[i] != null)
+                    {
+                        PortalTheme.Place(availability[i], .035f, wide ? .805f : .39f, .965f, wide ? .96f : .65f);
+                        Fit(availability[i], wide ? 36 : 20);
+                    }
                 }
             });
+        }
+
+        private MenuCharacter CreatePreview(Transform parent, int id, bool primary, float x0, float y0, float x1, float y1)
+        {
+            var preview = UiKit.Rect(parent, "SelectedCharacter", x0, y0, x1, y1).gameObject;
+            preview.SetActive(false);
+            var performer = preview.AddComponent<MenuCharacter>();
+            performer.SetPickerPresentation(primary);
+            performer.Configure(catalog.visuals, id, "Idle");
+            return performer;
+        }
+
+        private static void FitAction(Transform parent, string name, bool wide)
+        {
+            if (parent.Find(name)?.GetComponentInChildren<TMP_Text>() is TMP_Text label)
+                Fit(label, wide ? 49 : 32);
+        }
+
+        private static void Fit(TMP_Text text, float size)
+        {
+            text.enableAutoSizing = true;
+            text.fontSizeMin = size * .72f;
+            text.fontSizeMax = size;
+            text.fontSize = size;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
         internal static void Arrow(Transform parent, string name, float x0, float x1, float rotation, UnityAction action)
@@ -114,14 +155,14 @@ namespace EscapeWay.Presentation
             Paint(character);
         }
 
-        private void Select(int character, int direction)
+        private void Select(int character)
         {
-            if (selected == character) return;
+            if (!IsAvailable(character)) return;
+            bool didChange = selected != character;
             Paint(character);
             var actor = expanded ? cast[character] : hero;
             actor.ReactToSelection();
-            if (!expanded) PortalTheme.Slide((RectTransform)hero.transform, -direction);
-            changed(character);
+            if (didChange) changed(character);
         }
 
         private void Paint(int character)
@@ -133,21 +174,27 @@ namespace EscapeWay.Presentation
             hero.Configure(catalog.visuals, character, "Idle");
             for (int i = 0; i < cards.Length; i++)
             {
-                UiKit.Select(cards[i], i == selected);
-                diamonds[i].SetActive(i == selected);
+                bool active = i == selected;
+                UiKit.Select(cards[i], active);
+                cards[i].image.color = active ? new Color(.68f, .97f, .91f, .93f) : new Color(.93f, .97f, 1, .79f);
+                glass[i].bottom = active ? new Color(.019f, .12f, .15f, .86f) : new Color(.027f, .081f, .135f, .83f);
+                glass[i].color = active ? new Color(.17f, .54f, .57f, .38f) : new Color(.29f, .58f, .75f, .22f);
+                names[i].color = active ? new Color(.73f, .97f, 1) : PortalTheme.Mist;
+                portraits[i].color = IsAvailable(i) ? Color.white : new Color(.75f, .84f, 1, .35f);
+                cast[i].SetFocused(active);
+                diamonds[i].SetActive(active);
             }
         }
 
         private static readonly string[] Descriptions =
         {
-            "مهردارِ مسیرها • ابزار فلزی و جلیقهٔ کار",
+            "سازندهٔ مسیرها • آچار و جلیقهٔ کار",
             "نگهبان میدان • سپر و گرز",
             "جادوی پورتال • کلاه و عصای بلور",
             "فرمانروای جزیره‌ها • تاج و عصای سلطنتی"
         };
 
         private bool IsAvailable(int character) => available?.Invoke(character) ?? true;
-        private int Direction(int index) => index > selected ? 1 : -1;
 
         private void Cycle(int direction)
         {
@@ -155,7 +202,7 @@ namespace EscapeWay.Presentation
             {
                 int next = (selected + direction * offset + cards.Length) % cards.Length;
                 if (!IsAvailable(next)) continue;
-                Select(next, direction);
+                Select(next);
                 return;
             }
         }
