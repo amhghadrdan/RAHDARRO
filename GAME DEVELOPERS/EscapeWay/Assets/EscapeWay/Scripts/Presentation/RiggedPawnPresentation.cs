@@ -1,172 +1,213 @@
-using System.Collections.Generic;
 using EscapeWay.Infrastructure;
 using UnityEngine;
 
 namespace EscapeWay.Presentation
 {
-    // Shared skeletal visual for the approval scene and the subsequent match integration.
+    // One instance of the rig is shared by the board, live previews and portrait capture.
     public sealed class RiggedPawnPresentation : MonoBehaviour
     {
         public VisualAssetCatalog catalog;
         public int character;
         public GameObject model;
-        private Animator animator;
-        private SkinnedMeshRenderer[] skins;
-        private Transform skeletonRoot;
-        private Vector3 rootBindPosition;
-        private Transform chest;
-        private Transform rightArm, head;
-        private Vector3 chestBindPosition;
-        private Transform[] poseTransforms;
-        private Vector3[] bindPositions,bindScales;
-        private Quaternion[] bindRotations;
-        private readonly Transform[] shins=new Transform[2];
-        private readonly Quaternion[] shinBindRotations=new Quaternion[2];
-        private readonly List<UnityEngine.Object> paintAssets = new List<UnityEngine.Object>();
-        private GameObject paintedModel;
-        private static readonly Color[] ClothColors =
-        {
-            new Color(.26f,.58f,.71f), new Color(.43f,.55f,.71f), new Color(.56f,.31f,.83f), new Color(.59f,.20f,.30f)
-        };
-        private static readonly Color[] ArmourColors =
-        {
-            new Color(.98f,.66f,.19f), new Color(.50f,.63f,.83f), new Color(.36f,.20f,.62f), new Color(.94f,.65f,.26f)
-        };
-        private static readonly float[] HeadHeights = { .57f, .53f, .465f, .54f };
-        private static readonly float[] HatHeights = { .80f, .55f, .63f, .74f };
-        // The supplied meshes point along native +Z (the toes, as well as the
-        // face). Rotating the visual 180 degrees here makes every walk backward.
         public Vector3 FacingDirection => transform.forward;
-        public void Face(Vector3 direction) { direction.y=0; if(direction.sqrMagnitude>.0001f)transform.rotation=Quaternion.LookRotation(direction.normalized,Vector3.up); }
-        public void Build(VisualAssetCatalog assets,int index)
+
+        private GameObject initializedModel;
+        private Animator animator;
+        private Transform skeletonRoot, chest, head;
+        private Transform leftArm, rightArm, leftForearm, rightForearm, throwGrip;
+        private Vector3 rootBindPosition, chestBindPosition;
+        private Transform[] poseTransforms;
+        private Vector3[] bindPositions, bindScales;
+        private Quaternion[] bindRotations;
+        private readonly Transform[] shins = new Transform[2];
+        private readonly Quaternion[] shinBindRotations = new Quaternion[2];
+        private readonly Transform[] feet = new Transform[2];
+        private readonly Vector3[] footBindPositions = new Vector3[2];
+        private PawnWardrobe.Mantle mantle;
+
+        public void Face(Vector3 direction)
         {
-            catalog=assets;character=index;model=Instantiate(catalog.characters[index],transform);
+            direction.y = 0;
+            if (direction.sqrMagnitude > .0001f)
+                transform.rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+        }
+
+        public void Build(VisualAssetCatalog assets, int index)
+        {
+            catalog = assets;
+            character = index;
+            model = Instantiate(catalog.characters[index], transform);
             model.transform.localScale *= assets.presentation.pawnHeight / 1.5f;
             Initialize();
         }
+
         public void Initialize()
         {
-            animator=model.GetComponentInChildren<Animator>();
-            if(animator!=null) { animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate; }
-            skins=model.GetComponentsInChildren<SkinnedMeshRenderer>();
-            foreach(var skin in skins)skin.updateWhenOffscreen=true;
-            poseTransforms=model.GetComponentsInChildren<Transform>(true);
-            bindPositions=new Vector3[poseTransforms.Length];bindScales=new Vector3[poseTransforms.Length];bindRotations=new Quaternion[poseTransforms.Length];
-            for(int i=0;i<poseTransforms.Length;i++)
+            if (model == null) return;
+            if (initializedModel == model)
             {
-                var bone=poseTransforms[i];bindPositions[i]=bone.localPosition;bindScales[i]=bone.localScale;bindRotations[i]=bone.localRotation;
-                if(bone.name=="Root"){skeletonRoot=bone;rootBindPosition=bone.localPosition;}
-                if(bone.name=="Chest"){chest=bone;chestBindPosition=bone.localPosition;}
-                if (bone.name == "Forearm_R") rightArm = bone;
-                if (bone.name == "Head") head = bone;
-                int side=bone.name=="Shin_L"?0:bone.name=="Shin_R"?1:-1;
-                if(side>=0){shins[side]=bone;shinBindRotations[side]=bone.localRotation;}
+                Sample("Idle", 0);
+                return;
             }
-            PawnWardrobe.Fit(this, chest, rightArm, head);
-            Sample("Idle",0);
-            PaintCostume();
-        }
-        private void PaintCostume()
-        {
-            if (paintedModel == model) return;
-            ReleasePaint();
-            paintedModel = model;
-            var shader = Resources.Load<Shader>("ReferenceUI/CharacterPolish");
-            if (shader == null) return;
-            foreach (var renderer in skins)
+
+            initializedModel = model;
+            animator = model.GetComponentInChildren<Animator>();
+            if (animator != null)
             {
-                var mesh = Instantiate(renderer.sharedMesh);
-                paintAssets.Add(mesh);
-                var vertices = mesh.vertices;
-                var points = new Vector3[vertices.Length];
-                var height = new Vector2(float.MaxValue, float.MinValue);
-                float width = .01f;
-                for (int i = 0; i < vertices.Length; i++)
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            }
+            foreach (var skin in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+                skin.updateWhenOffscreen = true;
+
+            poseTransforms = model.GetComponentsInChildren<Transform>(true);
+            bindPositions = new Vector3[poseTransforms.Length];
+            bindScales = new Vector3[poseTransforms.Length];
+            bindRotations = new Quaternion[poseTransforms.Length];
+            for (int i = 0; i < poseTransforms.Length; i++)
+            {
+                var bone = poseTransforms[i];
+                bindPositions[i] = bone.localPosition;
+                bindScales[i] = bone.localScale;
+                bindRotations[i] = bone.localRotation;
+                switch (bone.name)
                 {
-                    var point = transform.InverseTransformPoint(renderer.transform.TransformPoint(vertices[i]));
-                    points[i] = point;
-                    height.x = Mathf.Min(height.x, point.y);
-                    height.y = Mathf.Max(height.y, point.y);
-                    width = Mathf.Max(width, Mathf.Abs(point.x));
+                    case "Root": skeletonRoot = bone; rootBindPosition = bone.localPosition; break;
+                    case "Chest": chest = bone; chestBindPosition = bone.localPosition; break;
+                    case "Head": head = bone; break;
+                    case "UpperArm_L": leftArm = bone; break;
+                    case "UpperArm_R": rightArm = bone; break;
+                    case "Forearm_L": leftForearm = bone; break;
+                    case "Forearm_R": rightForearm = bone; break;
+                    case "Shin_L": shins[0] = bone; shinBindRotations[0] = bone.localRotation; break;
+                    case "Shin_R": shins[1] = bone; shinBindRotations[1] = bone.localRotation; break;
+                    case "Foot_L": feet[0] = bone; footBindPositions[0] = transform.InverseTransformPoint(bone.position); break;
+                    case "Foot_R": feet[1] = bone; footBindPositions[1] = transform.InverseTransformPoint(bone.position); break;
                 }
-                var colors = new Color[points.Length];
-                for (int i = 0; i < colors.Length; i++)
-                    colors[i] = new Color(Mathf.InverseLerp(height.x, height.y, points[i].y), .5f + .5f * points[i].x / width, 0, 1);
-                mesh.colors = colors;
-                renderer.sharedMesh = mesh;
-                var materials = renderer.sharedMaterials;
-                for (int i = 0; i < materials.Length; i++)
-                {
-                    var original = materials[i];
-                    var material = new Material(shader) { name = "Costume paint", mainTexture = original.mainTexture };
-                    material.SetColor("_Cloth", ClothColors[character]);
-                    material.SetColor("_Plate", ArmourColors[character]);
-                    material.SetFloat("_HeadStart", HeadHeights[character]);
-                    material.SetFloat("_HatStart", HatHeights[character]);
-                    paintAssets.Add(material);
-                    materials[i] = material;
-                }
-                renderer.sharedMaterials = materials;
+            }
+
+            throwGrip = PawnWardrobe.Wrist(this, rightForearm, "ThrowGrip");
+            mantle = PawnWardrobe.Fit(this, chest, leftForearm, rightForearm);
+            Sample("Idle", 0);
+        }
+
+        public void Sample(string action, float normalizedTime)
+        {
+            if (catalog == null || model == null || poseTransforms == null) return;
+            // Each sample starts from the same pose, including when a clip leaves channels unkeyed.
+            for (int i = 0; i < poseTransforms.Length; i++)
+            {
+                poseTransforms[i].SetLocalPositionAndRotation(bindPositions[i], bindRotations[i]);
+                poseTransforms[i].localScale = bindScales[i];
+            }
+
+            float time = Mathf.Clamp01(normalizedTime);
+            var clip = catalog.Clip(character, action);
+            if (clip == null)
+            {
+                mantle?.Sample(0, 0);
+                return;
+            }
+            clip.SampleAnimation(animator != null ? animator.gameObject : model, time * clip.length);
+
+            float wave = Mathf.Sin(time * Mathf.PI * 2);
+            float scale = model.transform.TransformVector(Vector3.up).magnitude;
+            // The authored root offset is bone-local Z. Match movement owns board-plane translation.
+            if (skeletonRoot != null)
+                VerticalOffset(skeletonRoot, rootBindPosition, action == "Win" ? .12f * Mathf.Pow(Mathf.Max(0, wave), 2) * scale : 0);
+
+            switch (action)
+            {
+                case "Idle":
+                    if (chest != null) VerticalOffset(chest, chestBindPosition, .004f * wave * scale);
+                    Bend(head, new Vector3(-1.6f, .8f, -.8f) * wave);
+                    mantle?.Sample(1.7f * wave, Mathf.Sin((time - .11f) * Mathf.PI * 2) * 1.5f);
+                    break;
+                case "Walk":
+                    GroundedStride(wave);
+                    float trail = Mathf.Sin((time - .11f) * Mathf.PI * 2);
+                    mantle?.Sample(7.5f + 2.7f * trail, 4.5f * wave);
+                    break;
+                case "Interact":
+                    float reach = Window(time, .06f, .46f, .61f, 1);
+                    Bend(rightForearm, new Vector3(-9, 0, 3) * reach);
+                    Bend(head, new Vector3(8, 0, 0) * reach);
+                    mantle?.Sample(6 * reach, -3 * reach);
+                    break;
+                case "Throw":
+                    float release = Window(time, .29f, .46f, .56f, .94f);
+                    Bend(rightArm, new Vector3(-16, 8, 0) * release);
+                    Bend(rightForearm, new Vector3(-12, 0, -6) * release);
+                    mantle?.Sample(10 * Window(time, .34f, .54f, .56f, 1), -5 * release);
+                    break;
+                case "Win":
+                    float cheer = Ease(time, .09f, .36f) * (1 - .30f * Ease(time, .58f, 1));
+                    Bend(rightArm, new Vector3(-52, 4, -10) * cheer);
+                    Bend(rightForearm, new Vector3(-27, 0, -8) * cheer);
+                    Bend(leftArm, new Vector3(-15, -4, 9) * cheer);
+                    Bend(head, new Vector3(-12, 5, -4) * cheer);
+                    mantle?.Sample(8 * Window(time, .08f, .28f, .39f, .76f), 3 * cheer);
+                    break;
+                case "Lose":
+                    float bow = Ease(time, .07f, .40f);
+                    Bend(chest, new Vector3(7, 0, 0) * bow);
+                    Bend(head, new Vector3(-16, -7, 6) * bow);
+                    Bend(leftArm, new Vector3(6, 0, 2) * bow);
+                    mantle?.Sample(7 * Window(time, .06f, .24f, .43f, .81f), -3 * bow);
+                    break;
+                default:
+                    mantle?.Sample(0, 0);
+                    break;
             }
         }
 
-        private void OnDestroy() => ReleasePaint();
-        private void ReleasePaint()
+        private void GroundedStride(float wave)
         {
-            foreach (var asset in paintAssets)
+            float lowest = float.PositiveInfinity;
+            for (int side = 0; side < shins.Length; side++)
             {
-                if (UnityEngine.Application.isPlaying) Destroy(asset);
-                else DestroyImmediate(asset);
+                if (shins[side] != null)
+                {
+                    // Reverse the imported swing flex so the knees flex toward the heel.
+                    var delta = Quaternion.Inverse(shinBindRotations[side]) * shins[side].localRotation;
+                    shins[side].localRotation = shinBindRotations[side] * Quaternion.Inverse(delta);
+                }
+
+                var foot = feet[side];
+                if (foot == null) continue;
+                float lift = foot.position.y - transform.TransformPoint(footBindPositions[side]).y;
+                lowest = Mathf.Min(lowest, lift);
+                float swing = Mathf.Max(0, side == 0 ? wave : -wave);
+                Bend(foot, new Vector3(7.5f * swing, 0, 0));
             }
-            paintAssets.Clear();
+            if (skeletonRoot != null && lowest < 0)
+                VerticalOffset(skeletonRoot, rootBindPosition, -lowest);
         }
-        public void Sample(string action,float normalizedTime)
+
+        internal void Bend(Transform bone, Vector3 angles)
         {
-            if(catalog==null||model==null||poseTransforms==null)return;
-            // Sampling is also used by menu overlays and frame capture. Start from
-            // the imported pose so a previous action, overlay or unkeyed channel
-            // cannot leak into the next sample.
-            for(int i=0;i<poseTransforms.Length;i++)
-            {
-                poseTransforms[i].localPosition=bindPositions[i];poseTransforms[i].localRotation=bindRotations[i];poseTransforms[i].localScale=bindScales[i];
-            }
-            var clip=catalog.Clip(character,action);
-            if(clip==null)return;
-            float time=Mathf.Clamp01(normalizedTime),wave=Mathf.Sin(time*Mathf.PI*2);
-            clip.SampleAnimation(animator!=null?animator.gameObject:model,time*clip.length);
-            if(action=="Walk")
-            {
-                // Correct the shared source gait without re-exporting its FBXs:
-                // the swing knees were flexed toward the toes, and the authored
-                // bone-local Z "bob" is horizontal after the FBX axis conversion.
-                for(int side=0;side<shins.Length;side++)
-                    if(shins[side]!=null)
-                    {
-                        var delta=Quaternion.Inverse(shinBindRotations[side])*shins[side].localRotation;
-                        shins[side].localRotation=shinBindRotations[side]*Quaternion.Inverse(delta);
-                    }
-            }
-            // The source stores these offsets in bone-local Z. After the FBX
-            // conversion that axis points along the board. Only explicit vertical
-            // motion belongs to the skeleton; the match owns planar movement.
-            float scale=model.transform.TransformVector(Vector3.up).magnitude;
-            float lift=action=="Walk"?.018f*Mathf.Abs(wave):action=="Win"?.12f*Mathf.Pow(Mathf.Max(0,wave),2):0;
-            if(skeletonRoot!=null)VerticalOffset(skeletonRoot,rootBindPosition,lift*scale);
-            if(action=="Idle"&&chest!=null)VerticalOffset(chest,chestBindPosition,.004f*wave*scale);
+            if (bone == null) return;
+            var basis = Quaternion.Inverse(bone.parent.rotation) * transform.rotation;
+            bone.localRotation = basis * Quaternion.Euler(angles) * Quaternion.Inverse(basis) * bone.localRotation;
         }
-        private static void VerticalOffset(Transform bone,Vector3 bindPosition,float worldHeight)
+
+        private static float Ease(float time, float start, float end) =>
+            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(start, end, time));
+
+        private static float Window(float time, float start, float peak, float hold, float end) =>
+            Ease(time, start, peak) * (1 - Ease(time, hold, end));
+
+        private static void VerticalOffset(Transform bone, Vector3 bindPosition, float worldHeight)
         {
-            bone.localPosition=bindPosition+bone.parent.InverseTransformVector(Vector3.up*worldHeight);
+            bone.localPosition = bindPosition + bone.parent.InverseTransformVector(Vector3.up * worldHeight);
         }
+
         public void ShiftWeight(float height)
         {
-            if (skeletonRoot != null)
-                VerticalOffset(skeletonRoot, skeletonRoot.localPosition, height);
+            if (skeletonRoot != null) VerticalOffset(skeletonRoot, skeletonRoot.localPosition, height);
         }
-        public Vector3 ThrowOrigin()
-        {
-            return rightArm != null ? rightArm.TransformPoint(rightArm.InverseTransformVector(transform.forward * .12f)) :
-                transform.position + Vector3.up * .65f;
-        }
+
+        public Vector3 ThrowOrigin() =>
+            throwGrip != null ? throwGrip.position : transform.position + Vector3.up * .65f;
     }
 }

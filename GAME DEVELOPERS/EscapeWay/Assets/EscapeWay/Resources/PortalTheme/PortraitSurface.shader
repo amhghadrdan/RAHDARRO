@@ -1,58 +1,79 @@
 Shader "EscapeWay/Portrait Surface"
 {
-    Properties { [PerRendererData] _MainTex ("Portrait", 2D) = "white" {} }
+    Properties
+    {
+        [PerRendererData] _MainTex ("Portrait", 2D) = "white" {}
+        [HideInInspector] _StencilComp ("Stencil Comparison", Float) = 8
+        [HideInInspector] _Stencil ("Stencil ID", Float) = 0
+        [HideInInspector] _StencilOp ("Stencil Operation", Float) = 0
+        [HideInInspector] _StencilWriteMask ("Stencil Write Mask", Float) = 255
+        [HideInInspector] _StencilReadMask ("Stencil Read Mask", Float) = 255
+        [HideInInspector] _ColorMask ("Color Mask", Float) = 15
+    }
+
     SubShader
     {
         Tags { "Queue" = "Transparent" "IgnoreProjector" = "True" "RenderType" = "Transparent" }
+        Stencil
+        {
+            Ref [_Stencil]
+            Comp [_StencilComp]
+            Pass [_StencilOp]
+            ReadMask [_StencilReadMask]
+            WriteMask [_StencilWriteMask]
+        }
+        Cull Off
+        ZWrite Off
+        ZTest [unity_GUIZTestMode]
+        Blend One OneMinusSrcAlpha
+        ColorMask [_ColorMask]
+
         Pass
         {
-            Cull Off
-            ZWrite Off
-            ZTest [unity_GUIZTestMode]
-            Blend SrcAlpha OneMinusSrcAlpha
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #include "UnityCG.cginc"
+            #include "UnityUI.cginc"
 
             struct PortraitVertex
             {
                 float4 vertex : SV_POSITION;
                 float2 uv : TEXCOORD0;
+                float2 uiPosition : TEXCOORD1;
                 fixed4 color : COLOR;
             };
+
             sampler2D _MainTex;
-            float4 _MainTex_TexelSize;
+            float4 _ClipRect;
 
             PortraitVertex vert(appdata_full input)
             {
                 PortraitVertex pixel;
                 pixel.vertex = UnityObjectToClipPos(input.vertex);
                 pixel.uv = input.texcoord;
+                pixel.uiPosition = input.vertex.xy;
                 pixel.color = input.color;
                 return pixel;
             }
 
-            fixed4 frag(PortraitVertex pixel) : SV_Target
+            half4 frag(PortraitVertex pixel) : SV_Target
             {
-                fixed4 face = tex2D(_MainTex, pixel.uv);
-                if (face.a < .97)
-                {
-                    float2 x = float2(_MainTex_TexelSize.x, 0);
-                    float2 y = float2(0, _MainTex_TexelSize.y);
-                    fixed4 left = tex2D(_MainTex, pixel.uv - x);
-                    fixed4 right = tex2D(_MainTex, pixel.uv + x);
-                    fixed4 up = tex2D(_MainTex, pixel.uv + y);
-                    fixed4 down = tex2D(_MainTex, pixel.uv - y);
-                    half sum = left.a + right.a + up.a + down.a;
-                    half opposite = max(min(left.a, right.a), min(up.a, down.a));
-                    if (sum > 2.48 && opposite > .72)
-                    {
-                        face.rgb = (left.rgb * left.a + right.rgb * right.a + up.rgb * up.a + down.rgb * down.a) / sum;
-                        face.a = max(face.a, saturate((sum - 1.8) * .68));
-                    }
-                }
-                return face * pixel.color;
+                half4 face = tex2D(_MainTex, pixel.uv);
+                // MSAA resolve and texture filtering mix opaque coverage with a
+                // transparent black clear. Preserve that premultiplied edge.
+                half coverage = max(face.a, .0001h);
+                half peak = max(face.r, max(face.g, face.b)) / coverage;
+                half highlight = max(0, peak - .86h);
+                half shoulder = .86h + highlight / (1 + highlight / .14h);
+                face.rgb *= min(1, shoulder / max(peak, .0001h));
+                face.rgb *= pixel.color.rgb;
+                half opacity = pixel.color.a;
+                #ifdef UNITY_UI_CLIP_RECT
+                    opacity *= UnityGet2DClipping(pixel.uiPosition, _ClipRect);
+                #endif
+                return face * opacity;
             }
             ENDCG
         }
