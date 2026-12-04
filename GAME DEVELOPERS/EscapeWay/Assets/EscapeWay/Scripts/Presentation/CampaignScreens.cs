@@ -16,7 +16,12 @@ namespace EscapeWay.Presentation
             "پورتال شما را به خانهٔ نشان‌داده‌شده منتقل می‌کند.",
             "ورود به تله ممکن است نوبت بعدی را بگیرد."
         };
-        private static readonly string[] Walls = { "سنگی", "گدازه‌ای", "یخی", "جادویی", "نئونی" };
+        private static readonly string[] Walls = { "معمولی", "آهنی", "جادویی", "الماسی" };
+        private static readonly string[] Places =
+        {
+            "گذرگاه آبگیر", "آبراه سنگی", "پل گدازه", "حیاط کوره‌ها", "گردنهٔ یخی",
+            "رصدخانهٔ بلور", "بام فانوس‌ها", "باغ مهتاب", "چهارراه انرژی", "سکوی منشور"
+        };
         private static readonly string[] Products = {
             "بمب معمولی", "گل‌افشان", "تخریبچی", "بمب جادویی", "بمب طلایی", "گرزن",
             "سپر انرژی", "پورتال", "تعمیر", "شوک الکتریکی"
@@ -36,15 +41,16 @@ namespace EscapeWay.Presentation
         }
 
         public static string Environment(CampaignStage stage) => Environments[(int)stage.environment];
+        public static string Place(CampaignStage stage) => Places[stage.number - 1];
         public static string Goal(CampaignStage stage) => stage.goal == GoalRule.Center ? "مرکز صفحه" : "لبهٔ مقابل";
         public static string Effect(CampaignStage stage) => Effects[(int)stage.environment];
-        public static string Wall(CampaignStage stage) => $"دیوار {Walls[(int)stage.environment]}";
+        public static string Wall(CampaignStage stage) => $"دیوار {Walls[(int)stage.wallKind]}";
         public static string Difficulty(CampaignStage stage) => stage.number <= 4 ? "مبتدی" : stage.number <= 6 ? "متوسط" : "سخت";
         public static string Stage(CampaignStage stage, int seconds) =>
             $"مرحلهٔ {stage.number} • {Environment(stage)} • {Difficulty(stage)}\n" +
             $"{Effect(stage)}\n" +
             "حرکت عادی: یک خانهٔ مجاور در هر نوبت\n" +
-            $"مقصد: {Goal(stage)} • زمان کل {seconds / 60} دقیقه • {CampaignRules.WallCount} دیوار {Walls[(int)stage.environment]} ({stage.wallHealth} سلامت)";
+            $"مقصد: {Goal(stage)} • زمان کل {seconds / 60} دقیقه • {CampaignRules.WallCount} {Wall(stage)} ({stage.wallHealth} سلامت)";
     }
 
     public static class CampaignScreenLayout
