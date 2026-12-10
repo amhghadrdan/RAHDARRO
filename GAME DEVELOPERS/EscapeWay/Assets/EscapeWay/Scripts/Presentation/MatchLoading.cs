@@ -67,7 +67,8 @@ namespace EscapeWay.Presentation
             silhouette.aperture = true;
             silhouette.raycastTarget = false;
             aperture.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            artwork = PortalTheme.Picture(aperture, "ArenaArtwork", texture);
+            var destinationArt = stage == null ? texture : CampaignArtwork.Stage(stage) ?? texture;
+            artwork = PortalTheme.Picture(aperture, "ArenaArtwork", destinationArt);
             PortalTheme.Shade(aperture, "Reflection", 0, .35f, new Color(.026f, .081f, .12f, .62f), Color.clear);
             var motes = UiKit.Rect(aperture, "PortalMotes", 0, 0, 1, 1).gameObject.AddComponent<WorldMotes>();
             motes.color = accent;

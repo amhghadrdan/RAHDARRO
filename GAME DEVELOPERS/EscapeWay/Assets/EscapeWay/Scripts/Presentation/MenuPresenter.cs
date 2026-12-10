@@ -469,9 +469,12 @@ namespace EscapeWay.Presentation
         {
             if (modal != null) return;
             bool fromCampaign = campaignMenu != null && campaignMenu.IsOpen;
+            bool resumeHomePortrait = menuCharacter != null && menuCharacter.isActiveAndEnabled;
+            if (resumeHomePortrait) menuCharacter.gameObject.SetActive(false);
             modal = ReferenceSettings.Open(transform, catalog, firstCharacter, () =>
             {
                 modal = null;
+                if (resumeHomePortrait) menuCharacter.gameObject.SetActive(true);
                 if (!fromCampaign) Refresh();
             }).gameObject;
         }

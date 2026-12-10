@@ -62,8 +62,13 @@ namespace EscapeWay.Tests
         private static bool CanAct(GameSession session) =>
             session.ClockArmed && !session.Busy && !session.Paused && session.Engine.State.activePlayer == 0;
 
-        private static bool WorldSelected(int index) =>
-            Button("Map" + index).transform.Find("SelectionRim")?.gameObject.activeSelf == true;
+        private static bool WorldSelected(int index)
+        {
+            var stage = GameSession.Instance.catalog.campaign.stages.First(item => (int)item.environment == index);
+            var title = GameObject.Find("WorldPlaque").transform.Find("Environment")
+                .GetComponent<RTLTMPro.RTLTextMeshPro>();
+            return title.OriginalText == CampaignText.Environment(stage);
+        }
 
         [UnityTest]
         public IEnumerator WinUnlocksStageAndPurchaseSurvivesSceneReloadAndResume()
@@ -94,6 +99,7 @@ namespace EscapeWay.Tests
             var session = GameSession.Instance;
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "Match" && CanAct(session));
             Assert.That(session.Engine.State.config.IsCampaign, Is.True);
+            Assert.That(Path.GetDirectoryName(session.Saves.PathName), Is.EqualTo(directory).IgnoreCase);
             Assert.That(session.Engine.State.config.characters[0], Is.EqualTo(1));
             Assert.That(session.Engine.State.config.totalSeconds, Is.EqualTo(180));
             Assert.That(session.Engine.State.IsOpeningBombRoll, Is.True);

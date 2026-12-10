@@ -74,7 +74,7 @@ namespace EscapeWay.Tests
             yield return ReloadMenu();
             Press("ResumeMatch");
             Press("Cancel");
-            yield return AssertArrival(stageId, stage.environment.ToString(), CampaignText.Environment(stage));
+            yield return AssertArrival(stageId, $"Stage{stage.number:00}", CampaignText.Environment(stage));
         }
 
         [UnityTest]

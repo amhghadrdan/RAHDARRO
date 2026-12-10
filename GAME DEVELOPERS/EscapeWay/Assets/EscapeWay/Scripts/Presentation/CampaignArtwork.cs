@@ -22,8 +22,8 @@ namespace EscapeWay.Presentation
         public static Texture2D World(CampaignEnvironment environment) =>
             Load(WorldNames[(int)environment]) ?? PortalTheme.World(environment);
 
-        public static Texture2D Stage(int number) =>
-            Load($"Stage{number:00}") ?? PortalTheme.World((CampaignEnvironment)((number - 1) / 2));
+        public static Texture2D Stage(CampaignStage stage) =>
+            Load($"Stage{stage.number:00}") ?? PortalTheme.World(stage.environment);
 
         public static Texture2D Shop => Load("ShopWide") ?? PortalTheme.Texture("Shop");
         public static Texture2D ShopPortrait => Load("ShopPortrait") ?? PortalTheme.Texture("Shop");

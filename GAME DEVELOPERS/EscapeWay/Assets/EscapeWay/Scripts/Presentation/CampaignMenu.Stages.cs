@@ -142,7 +142,7 @@ namespace EscapeWay.Presentation
             PortalTheme.Place(heading, .04f, .126f, .96f, .296f);
             heading.fontStyle = FontStyles.Bold;
             var picture = PortalTheme.Picture(card.transform, "StageArtwork",
-                CampaignArtwork.Stage(level.number),
+                CampaignArtwork.Stage(level),
                 .027f, .318f, .973f, .966f);
             PortalTheme.Shade(card.transform, "ArtworkShade", .315f, .505f, new Color(.018f, .057f, .080f, .86f),
                 Color.clear, .028f, .972f);

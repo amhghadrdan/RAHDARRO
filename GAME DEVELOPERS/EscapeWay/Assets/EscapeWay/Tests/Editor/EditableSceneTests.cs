@@ -27,15 +27,15 @@ namespace EscapeWay.Tests
                 var catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(UIDesignWorkspace.Root + "/Settings/GameCatalog.asset");
                 MatchLoading.Open(root.transform, catalog);
                 var loading = root.GetComponentInChildren<MatchLoading>();
-                var illustration = loading.transform.Find("LoadingFrame/ArenaArtwork/Artwork").GetComponent<RawImage>();
+                var illustration = loading.transform.Find("LoadingFrame/Aperture/ArenaArtwork/Artwork").GetComponent<RawImage>();
                 var fit = illustration.GetComponent<AspectRatioFitter>();
                 var picture = illustration.texture;
-                var fill = (RectTransform)loading.transform.Find("EmptyTrack/Well/Fill");
+                var fill = (RectTransform)loading.transform.Find("TravelProgress/EmptyTrack/Well/Fill");
                 typeof(MatchLoading).GetMethod("SetProgress", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(loading, new object[] { percent / 100f });
                 Assert.That(fill.anchorMax.x, Is.EqualTo(percent / 100f));
                 Assert.That(fill.gameObject.activeSelf, Is.EqualTo(percent != 0));
-                Assert.That(loading.transform.Find("LoadingValue").GetComponent<TMPro.TMP_Text>().text, Is.EqualTo(percent + "%"));
+                Assert.That(loading.transform.Find("TravelProgress/LoadingValue").GetComponent<TMPro.TMP_Text>().text, Is.EqualTo(percent + "%"));
                 Assert.That(illustration.texture, Is.SameAs(picture));
                 Assert.That(fit.aspectRatio, Is.EqualTo((float)picture.width / picture.height));
             }

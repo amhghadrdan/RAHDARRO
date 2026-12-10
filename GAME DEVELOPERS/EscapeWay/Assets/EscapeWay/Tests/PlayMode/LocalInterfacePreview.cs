@@ -350,7 +350,9 @@ namespace EscapeWay.Tests
                 yield return null;
             }
             yield return ClickInGameView("Map3");
-            yield return WaitFor(() => GameObject.Find("Map3").transform.Find("SelectionRim")?.gameObject.activeSelf == true);
+            var shadowStage = GameSession.Instance.catalog.campaign.Stage(7);
+            yield return WaitFor(() => GameObject.Find("WorldPlaque").transform.Find("Environment")
+                .GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText == CampaignText.Environment(shadowStage));
             yield return ClickInGameView("ViewStages");
             yield return null;
             yield return ClickInGameView("Stage7");
