@@ -78,7 +78,7 @@ Shader "EscapeWay/Arena Light"
                     ink += smoothstep(.19, .97, spiral) * saturate(1 - radius * 1.32) * .58;
                     wash = .5 * vignette;
                 }
-                else if (_Style < 3.5) // Portal exit and center goal
+                else if (_Style < 3.5) // Portal exit
                 {
                     float diamond = (abs(p.x) + abs(p.y)) * .83;
                     ink = .68 * Ink(diamond - .71, .025) + .57 * Ink(radius - .44, .020);
@@ -107,11 +107,21 @@ Shader "EscapeWay/Arena Light"
                     wash = (1 - smoothstep(.68, 1, abs(p.x))) * (1 - smoothstep(.42, 1, abs(p.y)));
                     ink *= wash;
                 }
-                else // Lucid but compact obstruction marker
+                else if (_Style < 7.5) // Obstruction marker
                 {
                     float diamond = abs(p.x) + abs(p.y);
                     ink = Ink(edge - .81, .02) * .48 + Ink(diamond - .54, .02) * .48;
                     wash = vignette * .42;
+                }
+                else // Center goal
+                {
+                    float diamond = abs(p.x) + abs(p.y);
+                    float plate = 1 - smoothstep(.80, .86, diamond);
+                    float rim = Ink(diamond - .66, .053);
+                    float core = 1 - smoothstep(.14, .20, diamond);
+                    float detail = max(rim, core);
+                    float3 color = lerp(float3(.07, .06, .09), _FieldColor.rgb, detail);
+                    return float4(color, max(plate * .9, detail) * _FieldColor.a);
                 }
 
                 float alpha = saturate(ink + wash) * _FieldColor.a;

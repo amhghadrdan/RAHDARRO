@@ -29,7 +29,7 @@ namespace EscapeWay.Presentation
             }
         }
 
-        private enum ArenaLight { Caustic, Fissure, Entrance, Relic, Circuit, Mist, Cascade, Obstruction }
+        private enum ArenaLight { Caustic, Fissure, Entrance, Relic, Circuit, Mist, Cascade, Obstruction, Goal }
 
         private static readonly ArenaPalette[] ArenaPalettes =
         {

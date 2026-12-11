@@ -135,6 +135,14 @@ namespace EscapeWay.Tests
             Assert.That(presenter.board.pawns[0].transform.position, Is.EqualTo(SoloBoardView.Position(next)));
             yield return view.Resize(540, 1200);
             yield return view.Capture(Path.Combine(directory, "Match-9x20.png"));
+            yield return view.Resize(1280, 720);
+            var items = (RectTransform)GameObject.Find("CampaignItems").transform;
+            Assert.That(items.anchorMin.x, Is.GreaterThan(.80f), "Items must reflow with the wide HUD");
+            var corner = presenter.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(8, 0)));
+            Assert.That(RectTransformUtility.RectangleContainsScreenPoint(items, corner), Is.False);
+            yield return view.Capture(Path.Combine(directory, "Match-16x9.png"));
+            yield return view.Resize(540, 1200);
+            Assert.That(items.anchorMin.x, Is.EqualTo(.620f).Within(.001f));
             Press("Pause");
             yield return CaptureSettled(view, "Pause-9x20");
         }

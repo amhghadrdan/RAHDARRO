@@ -34,6 +34,17 @@ namespace EscapeWay.Presentation
             int items = 0;
             for (int sku = CampaignRules.BombTypes; sku < player.stock.Length; sku++) items += player.stock[sku];
             bool pass = actions && input && State.phase == MatchPhase.Acting && !session.Engine.CanMove;
+            LayoutCampaignControls(pass);
+            campaignItems.gameObject.SetActive(actions && State.phase == MatchPhase.Acting);
+            campaignItems.interactable = input && State.phase == MatchPhase.Acting && items > 0;
+            UiKit.Label(campaignItems, $"آیتم‌ها ({items})");
+            campaignPass.gameObject.SetActive(pass);
+            UiKit.Label(wallButton, $"دیوار ({player.wallsLeft})");
+        }
+
+        private void LayoutCampaignControls(bool pass)
+        {
+            if (campaignItems == null) return;
             if (desktopHud)
             {
                 Place(campaignItems.transform, .806f, .211f, .975f, .286f);
@@ -44,11 +55,6 @@ namespace EscapeWay.Presentation
                 Place(campaignItems.transform, .620f, .253f, pass ? .79f : .98f, .321f);
                 Place(campaignPass.transform, .800f, .253f, .98f, .321f);
             }
-            campaignItems.gameObject.SetActive(actions && State.phase == MatchPhase.Acting);
-            campaignItems.interactable = input && State.phase == MatchPhase.Acting && items > 0;
-            UiKit.Label(campaignItems, $"آیتم‌ها ({items})");
-            campaignPass.gameObject.SetActive(pass);
-            UiKit.Label(wallButton, $"دیوار ({player.wallsLeft})");
         }
 
         private static int BombStock(PlayerState player)

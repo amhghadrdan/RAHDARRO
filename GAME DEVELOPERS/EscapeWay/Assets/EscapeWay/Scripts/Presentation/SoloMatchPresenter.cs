@@ -163,6 +163,7 @@ namespace EscapeWay.Presentation
             Fit(title, 23, 35);
             title.fontStyle = FontStyles.Bold;
             Fit(cameraHint, 19, 28);
+            cameraHint.color = PortalTheme.Mist;
             Fit(safe.Find("MatchLevel").GetComponent<TMP_Text>(), 17, 25);
             captionPanel = UiKit.PanelAt(safe, "ActionStatusGlass", .024f, .153f, .976f, .240f,
                 new Color(.028f, .097f, .135f, .92f), false);
@@ -291,6 +292,7 @@ namespace EscapeWay.Presentation
                     Place(shieldStatus[side].transform, wide ? .72f : .741f, wide ? .417f : .30f,
                         .974f, wide ? .552f : .65f);
                 }
+                LayoutCampaignControls(campaignPass != null && campaignPass.gameObject.activeSelf);
                 if (precision.activeSelf) ShowPrecision();
             });
         }

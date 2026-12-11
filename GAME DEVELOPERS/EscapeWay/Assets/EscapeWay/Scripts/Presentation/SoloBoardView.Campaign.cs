@@ -170,7 +170,7 @@ namespace EscapeWay.Presentation
             {
                 goalRoot = ArenaGroup("CenterGoal", transform, Position(new Cell(4,4)));
                 ProjectArenaLight(goalRoot, "CenterGoalCore", Vector3.up * .018f, Vector2.one * .95f,
-                    ArenaLight.Relic, new Color(1f,.80f,.35f,.96f));
+                    ArenaLight.Goal, new Color(1f, .84f, .37f, .99f));
             }
             if (goalRoot != null) goalRoot.gameObject.SetActive(center);
         }
