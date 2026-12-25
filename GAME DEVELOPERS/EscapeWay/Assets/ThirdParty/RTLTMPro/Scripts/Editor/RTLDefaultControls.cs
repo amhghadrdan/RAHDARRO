@@ -147,7 +147,11 @@ namespace RTLTMPro
 
             RTLTextMeshPro text = childText.AddComponent<RTLTextMeshPro>();
             text.text = "";
+#if UNITY_6000_0_OR_NEWER
             text.textWrappingMode = TMPro.TextWrappingModes.Normal;
+#else
+            text.enableWordWrapping = true;
+#endif
             text.extraPadding = true;
             text.richText = true;
             text.autoSizeTextContainer = true;
@@ -166,7 +170,11 @@ namespace RTLTMPro
             placeholder.fontSizeMin = 10;
             placeholder.fontSizeMax = 100;
             placeholder.fontStyle = FontStyles.Italic;
+#if UNITY_6000_0_OR_NEWER
             placeholder.textWrappingMode = TMPro.TextWrappingModes.Normal;
+#else
+            placeholder.enableWordWrapping = true;
+#endif
             placeholder.extraPadding = true;
             placeholder.alignment = TextAlignmentOptions.Right;
 

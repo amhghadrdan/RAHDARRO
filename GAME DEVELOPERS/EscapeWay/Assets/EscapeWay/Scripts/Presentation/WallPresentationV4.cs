@@ -60,7 +60,11 @@ namespace EscapeWay.Presentation
                 numbers.font = assets.ui.font; numbers.fontSize = 4.8f;
                 numbers.rectTransform.sizeDelta = new Vector2(18, 5);
                 numbers.alignment = TextAlignmentOptions.Center;
+#if UNITY_6000_0_OR_NEWER
                 numbers.textWrappingMode = TextWrappingModes.NoWrap;
+#else
+                numbers.enableWordWrapping = false;
+#endif
                 numbers.color = PortalTheme.Mist;
                 numbers.enabled = false;
             }

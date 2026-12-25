@@ -38,7 +38,12 @@ namespace EscapeWay.Presentation
             var r = Rect(parent, name, x0, y0, x1, y1);
             TMP_Text text = rtl ? (TMP_Text)r.gameObject.AddComponent<RTLTextMeshPro>() : r.gameObject.AddComponent<TextMeshProUGUI>();
             text.font = Catalog.font; text.fontSize = size; text.alignment = TextAlignmentOptions.Center;
-            text.color = color ?? Color.white; text.raycastTarget = false; text.textWrappingMode = TMPro.TextWrappingModes.Normal;
+            text.color = color ?? Color.white; text.raycastTarget = false;
+#if UNITY_6000_0_OR_NEWER
+            text.textWrappingMode = TMPro.TextWrappingModes.Normal;
+#else
+            text.enableWordWrapping = true;
+#endif
             text.overflowMode = TextOverflowModes.Truncate;
             text.margin = new Vector4(6, 0, 6, 0);
             if (rtl && UnityEngine.Application.isPlaying)

@@ -201,7 +201,11 @@ namespace EscapeWay.Presentation
             text.enableAutoSizing = true;
             text.fontSizeMin = minimum;
             text.fontSizeMax = maximum;
+#if UNITY_6000_0_OR_NEWER
             text.textWrappingMode = TextWrappingModes.NoWrap;
+#else
+            text.enableWordWrapping = false;
+#endif
         }
 
         private static void Metric(Transform parent, string name, string label, string value,

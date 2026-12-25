@@ -136,7 +136,11 @@ namespace EscapeWay.Presentation
             text.fontSizeMin = size * .72f;
             text.fontSizeMax = size;
             text.fontSize = size;
+#if UNITY_6000_0_OR_NEWER
             text.textWrappingMode = TextWrappingModes.NoWrap;
+#else
+            text.enableWordWrapping = false;
+#endif
         }
 
         internal static void Arrow(Transform parent, string name, float x0, float x1, float rotation, UnityAction action)

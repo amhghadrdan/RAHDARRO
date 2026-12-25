@@ -77,7 +77,11 @@ namespace EscapeWay.Presentation
             var text = UiKit.Text(patch.transform, name, initial, 0, 0, 1, 1, 20, color, persian);
             text.margin = Vector4.zero;
             text.fontStyle = FontStyles.Bold;
+#if UNITY_6000_0_OR_NEWER
             text.textWrappingMode = TextWrappingModes.NoWrap;
+#else
+            text.enableWordWrapping = false;
+#endif
             text.overflowMode = TextOverflowModes.Truncate;
             float textHeight = scale * 1.3f;
             Place(text.rectTransform, new Rect(0, (1 - textHeight) * .5f, 1, textHeight));
