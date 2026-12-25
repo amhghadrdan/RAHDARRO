@@ -1,0 +1,585 @@
+100 تجربه	100 XP
+30 سکه	30 coins
+آبراه سنگی	Stone Canal
+آتشفشان	Volcano
+آجری	Brick
+آخرین دیوار از دست رفت	Last wall lost
+آخرین دیوار ربات از بین رفت	The bot lost its last wall
+آخرین دیوار شما از بین رفت	You lost your last wall
+آرزو کاظملو	Arezoo Kazemloo
+آرکید	Arcade
+آرکید آزمایشی	Experimental Arcade
+آرکید دونفره	Local Arcade
+آسیب	Damage
+آسیب به یک دیوار	Wall damage
+آسیب دوره‌ای	Ongoing damage
+آسیب مستقیم	Direct damage
+آمادهٔ بازی	Ready
+آماده‌سازی انجام نشد	Loading failed
+آهنی	Iron
+آچار و جلیقهٔ کار	Wrench and work vest
+آیتم نامعتبر است	Invalid item
+آیتم‌ها	Items
+آیتم‌های مرحله	Stage items
+ابتدا تاس آغاز را بریزید	Roll the opening dice first
+ابتدا تاس را بریزید	Roll first
+ابتدا تاس شارژ را بریزید	Roll to charge first
+ابتدا تحویل نوبت را تأیید کنید	Confirm the handover first
+ابتدا مرحلهٔ	First finish stage
+ابزارها	Tools
+ابزارها را در نوبت خود به کار ببرید	Use tools on your turn
+اتمام دیوارها	No walls left
+اثر گیاهی	Plant effect
+اختلاف دو تاس آغاز	The difference between the opening dice
+اختلاف دو تاس سهمیهٔ بمب است	The dice difference sets your bomb limit
+اختلاف دو تاس سهمیهٔ بمب را تعیین می‌کند	The difference between the dice sets your bomb limit
+ادامه	Continue
+ادامهٔ بازی	Resume
+ادامهٔ دوئل	Resume duel
+ادامهٔ ذخیره	Resuming
+ادامهٔ مرحله	Resume stage
+ادامهٔ مرحلهٔ	Resume stage
+ادامهٔ مسابقه	Resume match
+ارتقا از سطح	Level up from
+ارتقا به سطح	Promoted to level
+از	of
+از این نوع بمب ندارید	Out of this bomb
+استفاده از بمب	Use bomb
+الماسی	Diamond
+اما نگران نباش	You can do this
+امتیاز	Score
+امتیاز بازیکن	Player score
+امتیاز برد	Win bonus
+امتیاز ربات	Bot score
+امتیاز زمان ذخیره‌شده	Time bonus
+امتیاز شما	Your score
+امیرحسین قدردان	Amirhossein Ghadrdan
+انتخاب بمب	Choose bomb
+انتخاب حالت	Select mode
+انتخاب دیوار	Choose wall
+انتخاب ربات	Choose bot
+انتخاب زبان	Select language
+انتخاب شخصیت	Choose character
+انتخاب شخصیت ربات	Choose bot character
+انتخاب شخصیت شما	Choose your hero
+انتخاب شخصیت مرحله	Choose your hero
+انتخاب مرحله	Select stage
+انتخاب مرحلهٔ بعد	Continue
+انتخاب نقشه	Select map
+انتخاب‌شده	Selected
+انتقال به خانهٔ باز تا فاصلهٔ دو خانه	Move to an open tile within two steps
+انتقال به ردیف	Teleport to row
+انصراف	Resign
+انصراف از بازی؟	Resign match?
+انصراف حریف	Opponent resigned
+انفجار	Detonate
+اول تقاطع نصب دیوار را لمس کنید	Tap a wall intersection first
+اولین پیروزی	First victory
+اکشن دیگر یا پایان نوبت	Use an action or end turn
+اکنون امکان استفاده از آیتم نیست	Cannot use items now
+این آیتم در موجودی نیست	Item unavailable
+این بار رقیب زودتر به مقصد رسید	Your opponent reached the goal first
+این تقاطع بیرون میدان است	Intersection outside board
+این خانه را ربات گرفته است	Bot occupies this tile
+این خانه مسیر رسیدن به هدف را قطع می‌کند	This would block the goal
+این فرمان متعلق به نوبت فعلی نیست	Wrong turn
+این محل با دیوار دیگری هم‌پوشانی دارد	Walls cannot overlap
+این نوع دیوار باقی نمانده است	No walls of this type left
+با انصراف	If you resign
+با انصراف، حریف برنده می‌شود.	Your opponent wins if you resign.
+با حفظ مسیرِ هر دو طرف	Keep both paths open
+باز شد	unlocked
+بازبینی ظاهر 0.4	Art review 0.4
+بازسازی	Rebuild
+بازسازی با سلامت	Rebuild with HP
+بازسازی یک دیوار خودی؛ یک‌بار در مسابقه	Rebuild one of your walls once per match
+بازنشانی	Reset
+بازنشانی تنظیمات	Reset settings
+بازنشانی تنظیمات؟	Reset settings?
+بازگشت	Back
+بازگشت با اسکیپ	Esc goes back
+بازگشت به مراحل	Back to stages
+بازگشت به نقشه	Back to map
+بازی دوباره	Play again
+بازی مجدد	Rematch
+بازیکن	Player
+بازیکن ۱	Player 1
+بازیکن ۲	Player 2
+باغ مهتاب	Moon Garden
+بالاترین سطح	Max level
+بام فانوس‌ها	Lantern Roof
+باید حداقل یک مسیر برای هر دو بازیکن باز بماند	Keep at least one path open for each player
+بدنهٔ فلزی	Metal casing
+بدون تاس و بمب	No dice or bombs
+بدون تاس و بمب؛ همهٔ شخصیت‌ها برابرند	No dice or bombs. All characters are equal
+بدون تاس؛ شخصیت‌ها هم‌قدرت	No dice, equal abilities
+بدون هدف	No target
+بدون پرش	No jumping
+برای ثبت پاداش و بازشدن مرحلهٔ بعد دوباره تلاش کنید	Try again to claim rewards and unlock the next stage
+برای جابه‌جایی دوربین	To move the camera
+برای حرکت یک خانهٔ مجاور را لمس کنید	Tap an adjacent tile to move
+برای دیوار سالم و با سهمیهٔ بمب	Requires a standing wall and a bomb use
+برای شارژ	To charge
+برای مهره یا دیوار سالم خودی	For your pawn or a standing wall you own
+برای مهرهٔ خودتان یا یک دیوار سالم خودی	Protect your pawn or a standing wall you own
+برای هر نفر	each
+برد = 1000 امتیاز	1000 points
+برد = 300 امتیاز	300 points
+برنده شد	wins
+بستن تنظیمات	Close settings
+بعد از تاس	After roll
+بمب	Bomb
+بمب آجری	Brick bomb
+بمب باقی نمانده یا هدف معتبر وجود ندارد	No bombs or valid targets
+بمب جادویی	Magic bomb
+بمب در این حالت فعال نیست	Bombs unavailable
+بمب طلایی	Gold bomb
+بمب معمولی	Standard bomb
+بمب نفوذی	Piercing bomb
+بمب گیاهی	Plant bomb
+بمب یا سهمیهٔ مصرف کافی نیست	Not enough bombs or uses
+بمب‌ها	Bombs
+به	to
+به شرط بازماندن مسیر	Keep a route open
+به لبهٔ مقابل برسید تا برنده شوید	Reach the opposite edge to win
+به موجودی اضافه شد	added to inventory
+بهترین امتیاز	Best score
+بی‌صدا	Muted
+تأیید	Confirm
+تأیید با اینتر	Enter selects
+تاج و عصای سلطنتی	Crown and scepter
+تازه باز شده	New
+تاس آغاز	Opening roll
+تاس آغاز برای سهمیهٔ بمب	Roll for bomb uses
+تاس آغاز در آرکید سهمیهٔ بمب می‌دهد. رقابتی بدون تاس و بمب است	Arcade starts with a roll for bombs. Competitive has neither dice nor bombs
+تاس آغازین	Opening roll
+تاس شارژ	Charge roll
+تاس شارژ بمب می‌دهد. بمب شارژ و یک نوبت مصرف می‌کند	Roll to charge bombs. A bomb costs charge and a turn
+تاس فقط در آغاز مسابقه ریخته می‌شود	Roll only at the start
+تاس فقط شارژ می‌دهد؛ حرکت یک خانه است	Dice give charge. Move one tile
+تاس‌ها را لمس کنید	tap the dice
+تجربه	XP
+تجربه +0	XP +0
+تجربه برای ارتقا	XP to upgrade
+تجربه تا سطح بعد	XP to next level
+تجربهٔ این بازی	XP earned
+تجربهٔ برد	Win XP
+تخریب دیوار	Break wall
+تخریب مش دیوار و انفجار بمب	Wall destruction and bomb blast
+ترک مرحله	Leave stage
+ترک مرحله؟	Leave stage?
+ترک مرحلهٔ	Leave stage
+ترک و سلامت دیوار آسیب‌دیده	Cracks and remaining wall health
+تصادفی	Random
+تعمیر	Repair
+تعمیر دیوار	Repair wall
+تعمیر دیوار خودی	Repair your wall
+تعمیر فقط برای دیوار خودتان است	Repair your own walls only
+تغییر دید	Switch view
+تغییرها همان لحظه ذخیره می‌شوند	Changes are saved immediately
+تلاش دوباره	Retry
+تله	Trap
+تنظیم دوئل	Set up duel
+تنظیم مسابقه	Match setup
+تنظیمات	Settings
+تکمیل‌شده	Complete
+ثانیه	sec
+جادوگر	Wizard
+جادوی پورتال	Portal magic
+جادویی	Magic
+جای خانه‌های بسته در آغاز دور سوم عوض می‌شود	Blocked tiles switch at round three
+جلوه‌های صوتی	Sound effects
+جنگجو	Warrior
+جنگل	Forest
+جهت افقی دوربین و نمایش هدف‌ها به مقدار اولیه برمی‌گردند	Camera direction and targets will reset
+جهت دیوار نامعتبر است	Invalid wall direction
+جهت‌ها در منو	Arrows navigate
+حرکت	Move
+حرکت بسته است	No legal move
+حرکت ربات	Bot move
+حرکت شما	Your move
+حرکت عادی	Movement
+حرکت و دیوارگذاری	Move and build walls
+حریف	Opponent
+حریف اکنون در برابر شوک محافظت شده است	Opponent is immune to shock
+حریف برنده می‌شود	your opponent wins
+حریف زودتر به مقصد رسید	Opponent reached the goal first
+حریف نباید سپر یا نوبت‌ازدست‌رفته داشته باشد	The opponent must be unshielded and able to move
+حریف نوبت بعدی را از دست می‌دهد	Your opponent skips a turn
+حریفِ بدون سپر و بدون شوک	Only unshielded, unstunned opponents
+حسگر در دسترس نیست	Sensor unavailable
+حیاط کوره‌ها	Kiln Court
+خارج از ترکیب مرحله	Unavailable here
+خارج از میدان است	Outside board
+خاموش	Off
+خانهٔ باز تا فاصلهٔ دو خانه را لمس کنید	Tap an open tile within two steps
+خانهٔ خالی و باز تا فاصلهٔ دو خانه را انتخاب کنید	Choose an open tile within two steps
+خانهٔ مجاور	Adjacent tile
+خانهٔ مقصد باید خالی باشد و مسیرهای صفحه باز بمانند	Choose an empty tile and keep both paths open
+خانهٔ مقصد را لمس کنید	Tap a destination
+خانه‌های داغ در دورهای زوج بسته‌اند	Hot tiles close on even rounds
+خروج	Exit
+خروج از بازی؟	Exit game?
+خرید	Buy
+خرید انجام نشد. دوباره تلاش کنید	Purchase failed. Try again
+خرید شد	Purchased
+خریدها برای مرحله‌های کمپین هستند	Purchases are for Campaign stages
+خریدها همین حالا در این مرحله قابل استفاده‌اند	Use purchases immediately in this stage
+خودی	Friendly
+خیبرشکن	Piercing
+در این نسخه فقط حرکت	Only movement
+در این نقشه	on this map
+در جای قبلی یک دیوار تخریب‌شدهٔ خودی	Rebuild at the original wall location
+در حال آماده‌سازی میدان	Preparing arena
+در حال بازی	Playing
+در حال تغییر دید	Switching views
+در حالت رقابتی تاس وجود ندارد	No dice in Competitive
+در دو نوبت	over two turns
+در مرحلهٔ	in stage
+در نوبت خودتان انصراف دهید	Resign on your turn
+در هر نوبت یک خانه حرکت کنید یا یک دیوار بگذارید	Move one tile or place a wall each turn
+درجه	degrees
+دروازهٔ جهان‌ها	World gates
+دستاوردها	Achievements
+دفعهٔ بعد قوی‌تر برمی‌گردی!	Come back stronger next time!
+دقیقه	min
+دقیقه زمان کل	min total
+دقیقه و	min and
+دو انگشت برای زوم	Pinch to zoom
+دو ذخیرهٔ آمادهٔ ادامه	Two saved games
+دو مهره توان برابر دارند. در هر نوبت حرکت یا دیوار را انتخاب کنید	Both players are equal. Move or place a wall each turn
+دوئل	Duel
+دوئل آرکید	Arcade duel
+دوئل آزاد	Duels open
+دوئل آفلاین با ربات	Offline duel vs. bot
+دوئل از سطح	Duels from level
+دوئل رقابتی	Competitive duel
+دوئل پس از سطح	Duels from level
+دوباره تلاش کن	Try again
+دوباره تلاش کنید	Try again
+دور	Round
+دوربین غیرفعال	Camera off
+دوره‌ای	Ongoing
+دیوار	Wall
+دیوار آسیب‌دیده یا جای دیوار تخریب‌شدهٔ خودتان را لمس کنید	Tap your damaged or broken wall
+دیوار باید داخل صفحه باشد	Place the wall on the board
+دیوار برای نصب	Walls left
+دیوار برای هر نفر	walls each
+دیوار تخریب‌شده‌ای ندارید	No broken walls
+دیوار دیگری باقی نمانده است	No walls left
+دیوار سالم خودتان را انتخاب کنید	Choose a standing wall you own
+دیوار سالم خودتان را لمس کنید	Tap a standing wall you own
+دیوار سالمی برای هدف نیست	No standing walls
+دیوار مسیر این حرکت را بسته است	A wall blocks this move
+دیوار هدف را لمس کنید	Tap the target wall
+دیوار و بمب آرکید مجاز است	walls and Arcade bombs are available
+دیوار یا بمبِ در دسترس را انتخاب کنید	Choose a wall or available bomb
+دیوارها رو منفجر کردی	broke through walls
+دیوارها نمی‌توانند یکدیگر را قطع کنند	Walls cannot cross
+دیوارهای باقی‌مانده	Walls left
+دیوارهای سالم	Intact walls
+ذخیره شده است	saved
+ذخیرهٔ بازی باز نشد	Could not load save
+ذخیرهٔ مرحله	Stage save
+ذخیرهٔ مرحله باز نشد	Could not open the saved stage
+ذخیرهٔ مرحله ممکن نشد؛ دوباره تلاش کنید	Could not save stage. Try again
+ذخیرهٔ نتیجه انجام نشد	Could not save result
+ذخیره‌شده	Saved
+را تمام کنید	to continue
+راه در رو	Escape Way
+راه رو بستی	You held the line
+راهنما	Guide
+راهنمای بازی	Game guide
+راهنمای مرحله	Stage guide
+راه‌رفتن واقعی • اسکلت مشترک	Walking animation • Shared skeleton
+ربات	Bot
+ربات آفلاین • پادشاه	Offline bot • King
+ربات زودتر به	Bot reached
+ربات مسابقه را واگذار کرد	The bot resigned
+ربات نوبت بعدی را از دست می‌دهد	Bot skips its next turn
+رد شد	Skipped
+رد می‌شود	skipped
+ردیف	Row
+ردیف +	Row +
+ردیف -	Row -
+ردیف −	Row -
+رسید	first
+رسیدن به مقصد	Goal reached
+رسیدید	first
+رصدخانهٔ بلور	Crystal Observatory
+رقابتی	Competitive
+رقابتی دونفره	Local Competitive
+روش حرکت	Movement
+روش حرکت روی میدان	Movement
+روشن	On
+روی زمین بکشید	drag the ground
+زاویه	Angle
+زاویهٔ ثابت	Fixed angle
+زبان بازی	Language
+زره آهنی	Iron armor
+زمان	Time
+زمان باقی‌مانده	Time left
+زمان ربات	Bot time
+زمان ربات تمام شد	Bot ran out of time
+زمان شما	Your time
+زمان شما تمام شد	You ran out of time
+زمان هر نفر	Time per player
+زمان کل	Total time
+زمان کل مرحله	Stage time
+زمان کلِ مرحلهٔ ذخیره‌شدهٔ	Saved stage time
+زمانت تموم شد	Time ran out
+زمین این خانه در این نوبت بسته است	Tile blocked this turn
+زیاد	High
+سازندهٔ مسیرها	Path builder
+سازندگان	Creators
+ستون	Column
+ستون +	Col +
+ستون -	Col -
+ستون −	Col -
+سخت	Hard
+سطح	Level
+سطح بازیکن	Player level
+سطح شخصیت	Hero tier
+سطح فعلی	Current level
+سطح ۱	Level 1
+سلامت	HP
+سلامت اولیه	base HP
+سهمیه	Uses
+سهمیه صفر	No uses
+سهمیهٔ	Uses for
+سهمیهٔ بمب	Bomb uses
+سهمیهٔ بمب از تاس آغازین می‌آید	The opening roll sets your bomb limit
+سهمیهٔ بمب با تاس آغاز	Roll for bomb uses
+سهمیهٔ بمب تمام شده	No bomb uses left
+سهمیهٔ بمب را تعیین می‌کند	sets your bomb limit
+سپر	Shield
+سپر انرژی	Energy shield
+سپر تا نوبت بعدی فعال شد	Shield active until next turn
+سپر دیوار	Wall shield
+سپر دیوار تا نوبت بعد شما	Wall protected until your next turn
+سپر فعال	Shield active
+سپر مهره	Pawn shield
+سپر مهره تا نوبت بعد شما	Pawn protected until your next turn
+سپر و گرز	Shield and mace
+سکه	coins
+سکه +0	Coins +0
+سکه کافی نیست	Not enough coins
+سکهٔ این بازی	Coins earned
+سکوی منشور	Prism Platform
+شارژ	Charge
+شارژ این بمب کافی نیست	Not enough charge
+شارژ این نوبت قبلاً دریافت شده است	Already charged this turn
+شارژ کافی یا هدف معتبر برای این بمب وجود ندارد	Not enough charge or no valid target
+شبیه‌سازی دو دید	Two perspectives
+شخصیت	Hero
+شخصیت‌ها با اسکلت و انیمیشن	Rigged and animated characters
+شخصیت‌های مجاز	Available characters
+شروع بازی	Play
+شروع تازه	New game
+شروع در	Starting in
+شروع سریع	Quick play
+شروع مرحله	Start stage
+شروع مرحله انجام نشد	Stage failed to start
+شروع مرحله ممکن نشد	Cannot start stage
+شروع مسابقه	Start match
+شروع‌کننده	First turn
+شروع‌کنندهٔ برعکس	Switch starter
+شش بمب آمادهٔ اجرا	Six working bombs
+شما	You
+شما به	You reached
+شما مسابقه را واگذار کردید	You resigned
+شهر سایه	Shadow City
+شوک	Shock
+شوک الکتریکی	Electric shock
+شکست	Defeat
+صدا	Sound
+صدا خاموش	Sound off
+صدا روشن	Sound on
+صدای کل	Master audio
+صفحه‌کلید	Keyboard
+ضربهٔ سنگین	Heavy hit
+طلایی	Gold
+ظرفیت پر است	Stock full
+عادی	Standard
+علی صابری	Ali Saberi
+عمومی	General
+فارسی	Persian
+فرمان نامعتبر است	Invalid command
+فرمانروای جزیره‌ها	Island ruler
+فروشگاه	Shop
+فعال	On
+فعالیت	Activity
+فقط یک خانهٔ مجاور را انتخاب کنید	Choose an adjacent tile
+فقط یک خانهٔ مجاورِ آزاد؛ پرش از حریف مجاز نیست	Move to an open adjacent tile. No jumping
+فقط یک خانهٔ مجاورِ آزاد؛ پرش از حریف ممنوع است	Choose an open adjacent tile. No jumping
+فقط یک دیوار تخریب‌شدهٔ خودی در هر مسابقه	Rebuild one broken wall per match
+فلش‌های روی صفحه	On-screen arrows
+فهمیدم	Got it
+قدرت طلایی	Golden power
+قدم‌زدن	Walk
+قدم‌زدن با تغییر واقعی اندام‌ها	Animated walk cycle
+قفل	Locked
+قفل تا برد مرحلهٔ	Win stage
+لبهٔ مقابل	Far edge
+لرزش	Vibration
+لرزش گوشی	Vibration
+لطفاً صبر کنید	Please wait
+لغو	Cancel
+لمس	Touch
+ماوس	Mouse
+ماوس و لمس	Mouse and touch
+مبارزه با ربات آفلاین	Play against a bot
+مبتدی	Easy
+متوسط	Medium
+مجموع امتیاز	Total score
+محافظت از مهره یا دیوار تا نوبت بعدی شما	Protect your pawn or wall until your next turn
+محمد متین روزبهانی	Mohammad Matin Roozbahani
+مدل‌ها و متریال‌های مشترک با صحنهٔ مسابقه	Models and materials shared with the match
+مراحل	Stages
+مرحله	Stage
+مرحله بسته می‌شود و پاداشی ندارد	This stage will end without rewards
+مرحله تکمیل شده	stages complete
+مرحلهٔ	Stage
+مرحلهٔ بعد	Next stage
+مرحلهٔ ذخیره‌شده یا شرایط باز شدن مرحله را بررسی کنید	Check your saved stage and unlock requirements
+مرحلهٔ فعلی	Current stage
+مرحلهٔ ۲ باز شد	Stage 2 unlocked
+مرحله‌های	Stages
+مرز خانه‌ها را لمس کنید و جهت دیوار را انتخاب کنید	Tap a boundary and choose wall direction
+مرکز	Center
+مرکز صفحه	Board center
+مرکز میدان	the center
+مسابقه به پایان رسید	Match over
+مسابقه تمام شده است	Match over
+مسابقه واگذار شد	Match conceded
+مسابقهٔ تازه؟	New match?
+مسابقهٔ ناتمام جایگزین می‌شود	This replaces your unfinished match
+مسیر از روی دیوار یا خانهٔ اشغال‌شده عبور نمی‌کند	You cannot cross a wall or an occupied tile
+مسیر حرکت بسته است و اکشن دیگری در دسترس نیست	No moves or actions available
+مسیر کمپین	Campaign route
+معتبر؛ با کلیدها دقیق کنید و تأیید بزنید	Adjust the position and confirm
+معمولی	Standard
+مقصد	Goal
+مقصد لبهٔ مقابل	Reach the far edge
+مقصد مرحله	Stage goal
+منوی اصلی	Main menu
+مهره	Pawn
+مهره را به لبهٔ مقابل برسانید	Reach the opposite edge of the board
+مهندس	Engineer
+موجود نیست	Out of stock
+موجودی	Owned
+موجودی صفر	No stock
+موجودی کافی نیست	Not enough stock
+موسیقی	Music
+میدان حجمی • نمای ثابت 40 درجه	3D arena • Fixed 40-degree view
+می‌توانید دوباره تلاش کنید یا به منوی اصلی برگردید	Try again or return to the main menu
+می‌خواهید بازی را ببندید؟	Close the game?
+نئونی	Neon
+نامعتبر	Invalid
+نتیجهٔ مرحله	Stage result
+نصب دیوار	Place wall
+نصف برای هر طرف	Split equally
+نفوذ در دفاع	Pierce defenses
+نفوذی	Piercing
+نمای نزدیک	Close view
+نمایش خانه‌های مجاز	Show legal moves
+نمونهٔ نمایشی با منابع واقعی بازی	Preview with game assets
+نوبت	Turn
+نوبت بعدی	Next turn
+نوبت بعدی حریف رد می‌شود	Opponent skips a turn
+نوبت ربات	Bot turn
+نوبت ربات است	Bot turn
+نوبت شما	Your turn
+نوبت قبلاً آغاز شده است	Turn already started
+نوبت هنوز فعال نشده است	Turn has not started
+نوع دیوار این مرحله ثابت است	Wall type fixed for this stage
+نوع دیوار نامعتبر است	Invalid wall type
+نگهبان میدان	Arena guard
+نیایش دنیادیده	Niyayesh Donyadideh
+هدف	Goal
+هدف وابسته به مرحله	Stage-specific goals
+هر بار استفاده از بمب یک سهمیه و یک نوبت مصرف می‌کند	Each bomb uses one charge and one turn
+هر بمب یک سهمیه و یک نوبت مصرف می‌کند	Each bomb costs one use and a turn
+هر ثانیه = 2 امتیاز	2 points per second
+هر دیوار = 10 امتیاز	10 points each
+هر دیوار = 30 امتیاز	30 points each
+هر نوبت یک حرکت یا یک دیوار	One move or wall per turn
+هزینهٔ بازسازی	Rebuild cost
+هزینهٔ تعمیر	Repair cost
+هنوز نوبت اکشن نیست	Wait for the action phase
+و	and
+و تا آخر مسیر رو حفظ کردی!	and kept your path open!
+واگذاری مسابقه	Resignation
+ورود به تله ممکن است نوبت بعدی را بگیرد	A trap can cost your next turn
+ورود به خانه‌های سنگی ممکن نیست	Stone tiles block movement
+ورود به میدان	Enter arena
+ورود به میدان ممکن نشد	Cannot enter arena
+ورودی میدان	Board input
+پادشاه	King
+پایان زمان	Time expired
+پایان زمان حریف	Opponent timed out
+پایان نوبت	End turn
+پایان کمپین	Campaign finish
+پرتاب بمب	Throw bomb
+پرتاب تاس ربات	Bot roll
+پرتاب تاس شما	Your roll
+پرتاب ربات	Bot roll
+پرتاب شما	Your roll
+پرتاب مدل واقعی بمب	Throw a 3D bomb
+پرش از روی مهره و بستن آخرین مسیر ممنوع است	No jumping or blocking the last route
+پس از برد مرحلهٔ	Win stage
+پل گدازه	Lava Bridge
+پنج محیط	Five worlds
+پنج مرحله	Five stages
+پورتال	Portal
+پورتال شما را به خانهٔ نشان‌داده‌شده منتقل می‌کند	The portal takes you to the marked tile
+پیروزی	Victory
+پیروزی حریف	Opponent wins
+پیروزی در مرحلهٔ ۱	Stage 1 won
+پیروزی شما!	You win!
+پیش از اتصال قواعد جدید و ربات	Before connecting the new rules and bot
+پیش‌فرض	Default
+چرخش	Rotate
+چهار دیوار حجمی	Four 3D walls
+چهارراه انرژی	Energy Crossing
+کارت هر مرحله هدف و اثر زمین را نشان می‌دهد	Each stage shows its goal and terrain effects
+کامل شد	Complete
+کج‌کردن گوشی	Tilt phone
+کریستال الماسی	Diamond crystal
+کشیدن برای جابه‌جایی	Drag to pan
+کشیدن روی میدان	Swipe
+کشیدن معکوس دوربین	Reverse camera drag
+کل میدان	Overview
+کلاه و عصای بلور	Crystal staff and hat
+کم	Low
+کمپین	Campaign
+کمپین تکمیل شد	Campaign complete
+کمپین پس از برد مرحلهٔ	Campaign after stage
+کنترل	Controls
+کیف سکه	Wallet
+کیفیت تصویر	Graphics quality
+کیفیت گرافیک	Graphics
+گذر از پورتال	Portal jump
+گذر به میدان	Entering the arena
+گذرگاه آبگیر	Pond Pass
+گردنهٔ یخی	Ice Pass
+گروهی	Area
+گیاهی	Plant
+یخی	Ice
+یک تصمیم در هر نوبت	One choice per turn
+یک تقاطع داخل میدان را لمس کنید	Tap an intersection on the board
+یک حرکت یا یک دیوار	Move or build
+یک خانه حرکت کنید یا دیوار بگذارید. برای هر دو مهره مسیری باز بماند	Move one tile or place a wall. Keep a path open for both players
+یک خانهٔ باز تا فاصلهٔ دو خانه لمس کنید	Tap an open tile within two steps
+یک خانهٔ مجاور در هر نوبت	One adjacent tile per turn
+یک خانهٔ مجاور یا اکشن دیگری را انتخاب کنید	Choose an adjacent tile or another action
+یک خانهٔ مجاورِ آزاد را انتخاب کنید	Choose an open adjacent tile
+یک دیوار برای بمب انتخاب کنید	Choose a wall to bomb
+یک دیوار را لمس کنید	Tap a wall
+یک دیوار زنده انتخاب کنید	Choose a standing wall
+یک دیوار سالم انتخاب کنید	Choose a standing wall
+یک دیوار سالم را لمس کنید	Tap a standing wall
+۱. انتخاب حالت	1. Choose mode
+۲. انتخاب ظاهر شخصیت‌ها	2. Choose characters
+۳. تنظیم مسابقه	3. Match setup
+۴ دقیقه	4 min

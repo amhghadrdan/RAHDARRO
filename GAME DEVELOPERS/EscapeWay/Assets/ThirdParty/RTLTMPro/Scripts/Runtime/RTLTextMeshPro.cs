@@ -102,19 +102,23 @@ namespace RTLTMPro
             }
         }
 
+        // Resolve the display language before shaping, retaining the serialized source.
+        public static System.Func<string, string> ResolveText;
+
         public void UpdateText()
         {
             if (originalText == null)
                 originalText = "";
 
-            if (ForceFix == false && TextUtils.IsRTLInput(originalText) == false)
+            string display = ResolveText?.Invoke(originalText) ?? originalText;
+            if (ForceFix == false && TextUtils.IsRTLInput(display) == false)
             {
                 isRightToLeftText = false;
-                base.text = originalText;
+                base.text = display;
             } else
             {
                 isRightToLeftText = true;
-                base.text = GetFixedText(originalText);
+                base.text = GetFixedText(display);
             }
 
             havePropertiesChanged = true;
