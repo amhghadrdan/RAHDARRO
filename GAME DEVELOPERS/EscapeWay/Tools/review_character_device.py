@@ -32,7 +32,7 @@ def backup_phone():
 
 def main():
     version=d.adb('shell','dumpsys','package',d.PACKAGE)
-    d.record('installed APK is 0.4.6', 'versionName=0.4.6' in version and 'versionCode=10 ' in version)
+    d.record('installed APK is 0.4.7', 'versionName=0.4.7' in version and 'versionCode=11 ' in version)
     backup,manifest=backup_phone()
     for name,entry in manifest.items():
         if entry['exists']:
@@ -96,7 +96,7 @@ def main():
                     d.adb('shell','rm','-f',target);restored[name]=True
         d.record('original phone saves and preferences restored byte for byte',all(restored.values()),restored)
         d.launch()
-    (d.OUTPUT/'device.json').write_text(json.dumps({'model':d.adb('shell','getprop','ro.product.model'),'android':d.adb('shell','getprop','ro.build.version.release'),'width':1080,'height':2400,'version':'0.4.6'},indent=2))
+    (d.OUTPUT/'device.json').write_text(json.dumps({'model':d.adb('shell','getprop','ro.product.model'),'android':d.adb('shell','getprop','ro.build.version.release'),'width':1080,'height':2400,'version':'0.4.7'},indent=2))
 
 
 if __name__=='__main__':

@@ -19,6 +19,43 @@ class UnityLauncherTests(unittest.TestCase):
     def tearDown(self):
         self.temporary.cleanup()
 
+    def test_unity6_uses_shared_sources_but_separate_project_settings_and_packages(self):
+        profile = self.root / 'Tools/Unity6'
+        (profile / 'ProjectSettings').mkdir(parents=True)
+        (profile / 'Packages').mkdir()
+        (self.root / 'Packages').mkdir()
+        (self.root / 'ProjectSettings/EditorBuildSettings.asset').write_text('shared scenes')
+        (self.root / 'Packages/manifest.json').write_text('2022')
+        (profile / 'ProjectSettings/ProjectVersion.txt').write_text('m_EditorVersion: 6000.6.5f1')
+        (profile / 'Packages/manifest.json').write_text('6000')
+        folder = launcher.unity6_project(self.root, dry_run=True)
+        self.assertFalse(folder.exists())
+        launcher.unity6_project(self.root)
+        self.assertTrue((folder / 'Assets').samefile(self.root / 'Assets'))
+        self.assertTrue((folder / 'Builds').samefile(self.root / 'Builds'))
+        self.assertEqual('6000', (folder / 'Packages/manifest.json').read_text())
+        self.assertEqual('2022', (self.root / 'Packages/manifest.json').read_text())
+        self.assertEqual('shared scenes', (folder / 'ProjectSettings/EditorBuildSettings.asset').read_text())
+        self.assertEqual(folder, launcher.unity6_project(self.root))
+
+    def test_unity6_never_replaces_an_unrelated_assets_folder(self):
+        (self.root / 'Library/Unity6/Assets').mkdir(parents=True)
+        with self.assertRaisesRegex(ValueError, 'Expected'):
+            launcher.unity6_project(self.root)
+
+    def test_version_profiles_are_consistent(self):
+        import json
+        root = Path(__file__).resolve().parents[2]
+        for folder, version, ugui in [(root, '2022.3.62f1', '1.0.0'),
+                                       (root / 'Tools/Unity6', '6000.6.5f1', '2.6.0')]:
+            self.assertIn('m_EditorVersion: ' + version, (folder / 'ProjectSettings/ProjectVersion.txt').read_text())
+            deps = json.loads((folder / 'Packages/manifest.json').read_text())['dependencies']
+            locked = json.loads((folder / 'Packages/packages-lock.json').read_text())['dependencies']
+            self.assertEqual(ugui, deps['com.unity.ugui'])
+            self.assertEqual(version.startswith('2022'), 'com.unity.textmeshpro' in deps)
+            for name, value in deps.items():
+                self.assertEqual(value, locked[name]['version'], name)
+
     def test_windows_hub_installation_under_program_files_is_discovered(self):
         editor = self.root / 'Program Files/Unity/Hub/Editor/2022.3.62f1/Editor/Unity.exe'
         editor.parent.mkdir(parents=True)

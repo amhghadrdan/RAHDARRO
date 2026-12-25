@@ -57,6 +57,38 @@ def find_editor(root=ROOT, system=None, environ=None):
                             'to the full path of Unity.exe (Windows) / Unity (Linux).')
 
 
+def unity6_project(root, *, dry_run=False):
+    """Use one editable Assets tree and distinct package graphs, settings and import caches."""
+    project = root / 'Library/Unity6'
+    if dry_run:
+        return project
+    profile = root / 'Tools/Unity6'
+    if (project / 'Temp/UnityLockfile').exists():
+        raise ValueError(f'Unity 6 already has this project open: {project}')
+    project.mkdir(parents=True, exist_ok=True)
+    for name in ('Assets', 'Builds'):
+        source, target = root / name, project / name
+        source.mkdir(exist_ok=True)
+        if target.exists():
+            if not target.samefile(source):
+                raise ValueError(f'Expected {target} to link to {source}')
+        elif os.name == 'nt':
+            subprocess.run(['cmd', '/d', '/c', 'mklink', '/J', str(target), str(source)], check=True)
+        else:
+            target.symlink_to(source, target_is_directory=True)
+    # Copy common settings first. Unity 6 has its own serialized PlayerSettings and UPM lock.
+    for folder in ('ProjectSettings', 'Packages'):
+        dest = project / folder
+        dest.mkdir(exist_ok=True)
+        sources = {f.name: f for f in (root / folder).iterdir() if f.is_file()}
+        sources.update({f.name: f for f in (profile / folder).iterdir() if f.is_file()})
+        for name, source in sources.items():
+            target = dest / name
+            if not target.exists() or target.read_bytes() != source.read_bytes():
+                shutil.copyfile(source, target)
+    return project
+
+
 def unity_command(command, root, editor, system, headless=False):
     logs = root / 'Builds/Logs'
     target = 'Win64' if system == 'Windows' else 'OSXUniversal' if system == 'Darwin' else 'Linux64'
@@ -117,20 +149,35 @@ def benchmark(editor, arguments, env):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--unity', choices=('2022', '6'), default=None,
+                        help='Select Unity 2022.3.62f1 or 6000.6.5f1 (default: first installed).')
     parser.add_argument('--dry-run', action='store_true', help='Print the Unity command without starting it.')
     parser.add_argument('--headless', action='store_true', help='Disable graphics; do not use for rendering tests.')
     parser.add_argument('command', choices=COMMANDS, nargs='?', default='open')
     parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
     system = 'Windows' if os.name == 'nt' else platform.system()
-    editor = find_editor()
+    use_six = args.unity == '6'
+    if not use_six:
+        try:
+            editor = find_editor(ROOT)
+        except FileNotFoundError:
+            if args.unity or os.environ.get('UNITY_EDITOR'):
+                raise
+            use_six = True
+        else:
+            if not args.unity and '6000.6.5f1' in editor.parts:
+                use_six = True
+    if use_six:
+        editor = find_editor(ROOT / 'Tools/Unity6')
+    project = ROOT / 'Library/Unity6' if use_six else ROOT
     env = os.environ.copy()
     # Let all Android device scripts find adb from this machine's installation.
     player = editor_data(editor) / 'PlaybackEngines/AndroidPlayer'
     sdk = Path(env.get('ESCAPEWAY_ANDROID_SDK', str(player / 'SDK')))
     env['PATH'] = str(sdk / 'platform-tools') + os.pathsep + env.get('PATH', '')
     if args.command == 'doctor':
-        print('Project:', ROOT)
+        print('Project:', project)
         print('Unity:', editor)
         for module in ('AndroidPlayer', 'WindowsStandaloneSupport', 'LinuxStandaloneSupport'):
             location = editor_data(editor) / 'PlaybackEngines' / module
@@ -151,7 +198,9 @@ def main(argv=None):
                        env=env, check=True)
         return subprocess.run([adb, 'shell', 'am', 'start', '-n',
                                'com.beyond.escapeway/com.unity3d.player.UnityPlayerActivity'], env=env).returncode
-    command = unity_command(args.command, ROOT, editor, system, args.headless)
+    if use_six:
+        project = unity6_project(ROOT, dry_run=args.dry_run)
+    command = unity_command(args.command, project, editor, system, args.headless)
     print(subprocess.list2cmdline(command) if system == 'Windows' else shlex.join(command), flush=True)
     if args.dry_run:
         return 0
@@ -164,7 +213,7 @@ def main(argv=None):
     if args.command in ('build', 'probe'):
         env.setdefault('GRADLE_USER_HOME', str(Path.home() / '.cache/escapeway/gradle'))
         subprocess.run([sys.executable, str(ROOT / 'Tools/configure_gradle.py')], env=env, check=True)
-    status = subprocess.run(command, cwd=ROOT, env=env).returncode
+    status = subprocess.run(command, cwd=project, env=env).returncode
     if status == 0 and results is not None:
         if not results.is_file():
             print('Unity did not write fresh test results: ' + str(results), file=sys.stderr)

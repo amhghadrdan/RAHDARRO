@@ -247,12 +247,12 @@ namespace EscapeWay.Editor
         }
         public static void ConfigurePlayer()
         {
-            PlayerSettings.companyName = "Beyond"; PlayerSettings.productName = "راه در رو"; PlayerSettings.bundleVersion = "0.4.6";
+            PlayerSettings.companyName = "Beyond"; PlayerSettings.productName = "راه در رو"; PlayerSettings.bundleVersion = "0.4.7";
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.beyond.escapeway");
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToLandscapeLeft = PlayerSettings.allowedAutorotateToLandscapeRight = PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26; PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
-            PlayerSettings.Android.bundleVersionCode = 10; PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.Android.bundleVersionCode = 11; PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.Android, ApiCompatibilityLevel.NET_Standard_2_0);
             PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 }); PlayerSettings.colorSpace = ColorSpace.Gamma;
