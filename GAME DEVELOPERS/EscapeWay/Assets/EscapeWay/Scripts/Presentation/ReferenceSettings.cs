@@ -117,12 +117,20 @@ namespace EscapeWay.Presentation
 
             var languageRow = Row(general, "LanguageRow", .063f, .295f);
             RowLabel(languageRow, "LanguageLabel", "زبان بازی", .43f, .10f, .96f, .90f);
-            UiKit.ButtonAt(languageRow, "Language", "فارسی", .045f, .15f, .37f, .85f, false, 35).onClick.AddListener(() =>
+            var language = UiKit.ButtonAt(languageRow, "Language", GameLanguage.IsEnglish ? "English" : "فارسی",
+                .045f, .15f, .37f, .85f, false, 35);
+            language.onClick.AddListener(() =>
             {
                 if (popup != null) return;
                 var dialog = new PortalDialog(area, "LanguageSelection", "زبان بازی", ReferenceIconGraphic.Kind.Diamond, UiKit.Cyan);
-                dialog.Description("فارسی");
-                popup = dialog.CloseAction("بازگشت", () => popup = null);
+                dialog.Description("انتخاب زبان");
+                void Select(bool english)
+                {
+                    popup = null;
+                    GameLanguage.Choose(english);
+                    UiKit.Label(language, english ? "English" : "فارسی");
+                }
+                popup = dialog.TwoActions("فارسی", () => Select(false), "English", () => Select(true));
             });
         }
 
@@ -187,7 +195,7 @@ namespace EscapeWay.Presentation
             float size = 38, Color? color = null)
         {
             var label = UiKit.Text(parent, name, title, x0, y0, x1, y1, size, color ?? UiKit.Gold);
-            label.alignment = TextAlignmentOptions.Right;
+            label.alignment = GameLanguage.ReadingEdge;
             label.enableAutoSizing = true;
             label.fontSizeMin = size * .72f;
             label.fontSizeMax = size;
@@ -325,12 +333,12 @@ namespace EscapeWay.Presentation
         private void Update()
         {
             if (!closingFromKeyboard && Input.GetKeyDown(KeyCode.Escape) && transform.parent.GetComponent<MenuPresenter>() == null)
-                StartCoroutine(BackAfterPauseInput());
+                StartCoroutine(BackAfterInput());
         }
 
-        private IEnumerator BackAfterPauseInput()
+        private IEnumerator BackAfterInput()
         {
-            // Keep the settings panel visible to the pause presenter for the rest of this input frame.
+            // Keep the settings panel visible to the match presenter for the rest of this input frame.
             closingFromKeyboard = true;
             yield return null;
             closingFromKeyboard = false;

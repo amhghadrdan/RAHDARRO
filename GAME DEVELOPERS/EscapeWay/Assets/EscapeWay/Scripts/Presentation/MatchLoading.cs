@@ -49,7 +49,9 @@ namespace EscapeWay.Presentation
         {
             var stage = config?.IsCampaign == true ? config.campaign : null;
             bool arcade = config?.mode == MatchMode.Arcade;
-            var texture = stage != null ? PortalTheme.World(stage.environment) : PortalTheme.Texture("Loading");
+            var world = stage?.environment;
+            if (world == null && config != null && config.arenaId > 0) world = (CampaignEnvironment)(config.arenaId - 1);
+            var texture = world.HasValue ? PortalTheme.World(world.Value) : PortalTheme.Texture("Loading");
             texture = texture != null ? texture : PortalTheme.Texture("Home");
             accent = stage != null ? WorldLight[(int)stage.environment] : arcade ? UiKit.Gold : UiKit.Cyan;
 
@@ -72,7 +74,7 @@ namespace EscapeWay.Presentation
             PortalTheme.Shade(aperture, "Reflection", 0, .35f, new Color(.026f, .081f, .12f, .62f), Color.clear);
             var motes = UiKit.Rect(aperture, "PortalMotes", 0, 0, 1, 1).gameObject.AddComponent<WorldMotes>();
             motes.color = accent;
-            motes.world = stage == null ? 0 : (int)stage.environment;
+            motes.world = (int)world.GetValueOrDefault();
             motes.raycastTarget = false;
             glass = Flat(aperture, "PortalGlass", accent, .075f);
 
@@ -93,7 +95,7 @@ namespace EscapeWay.Presentation
 
             var progress = UiKit.Rect(transform, "TravelProgress", .09f, .065f, .91f, .158f);
             status = FitText(progress, "LoadingStatus", "در حال آماده‌سازی میدان", .19f, .52f, 1, .98f, 29, PortalTheme.Mist);
-            status.alignment = TextAlignmentOptions.MidlineRight;
+            status.alignment = GameLanguage.ReadingMidline;
             progressValue = FitText(progress, "LoadingValue", "", 0, .52f, .21f, .98f, 32, accent, false);
             progressValue.alignment = TextAlignmentOptions.MidlineLeft;
             var track = UiKit.PanelAt(progress, "EmptyTrack", 0, .13f, 1, .42f, Night);

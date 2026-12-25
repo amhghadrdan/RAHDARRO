@@ -18,6 +18,11 @@ namespace EscapeWay.Domain
         public static int LevelForExperience(int experience) =>
             Math.Min(MaxLevel, 1 + Math.Max(0, experience) / ExperiencePerLevel);
 
+        public static int RequiredLevel(int environment) => 1 + environment * 2;
+
+        public static bool CanEnterDuel(int environment, int level) =>
+            environment >= 0 && environment <= EnvironmentForLevel(MaxLevel) && level >= RequiredLevel(environment);
+
         public static int EnvironmentForLevel(int level) =>
             (Math.Max(1, Math.Min(MaxLevel, level)) - 1) / 2;
     }
@@ -52,6 +57,8 @@ namespace EscapeWay.Domain
         public int firstPlayer;
         // Zero marks matches started before progression was introduced.
         public int progressionLevel;
+        // One-based so pre-selection saves (zero) keep their original level-based arena.
+        public int arenaId;
         public bool useOpeningBombQuota;
         public CampaignStage campaign;
         public int campaignSeed, campaignTier;
@@ -65,7 +72,7 @@ namespace EscapeWay.Domain
         public int[] bombDamage = { 50, 50, 50, 50 };
         public MatchConfig Copy() => new MatchConfig { rulesVersion = rulesVersion, solo = solo, mode = mode, goal = goal,
             totalSeconds = totalSeconds, characters = (int[])characters.Clone(), initialWalls = initialWalls, balanceVersion = balanceVersion, scoringVersion = scoringVersion, firstPlayer = firstPlayer,
-            progressionLevel = progressionLevel, useOpeningBombQuota = useOpeningBombQuota, chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
+            progressionLevel = progressionLevel, arenaId = arenaId, useOpeningBombQuota = useOpeningBombQuota, chargeLow = chargeLow, chargeHigh = chargeHigh, chargeHighThreshold = chargeHighThreshold,
             maxCharge = maxCharge, bombCost = bombCost, arcadeBombDamage = arcadeBombDamage,
             campaign = IsCampaign ? campaign.Copy() : null, campaignSeed = campaignSeed, campaignTier = campaignTier,
             campaignStock = campaignStock == null ? null : (int[])campaignStock.Clone() };

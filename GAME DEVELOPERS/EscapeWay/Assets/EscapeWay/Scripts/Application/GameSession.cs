@@ -18,12 +18,15 @@ namespace EscapeWay.Application
         public int CampaignStageToSelect { get; set; }
         public CampaignStore Campaign { get; private set; }
         public MatchSaveStore Saves { get; private set; }
-        public int Experience { get; private set; }
+        private int duelExperience;
+        public bool HasDuelWin => duelExperience > 0;
+        public int Experience => (int)Math.Min(int.MaxValue, (long)duelExperience + Campaign.Profile.AccountExperience);
+        public int Level => PlayerProgression.LevelForExperience(Experience);
+        public int BestScore => Math.Max(history.BestScore, Campaign.Profile.bestScore);
         public bool HasSavedMatch => LoadSavedMatch() != null;
         public bool Paused { get; private set; }
         public bool Busy { get; set; }
         public bool ClockArmed { get; set; }
-        public bool BackgroundPause { get; set; }
         public bool RestoredSession { get; private set; }
         public event Action<CommandResult> Changed;
         private double lastTick, lastSave;
@@ -87,7 +90,7 @@ namespace EscapeWay.Application
 #endif
             Saves = new MatchSaveStore(saveDirectory,version:3); history = new MatchHistoryStore(saveDirectory);
             Campaign = new CampaignStore(saveDirectory);
-            Experience = history.ReadExperience();
+            duelExperience = history.ReadExperience();
             lastTick = Time.realtimeSinceStartupAsDouble;
             Screen.orientation = ScreenOrientation.Portrait;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
@@ -111,12 +114,12 @@ namespace EscapeWay.Application
                 Save(false);
             if (trackProgression && config.solo)
             {
-                Experience = Math.Max(Experience, history.ReadExperience());
+                duelExperience = Math.Max(duelExperience, history.ReadExperience());
                 config = config.Copy();
                 config.progressionLevel = PlayerProgression.LevelForExperience(Experience);
             }
             CampaignPreview = false;
-            CancelBot(); Saves=new MatchSaveStore(saveDirectory,version:config.rulesVersion); RestoredSession=false; Engine = new MatchEngine(config, dice); commandId = 0; Paused = Busy = ClockArmed = BackgroundPause = false;
+            CancelBot(); Saves=new MatchSaveStore(saveDirectory,version:config.rulesVersion); RestoredSession=false; Engine = new MatchEngine(config, dice); commandId = 0; Paused = Busy = ClockArmed = false;
             lastTick = Time.realtimeSinceStartupAsDouble; Saves.Save(Engine.State);
         }
         public bool StartCampaign(int stageNumber, int character, int seconds, int? seed = null, IDiceSource dice = null)
@@ -131,6 +134,15 @@ namespace EscapeWay.Application
             if (!Campaign.Start(engine.State)) return false;
             ActivateCampaign(engine, false);
             return true;
+        }
+
+        public bool Buy(int sku, bool inMatch)
+        {
+            if (!inMatch) return Campaign.Buy(sku);
+            Tick();
+            var state = Engine?.State;
+            if (state == null || state.phase == MatchPhase.Finished || CampaignPreview) return false;
+            return Campaign.Buy(sku, state.config.IsCampaign ? state : null);
         }
 
         public bool ResumeCampaign()
@@ -172,7 +184,7 @@ namespace EscapeWay.Application
             Engine = engine;
             RestoredSession = restored;
             commandId = engine.State.lastCommandId;
-            Paused = Busy = ClockArmed = BackgroundPause = false;
+            Paused = Busy = ClockArmed = false;
             lastTick = lastSave = Time.realtimeSinceStartupAsDouble;
         }
 
@@ -186,7 +198,7 @@ namespace EscapeWay.Application
             CancelBot(); var state = LoadSavedMatch(); if (state == null) return false;
             CampaignPreview = false;
             RestoredSession=true; Engine = new MatchEngine(state); commandId = state.lastCommandId;
-            Paused = Busy = ClockArmed = BackgroundPause = false; lastTick = Time.realtimeSinceStartupAsDouble; Save(); return true;
+            Paused = Busy = ClockArmed = false; lastTick = Time.realtimeSinceStartupAsDouble; Save(); return true;
         }
         public bool BeginPresentedTurn(string matchId, int turn, int player)
         {
@@ -196,7 +208,9 @@ namespace EscapeWay.Application
             if(Engine.State.handoverPending&&!Send(CommandKind.Ready).accepted) return false;
             lastTick=Time.realtimeSinceStartupAsDouble; ClockArmed=true; Save(); return true;
         }
+#if UNITY_EDITOR || UNITY_INCLUDE_TESTS
         public void SetPaused(bool paused) { Tick(); if(paused)CancelBot(); Paused = paused; lastTick = Time.realtimeSinceStartupAsDouble; Save(); }
+#endif
         private void Update() { Tick(); UpdateBot(); }
         private void Tick()
         {
@@ -245,15 +259,16 @@ namespace EscapeWay.Application
             {
                 // Commit the result before the save store removes the active snapshot.
                 if (!history.Record(state)) return false;
-                if (MatchHistoryStore.EarnsExperience(state))
-                    Experience = Math.Max(Experience, history.ReadExperience());
+                duelExperience = Math.Max(duelExperience, history.ReadExperience());
                 recordedMatchId = state.matchId;
             }
             return Saves.Save(state, running ?? (!Paused && !Busy && ClockArmed && !state.handoverPending));
         }
         private void OnApplicationPause(bool paused)
         {
-            if (paused && Engine != null && Engine.State.phase != MatchPhase.Finished) { SetPaused(true); BackgroundPause = true; }
+            if (Engine == null || Engine.State.phase == MatchPhase.Finished) return;
+            if (paused) Save();
+            else Tick();
         }
         private void OnApplicationQuit() { CancelBot(); Save(); }
         private void OnDestroy() { CancelBot(); if(Instance==this)Instance=null; }

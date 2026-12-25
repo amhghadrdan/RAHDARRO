@@ -6,7 +6,7 @@ namespace EscapeWay.Presentation
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ReferenceIconGraphic : MaskableGraphic
     {
-        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Pause,Dice,Sound,Mute,Diamond,Bars,Bag,Exit,Lock}
+        public enum Kind {Gear,Back,Home,Play,Star,Arrow,Dice = 7,Sound,Mute,Diamond,Bars,Bag,Exit,Lock}
         public Kind kind;
         protected override void OnPopulateMesh(VertexHelper vh)
         {
@@ -61,12 +61,6 @@ namespace EscapeWay.Presentation
             {
                 Triangle(Point(.44f,0),Point(-.08f,.42f),Point(-.08f,-.42f));
                 Quad(Point(-.43f,-.15f),Point(-.08f,-.15f),Point(-.08f,.15f),Point(-.43f,.15f));
-                return;
-            }
-            if (kind == Kind.Pause)
-            {
-                Quad(Point(-.34f,-.38f),Point(-.10f,-.38f),Point(-.10f,.38f),Point(-.34f,.38f));
-                Quad(Point(.10f,-.38f),Point(.34f,-.38f),Point(.34f,.38f),Point(.10f,.38f));
                 return;
             }
             if (kind == Kind.Dice)

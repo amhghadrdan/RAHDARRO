@@ -234,6 +234,7 @@ namespace EscapeWay.Presentation
                 StartCoroutine(Pulse(gleam, delay + .12f, .68f, .46f, .09f));
             }
             string display = advanced ? $"ارتقا از سطح {previous} به {level}" : $"سطح {level}";
+            if (campaign) display = "شخصیت • " + display;
             if (!advanced) display += level == max ? " • بالاترین سطح" : $" • {Mathf.Max(0, high - xp)} تجربه تا سطح بعد";
             var detail = UiKit.Text(panel.transform, "Level", display, .025f, .35f, .975f, .94f, 28, advanced ? UiKit.Gold : PortalTheme.Mist);
             Fit(detail, 18, 28);

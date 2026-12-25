@@ -41,6 +41,7 @@ namespace EscapeWay.Domain
         private static int[] LegacyInventory(MatchConfig c) => c.rulesVersion==3 && c.mode==MatchMode.Arcade ? new[]{c.balanceVersion==1?3:6,1,1,1} : new[]{9,0,0,0};
         public static bool ValidConfig(MatchConfig c) => c?.IsCampaign == true ? ValidCampaignConfig(c) : c != null && (c.rulesVersion == 2 || c.rulesVersion == 3) && Enum.IsDefined(typeof(MatchMode), c.mode) &&
             c.goal == GoalRule.CrossBoard && c.scoringVersion >= 0 && c.scoringVersion <= 1 && c.totalSeconds >= 2 && c.totalSeconds <= 7200 && c.firstPlayer >= 0 && c.firstPlayer <= 1 &&
+            (c.arenaId == 0 || PlayerProgression.CanEnterDuel(c.arenaId - 1, c.progressionLevel)) &&
             c.progressionLevel >= 0 && c.progressionLevel <= PlayerProgression.MaxLevel &&
             (c.balanceVersion == 0 && c.initialWalls == 9 || c.balanceVersion == 1 && c.rulesVersion == 3 && c.mode == MatchMode.Arcade && c.initialWalls == 6) && c.characters != null && c.characters.Length == 2 &&
             c.characters[0] >= 0 && c.characters[0] <= 3 && c.characters[1] >= 0 && c.characters[1] <= 3 &&

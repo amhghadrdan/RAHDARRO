@@ -3060,7 +3060,7 @@ GameObject:
   - component: {fileID: 2565587700016278225}
   - component: {fileID: 5123023839034334068}
   m_Layer: 0
-  m_Name: Pause
+  m_Name: Shop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3750,7 +3750,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uFE97\uFEEE\uFED7\uFED2"
+  m_text: ""
   m_isRightToLeft: 1
   m_fontAsset: {fileID: 11400000, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
   m_sharedMaterial: {fileID: 4582681759989422302, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
@@ -3821,7 +3821,7 @@ MonoBehaviour:
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
   preserveNumbers: 1
   farsi: 1
-  originalText: "\u062A\u0648\u0642\u0641"
+  originalText: "\u0641\u0631\u0648\u0634\u06AF\u0627\u0647"
   fixTags: 1
   forceFix: 0
 --- !u!1 &3567977372992272384
@@ -5919,7 +5919,7 @@ MonoBehaviour:
   wallButton: {fileID: 3249165418489514158}
   bombButton: {fileID: 1614251254433317147}
   repairButton: {fileID: 7122588377220007603}
-  pauseButton: {fileID: 4255411562342574952}
+  shopButton: {fileID: 4255411562342574952}
   confirmButton: {fileID: 6189155955057218582}
   cancelButton: {fileID: 5718729070457638312}
   rotateButton: {fileID: 8355815473911197220}

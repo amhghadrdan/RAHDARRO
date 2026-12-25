@@ -15,7 +15,7 @@ namespace EscapeWay.Presentation
     {
         public GameCatalog catalog;
         public BoardView board;
-        public Button rollButton, endButton, moveButton, wallButton, bombButton, repairButton, pauseButton;
+        public Button rollButton, endButton, moveButton, wallButton, bombButton, repairButton, shopButton;
         public Button confirmButton, cancelButton, rotateButton;
         public GameObject defaultActions, previewActions;
         public Image[] cards, portraits;
@@ -44,7 +44,7 @@ namespace EscapeWay.Presentation
         {
             catalog=data; UiKit.Catalog=data;
             UiKit.Text(transform,"SmallTitle","راه در رو",.12f,.95f,.82f,.997f,57,UiKit.Cyan);
-            pauseButton=UiKit.ButtonAt(transform,"Pause","توقف",.82f,.952f,.96f,.995f,false,25);
+            shopButton=UiKit.ButtonAt(transform,"Shop","فروشگاه",.82f,.952f,.96f,.995f,false,25);
             cards=new Image[2]; portraits=new Image[2]; names=new TMP_Text[2]; stats=new TMP_Text[2]; clocks=new TMP_Text[2];
             chargeRows=new GameObject[2]; chargePips=new Image[10];
             CreatePlayerCard(1,.82f,.94f); CreatePlayerCard(0,.23f,.34f);
@@ -96,14 +96,17 @@ namespace EscapeWay.Presentation
                 target = new Cell(Mathf.Clamp(target.x + d.x, 0, 7), Mathf.Clamp(target.y + d.y, 0, 7)); UpdateWallPreview(); }); }
             moveButton.onClick.AddListener(() => SelectMode(InputMode.Move)); wallButton.onClick.AddListener(() => SelectMode(InputMode.Wall));
             bombButton.onClick.AddListener(() => SelectMode(InputMode.Bomb)); repairButton.onClick.AddListener(() => SelectMode(InputMode.Repair));
-            pauseButton.onClick.AddListener(Pause); confirmButton.onClick.AddListener(Confirm); cancelButton.onClick.AddListener(CancelPreview);
+            var settings = MatchTools.Build(transform, shopButton, session, () => modal != null,
+                overlay => { modal = overlay; Refresh(); });
+            PortalTheme.Place(settings.transform.parent, .015f, .952f, .15f, .995f);
+            confirmButton.onClick.AddListener(Confirm); cancelButton.onClick.AddListener(CancelPreview);
             rotateButton.onClick.AddListener(() => { orientation = orientation == WallOrientation.Horizontal ? WallOrientation.Vertical : WallOrientation.Horizontal; UpdateWallPreview(); });
             foreach (var image in portraits) image.preserveAspect = true;
             for (int i = 0; i < 2; i++) portraits[i].sprite = catalog.characters[session.Engine.State.config.characters[i]].portrait;
             board.perspective.SnapToPlayer(session.Engine.State.activePlayer);
             session.ClockArmed=false; Refresh();
             if(session.Engine.State.phase==MatchPhase.Finished) ShowResult();
-            else if(session.RestoredSession) { session.Busy=false; Pause(); }
+            else if(session.RestoredSession) StartCoroutine(PresentTurn(false));
             else StartCoroutine(Countdown());
         }
         private IEnumerator Countdown()
@@ -129,9 +132,12 @@ namespace EscapeWay.Presentation
         {
             if (session == null || session.Engine == null) return;
             if (Time.unscaledTime >= clockRefresh) { RefreshClocks(); clockRefresh = Time.unscaledTime + .1f; }
-            if (session.BackgroundPause && modal == null) { session.BackgroundPause = false; Pause(); }
             if (Input.GetKeyDown(KeyCode.Escape))
-            { if (session.Engine.State.phase != MatchPhase.Finished && modal == null) Pause(); }
+            {
+                if (modal != null) modal.GetComponent<CampaignMenu>()?.Back();
+                else CancelPreview();
+                return;
+            }
             if (session.Paused || session.Busy || board.perspective.IsTransitioning || modal != null || session.Engine.State.phase == MatchPhase.Finished) return;
             Vector2 point;
             if (Input.touchCount > 0)
@@ -156,8 +162,7 @@ namespace EscapeWay.Presentation
                 if (!board.TryCell(point, out target)) return;
                 var path = BoardRules.FindPath(s, s.players[s.activePlayer].position, target, 1);
                 if (path == null) { s.telemetry.previewRejections++; Message("فقط یک خانهٔ مجاورِ آزاد؛ پرش از حریف ممنوع است"); return; }
-                board.ShowPath(path); previewTurn = s.turn; hasTarget = true; selectedWall = -1; ShowPreviewControls();
-                Message("مسیر انتخاب شد: " + path.Count + " گام  •  برای حرکت تأیید کنید");
+                Send(CommandKind.Move, target);
             }
             else if (mode == InputMode.Wall)
             { if (board.TryAnchor(point, out target)) { hasTarget = true; previewTurn = s.turn; UpdateWallPreview(); } }
@@ -190,14 +195,14 @@ namespace EscapeWay.Presentation
         {
             defaultActions.SetActive(false); previewActions.SetActive(true); confirmButton.interactable = true;
             rotateButton.gameObject.SetActive(mode == InputMode.Wall); Refresh();
-            UiKit.Label(confirmButton, mode == InputMode.Move ? "حرکت" : mode == InputMode.Wall ? "نصب دیوار" : "تأیید");
+            UiKit.Label(confirmButton, mode == InputMode.Wall ? "نصب دیوار" : "تأیید");
         }
         public void CancelPreview()
         { hasTarget = false; selectedWall = -1; board.HidePreview(); previewActions.SetActive(false); defaultActions.SetActive(true); Refresh(); }
         private void Confirm()
         {
             if (!hasTarget || previewTurn != session.Engine.State.turn) return;
-            var kind = mode == InputMode.Move ? CommandKind.Move : mode == InputMode.Wall ? CommandKind.PlaceWall : mode == InputMode.Bomb ? CommandKind.Bomb :
+            var kind = mode == InputMode.Wall ? CommandKind.PlaceWall : mode == InputMode.Bomb ? CommandKind.Bomb :
                 session.Engine.State.walls.Find(w => w.id == selectedWall).Alive ? CommandKind.Repair : CommandKind.Rebuild;
             Send(kind, target, selectedWall);
         }
@@ -284,42 +289,10 @@ namespace EscapeWay.Presentation
         }
         private static void SetActionRect(Button button,float x0,float x1)
         { var r=button.GetComponent<RectTransform>(); r.anchorMin=new Vector2(x0,.035f); r.anchorMax=new Vector2(x1,.18f); }
-        private void Pause()
-        {
-            if (modal != null || session.Engine.State.phase == MatchPhase.Finished) return;
-            session.SetPaused(true);
-            if (session.Engine.State.phase == MatchPhase.Finished) return;
-            Refresh();
-            modal = UiKit.PanelAt(transform, "PauseOverlay", 0, 0, 1, 1, new Color(0, .015f, .04f, .94f), false).gameObject;
-            var panel = UiKit.PanelAt(modal.transform, "PauseDialog", .08f, .24f, .92f, .79f, UiKit.Panel);
-            UiKit.Text(panel.transform, "Title", "بازی متوقف است", .04f, .83f, .96f, .96f, 49, UiKit.Gold);
-            UiKit.Text(panel.transform, "Notice", "مسابقه ذخیره شده و ساعت‌ها متوقف‌اند", .04f, .74f, .96f, .83f, 28, UiKit.Muted);
-            AddVolume(panel.transform, "MusicVolume", "موسیقی", .59f, GameAudio.Instance.MusicVolume, value => GameAudio.Instance.SetVolumes(value, GameAudio.Instance.EffectsVolume));
-            AddVolume(panel.transform, "EffectsVolume", "جلوه‌های صوتی", .43f, GameAudio.Instance.EffectsVolume, value => GameAudio.Instance.SetVolumes(GameAudio.Instance.MusicVolume, value));
-            var resume = UiKit.ButtonAt(panel.transform, "Resume", "ادامهٔ بازی", .07f, .255f, .93f, .37f, true, 35);
-            var sound = UiKit.ButtonAt(panel.transform, "Sound", GameAudio.Instance.Muted ? "روشن‌کردن صدا" : "قطع صدا", .07f, .11f, .48f, .22f, false, 28);
-            var exit = UiKit.ButtonAt(panel.transform, "ExitToMenu", "بازگشت به منو", .52f, .11f, .93f, .22f, false, 28);
-            var help = UiKit.ButtonAt(panel.transform, "InGameHelp", "راهنمای بازی", .25f, .018f, .75f, .085f, false, 25);
-            resume.onClick.AddListener(() => { Destroy(modal); modal = null; session.BackgroundPause = false; session.SetPaused(false); if(!session.ClockArmed&&!session.Busy) StartCoroutine(PresentTurn(false)); Refresh(); });
-            sound.onClick.AddListener(() => { GameAudio.Instance.Toggle(); UiKit.Label(sound, GameAudio.Instance.Muted ? "روشن‌کردن صدا" : "قطع صدا"); });
-            exit.onClick.AddListener(() => UiKit.Modal(modal.transform, "بازگشت به منو؟", "مسابقه ذخیره می‌شود و بعداً می‌توانید آن را ادامه دهید.", "ذخیره و خروج", GoMenu));
-            help.onClick.AddListener(() => UiKit.Modal(modal.transform, "راهنمای بازی", MenuPresenter.HelpText(session.Engine.State.config.mode), "فهمیدم", null));
-        }
-        private void AddVolume(Transform parent, string name, string label, float y, float value, UnityEngine.Events.UnityAction<float> change)
-        {
-            UiKit.Text(parent, name + "Label", label, .08f, y + .065f, .92f, y + .13f, 28, UiKit.Muted);
-            var background = UiKit.PanelAt(parent, name, .12f, y, .88f, y + .06f, new Color(.1f, .23f, .31f));
-            var slider = background.gameObject.AddComponent<Slider>(); slider.minValue = 0; slider.maxValue = 1;
-            var fill = UiKit.PanelAt(background.transform, "Fill", 0, .3f, 1, .7f, UiKit.Cyan, false);
-            var handleArea = UiKit.Rect(background.transform, "HandleArea", .02f, -.2f, .98f, 1.2f);
-            var handle = UiKit.PanelAt(handleArea, "Handle", .4f, 0, .6f, 1, UiKit.Gold, false);
-            handle.rectTransform.sizeDelta = new Vector2(34, 0);
-            slider.fillRect = fill.rectTransform; slider.handleRect = handle.rectTransform; slider.targetGraphic = handle;
-            slider.value = value; slider.onValueChanged.AddListener(change);
-        }
         private void ShowResult()
         {
             if (resultShown) return; resultShown = true;
+            if (modal != null) { modal.SetActive(false); Destroy(modal); }
             var s = session.Engine.State; session.ClockArmed = false;
             modal = UiKit.PanelAt(transform, "ResultOverlay", 0, 0, 1, 1, new Color(0, .015f, .04f, .94f), false).gameObject;
             var card = UiKit.PanelAt(modal.transform, "ResultCard", .065f, .20f, .935f, .83f, UiKit.Panel);

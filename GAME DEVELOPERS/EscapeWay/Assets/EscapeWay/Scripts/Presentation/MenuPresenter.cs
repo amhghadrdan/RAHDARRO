@@ -24,8 +24,10 @@ namespace EscapeWay.Presentation
         private GameObject modal;
         private MenuCharacter menuCharacter;
         private Button settingsButton;
-        public Button stats, shop, guide, credits, exit, achievements;
+        public Button shop, guide, credits, exit, achievements;
         public TMP_Text coins;
+        private TMP_Text accountLevel, accountXp, accountScore;
+        private int selectedMap = -1;
         private CampaignMenu campaignMenu;
         private bool pickingOpponent;
         private CharacterPicker characterSelection;
@@ -88,15 +90,29 @@ namespace EscapeWay.Presentation
         public static Button AddCampaignButton(RectTransform page)
             => UiKit.ButtonAt(page, "Campaign", "مراحل • پنج محیط", .07f, .59f, .93f, .78f, true, 34);
 
+        private void OpenMaps()
+        {
+            if (campaignMenu != null && campaignMenu.IsOpen) return;
+            if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
+            pages[page].SetActive(false);
+            campaignMenu.Open(session, catalog, () => ShowPage(0), OpenAchievements, OpenSettings,
+                index => { selectedMap = index; ShowPage(1); }, selectedMap);
+        }
+
         private void OpenCampaign()
         {
-            if (catalog.campaign == null) return;
+            if (campaignMenu != null && campaignMenu.IsOpen) return;
             if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
             foreach (var view in pages) view.SetActive(false);
             configurationBack.gameObject.SetActive(false);
             helpButton.gameObject.SetActive(false);
             soundButton.gameObject.SetActive(false);
-            campaignMenu.Open(session, catalog, () => ShowPage(1), OpenAchievements, OpenSettings);
+            campaignMenu.Open(session, catalog, () =>
+            {
+                selectedMap = campaignMenu.SelectedMap;
+                ShowPage(1);
+            }, OpenAchievements, OpenSettings, selectedMap: selectedMap);
+            selectedMap = campaignMenu.SelectedMap;
         }
 
         private Button[] BuildPlayerCard(Transform parent, int player, float y0, float y1, out TMP_Text label)
@@ -139,17 +155,16 @@ namespace EscapeWay.Presentation
             helpButton.onClick.AddListener(OpenRules);
             soundButton.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
             if (settingsButton != null) settingsButton.onClick.AddListener(OpenSettings);
-            if (stats != null)
+            achievements.onClick.AddListener(OpenAchievements);
+            coins.GetComponentInParent<Button>(true).onClick.AddListener(OpenShop);
+            shop.onClick.AddListener(OpenShop);
+            guide.onClick.AddListener(OpenRules);
+            credits.onClick.AddListener(OpenCredits);
+            exit.onClick.AddListener(ConfirmQuit);
+            modeSelection.Campaign.onClick.AddListener(() =>
             {
-                stats.onClick.AddListener(OpenStats);
-                achievements.onClick.AddListener(OpenAchievements);
-                coins.GetComponentInParent<Button>(true).onClick.AddListener(OpenShop);
-                shop.onClick.AddListener(OpenShop);
-                guide.onClick.AddListener(OpenRules);
-                credits.onClick.AddListener(OpenCredits);
-                exit.onClick.AddListener(ConfirmQuit);
-            }
-            modeSelection.Campaign.onClick.AddListener(OpenCampaign);
+                if (modeSelection.Campaign.interactable) OpenCampaign();
+            });
             modeSelection.Back.onClick.AddListener(BackSetup);
             modeSelection.Help.onClick.AddListener(OpenRules);
             modeSelection.Sound.onClick.AddListener(() => { GameAudio.Instance.Toggle(); Refresh(); });
@@ -182,21 +197,22 @@ namespace EscapeWay.Presentation
             var events = EventSystem.current;
             if (events != null && (events.currentSelectedGameObject == null || !events.currentSelectedGameObject.activeInHierarchy))
             {
-                var focus = page switch { 0 => startButton, 1 => arcadeButton, 2 => charactersNext, _ => timeButton };
+                var focus = page switch { 0 => startButton, 1 => arcadeButton.interactable ? arcadeButton : modeSelection.Campaign.interactable ? modeSelection.Campaign : modeSelection.Back, 2 => charactersNext, _ => timeButton };
                 if (focus != null && focus.isActiveAndEnabled) events.SetSelectedGameObject(focus.gameObject);
             }
         }
 
         private void BackSetup()
         {
-            if (page == 2 && pickingOpponent) ShowPage(2);
+            if (page == 1) OpenMaps();
+            else if (page == 2 && pickingOpponent) ShowPage(2);
             else ShowPage(page - 1, page == 3);
         }
 
         private void OpenStart()
         {
             GameAudio.Instance?.Play("start");
-            ShowPage(1);
+            OpenMaps();
         }
 
         private bool HasCampaignSave => !string.IsNullOrEmpty(session.Campaign.Profile.activeMatch);
@@ -292,7 +308,15 @@ namespace EscapeWay.Presentation
         {
             if (characterSelection == null) return;
             if (menuCharacter != null && page == 0) menuCharacter.Configure(catalog.visuals, firstCharacter, "Idle");
-            if (coins != null) coins.text = session.Campaign.Profile.coins.ToString();
+            coins.text = session.Campaign.Profile.coins.ToString();
+            accountLevel.text = session.Level.ToString();
+            accountXp.text = session.Experience.ToString();
+            accountScore.text = session.BestScore.ToString();
+            if (page == 1 && selectedMap >= 0)
+            {
+                var first = catalog.campaign.Stage(selectedMap * 2 + 1);
+                modeSelection.SetMap(first, session.Level, session.Campaign.Profile, session.Campaign.ActiveMatch()?.config.campaign);
+            }
 
             characterSelection.Show(pickingOpponent ? secondCharacter : firstCharacter,
                 pickingOpponent ? "انتخاب شخصیت ربات" : "انتخاب شخصیت شما");
@@ -315,26 +339,15 @@ namespace EscapeWay.Presentation
             if (modal != null) return;
             int stages = CompletedStages();
             var dialog = new PortalDialog(transform, "AchievementsPanel", "دستاوردها", ReferenceIconGraphic.Kind.Star, UiKit.Gold, true);
-            Achievement(dialog.Content, "FirstWin", "اولین پیروزی", session.Experience > 0 || stages > 0 ? 1 : 0, 1, .685f);
+            Achievement(dialog.Content, "FirstWin", "اولین پیروزی", session.HasDuelWin || stages > 0 ? 1 : 0, 1, .685f);
             Achievement(dialog.Content, "FiveStages", "پنج مرحله", Mathf.Min(stages, 5), 5, .352f);
             Achievement(dialog.Content, "FullCampaign", "پایان کمپین", stages, CampaignRules.StageCount, .019f);
-            modal = dialog.TwoActions("آمار", () => { modal = null; OpenStats(); }, "بازگشت", () => modal = null);
-        }
-
-        private void OpenStats()
-        {
-            if (modal != null) return;
-            var profile = session.Campaign.Profile;
-            var dialog = new PortalDialog(transform, "PlayerStats", "آمار بازیکن", ReferenceIconGraphic.Kind.Bars, UiKit.Cyan, true);
-            Metric(dialog.Content, "Level", "سطح", PlayerProgression.LevelForExperience(session.Experience).ToString(), .518f, .52f, UiKit.Gold);
-            Metric(dialog.Content, "Experience", "تجربهٔ مسابقه", session.Experience.ToString(), 0, .52f, UiKit.Cyan);
-            Metric(dialog.Content, "Stages", "مراحل کامل‌شده", $"{CompletedStages()} / {CampaignRules.StageCount}", .518f, .013f, UiKit.Cyan);
-            Metric(dialog.Content, "Coins", "سکه", profile.coins.ToString(), 0, .013f, UiKit.Gold);
-            modal = dialog.TwoActions("سازندگان", () => { modal = null; OpenCredits(); }, "بازگشت", () => modal = null);
+            modal = dialog.CloseAction("بازگشت", () => modal = null);
         }
 
         private void OpenShop()
         {
+            if (campaignMenu != null && campaignMenu.IsOpen) return;
             pages[page].SetActive(false);
             if (campaignMenu == null) campaignMenu = gameObject.AddComponent<CampaignMenu>();
             campaignMenu.OpenShop(session, catalog, () => { pages[page].SetActive(true); Refresh(); });
@@ -396,25 +409,11 @@ namespace EscapeWay.Presentation
             float size, Color tint)
         {
             var detail = UiKit.Text(parent, name, text, x0, y0, x1, y1, size, tint);
-            detail.alignment = TextAlignmentOptions.Right;
+            detail.alignment = GameLanguage.ReadingEdge;
             detail.enableAutoSizing = true;
             detail.fontSizeMin = size * .72f;
             detail.fontSizeMax = size;
             return detail;
-        }
-
-        private static void Metric(Transform parent, string name, string label, string value, float x, float y, Color accent)
-        {
-            var tile = UiKit.PanelAt(parent, name, x, y, x + .482f, y + .472f, new Color(.037f, .139f, .178f));
-            tile.raycastTarget = false;
-            UiKit.Accent(tile, accent);
-            var amount = UiKit.Text(tile.transform, "Value", value, .045f, .32f, .955f, .93f, 62, accent, false);
-            amount.fontStyle = FontStyles.Bold;
-            amount.enableAutoSizing = true;
-            amount.fontSizeMin = 34;
-            amount.fontSizeMax = 62;
-            var caption = Detail(tile.transform, "Label", label, .03f, .048f, .97f, .34f, 33, PortalTheme.Mist);
-            caption.alignment = TextAlignmentOptions.Center;
         }
 
         private static void Achievement(Transform parent, string name, string title, int progress, int total, float y)
@@ -482,7 +481,7 @@ namespace EscapeWay.Presentation
 
         private void StartRequested(MatchMode selectedMode, int selectedSeconds, int selectedStarter)
         {
-            if (modal != null) return;
+            if (modal != null || GetComponentInChildren<MatchLoading>() != null || !PlayerProgression.CanEnterDuel(selectedMap, session.Level)) return;
             void BeginSelection() => Begin(selectedMode, selectedSeconds, selectedStarter);
             if (session.HasSavedMatch)
                 modal = PortalDialog.Confirm(transform, "مسابقهٔ تازه؟", "مسابقهٔ ناتمام جایگزین می‌شود.",
@@ -495,6 +494,7 @@ namespace EscapeWay.Presentation
             modal = null;
             var config = catalog.balance.CreateConfig(selectedMode);
             config.rulesVersion = 3;
+            config.arenaId = selectedMap + 1;
             config.solo = true;
             config.totalSeconds = selectedSeconds * 2;
             config.useOpeningBombQuota = selectedMode == MatchMode.Arcade;

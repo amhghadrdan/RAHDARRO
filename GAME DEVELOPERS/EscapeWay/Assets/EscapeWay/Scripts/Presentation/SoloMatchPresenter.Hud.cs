@@ -17,7 +17,6 @@ namespace EscapeWay.Presentation
         private Vector3 rejectedPoint;
         private bool hasRejectedPoint;
         private PointerEventData pointerEvent;
-        private Transform dockedShop;
 
         private static TMP_Text Fit(TMP_Text text, float minimum, float maximum)
         {
@@ -86,15 +85,6 @@ namespace EscapeWay.Presentation
         private void LateUpdate()
         {
             if (hasRejectedPoint) PositionRejection();
-            if (modal != null && modal.name == "PauseMenu")
-            {
-                var shop = modal.transform.Find("CampaignShop");
-                if (shop != null && shop != dockedShop && shop.gameObject.activeSelf)
-                {
-                    dockedShop = shop;
-                    FitPauseSubpage(shop);
-                }
-            }
         }
 
         private void PositionRejection()
@@ -158,32 +148,6 @@ namespace EscapeWay.Presentation
         private void ReflowPicker(RectTransform picker, bool wide)
         {
             Place(picker, wide ? .797f : .020f, wide ? .089f : .015f, .985f, wide ? .665f : .339f);
-        }
-
-        private static void FitPauseSubpage(Transform view)
-        {
-            var glass = view.GetComponent<Image>();
-            glass.color = new Color(.022f, .078f, .108f, .97f);
-            var backdrop = view.Find("Environment");
-            if (backdrop != null) backdrop.gameObject.SetActive(false);
-            PortalTheme.Responsive(view, wide => Place(view, wide ? .28f : .025f, .085f, wide ? .72f : .975f, .90f));
-        }
-
-        private void RefreshPausePreview()
-        {
-            if (!Interactive()) return;
-            if (!precision.activeSelf || previewTurn != State.turn)
-            {
-                CancelPreview();
-                return;
-            }
-            switch (mode)
-            {
-                case InputMode.Move: PreviewMove(target, false); break;
-                case InputMode.Wall: Preview(); break;
-                case InputMode.Bomb: AimBomb(wallId); break;
-                case InputMode.Item: PrepareItem(campaignItem, wallId); break;
-            }
         }
     }
 }

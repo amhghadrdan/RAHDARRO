@@ -8387,7 +8387,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uFE97\uFEEE\uFED7\uFED2"
+  m_text: ""
   m_isRightToLeft: 1
   m_fontAsset: {fileID: 11400000, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
   m_sharedMaterial: {fileID: 4582681759989422302, guid: 9d86b0361adfe77188cba70bb0faaa9b, type: 2}
@@ -8461,7 +8461,7 @@ MonoBehaviour:
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
   preserveNumbers: 1
   farsi: 1
-  originalText: "\u062A\u0648\u0642\u0641"
+  originalText: "\u0641\u0631\u0648\u0634\u06AF\u0627\u0647"
   fixTags: 1
   forceFix: 0
 --- !u!1 &5019996501783813171
@@ -15757,7 +15757,7 @@ GameObject:
   - component: {fileID: 4115022241655226752}
   - component: {fileID: 6747096955508276409}
   m_Layer: 0
-  m_Name: Pause
+  m_Name: Shop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

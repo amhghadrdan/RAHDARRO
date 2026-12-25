@@ -121,7 +121,7 @@ namespace EscapeWay.Presentation
             }
             if (loadedArena==null) loadedArena=transform.Find("SharedGameArena")?.gameObject;
             if (arenaLevel!=state.config.progressionLevel || loadedArena==null ||
-                styledArena!=null && arenaWorld!=ArenaEnvironment(state.config))
+                arenaWorld!=ArenaEnvironment(state.config))
             {
                 if(loadedArena!=null){loadedArena.SetActive(false);Destroy(loadedArena);}
                 frontScenery.Clear();frontSceneryHidden=false;BuildArena(state.config);
@@ -192,7 +192,7 @@ namespace EscapeWay.Presentation
         }
         private static CampaignEnvironment ArenaEnvironment(MatchConfig config) => config.IsCampaign
             ? config.campaign.environment
-            : (CampaignEnvironment)PlayerProgression.EnvironmentForLevel(Mathf.Clamp(config.progressionLevel,1,PlayerProgression.MaxLevel));
+            : (CampaignEnvironment)(config.arenaId > 0 ? config.arenaId - 1 : PlayerProgression.EnvironmentForLevel(config.progressionLevel));
 
         public void Refit(int width,int height,Rect safe)
         {

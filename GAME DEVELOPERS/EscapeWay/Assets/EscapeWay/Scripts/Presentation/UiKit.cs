@@ -40,7 +40,13 @@ namespace EscapeWay.Presentation
             text.font = Catalog.font; text.fontSize = size; text.alignment = TextAlignmentOptions.Center;
             text.color = color ?? Color.white; text.raycastTarget = false; text.textWrappingMode = TMPro.TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Truncate;
-            text.margin = new Vector4(8, 0, 8, 0);
+            text.margin = new Vector4(6, 0, 6, 0);
+            if (rtl && UnityEngine.Application.isPlaying)
+            {
+                text.enableAutoSizing = true;
+                text.fontSizeMin = Mathf.Min(size, Mathf.Max(14, size * .58f));
+                text.fontSizeMax = size;
+            }
             if (text is RTLTextMeshPro right) { right.Farsi = true; right.PreserveNumbers = true; }
             text.text = value; return text;
         }
@@ -66,7 +72,7 @@ namespace EscapeWay.Presentation
             }
             var t=Text(image.transform, "Label", label, .06f, .06f, .94f, .94f, size, Color.white);
             t.enableAutoSizing=true;
-            t.fontSizeMin=Mathf.Max(18,size-12);
+            t.fontSizeMin=Mathf.Max(14, size * .56f);
             t.fontSizeMax=size;
             image.gameObject.AddComponent<ButtonVisualState>();
             if (runtime) Select(button, false, primary);

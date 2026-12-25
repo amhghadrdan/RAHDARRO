@@ -17,7 +17,7 @@ namespace EscapeWay.Editor
         public const string Root="Assets/EscapeWay";
         public const string ScenePath=Root+"/Scenes/UIDesign.unity";
         public const string UIPath=Root+"/Prefabs/UI";
-        public static readonly string[] Screens={"Home","Mode","Characters","Match setup","Settings","Victory","Defeat","CampaignStages","CampaignCharacters","CampaignShop","CampaignResult","Pause","Loading","Rules","Credits"};
+        public static readonly string[] Screens={"Home","Mode","Characters","Match setup","Settings","Victory","Defeat","CampaignStages","CampaignCharacters","CampaignShop","CampaignResult","Loading","Rules","Credits"};
 
         [MenuItem("Escape Way/Tools/Prepare editable scenes and prefabs")]
         public static void Prepare()
@@ -81,7 +81,7 @@ namespace EscapeWay.Editor
         {
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);UiKit.BackgroundCamera();UiKit.EnsureEventSystem();
             var menu=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Root+"/Prefabs/MainMenuUI.prefab"));menu.name="MenuPreview";
-            foreach(var entry in new[]{catalog.settingsUI,catalog.victoryUI,catalog.defeatUI,catalog.campaignStagesUI,catalog.campaignCharactersUI,catalog.campaignShopUI,catalog.campaignResultUI,catalog.pauseUI,catalog.loadingUI,catalog.rulesUI,catalog.creditsUI})
+            foreach(var entry in new[]{catalog.settingsUI,catalog.victoryUI,catalog.defeatUI,catalog.campaignStagesUI,catalog.campaignCharactersUI,catalog.campaignShopUI,catalog.campaignResultUI,catalog.loadingUI,catalog.rulesUI,catalog.creditsUI})
             {
                 if (entry == null) continue;
                 var safe=UiKit.CreateCanvas(entry.name+"Preview");safe.parent.Find("Stars").gameObject.SetActive(false);

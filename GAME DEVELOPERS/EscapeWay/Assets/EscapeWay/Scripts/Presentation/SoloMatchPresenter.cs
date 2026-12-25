@@ -55,13 +55,14 @@ namespace EscapeWay.Presentation
         private readonly Queue<(MatchState state, CommandResult result)> presentationQueue =
             new Queue<(MatchState, CommandResult)>();
         private bool presentingCommands;
+        private Button resignButton;
         private MatchState State => session != null ? session.Engine?.State : previewState;
         public void BuildLayout(MatchState snapshot=null)
         {
             previewState=snapshot;
             UiKit.Catalog=catalog;UiKit.EnsureEventSystem();safe=UiKit.CreateCanvas("MatchUI");safe.parent.SetParent(transform,false);
             var stars=safe.parent.Find("Stars");if(stars!=null)stars.gameObject.SetActive(false);
-            UiKit.ButtonAt(safe,"Pause","توقف",.86f,.918f,.985f,.985f,false,25);
+            UiKit.ButtonAt(safe,"Shop","فروشگاه",.86f,.918f,.985f,.985f,false,25);
             Card(0,.112f,.174f);Card(1,.918f,.985f);
             UiKit.Text(safe,"Title","راه در رو",.30f,.89f,.73f,.915f,24,UiKit.Cyan);
             var level=UiKit.Text(safe,"MatchLevel",$"سطح {State.config.progressionLevel}",.015f,.896f,.27f,.918f,22,UiKit.Muted);
@@ -69,8 +70,8 @@ namespace EscapeWay.Presentation
             title=UiKit.Text(safe,"Turn","",.51f,.846f,.98f,.884f,26,UiKit.Gold);
             overviewButton=UiKit.ButtonAt(safe,"Overview","کل میدان",.015f,.836f,.25f,.895f,false,25);
             zoomInButton=UiKit.ButtonAt(safe,"ZoomIn","+",.27f,.836f,.37f,.895f,false,34);
-            zoomOutButton=UiKit.ButtonAt(safe,"ZoomOut","−",.39f,.836f,.49f,.895f,false,34);
-            angleButton=UiKit.ButtonAt(safe,"CameraAngle","زاویه 45°",.015f,.778f,.25f,.829f,false,26);
+            zoomOutButton=UiKit.ButtonAt(safe,"ZoomOut","-",.39f,.836f,.49f,.895f,false,34);
+            angleButton=UiKit.ButtonAt(safe,"CameraAngle","زاویه 45 درجه",.015f,.778f,.25f,.829f,false,26);
             var scoreBar=UiKit.PanelAt(safe,"LiveScores",.27f,.778f,.985f,.829f,UiKit.Panel);
             scores[0]=UiKit.Text(scoreBar.transform,"HumanScore","",.01f,.12f,.50f,.88f,26,UiKit.Cyan);
             scores[1]=UiKit.Text(scoreBar.transform,"RobotScore","",.50f,.12f,.99f,.88f,26,UiKit.Gold);
@@ -80,9 +81,9 @@ namespace EscapeWay.Presentation
             bombButton=UiKit.ActionButton(safe,"Bomb","بمب",catalog.visuals.bombIcons[0],.346f,.014f,.654f,.102f);
             wallButton=UiKit.ActionButton(safe,"Wall","دیوار",catalog.visuals.wallIcons[0],.672f,.014f,.98f,.102f);
             precision=UiKit.PanelAt(safe,"PrecisionControls",.015f,.009f,.985f,.188f,UiKit.Panel).gameObject;
-            UiKit.ButtonAt(precision.transform,"ColumnMinus","ستون −",.015f,.55f,.245f,.98f,false,24);
+            UiKit.ButtonAt(precision.transform,"ColumnMinus","ستون -",.015f,.55f,.245f,.98f,false,24);
             UiKit.ButtonAt(precision.transform,"ColumnPlus","ستون +",.255f,.55f,.485f,.98f,false,24);
-            UiKit.ButtonAt(precision.transform,"RowMinus","ردیف −",.495f,.55f,.725f,.98f,false,24);
+            UiKit.ButtonAt(precision.transform,"RowMinus","ردیف -",.495f,.55f,.725f,.98f,false,24);
             UiKit.ButtonAt(precision.transform,"RowPlus","ردیف +",.735f,.55f,.985f,.98f,false,24);
             UiKit.ButtonAt(precision.transform,"Rotate","چرخش",.015f,.03f,.315f,.49f,false,28);
             UiKit.ButtonAt(precision.transform,"Cancel","لغو",.345f,.03f,.645f,.49f,false,28);
@@ -96,7 +97,6 @@ namespace EscapeWay.Presentation
         {
             if(controlsBound)return;
             controlsBound=true;
-            safe.Find("Pause").GetComponent<Button>().onClick.AddListener(Pause);
             if (arrows != null)
             {
                 foreach (var button in arrows.GetComponentsInChildren<Button>(true))
@@ -175,11 +175,14 @@ namespace EscapeWay.Presentation
             humanMin = humanCard.anchorMin; humanMax = humanCard.anchorMax;
             captionMin = caption.rectTransform.anchorMin; captionMax = caption.rectTransform.anchorMax;
 
-            var pause = safe.Find("Pause").GetComponent<Button>();
-            StyleButton(pause);
-            foreach (Transform child in pause.transform) child.gameObject.SetActive(false);
-            ReferenceIconGraphic.Add(pause.transform, "PauseIcon", ReferenceIconGraphic.Kind.Pause, .22f, .22f, .78f, .78f);
-            UiKit.Square(pause.transform);
+            var shop = safe.Find("Shop").GetComponent<Button>();
+            var settings = MatchTools.Build(safe, shop, session, () => modal != null || loading,
+                overlay => { modal = overlay; Refresh(); });
+            var resign = resignButton = UiKit.ButtonAt(safe, "Resign", "", 0, 0, 1, 1);
+            resign.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Danger);
+            ReferenceIconGraphic.Add(resign.transform, "Symbol", ReferenceIconGraphic.Kind.Exit, .2f, .2f, .8f, .8f).color = Color.white;
+            UiKit.Square(resign.transform);
+            resign.onClick.AddListener(ConfirmResign);
             UiKit.Square(zoomInButton.transform);
             UiKit.Square(zoomOutButton.transform);
             foreach (var button in new[] { overviewButton, zoomInButton, zoomOutButton, angleButton, moveButton, wallButton, bombButton })
@@ -247,13 +250,16 @@ namespace EscapeWay.Presentation
                 desktopHud = wide;
                 humanMin = wide && useDefaultHumanLayout ? new Vector2(.022f, .677f) : phoneHumanMin;
                 humanMax = wide && useDefaultHumanLayout ? new Vector2(.195f, .984f) : phoneHumanMax;
+                if (useDefaultHumanLayout && !wide) humanMax.x = .35f;
                 humanCard.anchorMin = humanMin;
                 humanCard.anchorMax = humanMax;
-                Place(safe.Find("Robot"), wide ? .805f : .435f, wide ? .677f : .904f,
-                    wide ? .978f : .844f, .988f);
+                Place(safe.Find("Robot"), wide ? .805f : .36f, wide ? .677f : .904f,
+                    wide ? .978f : .695f, .988f);
                 Place(title.transform, wide ? .225f : .022f, wide ? .930f : .859f,
-                    wide ? .693f : .486f, wide ? .981f : .899f);
-                Place(pause.transform.parent, wide ? .706f : .86f, .916f, wide ? .788f : .985f, .985f);
+                    wide ? .60f : .486f, wide ? .981f : .899f);
+                Place(shop.transform.parent, wide ? .61f : .705f, .91f, wide ? .662f : .795f, .987f);
+                Place(settings.transform.parent, wide ? .67f : .80f, .91f, wide ? .722f : .89f, .987f);
+                Place(resign.transform.parent, wide ? .73f : .895f, .91f, wide ? .782f : .985f, .987f);
                 Place(overviewButton.transform, .018f, wide ? .549f : .823f, wide ? .199f : .174f, wide ? .614f : .857f);
                 Place(angleButton.transform, wide ? .018f : .184f, wide ? .463f : .823f,
                     wide ? .199f : .358f, wide ? .528f : .857f);
@@ -266,10 +272,10 @@ namespace EscapeWay.Presentation
                 if (!wide) Place(scores[0].transform.parent, .542f, .823f, .984f, .857f);
                 Place(scores[0].transform, .012f, wide ? .517f : .12f, wide ? .988f : .50f, wide ? .972f : .88f);
                 Place(scores[1].transform, wide ? .012f : .50f, wide ? .03f : .12f, .988f, wide ? .484f : .88f);
-                Place(cameraHint.transform, wide ? .225f : .488f, wide ? .886f : .859f,
-                    wide ? .693f : .789f, wide ? .931f : .899f);
-                Place(safe.Find("MatchLevel"), wide ? .708f : .799f, wide ? .882f : .859f,
-                    wide ? .79f : .984f, wide ? .917f : .899f);
+                Place(cameraHint.transform, wide ? .225f : .488f, wide ? .868f : .859f,
+                    wide ? .693f : .789f, wide ? .907f : .899f);
+                Place(safe.Find("MatchLevel"), wide ? .708f : .799f, wide ? .868f : .859f,
+                    wide ? .79f : .984f, wide ? .907f : .899f);
                 Place(arrows.transform, wide ? .789f : .02f, wide ? .302f : .251f,
                     wide ? .986f : .605f, wide ? .412f : .33f);
                 Place(caption.transform, wide ? .217f : .024f, wide ? .116f : .134f,
@@ -345,7 +351,9 @@ namespace EscapeWay.Presentation
             if(safe==null)BuildLayout();else BindControls();
             if (State.config.IsCampaign) BindCampaignControls();
             RefreshPlayerCards();session.Changed+=Changed;session.Busy=true;session.ClockArmed=false;Refresh();
-            if(session.RestoredSession){session.SetPaused(true);PauseDialog();}if(State.phase==MatchPhase.Finished)StartCoroutine(Finish());else StartCoroutine(Begin(!session.RestoredSession));Debug.Log("ESCAPE_V04_MATCH_READY");
+            if (State.phase == MatchPhase.Finished) StartCoroutine(Finish());
+            else StartCoroutine(Begin(!session.RestoredSession));
+            Debug.Log("ESCAPE_V04_MATCH_READY");
         }
         private void RefreshPlayerCards()
         {
@@ -410,11 +418,10 @@ namespace EscapeWay.Presentation
         private void Update()
         {
             if(loading||session==null||session.Engine==null)return;if(Time.unscaledTime>=nextHudRefresh){Refresh();nextHudRefresh=Time.unscaledTime+.1f;}
-            if(session.BackgroundPause){session.BackgroundPause=false;if(modal==null)PauseDialog();}
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (modal == null && precision.activeSelf) CancelPreview();
-                else if (modal == null) Pause();
+                else if (modal == null) ConfirmResign();
                 else if (modal.GetComponentInChildren<ReferenceSettings>() == null)
                 {
                     var store = modal.GetComponentInChildren<CampaignMenu>();
@@ -540,8 +547,8 @@ namespace EscapeWay.Presentation
             switch (mode)
             {
                 case InputMode.Move:
-                    if (board.TryCell(point, out var cell)) PreviewMove(cell);
-                    else PreviewMove(new Cell(-1, -1));
+                    if (board.TryCell(point, out var cell)) TryMove(cell);
+                    else TryMove(new Cell(-1, -1));
                     break;
                 case InputMode.Wall:
                     if (board.TryAnchor(point, out var anchor))
@@ -567,35 +574,18 @@ namespace EscapeWay.Presentation
         {
             if (!Interactive() || State.phase != MatchPhase.Acting || mode != InputMode.Move) return;
             var from = State.players[0].position;
-            PreviewMove(new Cell(from.x + x, from.y + y));
+            TryMove(new Cell(from.x + x, from.y + y));
         }
 
-        private void PreviewMove(Cell cell, bool feedback = true)
+        private void TryMove(Cell cell)
         {
-            ClearRejection();
-            target = cell;
-            previewTurn = State.turn;
+            if (!Interactive() || State.phase != MatchPhase.Acting || mode != InputMode.Move) return;
             var from = State.players[0].position;
-            Cell? portal = null;
-            selected = State.config.IsCampaign ? CampaignRules.CanMove(State, target, out portal) : BoardRules.CanStep(State, from, target);
-            board.PreviewCampaignMove(from, target, selected, portal);
-            if (!target.IsValid) board.MarkEffect(SoloBoardView.Position(from), false, true);
-            if (!selected)
-            {
-                caption.text = InvalidMove(from, target);
-                RejectTarget(SoloBoardView.Position(target.IsValid ? target : from), caption.text);
-            }
-            else if (portal.HasValue)
-                caption.text = $"پورتال • خروجی در ردیف {portal.Value.y + 1}، ستون {portal.Value.x + 1}";
-            else if (State.config.IsCampaign && CampaignRules.IsTrap(State, target))
-            {
-                var pawn = State.players[0];
-                bool active = CampaignRules.TriggersTrap(State, target) && !CampaignRules.HasShield(pawn, State.turn);
-                caption.text = active ? "تله فعال است • نوبت بعدی رد می‌شود" : "این بار تله اثری ندارد";
-            }
-            else caption.text = $"حرکت یک خانه • ردیف {target.y + 1}، ستون {target.x + 1}";
-            if (!selected && feedback) GameAudio.Instance?.Play("error");
-            ShowPrecision();
+            var result = session.Send(CommandKind.Move, cell);
+            if (result.accepted || State.phase == MatchPhase.Finished) return;
+            caption.text = InvalidMove(from, cell);
+            RejectTarget(SoloBoardView.Position(cell.IsValid ? cell : from), caption.text);
+            GameAudio.Instance?.Play("error");
         }
 
         private string InvalidMove(Cell from, Cell to)
@@ -734,8 +724,8 @@ namespace EscapeWay.Presentation
 
         private void Confirm()
         {
-            if (!Interactive() || !selected || previewTurn != State.turn) return;
-            var kind = mode == InputMode.Move ? CommandKind.Move : mode == InputMode.Wall ? CommandKind.PlaceWall :
+            if (!Interactive() || mode == InputMode.Move || !selected || previewTurn != State.turn) return;
+            var kind = mode == InputMode.Wall ? CommandKind.PlaceWall :
                 mode == InputMode.Bomb ? CommandKind.Bomb : CommandKind.UseItem;
             var result = session.Send(kind, target, wallId, orientation, wallKind, bombKind, campaignItem);
             if (result.accepted)
@@ -746,7 +736,6 @@ namespace EscapeWay.Presentation
             if (State.phase == MatchPhase.Finished) return;
             caption.text = result.error;
             selected = false;
-            if (target.IsValid && mode == InputMode.Move) RejectTarget(SoloBoardView.Position(target), result.error);
             if (mode == InputMode.Bomb) bombDetails.text = "";
             Refresh();
         }
@@ -872,7 +861,7 @@ namespace EscapeWay.Presentation
         private void Changed(CommandResult result)
         {
             session.Busy = true; session.ClockArmed = false;
-            if (pickerClock != null) ClosePicker();
+            if (pickerClock != null || State.phase == MatchPhase.Finished) ClosePicker();
             ResetPreview();
             Refresh();
             presentationQueue.Enqueue((State, result));
@@ -952,76 +941,17 @@ namespace EscapeWay.Presentation
             modal=ReferenceResults.Open(safe,catalog,State,LoadRematch,ToMenu,session.Experience).gameObject;
             GamePreferences.Pulse();
         }
-        private void Pause()
+        private void ConfirmResign()
         {
-            if (loading || State.phase == MatchPhase.Finished || modal != null) return;
-            session.SetPaused(true);
-            if (State.phase != MatchPhase.Finished) PauseDialog();
-        }
-
-        private void PauseDialog()
-        {
-            var root = UiKit.PanelAt(safe, "PauseMenu", 0, 0, 1, 1, new Color(.015f, .05f, .08f, .61f), false).rectTransform;
-            modal = root.gameObject;
-            var card = UiKit.PanelAt(root, "PauseGlass", .071f, .133f, .929f, .86f, PortalTheme.Ink);
-            UiKit.Accent(card, UiKit.Cyan);
-            var frame = UiKit.Rect(root, "Frame", .101f, .15f, .899f, .793f);
-            var heading = UiKit.Text(root, "Heading", "مکث بازی", .16f, .776f, .84f, .857f, 53, UiKit.Gold);
-            heading.fontStyle = FontStyles.Bold;
-            string context = State.config.IsCampaign
-                ? $"مرحلهٔ {State.config.progressionLevel} • {CampaignText.Environment(State.config.campaign)}"
-                : "دوئل آفلاین با ربات";
-            UiKit.Text(frame, "Context", context, .06f, .832f, .94f, .90f, 29, PortalTheme.Mist);
-            PortalTheme.Responsive(root, wide =>
+            if (loading || modal != null || State.phase == MatchPhase.Finished) return;
+            if (!Interactive()) { caption.text = "در نوبت خودتان انصراف دهید"; return; }
+            modal = UiKit.Modal(safe, "انصراف از بازی؟", "با انصراف، حریف برنده می‌شود.", "انصراف", () =>
             {
-                PortalTheme.Place(card, wide ? .278f : .071f, .133f, wide ? .722f : .929f, .86f);
-                PortalTheme.Place(frame, wide ? .31f : .101f, .15f, wide ? .69f : .899f, .793f);
-            });
-            PortalTheme.Entrance(card.rectTransform);
-            PortalTheme.Entrance(frame);
-            var active = State.players[State.activePlayer];
-            UiKit.Text(frame, "PausedTime", FormatTime((int)System.Math.Ceiling(active.secondsLeft)),
-                .06f, .896f, .47f, .98f, 40, UiKit.Cyan, false);
-            UiKit.Text(frame, "PausedSide", $"زمان {SideName(State.activePlayer)}",
-                .51f, .896f, .94f, .98f, 33, UiKit.Cyan);
-            UiKit.ButtonAt(frame, "Accept", "ادامهٔ بازی", 0, .681f, 1, .817f, true, 44).onClick.AddListener(() =>
-            {
-                ClosePause();
-                session.SetPaused(false);
-                RefreshPausePreview();
+                modal = null;
+                if (Interactive()) session.Send(CommandKind.Resign);
                 Refresh();
-            });
-            UiKit.ButtonAt(frame, "Cancel", "ذخیره و خروج", 0, .537f, 1, .665f, false, 35).onClick.AddListener(() =>
-            {
-                ClosePause();
-                ConfirmExit();
-            });
-            var restart = UiKit.ButtonAt(frame, "Restart", State.config.IsCampaign ? "ترک مرحله" : "شروع دوباره",
-                0, .382f, 1, .506f, false, 32);
-            restart.onClick.AddListener(() =>
-            {
-                ClosePause();
-                if (State.config.IsCampaign) { ConfirmAbandonCampaign(); return; }
-                modal = UiKit.Modal(safe, "مسابقه از اول شروع شود؟", "پیشرفت این مسابقه جایگزین می‌شود.",
-                    "شروع دوباره", LoadRematch, "بازگشت به مکث", PauseDialog);
-            });
-
-            UiKit.ButtonAt(frame, "Sound", "تنظیمات", 0, .225f, .484f, .349f, false, 30)
-                .onClick.AddListener(() =>
-                {
-                    var settings = ReferenceSettings.Open(root, catalog, State.config.characters[0], Refresh);
-                    FitPauseSubpage(settings.transform);
-                });
-            var shop = UiKit.ButtonAt(frame, "PauseShop", $"فروشگاه • {session.Campaign.Profile.coins} سکه", .516f, .225f, 1, .349f, false, 28);
-            var store = root.gameObject.AddComponent<CampaignMenu>();
-            shop.onClick.AddListener(() => store.OpenShop(session, catalog,
-                () => UiKit.Label(shop, $"فروشگاه • {session.Campaign.Profile.coins} سکه"), fromPause: true));
-            UiKit.ButtonAt(frame, "PauseHelp", "راهنمای این حالت", 0, .065f, 1, .191f, false, 29).onClick.AddListener(() =>
-            {
-                string guide = State.config.IsCampaign ? CampaignText.Stage(State.config.campaign, State.config.totalSeconds) :
-                    MenuPresenter.HelpText(State.config.mode, State.config.useOpeningBombQuota);
-                UiKit.Notice(root, "راهنما", guide, "فهمیدم", null);
-            });
+            }, "بازگشت", () => { modal = null; Refresh(); });
+            Refresh();
         }
 
         private void LoadRematch()
@@ -1034,24 +964,6 @@ namespace EscapeWay.Presentation
             MatchLoading.Open(safe, catalog);
         }
 
-        private void ClosePause()
-        {
-            if (modal != null) { modal.SetActive(false); Destroy(modal); }
-            modal = null;
-        }
-
-        private void ConfirmExit()
-        {
-            modal = UiKit.Modal(safe, "بازگشت به منوی اصلی؟", "مسابقه ذخیره می‌شود و می‌توانید همان نوبت را ادامه دهید.",
-                "ذخیره و خروج", SaveAndExit, "بازگشت به مکث", PauseDialog);
-        }
-
-        private void SaveAndExit()
-        {
-            if (session.Save(false)) ToMenu();
-            else modal = UiKit.Notice(safe, "ذخیره انجام نشد", "مسابقه هنوز در مکث است.", "بازگشت به مکث", PauseDialog);
-        }
-
         private void ToMenu()
         {
             if (loading) return;
@@ -1062,7 +974,7 @@ namespace EscapeWay.Presentation
                 session.CampaignStageToSelect = State.config.campaign.number;
             }
             session.CancelBot();
-            session.SetPaused(true);
+            session.ClockArmed = false;
             StopAllCoroutines();
             board.CancelPresentation();
             SceneManager.LoadScene("MainMenu");
@@ -1108,7 +1020,7 @@ namespace EscapeWay.Presentation
             UiKit.Label(overviewButton, rig != null && rig.Overview ? "نمای نزدیک" : "کل میدان");
             overviewButton.interactable = canSwitchView;
             angleButton.interactable = cameraInput;
-            UiKit.Label(angleButton, rig == null ? "زاویهٔ ثابت" : $"زاویه {rig.Elevation:0}°");
+            UiKit.Label(angleButton, rig == null ? "زاویهٔ ثابت" : $"زاویه {rig.Elevation:0} درجه");
             zoomInButton.interactable = cameraInput && rig.ZoomScale > ImmersiveBoardCamera.MinZoomScale + .001f;
             zoomOutButton.interactable = cameraInput && rig.ZoomScale < ImmersiveBoardCamera.MaxZoomScale - .001f;
 
@@ -1152,6 +1064,7 @@ namespace EscapeWay.Presentation
                 moveButton.transform.Find("MoveIcon").gameObject.SetActive(!rolling);
                 moveButton.transform.Find("ActionIcon").gameObject.SetActive(false);
             }
+            if (resignButton != null) resignButton.interactable = input;
             moveButton.interactable = input;
             wallButton.interactable = input && state.phase == MatchPhase.Acting && state.players[0].wallsLeft > 0;
             bombButton.interactable = input && session.Engine.CanBomb;

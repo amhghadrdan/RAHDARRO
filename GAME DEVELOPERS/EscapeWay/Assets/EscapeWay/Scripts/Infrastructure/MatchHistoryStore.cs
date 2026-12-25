@@ -18,8 +18,11 @@ namespace EscapeWay.Infrastructure
         public bool Contains(string matchId) => Guid.TryParseExact(matchId, "N", out _) &&
             File.Exists(Path.Combine(directory, matchId + ".json"));
 
+        public int BestScore { get; private set; }
+
         public int ReadExperience()
         {
+            BestScore = 0;
             if (!Directory.Exists(directory)) return 0;
             int experience = 0;
             try
@@ -31,7 +34,9 @@ namespace EscapeWay.Infrastructure
                     try
                     {
                         var state = JsonUtility.FromJson<MatchState>(File.ReadAllText(path));
-                        if (EarnsExperience(state) && state.matchId == id)
+                        if (state?.matchId != id || state.phase != MatchPhase.Finished) continue;
+                        if (state.scores?.Length == 2) BestScore = Math.Max(BestScore, state.scores[0]);
+                        if (EarnsExperience(state))
                             experience += PlayerProgression.ExperiencePerWin;
                     }
                     catch (Exception e) { Debug.LogWarning("EscapeWay history read: " + e.Message); }

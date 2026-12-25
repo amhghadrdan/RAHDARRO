@@ -13,7 +13,7 @@ namespace EscapeWay.Presentation
         private void ShowMaps()
         {
             var profile = session.Campaign.Profile;
-            var root = Show(Screen.Maps, "CampaignMaps", "دروازه‌های کمپین", $"پنج محیط • {profile.coins} سکه");
+            var root = Show(Screen.Maps, "CampaignMaps", "انتخاب نقشه", $"سطح بازیکن {session.Level} • {profile.coins} سکه");
             var background = root.Find("Environment/Artwork").GetComponent<RawImage>();
             var incoming = PortalTheme.Picture(root, "HorizonBlend", null);
             incoming.transform.parent.SetSiblingIndex(background.transform.parent.GetSiblingIndex() + 1);
@@ -28,7 +28,7 @@ namespace EscapeWay.Presentation
             {
                 var stages = worlds[i] = StagesForMap(i);
                 cards[i] = new CampaignWorldCarousel.Card(track, stages[0].environment,
-                    CampaignText.Environment(stages[0]), profile.IsUnlocked(stages[0].number));
+                    CampaignText.Environment(stages[0]), MapAvailable(stages[0]));
             }
 
             var swipe = UiKit.Rect(root, "SwipeWorlds", .01f, .341f, .99f, .831f);
@@ -44,10 +44,12 @@ namespace EscapeWay.Presentation
             var lockIcon = UiKit.Rect(ribbon.transform, "PortalLock", .045f, .62f, .105f, .855f).gameObject.AddComponent<CampaignPortalLock>();
             lockIcon.raycastTarget = false;
             lockIcon.color = UiKit.Gold;
-            var open = UiKit.ButtonAt(root, "ViewStages", "دیدن مرحله‌ها", .13f, .087f, .87f, .157f, true, 37);
+            var open = UiKit.ButtonAt(root, "ViewStages", "انتخاب حالت", .13f, .087f, .87f, .157f, true, 37);
             void EnterWorld()
             {
-                if (!carousel.IsDragging && open.interactable) OpenStages();
+                if (carousel.IsDragging || !open.interactable || panel != root.gameObject) return;
+                RemovePanel();
+                selectMap(map);
             }
             open.onClick.AddListener(EnterWorld);
             var left = WorldArrow(root, "MapLeft", .014f, .118f, 180f, () => carousel.Step(-1));
@@ -61,7 +63,7 @@ namespace EscapeWay.Presentation
                 var label = tab.GetComponentInChildren<TMP_Text>();
                 PortalTheme.Place(label, .025f, .035f, .975f, .735f);
                 label.margin = new Vector4(2, 0, 2, 0);
-                if (profile.IsUnlocked(first.number))
+                if (MapAvailable(first))
                     ReferenceIconGraphic.Add(tab.transform, "WorldGem", ReferenceIconGraphic.Kind.Diamond,
                         .365f, .678f, .635f, .946f).color = CampaignArtwork.Accent(first.environment);
                 else
@@ -79,24 +81,24 @@ namespace EscapeWay.Presentation
                 .onClick.AddListener(() => ShowShopFrom(ShowMaps));
             UiKit.ButtonAt(root, "MapAchievements", "دستاوردها", .513f, .018f, .733f, .073f, false, 27)
                 .onClick.AddListener(() => OpenOverlay(openAchievements));
-            UiKit.ButtonAt(root, "MapSettings", "تنظیمات", .746f, .018f, .952f, .073f, false, 27)
-                .onClick.AddListener(() => OpenOverlay(openSettings));
+            AddSettings(root, "MapSettings", .746f, .018f, .952f, .073f, 27);
 
             void ShowSelection(int id)
             {
                 map = id;
                 var levels = worlds[id];
                 var first = levels[0];
-                bool unlocked = profile.IsUnlocked(first.number);
+                bool unlocked = MapAvailable(first);
                 Color accent = CampaignArtwork.Accent(first.environment);
                 int completed = levels.Count(item => profile.completed[item.number - 1]);
                 title.text = CampaignText.Environment(first);
                 title.color = accent;
-                state.text = unlocked
-                    ? (first.number == newlyOpened ? "دروازه باز شد • " : "") + $"{completed} از {levels.Length} مرحله تکمیل شده"
-                    : $"قفل • در مرحلهٔ {first.number - 1} پیروز شوید";
-                state.color = unlocked && first.number != newlyOpened ? PortalTheme.Mist : UiKit.Gold;
-                range.text = $"مرحله‌های {first.number} و {levels[levels.Length - 1].number}";
+                bool campaign = profile.IsUnlocked(first.number);
+                string duel = DuelAvailable(id) ? "دوئل آزاد" : $"دوئل از سطح {PlayerProgression.RequiredLevel(id)}";
+                state.text = unlocked ? duel : $"قفل • {duel}";
+                state.color = unlocked ? PortalTheme.Mist : UiKit.Gold;
+                range.text = campaign ? $"کمپین • {completed} از {levels.Length} مرحله تکمیل شده"
+                    : $"کمپین پس از برد مرحلهٔ {first.number - 1}";
                 UiKit.Accent(ribbon, unlocked && first.number == newlyOpened ? UiKit.Gold : accent);
                 emblem.color = accent;
                 emblem.gameObject.SetActive(unlocked);

@@ -10,7 +10,16 @@ namespace EscapeWay.Infrastructure
     [Serializable]
     public sealed class CampaignProfile
     {
-        public int version = 1, coins;
+        public int version = 1, coins, bestScore;
+        public int AccountExperience
+        {
+            get
+            {
+                long total = 0;
+                foreach (int xp in experience) total += xp;
+                return (int)Math.Min(int.MaxValue, total);
+            }
+        }
         public int[] experience = new int[4];
         public int[] stock = new int[CampaignRules.StockSize];
         public bool[] completed = new bool[CampaignRules.StageCount];
@@ -44,14 +53,33 @@ namespace EscapeWay.Infrastructure
         public MatchState ActiveMatch() => string.IsNullOrEmpty(Profile.activeMatch)
             ? null : JsonUtility.FromJson<MatchState>(Profile.activeMatch);
 
-        public bool Buy(int sku)
+        public bool Buy(int sku, MatchState live = null)
         {
             if (sku < 0 || sku >= CampaignRules.StockSize || Profile.coins < CampaignRules.Price(sku) ||
                 Profile.stock[sku] >= CampaignRules.StockLimit) return false;
             var next = Copy();
             next.coins -= CampaignRules.Price(sku);
             next.stock[sku]++;
-            return Commit(next);
+            var previous = ActiveMatch();
+            // Purchases from home also belong to a saved stage when it resumes.
+            if (live == null) live = previous;
+            if (live == null) return Commit(next);
+
+            // The profile and active snapshot share one atomic write. Publish to the
+            // running engine only after that write succeeds, without replacing its state.
+            if (previous == null || live.matchId != previous.matchId || live.phase == MatchPhase.Finished ||
+                live.lastCommandId != previous.lastCommandId || live.config?.IsCampaign != true || !MatchEngine.IsValidSnapshot(live)) return false;
+            for (int i = 0; i < next.stock.Length; i++)
+                if (previous.players[0].stock[i] != live.players[0].stock[i]) return false;
+            var snapshot = MatchSnapshots.Copy(live);
+            int count = ++snapshot.players[0].stock[sku];
+            snapshot.config.campaignStock[sku] = Math.Max(snapshot.config.campaignStock[sku], count);
+            if (!MatchEngine.IsValidSnapshot(snapshot)) return false;
+            next.activeMatch = JsonUtility.ToJson(snapshot);
+            if (!Commit(next)) return false;
+            live.config.campaignStock[sku] = snapshot.config.campaignStock[sku];
+            live.players[0].stock[sku] = count;
+            return true;
         }
 
         public bool Start(MatchState state)
@@ -101,6 +129,7 @@ namespace EscapeWay.Infrastructure
 
         private static CampaignReward Reward(CampaignProfile profile, MatchState state)
         {
+            profile.bestScore = Math.Max(profile.bestScore, state.scores[0]);
             bool won = state.winner == 0;
             int stage = state.config.progressionLevel;
             int character = state.config.characters[0];

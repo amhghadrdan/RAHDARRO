@@ -22,10 +22,15 @@ namespace EscapeWay.Presentation
         private GameSession campaignPositionSession;
         private Action cancelConfirmation;
         private int stage, seconds, choice, map, newlyOpened;
-        private bool shopFromPause;
+        private bool shopInMatch;
+        private Action<int> selectMap;
+        public int SelectedMap => map;
+        private bool DuelAvailable(int index) => PlayerProgression.CanEnterDuel(index, session.Level);
+        private bool MapAvailable(CampaignStage first) => session.Campaign.Profile.IsUnlocked(first.number) ||
+            DuelAvailable((int)first.environment);
         public bool IsOpen => panel != null;
 
-        public void Open(GameSession game, GameCatalog data, Action closed, Action achievements, Action settings)
+        public void Open(GameSession game, GameCatalog data, Action closed, Action achievements, Action settings, Action<int> select = null, int selectedMap = -1)
         {
             if (panel != null) return;
             session = game;
@@ -33,6 +38,7 @@ namespace EscapeWay.Presentation
             onClose = closed;
             openAchievements = achievements;
             openSettings = settings;
+            selectMap = select;
 
             var profile = game.Campaign.Profile;
             int requestedStage = game.CampaignStageToSelect;
@@ -45,7 +51,7 @@ namespace EscapeWay.Presentation
                 Array.Clear(selectedStages, 0, selectedStages.Length);
                 var latest = catalog.campaign.stages.Last(item => profile.IsUnlocked(item.number));
                 stage = latest.number;
-                map = (int)latest.environment;
+                map = (int)(saved?.campaign?.environment ?? latest.environment);
                 seconds = 240;
                 choice = -1;
                 lastRevealedStage = 0;
@@ -54,7 +60,16 @@ namespace EscapeWay.Presentation
             newlyOpened = profile.lastReward.nextStage;
             if (!profile.IsUnlocked(newlyOpened) || profile.completed[newlyOpened - 1]) newlyOpened = 0;
 
-            int target = saved?.campaign?.number ?? requestedStage;
+            if (selectMap != null)
+            {
+                if (selectedMap >= 0) map = selectedMap;
+                ShowMaps();
+                return;
+            }
+
+            if (selectedMap >= 0) map = selectedMap;
+            int target = requestedStage;
+            if (saved?.campaign != null && (int)saved.campaign.environment == map) target = saved.campaign.number;
             if (profile.IsUnlocked(target))
             {
                 SelectStage(target);
@@ -68,7 +83,7 @@ namespace EscapeWay.Presentation
                 ShowStages();
                 return;
             }
-            ShowMaps();
+            OpenStages();
         }
 
         private void SelectStage(int number)
@@ -113,8 +128,8 @@ namespace EscapeWay.Presentation
                 id => Array.IndexOf(definition.characters, id) >= 0, id =>
                 {
                     int xp = profile.experience[id], tier = CampaignRules.Tier(xp);
-                    return tier == 3 ? $"سطح {tier} • {xp} تجربه" :
-                        $"سطح {tier} • {xp} از {CampaignRules.ExperienceForTier(tier + 1)} تجربه برای ارتقا";
+                    return tier == 3 ? $"سطح شخصیت {tier} • {xp} تجربه" :
+                        $"سطح شخصیت {tier} • {xp} از {CampaignRules.ExperienceForTier(tier + 1)} تجربه برای ارتقا";
                 });
             picker.Show(choice, "انتخاب شخصیت مرحله");
             UiKit.Text(root, "StageContext", $"{CampaignText.Environment(definition)} • مرحلهٔ {stage} • {seconds / 60} دقیقه زمان کل",
@@ -131,6 +146,15 @@ namespace EscapeWay.Presentation
         private void AddBack(Transform root, float x0, float x1, float y0, float y1) =>
             UiKit.ButtonAt(root, "Back", "بازگشت", x0, y0, x1, y1, false, 28).onClick.AddListener(Back);
 
+        private void AddSettings(Transform parent, string name, float x0, float y0, float x1, float y1, float size)
+        {
+            if (openSettings == null) return;
+            var settings = UiKit.ButtonAt(parent, name, "تنظیمات", x0, y0, x1, y1, false, size);
+            settings.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.White);
+            settings.GetComponentInChildren<TMPro.TMP_Text>().color = PortalTheme.Ink;
+            settings.onClick.AddListener(() => OpenOverlay(openSettings));
+        }
+
         private void OpenOverlay(Action open)
         {
             if (open == null) return;
@@ -144,13 +168,18 @@ namespace EscapeWay.Presentation
         {
             if (confirmation != null) return;
             cancelConfirmation = canceled;
-            confirmation = UiKit.Modal(panel.transform, title, message, yes, () =>
+            var owner = panel;
+            GameObject dialog = null;
+            bool IsCurrent() => owner != null && owner.activeInHierarchy && dialog != null && confirmation == dialog;
+            confirmation = dialog = UiKit.Modal(panel.transform, title, message, yes, () =>
             {
+                if (!IsCurrent()) return;
                 confirmation = null;
                 cancelConfirmation = null;
                 accept();
             }, "بازگشت", () =>
             {
+                if (!IsCurrent()) return;
                 confirmation = null;
                 cancelConfirmation = null;
                 canceled?.Invoke();
@@ -176,7 +205,7 @@ namespace EscapeWay.Presentation
             {
                 case Screen.Shop: returnFromShop?.Invoke(); break;
                 case Screen.Characters: ShowStages(); break;
-                case Screen.Stages: ShowMaps(); break;
+                case Screen.Stages: Close(); break;
                 default: Close(); break;
             }
         }
@@ -194,7 +223,7 @@ namespace EscapeWay.Presentation
         private void Close()
         {
             RemovePanel();
-            shopFromPause = false;
+            shopInMatch = false;
             onClose?.Invoke();
         }
     }

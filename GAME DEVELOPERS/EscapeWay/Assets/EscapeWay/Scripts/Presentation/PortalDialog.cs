@@ -37,7 +37,7 @@ namespace EscapeWay.Presentation
             UiKit.Accent(seal, accent);
             ReferenceIconGraphic.Add(seal.transform, "Crest", crest, .20f, .18f, .80f, .82f).color = accent;
             var heading = UiKit.Text(box, "Title", title, .065f, .831f, .735f, .966f, 51, accent);
-            heading.alignment = TextAlignmentOptions.Right;
+            heading.alignment = GameLanguage.ReadingEdge;
             heading.fontStyle = FontStyles.Bold;
             heading.enableAutoSizing = true;
             heading.fontSizeMin = 29;
@@ -49,7 +49,7 @@ namespace EscapeWay.Presentation
         public void Description(string text)
         {
             var description = UiKit.Text(Content, "Description", text, .02f, .07f, .98f, .93f, 39, PortalTheme.Mist);
-            description.alignment = TextAlignmentOptions.Right;
+            description.alignment = GameLanguage.ReadingEdge;
             description.enableAutoSizing = true;
             description.fontSizeMin = 28;
             description.fontSizeMax = 39;

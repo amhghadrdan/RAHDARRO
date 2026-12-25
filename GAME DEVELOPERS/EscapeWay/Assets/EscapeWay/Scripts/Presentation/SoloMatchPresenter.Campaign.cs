@@ -185,19 +185,6 @@ namespace EscapeWay.Presentation
             UiKit.ButtonAt(picker, "Back", "بازگشت", .06f, .045f, .94f, .13f, false, 28).onClick.AddListener(ClosePicker);
         }
 
-        private void ConfirmAbandonCampaign()
-        {
-            ClosePause();
-            modal = UiKit.Modal(safe, "ترک مرحله؟", "مرحله بسته می‌شود و پاداشی ندارد.", "ترک مرحله",
-                () =>
-                {
-                    modal = null;
-                    if (session.CampaignPreview || session.AbandonCampaign()) ReturnToCampaignMenu();
-                    else { PauseDialog(); caption.text = "ذخیره ممکن نشد؛ دوباره تلاش کنید"; }
-                },
-                "بازگشت", () => { modal = null; PauseDialog(); });
-        }
-
         private void ShowCampaignResult()
         {
             if (session.CampaignPreview)

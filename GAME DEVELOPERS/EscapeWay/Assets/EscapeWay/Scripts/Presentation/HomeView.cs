@@ -20,14 +20,34 @@ namespace EscapeWay.Presentation
             menuCharacter = ReferenceSkin.Character(home, catalog.visuals, firstCharacter, "Idle", .015f, .20f, .45f, .575f);
             courtyard.Character = menuCharacter;
 
-            var wallet = UiKit.ButtonAt(home, "Wallet", "", .047f, .932f, .265f, .981f, false, 32);
-            coins = wallet.GetComponentInChildren<TMPro.TMP_Text>();
-            PortalTheme.Place(coins, .25f, .06f, .97f, .95f);
-            AddIcon(wallet, ReferenceIconGraphic.Kind.Diamond, UiKit.Gold, .06f, .29f);
+            var profile = UiKit.Rect(home, "PlayerBar", .026f, .925f, .704f, .986f);
+            TMPro.TMP_Text Field(string name, string label, int column, Color accent)
+            {
+                float left = column * .25f;
+                var tile = UiKit.PanelAt(profile, name, left, 0, left + .242f, 1, PortalTheme.Ink, false);
+                tile.raycastTarget = false;
+                var heading = UiKit.Text(tile.transform, "Heading", label, .02f, .55f, .98f, .95f, 23, PortalTheme.Mist);
+                heading.enableAutoSizing = true;
+                heading.fontSizeMin = 13;
+                heading.fontSizeMax = 23;
+                var number = UiKit.Text(tile.transform, "Value", "", .015f, .035f, .985f, .57f, 32, accent, false);
+                number.enableAutoSizing = true;
+                number.fontSizeMin = 12;
+                number.fontSizeMax = 32;
+                number.fontStyle = TMPro.FontStyles.Bold;
+                return number;
+            }
+            accountLevel = Field("Level", "سطح", 3, UiKit.Gold);
+            accountXp = Field("Experience", "تجربه", 2, UiKit.Cyan);
+            accountScore = Field("Score", "بهترین امتیاز", 1, Color.white);
+            coins = Field("Wallet", "سکه", 0, UiKit.Gold);
+            var wallet = coins.transform.parent.gameObject.AddComponent<Button>();
+            wallet.targetGraphic = wallet.GetComponent<Image>();
+            wallet.image.raycastTarget = true;
             settingsButton = UiKit.ButtonAt(home, "Settings", "", .851f, .915f, .967f, .986f);
-            settingsButton.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Compact);
+            settingsButton.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.White);
             UiKit.Square(settingsButton.transform);
-            AddIcon(settingsButton, ReferenceIconGraphic.Kind.Gear, PortalTheme.Mist, .19f, .81f);
+            AddIcon(settingsButton, ReferenceIconGraphic.Kind.Gear, PortalTheme.Ink, .19f, .81f);
             achievements = UiKit.ButtonAt(home, "Achievements", "", .720f, .915f, .836f, .986f);
             achievements.GetComponent<ButtonVisualState>().SetRole(ButtonVisualState.Role.Compact);
             UiKit.Square(achievements.transform);
@@ -40,11 +60,8 @@ namespace EscapeWay.Presentation
             LabelAndIcon(resumeButton, ReferenceIconGraphic.Kind.Arrow, UiKit.Cyan);
             shop = UiKit.ButtonAt(actions, "Shop", "فروشگاه", 0, .231f, 1, .434f, false, 39);
             LabelAndIcon(shop, ReferenceIconGraphic.Kind.Bag, UiKit.Gold);
-            stats = UiKit.ButtonAt(actions, "Stats", "آمار بازیکن", 0, 0, 1, .203f, false, 39);
-            LabelAndIcon(stats, ReferenceIconGraphic.Kind.Bars, UiKit.Cyan);
-            // Give the secondary actions the same vertical rhythm when no save is present.
             var secondary = actions.gameObject.AddComponent<HomeActionLayout>();
-            secondary.Configure(resumeButton, shop, stats);
+            secondary.Configure(resumeButton, shop);
 
             var footer = UiKit.Rect(home, "FooterLinks", .045f, .045f, .955f, .117f);
             guide = UiKit.ButtonAt(footer, "Guide", "راهنما", .684f, 0, 1, 1, false, 34);
@@ -56,12 +73,12 @@ namespace EscapeWay.Presentation
             PortalTheme.Responsive(home, wide =>
             {
                 courtyard.Frame(wide);
-                PortalTheme.Place(logo, wide ? .236f : .1f, wide ? .792f : .745f, wide ? .652f : .90f, wide ? .985f : .924f);
+                PortalTheme.Place(logo, wide ? .418f : .1f, wide ? .792f : .745f, wide ? .706f : .90f, wide ? .985f : .924f);
                 PortalTheme.Place(menuCharacter, wide ? .12f : .015f, wide ? .17f : .20f, wide ? .437f : .45f, wide ? .662f : .575f);
                 PortalTheme.Place(shadow, wide ? .189f : .084f, wide ? .166f : .195f, wide ? .36f : .382f, wide ? .215f : .241f);
                 PortalTheme.Place(actions, wide ? .686f : .431f, wide ? .225f : .175f, wide ? .952f : .954f, wide ? .682f : .476f);
                 PortalTheme.Place(footer, wide ? .668f : .045f, .048f, .954f, wide ? .140f : .117f);
-                PortalTheme.Place(wallet, .047f, wide ? .90f : .932f, wide ? .158f : .265f, .981f);
+                PortalTheme.Place(profile, .026f, wide ? .878f : .925f, wide ? .402f : .704f, .986f);
                 PortalTheme.Place(settingsButton.transform.parent, wide ? .905f : .851f, wide ? .887f : .915f, .967f, .986f);
                 PortalTheme.Place(achievements.transform.parent, wide ? .834f : .720f, wide ? .887f : .915f, wide ? .898f : .836f, .986f);
             });
@@ -82,14 +99,13 @@ namespace EscapeWay.Presentation
 
     internal sealed class HomeActionLayout : MonoBehaviour
     {
-        private Button resume, shop, stats;
+        private Button resume, shop;
         private bool? hasSave;
 
-        public void Configure(Button resume, Button shop, Button stats)
+        public void Configure(Button resume, Button shop)
         {
             this.resume = resume;
             this.shop = shop;
-            this.stats = stats;
         }
 
         private void LateUpdate()
@@ -97,8 +113,8 @@ namespace EscapeWay.Presentation
             bool visible = resume.gameObject.activeSelf;
             if (hasSave == visible) return;
             hasSave = visible;
-            PortalTheme.Place(shop, 0, visible ? .231f : .452f, 1, visible ? .434f : .656f);
-            PortalTheme.Place(stats, 0, visible ? 0 : .223f, 1, visible ? .203f : .427f);
+            PortalTheme.Place(resume, 0, .344f, 1, .641f);
+            PortalTheme.Place(shop, 0, visible ? .008f : .315f, 1, visible ? .305f : .624f);
         }
     }
 

@@ -74,6 +74,27 @@ namespace EscapeWay.Presentation
             });
         }
 
+        public void SetMap(CampaignStage first, int level, CampaignProfile profile, CampaignStage saved)
+        {
+            int index = (int)first.environment;
+            Root.Find("HeadingPlate/Heading").GetComponent<TMP_Text>().text = $"انتخاب حالت • {CampaignText.Environment(first)}";
+            bool duel = PlayerProgression.CanEnterDuel(index, level);
+            QuickStart.gameObject.SetActive(duel);
+            foreach (var button in new[] { Arcade, Competitive })
+            {
+                button.interactable = duel;
+                button.transform.Find("Command/Action").GetComponent<TMP_Text>().text =
+                    duel ? "تنظیم دوئل" : $"سطح {PlayerProgression.RequiredLevel(index)}";
+            }
+            bool resumeElsewhere = saved != null && saved.environment != first.environment;
+            Campaign.interactable = !resumeElsewhere && profile.IsUnlocked(first.number);
+            Campaign.transform.Find("Mechanics").GetComponent<TMP_Text>().text = CampaignText.Environment(first);
+            Campaign.transform.Find("Rules").GetComponent<TMP_Text>().text = resumeElsewhere
+                ? $"ابتدا مرحلهٔ {saved.number} را تمام کنید" : Campaign.interactable
+                ? $"مرحله‌های {first.number} و {first.number + 1}" : $"پس از برد مرحلهٔ {first.number - 1}";
+            Campaign.transform.Find("Command/Action").GetComponent<TMP_Text>().text = Campaign.interactable ? "انتخاب مرحله" : "قفل";
+        }
+
         public void SetMuted(bool muted)
         {
             speaker.kind = muted ? ReferenceIconGraphic.Kind.Mute : ReferenceIconGraphic.Kind.Sound;
@@ -107,7 +128,7 @@ namespace EscapeWay.Presentation
             PortalTheme.Place(root.Find("Mechanics"), wide ? .075f : .45f, wide ? .168f : .404f, wide ? .925f : .935f, wide ? .267f : .61f);
             PortalTheme.Place(root.Find("Rules"), wide ? .075f : .45f, wide ? .104f : .229f, wide ? .925f : .935f, wide ? .193f : .426f);
             PortalTheme.Place(root.Find("Command"), wide ? .293f : .60f, wide ? .035f : .062f, wide ? .707f : .935f, wide ? .111f : .217f);
-            var alignment = wide ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineRight;
+            var alignment = wide ? TextAlignmentOptions.Center : GameLanguage.ReadingMidline;
             root.Find("Label").GetComponent<TMP_Text>().alignment = alignment;
             root.Find("Mechanics").GetComponent<TMP_Text>().alignment = alignment;
             root.Find("Rules").GetComponent<TMP_Text>().alignment = alignment;
@@ -126,7 +147,7 @@ namespace EscapeWay.Presentation
             var label = UiKit.Text(parent, name, value, x0, y0, x1, y1, size, tint);
             label.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             label.enableAutoSizing = true;
-            label.fontSizeMin = size * .72f;
+            label.fontSizeMin = size * .54f;
             label.fontSizeMax = size;
             label.margin = Vector4.zero;
             return label;

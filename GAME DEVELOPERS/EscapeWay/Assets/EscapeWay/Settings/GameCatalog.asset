@@ -47,7 +47,6 @@ MonoBehaviour:
   settingsUI: {fileID: 3132367551693212209, guid: fdaf6a3a95e4a74d2ba99ec056ef161d, type: 3}
   victoryUI: {fileID: 329522297824681265, guid: b6beba99c1a1dc2519c6b18b50d11aa8, type: 3}
   defeatUI: {fileID: 8078900678438589651, guid: 8c3bb626505e0bcc1a7d9a2667d5195f, type: 3}
-  pauseUI: {fileID: 4940870006628560725, guid: b0368c2ab39a9d4468f221f480f44bc5, type: 3}
   rulesUI: {fileID: 3022600012597140142, guid: 8332e257645a7f8439c146be184778cf, type: 3}
   creditsUI: {fileID: 7340531975725240143, guid: 5a7d321d6d604ac42bfddd46785a4d06, type: 3}
   loadingUI: {fileID: 1843551381742434741, guid: 178c8e0a96f91b5489161ef47164ad75, type: 3}

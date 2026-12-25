@@ -29,7 +29,9 @@ namespace EscapeWay.Presentation
 
             var accent = CampaignArtwork.Accent(definition.environment);
             var journey = UiKit.Rect(root, "StageJourney", .045f, .50f, .955f, .826f);
-            var route = UiKit.Rect(journey, "StagePath", 0, .005f, 1, .225f)
+            BuildRoute(journey, savedStage);
+            var pair = UiKit.Rect(journey, "Destinations", 0, 0, 1, .775f);
+            var route = UiKit.Rect(pair, "StagePath", 0, .005f, 1, .225f)
                 .gameObject.AddComponent<CampaignStageRoute>();
             route.raycastTarget = false;
             route.color = accent;
@@ -55,6 +57,9 @@ namespace EscapeWay.Presentation
                     cards[i].caption.text = selected ? $"انتخاب‌شده • {CampaignText.Goal(level)}" : CampaignText.Goal(level);
                     cards[i].caption.color = selected ? accent : PortalTheme.Mist;
                 }
+                foreach (var node in journey.Find("CampaignRoute").GetComponentsInChildren<Button>())
+                    node.GetComponent<ButtonVisualState>().SetRole(node.name == "Route" + stage
+                        ? ButtonVisualState.Role.Primary : ButtonVisualState.Role.Secondary);
                 route.selected = Array.FindIndex(levels, level => level.number == stage);
                 route.SetVerticesDirty();
                 paintDetails(stage == savedStage ? saved.campaign : catalog.campaign.Stage(stage));
@@ -72,9 +77,13 @@ namespace EscapeWay.Presentation
                     profile.completed[number - 1] ? CampaignStageEmblem.Kind.Completed :
                     number == newlyOpened && unlocked ? CampaignStageEmblem.Kind.New :
                     unlocked ? CampaignStageEmblem.Kind.Ready : CampaignStageEmblem.Kind.Locked;
-                cards[i] = BuildStageCard(journey, level, state, i == 0, accent);
-                cards[i].button.interactable = unlocked;
-                cards[i].button.onClick.AddListener(() => { SelectStage(number); Refresh(); });
+                cards[i] = BuildStageCard(pair, level, state, i == 0, accent);
+                cards[i].button.interactable = unlocked && (savedStage == 0 || number == savedStage);
+                cards[i].button.onClick.AddListener(() =>
+                {
+                    SelectStage(number);
+                    Refresh();
+                });
                 if (state == CampaignStageEmblem.Kind.New && lastRevealedStage != number)
                 {
                     lastRevealedStage = number;
@@ -114,12 +123,18 @@ namespace EscapeWay.Presentation
                     .onClick.AddListener(ShowCharacters);
 
             var footer = UiKit.Rect(root, "StageNavigation", .055f, .015f, .945f, .076f);
-            AddBack(footer, 0, .315f, 0, 1);
-            UiKit.ButtonAt(footer, "Shop", "فروشگاه", .342f, 0, openSettings == null ? 1 : .658f, 1, false, 30)
+            AddBack(footer, 0, .226f, 0, 1);
+            UiKit.ButtonAt(footer, "StageGuide", "راهنما", .239f, 0, .476f, 1, false, 30)
+                .onClick.AddListener(() =>
+                {
+                    if (confirmation != null) return;
+                    var current = catalog.campaign.Stage(stage);
+                    confirmation = UiKit.Notice(root, "راهنمای مرحله", CampaignText.Stage(current, seconds),
+                        "فهمیدم", () => confirmation = null);
+                });
+            UiKit.ButtonAt(footer, "Shop", "فروشگاه", .489f, 0, openSettings == null ? 1 : .723f, 1, false, 30)
                 .onClick.AddListener(() => ShowShopFrom(ShowStages));
-            if (openSettings != null)
-                UiKit.ButtonAt(footer, "StageSettings", "تنظیمات", .685f, 0, 1, 1, false, 30)
-                    .onClick.AddListener(() => OpenOverlay(openSettings));
+            AddSettings(footer, "StageSettings", .736f, 0, 1, 1, 30);
 
             PortalTheme.Responsive(root, wide =>
             {
@@ -130,6 +145,45 @@ namespace EscapeWay.Presentation
                 PortalTheme.Place(footer, .055f, wide ? .088f : .015f, wide ? .574f : .945f, wide ? .178f : .076f);
             });
             Refresh();
+        }
+
+        private void BuildRoute(RectTransform journey, int savedStage)
+        {
+            var profile = session.Campaign.Profile;
+            int current = savedStage > 0 ? savedStage : Array.FindIndex(profile.completed, done => !done) + 1;
+            var strip = UiKit.Rect(journey, "CampaignRoute", 0, .79f, 1, 1);
+            const float width = 1f / CampaignRules.StageCount;
+            for (int number = 1; number <= CampaignRules.StageCount; number++)
+            {
+                int target = number;
+                float x = 1 - number * width;
+                bool unlocked = profile.IsUnlocked(number);
+                bool complete = profile.completed[number - 1];
+                if (number > 1)
+                    UiKit.PanelAt(strip, "Link", x + .87f * width, .46f, x + 1.13f * width, .54f,
+                        unlocked ? UiKit.Cyan : UiKit.Muted, false).raycastTarget = false;
+                var node = UiKit.ButtonAt(strip, "Route" + number, number.ToString(),
+                    x + .045f * width, .08f, x + .955f * width, .93f, number == stage, 30);
+                node.interactable = unlocked && (savedStage == 0 || number == savedStage);
+                var label = node.GetComponentInChildren<TMP_Text>();
+                label.margin = Vector4.zero;
+                label.color = !unlocked ? UiKit.Muted : number == current ? UiKit.Gold : complete ? UiKit.Cyan : Color.white;
+                if (number == current || complete)
+                {
+                    var mark = UiKit.Rect(node.transform, "Progress", .31f, .03f, .69f, .24f)
+                        .gameObject.AddComponent<CampaignStageEmblem>();
+                    mark.kind = number == current ? CampaignStageEmblem.Kind.New : CampaignStageEmblem.Kind.Completed;
+                    mark.color = label.color;
+                    mark.raycastTarget = false;
+                }
+                node.onClick.AddListener(() =>
+                {
+                    if (savedStage > 0 || !profile.IsUnlocked(target) || stage == target) return;
+                    SelectStage(target);
+                    map = (int)catalog.campaign.Stage(target).environment;
+                    ShowStages();
+                });
+            }
         }
 
         private static (Button button, TMP_Text caption, RectTransform badge) BuildStageCard(
@@ -149,7 +203,7 @@ namespace EscapeWay.Presentation
             if (state == CampaignStageEmblem.Kind.Locked)
                 picture.color = new Color(.72f, .75f, .78f);
             StageLabel(card.transform, "StagePlace", CampaignText.Place(level), .058f, .329f, .94f, .464f,
-                31, PortalTheme.Mist).alignment = TextAlignmentOptions.MidlineRight;
+                31, PortalTheme.Mist).alignment = GameLanguage.ReadingMidline;
 
             string label;
             Color ink;
@@ -207,7 +261,7 @@ namespace EscapeWay.Presentation
                 .912f, .29f, .966f, .71f);
             jewel.color = accent;
             var effect = StageLabel(effectBand.transform, "StageEffect", "", .027f, .06f, .904f, .94f, 33, PortalTheme.Mist);
-            effect.alignment = TextAlignmentOptions.MidlineRight;
+            effect.alignment = GameLanguage.ReadingMidline;
 
             StageLabel(parent, "AllowedCharacters", "شخصیت‌های مجاز", .055f, .267f, .945f, .398f, 29, accent);
             var headshots = new Image[3];

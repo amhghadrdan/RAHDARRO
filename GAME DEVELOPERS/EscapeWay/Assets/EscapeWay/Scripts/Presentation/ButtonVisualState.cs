@@ -6,11 +6,11 @@ namespace EscapeWay.Presentation
     [RequireComponent(typeof(Button), typeof(CanvasGroup))]
     public sealed class ButtonVisualState : MonoBehaviour, ICanvasRaycastFilter
     {
-        internal enum Role { Secondary, Primary, Compact, Danger, Selected, Locked }
+        internal enum Role { Secondary, Primary, Compact, Danger, Selected, Locked, White }
 
         private const int Size = 112;
         private const int Border = 31;
-        private static readonly Sprite[] Faces = new Sprite[6];
+        private static readonly Sprite[] Faces = new Sprite[7];
         private Button button;
         private Role role;
         private bool selected;
@@ -90,6 +90,7 @@ namespace EscapeWay.Presentation
         {
             var (baseColor, lit, alloy) = style switch
             {
+                Role.White => (new Color(.82f,.90f,.96f), Color.white, new Color(.98f,.80f,.48f)),
                 Role.Primary => (new Color(.022f,.21f,.134f), new Color(.20f,.52f,.265f), new Color(.98f,.69f,.31f)),
                 Role.Compact => (new Color(.028f,.105f,.165f), new Color(.14f,.28f,.36f), new Color(.59f,.69f,.56f)),
                 Role.Danger => (new Color(.20f,.077f,.065f), new Color(.40f,.185f,.13f), new Color(.86f,.55f,.34f)),

@@ -60,7 +60,7 @@ namespace EscapeWay.Presentation
             var choices = Plate(Root, "ChoicesPanel", .065f, .231f, .935f, .457f, CompetitiveAccent, ModePlateGraphic.Face.Panel);
             var timeHeading = Display(choices, "TimeHeading", "زمان هر نفر", .075f, .796f, .925f, .939f, 37, Gold);
             var firstHeading = Display(choices, "FirstHeading", "شروع‌کننده", .075f, .354f, .925f, .507f, 37, Gold);
-            timeHeading.alignment = firstHeading.alignment = TextAlignmentOptions.MidlineRight;
+            timeHeading.alignment = firstHeading.alignment = GameLanguage.ReadingMidline;
             string[] starters = { "شما", "ربات", "تصادفی" };
             for (int i = 0; i < timeOptions.Length; i++)
             {

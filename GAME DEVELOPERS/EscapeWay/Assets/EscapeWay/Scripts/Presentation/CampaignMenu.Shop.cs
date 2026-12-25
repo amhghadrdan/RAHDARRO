@@ -14,13 +14,6 @@ namespace EscapeWay.Presentation
         private static readonly Color Brass = new Color(.98f, .74f, .40f);
         private static readonly Color Glass = new Color(.49f, .95f, .89f);
         private static readonly Color PurchaseGreen = new Color(.70f, 1f, .74f);
-        // The shared 512 × 512 bomb sprites leave different amounts of transparent space around each model.
-        private static readonly Rect[] BombDisplayAreas =
-        {
-            new Rect(103, 77, 306, 376), new Rect(96, 78, 320, 324), new Rect(104, 83, 332, 208),
-            new Rect(119, 74, 240, 267), new Rect(128, 78, 253, 373), new Rect(89, 77, 324, 325)
-        };
-
         private sealed class ShopProduct
         {
             public int Sku;
@@ -31,16 +24,33 @@ namespace EscapeWay.Presentation
             public bool IsBomb => Sku < CampaignRules.BombTypes;
         }
 
+        private TMP_Text matchClock;
+        private int displayedSecond = -1, displayedPlayer;
+
+        private void Update()
+        {
+            if (matchClock == null || session.Engine == null) return;
+            var state = session.Engine.State;
+            int player = state.activePlayer;
+            int remaining = Mathf.CeilToInt((float)state.players[player].secondsLeft);
+            if (displayedSecond == remaining && displayedPlayer == player) return;
+            displayedSecond = remaining;
+            displayedPlayer = player;
+            string side = player == 0 ? "شما" : state.config.solo ? "ربات" : "حریف";
+            matchClock.text = $"{side} • {remaining / 60:00}:{remaining % 60:00}";
+            matchClock.color = remaining <= 10 ? new Color(1, .51f, .35f) : Glass;
+        }
+
         private bool shopItemsSelected;
         private int selectedShopSku = -1;
 
-        public void OpenShop(GameSession game, GameCatalog data, Action closed, bool fromPause = false)
+        public void OpenShop(GameSession game, GameCatalog data, Action closed, bool inMatch = false)
         {
             if (panel != null) return;
             session = game;
             catalog = data;
             onClose = closed;
-            shopFromPause = fromPause;
+            shopInMatch = inMatch;
             ShowShopFrom(Close);
         }
 
@@ -110,9 +120,9 @@ namespace EscapeWay.Presentation
                         : product.IsBomb ? new Color(1f, .79f, .51f) : new Color(.69f, .94f, .98f);
                     product.Label.color = product.IsBomb ? Brass : Glass;
                 }
-                nextStage.text = shopFromPause || !string.IsNullOrEmpty(profile.activeMatch) || lastPurchase >= 0
-                    ? "خریدها با شروع مرحلهٔ تازهٔ کمپین در دسترس‌اند."
-                    : "";
+                nextStage.text = shopInMatch && session.Engine.State.config.IsCampaign
+                    ? "خریدها همین حالا در این مرحله قابل استفاده‌اند."
+                    : "خریدها برای مرحله‌های کمپین هستند.";
             }
 
             void BuyProduct(ShopProduct product)
@@ -136,7 +146,7 @@ namespace EscapeWay.Presentation
                 Confirm(CampaignText.Product(sku),
                     $"{CampaignText.ProductEffect(sku)}\n{ShopUse(sku)}\n{price} سکه", "خرید", () =>
                     {
-                        bool bought = session.Campaign.Buy(sku);
+                        bool bought = session.Buy(sku, shopInMatch);
                         if (bought) lastPurchase = sku;
                         purchase.text = bought
                             ? $"{CampaignText.Product(sku)} به موجودی اضافه شد."
@@ -167,7 +177,12 @@ namespace EscapeWay.Presentation
             bombsTab.onClick.AddListener(() => ChooseShelf(false));
             itemsTab.onClick.AddListener(() => ChooseShelf(true));
 
-            AddBack(root, .253f, .747f, .024f, .079f);
+            AddBack(root, shopInMatch ? .05f : .253f, shopInMatch ? .48f : .747f, .024f, .079f);
+            if (shopInMatch)
+            {
+                matchClock = ShopLabel(root, "MatchClock", "", 33, Glass, .50f, .024f, .95f, .079f);
+                Update();
+            }
             PortalTheme.Responsive(root, wide =>
             {
                 PortalTheme.SetPicture(backdrop, wide ? CampaignArtwork.Shop : CampaignArtwork.ShopPortrait);
@@ -232,18 +247,7 @@ namespace EscapeWay.Presentation
             mount.raycastTarget = false;
             if (bomb)
             {
-                var icon = catalog.visuals.bombIcons[sku];
-                if (icon != null && !icon.packed && icon.rect.size == Vector2.one * 512 && icon.name == "Bomb_" + sku)
-                {
-                    var area = BombDisplayAreas[sku];
-                    var texture = icon.texture;
-                    var image = PortalTheme.Picture(root, "ProductIcon", texture, .20f, .590f, .80f, .950f, false);
-                    var point = icon.rect.position + area.position;
-                    image.uvRect = new Rect(point.x / texture.width, point.y / texture.height,
-                        area.width / texture.width, area.height / texture.height);
-                    PortalTheme.Fit(image, area.width / area.height, false);
-                }
-                else UiKit.Portrait(root, "ProductIcon", icon, .13f, .554f, .87f, .955f);
+                UiKit.Portrait(root, "ProductIcon", catalog.visuals.bombIcons[sku], .13f, .554f, .87f, .955f);
             }
             else
                 PortalTheme.Picture(root, "ProductIcon", PortalTheme.Item((CampaignItem)sku), .13f, .554f, .87f, .955f, false);
