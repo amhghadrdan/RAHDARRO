@@ -203,11 +203,16 @@ namespace EscapeWay.Presentation
             var bombRoot = NewActionEffect("BombFlight", pawn.ThrowOrigin());
             var bomb = Instantiate(catalog.bombs[(int)action.bombKind], transform);
             bomb.name = "FlyingBomb";
-            bomb.transform.localScale = Vector3.one * .8f;
+            bomb.transform.localScale = Vector3.one * .96f;
             actionEffects.Add(bomb);
             var trail = MatchActionVfx.Line(bombRoot.transform, "Fuse trail", catalog.gold, 6);
             var color = ImpactPresentationV4.BlastColor(action.bombKind);
             MatchActionVfx.Paint(trail, color);
+            trail.numCapVertices = 4;
+            trail.widthCurve = AnimationCurve.EaseInOut(0, 1, 1, 0);
+            var spark = MatchActionVfx.Plate(bombRoot.transform, "Fuse glow");
+            spark.transform.rotation = boardCamera.transform.rotation;
+            MatchActionVfx.Paint(spark, color, Color.white, 0, 0);
             var from = bombRoot.transform.position;
             GameAudio.Instance?.Play("bomb-flight");
             yield return Wait(MatchPacing.BombFlight, t =>
@@ -215,7 +220,9 @@ namespace EscapeWay.Presentation
                 SamplePawnAction(action.player, "Throw", .4f + .6f * t, MatchPacing.ThrowWindup + t * MatchPacing.BombFlight);
                 bomb.transform.position = BombPosition(from, to, t);
                 bomb.transform.rotation = Quaternion.Euler(t * 330, 20 + t * 80, t * 150);
-                trail.widthMultiplier = .042f * Mathf.Sin(t * Mathf.PI);
+                spark.transform.position = bomb.transform.position + boardCamera.transform.up * .19f;
+                spark.transform.localScale = Vector3.one * (.13f + .035f * Mathf.Sin(t * 40));
+                trail.widthMultiplier = .083f * Mathf.Sin(t * Mathf.PI);
                 for (int i = 0; i < trail.positionCount; i++)
                     trail.SetPosition(i, BombPosition(from, to, Mathf.Max(0, t - (trail.positionCount - 1 - i) * .028f)) - from);
             });

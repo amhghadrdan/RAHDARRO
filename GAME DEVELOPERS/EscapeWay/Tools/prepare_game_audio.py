@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the punchier game mix; source recordings remain untouched in SourceAssets."""
+"""Build sound effects while preserving the separately authored music loop."""
 import json
 import subprocess
 import wave
@@ -25,13 +25,6 @@ def write_wave(name, samples, peak=.78):
         output.writeframes((samples * 32767).astype('<i2').tobytes())
 
 
-def add(track, at, sound, gain=1):
-    start = round(at * RATE)
-    count = min(len(sound), len(track) - start)
-    if count > 0:
-        track[start:start+count] += sound[:count] * gain
-
-
 def tone(midi, duration, gain):
     t = np.arange(round(duration * RATE)) / RATE
     frequency = 440 * 2 ** ((midi - 69) / 12)
@@ -41,30 +34,6 @@ def tone(midi, duration, gain):
 
 
 def main():
-    beat = 60 / 128
-    song = np.zeros(round(32 * beat * RATE))
-    for step in range(64):
-        time = step * beat / 2
-        chord = (step // 16) % 4
-        root = [40, 36, 43, 38][chord]
-        third = [3, 4, 4, 4][chord]
-        add(song, time, tone(root, beat*.43, .24))
-        interval = [0, 7, 12, third, 7, 12, 7, third][step % 8]
-        add(song, time, tone(root+24+interval, beat*.36, .085))
-        t = np.arange(round(.075*RATE))/RATE
-        noise = RNG.uniform(-1, 1, len(t))
-        hat = (noise - np.roll(noise, 1)) * np.exp(-t/0.017)
-        add(song, time, hat, .042 if step % 2 else .026)
-        if step % 2 == 0:
-            t = np.arange(round(.22*RATE))/RATE
-            phase = 2*np.pi*(48*t+95*.022*(1-np.exp(-t/.022)))
-            kick = np.sin(phase)*np.exp(-t/.075)
-            add(song, time, kick, .39)
-        if step % 4 == 2:
-            t = np.arange(round(.13*RATE))/RATE
-            clap = RNG.uniform(-1, 1, len(t))*np.exp(-t/.028)
-            add(song, time, clap, .105)
-    write_wave('Music.wav', song, .72)
     t = np.arange(round(.38*RATE))/RATE
     roll = RNG.uniform(-1, 1, len(t))*np.exp(-t/0.10)*(np.sin(2*np.pi*28*t)**12)
     write_wave('Roll.wav', roll, .76)
@@ -115,7 +84,7 @@ def main():
         if metadata.exists():
             metadata.write_text(metadata.read_text().replace('    compressionFormat: 1', '    compressionFormat: 0'))
         print(f'{name}: audible onset {start/RATE:.3f}s, decoded peak {peak:.3f}')
-    print(json.dumps({'bpm':128,'musicSeconds':len(song)/RATE,'sourceRecordingsPreserved':True,
+    print(json.dumps({'musicPreserved':True,'sourceRecordingsPreserved':True,
                       'effects':list(clips)}, indent=2))
 
 

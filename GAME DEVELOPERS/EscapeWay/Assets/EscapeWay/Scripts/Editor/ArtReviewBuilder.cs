@@ -174,7 +174,7 @@ namespace EscapeWay.Editor
         }
         private static void CaptureIcons(VisualAssetCatalog catalog)
         {
-            var groups=new[]{catalog.characters,catalog.walls,catalog.bombs};var result=new List<Sprite[]>();
+            var groups=new[]{catalog.characters,catalog.walls};var result=new List<Sprite[]>();
             for(int group=0;group<groups.Length;group++)
             {
                 var sprites=new List<Sprite>();
@@ -182,17 +182,20 @@ namespace EscapeWay.Editor
                 {
                     var review=BuildScene(catalog,512,512,ArtReviewScreen.Walls);
                     foreach(var t in review.GetComponentsInChildren<Transform>().Where(t=>t.parent==review.transform&&t.name!="ReviewWorldCamera"&&t.name!="ReviewUICamera"&&t.name!="KeyLight"&&t.name!="CoolFill").ToArray())UnityEngine.Object.DestroyImmediate(t.gameObject);
-                    var obj=UnityEngine.Object.Instantiate(groups[group][i],review.transform);review.worldCamera.backgroundColor=Color.clear;review.worldCamera.orthographicSize=group==0?1.05f:group==1?1.15f:.63f;
-                    var center=group==0?new Vector3(0,.75f,0):group==1?new Vector3(0,.42f,0):new Vector3(0,.42f,0);
+                    var obj=UnityEngine.Object.Instantiate(groups[group][i],review.transform);review.worldCamera.backgroundColor=Color.clear;review.worldCamera.orthographicSize=group==0?1.05f:1.15f;
+                    var center=group==0?new Vector3(0,.75f,0):new Vector3(0,.42f,0);
                     review.worldCamera.transform.position=center+new Vector3(1.2f,1.1f,-3)*3;review.worldCamera.transform.LookAt(center);
                     if(group==0){var clip=catalog.Clip(i,"Idle");var animator=obj.GetComponentInChildren<Animator>();clip.SampleAnimation(animator!=null?animator.gameObject:obj,.1f);}
                     var rt=new RenderTexture(512,512,24,RenderTextureFormat.ARGB32){antiAliasing=2};rt.Create();review.worldCamera.targetTexture=rt;review.worldCamera.aspect=1;review.worldCamera.Render();
-                    string path=Art+"/UI/"+new[]{"Character","Wall","Bomb"}[group]+"_"+i+".png";SaveTexture(rt,512,512,path);review.worldCamera.targetTexture=null;rt.Release();UnityEngine.Object.DestroyImmediate(rt);
+                    string path=Art+"/UI/"+new[]{"Character","Wall"}[group]+"_"+i+".png";SaveTexture(rt,512,512,path);review.worldCamera.targetTexture=null;rt.Release();UnityEngine.Object.DestroyImmediate(rt);
                     AssetDatabase.ImportAsset(path);ImportTexture(path,true);sprites.Add(AssetDatabase.LoadAssetAtPath<Sprite>(path));
                 }
                 result.Add(sprites.ToArray());
             }
-            catalog.characterPortraits=result[0];catalog.wallIcons=result[1];catalog.bombIcons=result[2];
+            catalog.characterPortraits=result[0];catalog.wallIcons=result[1];
+            // Bomb portraits are authored sprites. Recapturing the models would overwrite them.
+            catalog.bombIcons = Enumerable.Range(0, BombKinds.Length)
+                .Select(i => AssetDatabase.LoadAssetAtPath<Sprite>($"{Art}/UI/Bomb_{i}.png")).ToArray();
         }
     }
 }

@@ -9,6 +9,8 @@ namespace EscapeWay.Infrastructure
         public BoardPresentationSettings presentation;
         public GameObject arena;
         public GameObject[] walls,bombs,characters;
+        [Tooltip("Optional costume textures in character order. RGB is cloth color and alpha controls the surface finish.")]
+        public Texture2D[] costumeOverrides = new Texture2D[4];
         public AnimationClip[] clips;
         public Sprite[] characterPortraits,wallIcons,bombIcons;
         public string[] wallNames={"معمولی","آهنی","جادویی","الماسی"};

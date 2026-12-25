@@ -41,6 +41,23 @@ namespace EscapeWay.Presentation
             Initialize();
         }
 
+        private void ApplyCostume(Texture2D texture)
+        {
+            var block = new MaterialPropertyBlock();
+            foreach (var renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                var materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    var material = materials[i];
+                    if (material == null || !material.HasProperty("_PackedSurface") || material.GetFloat("_PackedSurface") < .5f) continue;
+                    renderer.GetPropertyBlock(block, i);
+                    block.SetTexture("_MainTex", texture);
+                    renderer.SetPropertyBlock(block, i);
+                }
+            }
+        }
+
         public void Initialize()
         {
             if (model == null) return;
@@ -51,6 +68,9 @@ namespace EscapeWay.Presentation
             }
 
             initializedModel = model;
+            if (catalog != null && catalog.costumeOverrides != null && character >= 0 &&
+                character < catalog.costumeOverrides.Length && catalog.costumeOverrides[character] != null)
+                ApplyCostume(catalog.costumeOverrides[character]);
             animator = model.GetComponentInChildren<Animator>();
             if (animator != null)
             {
