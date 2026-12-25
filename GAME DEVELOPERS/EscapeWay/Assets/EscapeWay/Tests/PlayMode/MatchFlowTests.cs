@@ -29,7 +29,7 @@ namespace EscapeWay.Tests
         private static IEnumerator Setup(bool arcade=false)
         {
             SceneManager.LoadScene("MainMenu");yield return null;yield return null;GameSession.Instance.Saves.Clear();
-            Press("StartSetup");Press(arcade?"Arcade":"Competitive");Press("CharactersNext");Press("CharactersNext");Press("StartingPlayer");Press("StartMatch");yield return HumanOrFinish();
+            Press("StartSetup"); Press("ViewStages");Press(arcade?"Arcade":"Competitive");Press("CharactersNext");Press("CharactersNext");Press("StartingPlayer");Press("StartMatch");yield return HumanOrFinish();
         }
         [UnityTearDown]public IEnumerator Cleanup()
         {
@@ -44,7 +44,7 @@ namespace EscapeWay.Tests
                 yield return HumanOrFinish();var s=session.Engine.State;if(s.phase==MatchPhase.Finished)break;
                 if(s.phase==MatchPhase.AwaitRoll){Press("Move");yield return HumanOrFinish();}
                 var path=BoardRules.GoalPath(s,0,false);Assert.NotNull(path);Assert.Greater(path.Count,0);
-                var ui=Object.FindObjectOfType<SoloMatchPresenter>();var screen=ui.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(path[0]));ui.Tap(screen);Press("Confirm");
+                var ui=Object.FindObjectOfType<SoloMatchPresenter>();var screen=ui.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(path[0]));ui.Tap(screen);
                 yield return HumanOrFinish();
             }
             Assert.AreEqual(MatchPhase.Finished,session.Engine.State.phase);Assert.AreEqual("goal",session.Engine.State.finishReason);
@@ -54,7 +54,7 @@ namespace EscapeWay.Tests
         [UnityTest]public IEnumerator CompetitiveMenuToResultAndReplay(){yield return Complete(false);}
         [UnityTest]public IEnumerator ArcadeMenuToResultAndReplay(){yield return Complete(true);}
         [UnityTest]
-        public IEnumerator LiveTargetsRequireASelectionAndCancelClearsTheirFeedback()
+        public IEnumerator MovesAreImmediateAndEquipmentStillRequiresAValidTarget()
         {
             yield return Setup(true);
             var session = GameSession.Instance;
@@ -66,11 +66,16 @@ namespace EscapeWay.Tests
             board.cameraRig.Sample(true, Vector3.zero, 0, Vector3.zero);
 
             presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(1, 4))));
-            Assert.False(Button("Confirm").interactable);
-            Press("Cancel");
-            presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(new Cell(4, 1))));
-            Assert.True(Button("Confirm").interactable);
-            Press("Cancel");
+            Assert.IsNull(GameObject.Find("Confirm"));
+            var destination = new Cell(4, 1);
+            var point = board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(destination));
+            int actions = state.telemetry.actions;
+            presenter.Tap(point);
+            presenter.Tap(point);
+            Assert.AreEqual(destination, state.players[0].position);
+            Assert.AreEqual(actions + 1, state.telemetry.actions);
+            Assert.IsNull(GameObject.Find("Confirm"));
+            yield return HumanOrFinish();
 
             Press("Wall");
             Assert.That(GameObject.Find("PickerActiveTime"), Is.Not.Null);
@@ -106,15 +111,36 @@ namespace EscapeWay.Tests
             Assert.That(wall.health, Is.LessThan(health));
             Assert.That(state.players[0].bombsRemaining, Is.EqualTo(1));
 
-            Press("Pause");
-            Assert.True(session.Paused);
-            Press("Cancel");
-            yield return null;
-            Press("Cancel");
-            Assert.True(session.Paused);
-            Press("Accept");
+            Assert.IsNull(GameObject.Find("Pause"));
+            double remaining = state.players[0].secondsLeft;
+            Press("Shop");
+            yield return new WaitForSecondsRealtime(.18f);
             Assert.False(session.Paused);
+            Assert.Less(state.players[0].secondsLeft, remaining);
+            Press("Back");
+            Press("Settings");
+            remaining = state.players[0].secondsLeft;
+            yield return new WaitForSecondsRealtime(.18f);
+            Assert.Less(state.players[0].secondsLeft, remaining);
+            Press("CloseSettings");
         }
+        [UnityTest]
+        public IEnumerator ShopKeepsBotPlayingAndClosesOnTimeout()
+        {
+            yield return Setup();
+            var session = GameSession.Instance;
+            var state = session.Engine.State;
+            Assert.True(session.Send(CommandKind.Move, BoardRules.GoalPath(state, 0, false)[0]).accepted);
+            Press("Shop");
+            yield return HumanOrFinish();
+            Assert.AreEqual(3, state.turn);
+            Assert.NotNull(GameObject.Find("CampaignShop"));
+            state.players[0].secondsLeft = .02;
+            yield return Wait(() => state.phase == MatchPhase.Finished);
+            Assert.IsNull(GameObject.Find("MatchShop"));
+            Assert.AreEqual(1, state.winner);
+        }
+
         [UnityTest]public IEnumerator FasterCompetitiveRoundTripReturnsHumanControlWithinTwoSeconds()
         {
             yield return Setup();var session=GameSession.Instance;var state=session.Engine.State;
@@ -245,15 +271,15 @@ namespace EscapeWay.Tests
         [UnityTest]public IEnumerator AngleControlPreservesZoomAndRulesAndWorksWhileTheBotResponds()
         {
             yield return Setup();var session=GameSession.Instance;var ui=Object.FindObjectOfType<SoloMatchPresenter>();var rig=ui.board.cameraRig;
-            Assert.AreEqual("زاویه 78°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
+            Assert.AreEqual("زاویه 78 درجه",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
             Press("ZoomIn");float zoom=rig.ZoomScale;string before=JsonUtility.ToJson(session.Engine.State);
             Press("CameraAngle");Assert.True(rig.AngledView);Assert.That(ui.board.boardCamera.transform.eulerAngles.x,Is.EqualTo(45).Within(.001f));
-            Assert.AreEqual("زاویه 45°",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
+            Assert.AreEqual("زاویه 45 درجه",Button("CameraAngle").GetComponentInChildren<RTLTMPro.RTLTextMeshPro>().OriginalText);
             Assert.AreEqual(zoom,rig.ZoomScale);Assert.AreEqual(before,JsonUtility.ToJson(session.Engine.State));
             var cell=new Cell(4,1);Assert.True(ui.board.TryCell(ui.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(cell)),out var picked));Assert.AreEqual(cell,picked);
             Assert.True(session.Send(CommandKind.Move,cell).accepted);Press("CameraAngle");Assert.False(rig.AngledView);Press("CameraAngle");
             yield return HumanOrFinish();Assert.That(ui.board.boardCamera.transform.eulerAngles.x,Is.EqualTo(45).Within(.001f));Assert.AreEqual(zoom,rig.ZoomScale);
-            Press("Pause");yield return new WaitForSecondsRealtime(.12f);Assert.False(Button("CameraAngle").interactable);rig.SetAngledView(false);Assert.True(rig.AngledView);
+            Press("Shop");yield return new WaitForSecondsRealtime(.12f);Assert.False(Button("CameraAngle").IsInteractable());Press("Back");
         }
         [UnityTest]public IEnumerator TopScoresUpdateWhileClockTextIsUnchangedFreezeOnPauseAndShowFinalBonus()
         {
@@ -273,10 +299,15 @@ namespace EscapeWay.Tests
             Assert.That(area.Overlaps(ui.board.cameraRig.PlayableViewport), Is.False);
             yield return Wait(()=>ui.HasModal); // Let the result presentation finish before destroying the session.
         }
-        [UnityTest]public IEnumerator RestoreWaitsForExplicitResumeAndKeepsFixedHumanView()
+        [UnityTest]public IEnumerator RestoreStartsImmediatelyAndKeepsFixedHumanView()
         {
             yield return Setup();var session=GameSession.Instance;session.SetPaused(true);double bank=session.Engine.State.players[0].secondsLeft;Assert.True(session.Resume());
-            SceneManager.LoadScene("Match");yield return null;yield return null;Assert.True(session.Paused);yield return new WaitForSecondsRealtime(.15f);Assert.AreEqual(bank,session.Engine.State.players[0].secondsLeft,1e-8);Press("Accept");yield return HumanOrFinish();
+            SceneManager.LoadScene("Match");
+            yield return null;
+            yield return HumanOrFinish();
+            Assert.False(session.Paused);
+            yield return new WaitForSecondsRealtime(.15f);
+            Assert.Less(session.Engine.State.players[0].secondsLeft, bank);
             Assert.Greater(Vector3.Dot(Object.FindObjectOfType<SoloBoardView>().pawns[0].FacingDirection,Vector3.forward),.999f);
         }
         [UnityTest]public IEnumerator ArcadeRollAndEquipmentPreviewsDoNotConsumeInventoryOnCancel()

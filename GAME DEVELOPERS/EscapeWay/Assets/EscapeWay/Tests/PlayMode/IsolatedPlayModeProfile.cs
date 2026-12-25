@@ -12,7 +12,7 @@ namespace EscapeWay.Tests
         private const string Variable = "ESCAPEWAY_TEST_DATA_DIR";
         private static readonly string[] IntKeys =
         {
-            "character1", "character2", "muted", "graphicsQuality", "moveInput", "reversePan", "showTargets", "vibration"
+            "character1", "character2", "muted", "graphicsQuality", "moveInput", "reversePan", "showTargets", "vibration", "english"
         };
         private static readonly string[] FloatKeys =
         {

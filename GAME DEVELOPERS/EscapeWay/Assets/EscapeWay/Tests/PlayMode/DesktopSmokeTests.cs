@@ -101,7 +101,7 @@ namespace EscapeWay.Tests
                 Path.GetFullPath(Environment.GetEnvironmentVariable("ESCAPEWAY_TEST_DATA_DIR") ?? UnityEngine.Application.persistentDataPath)));
             Capture(Path.Combine(output, "menu.png"));
             yield return null; yield return null;
-            Press("StartSetup"); Press("Competitive"); Press("CharactersNext"); Press("CharactersNext"); Press("StartMatch");
+            Press("StartSetup"); Press("ViewStages"); Press("Competitive"); Press("CharactersNext"); Press("CharactersNext"); Press("StartMatch");
             yield return Wait(() => UnityEngine.Object.FindObjectOfType<SoloMatchPresenter>() != null, "StartMatch must load the board");
             yield return Wait(() => GameSession.Instance.ClockArmed && !GameSession.Instance.Busy, "Match must accept input");
             var ui = UnityEngine.Object.FindObjectOfType<SoloMatchPresenter>();

@@ -72,10 +72,9 @@ def step(x, y, label):
     # The overview guarantees the requested world target is inside the screen.
     overview(True)
     d.tap('Move')
-    d.board_tap(x, y)
-    button = d.control(d.ready(), 'Confirm')
-    d.tap_xy(button['x'], button['y'], pause=0)
-    d.tap_xy(button['x'], button['y'], pause=0)
+    point = next(c for c in d.ready()['cells'] if c['x'] == x and c['y'] == y)
+    for _ in range(2):
+        d.tap_xy(point['screenX'], point['screenY'], pause=0)
     d.wait_for(lambda s: s['match']['turn'] > before['turn'], 20)
     state = idle()
     front, model = state['facing'][0], state['pawnModelForward'][0]
@@ -120,15 +119,15 @@ def camera_suite():
              moved['match']['turn'] == close['match']['turn'] and
              moved['match']['telemetry']['actions'] == close['match']['telemetry']['actions'])
     d.screenshot('03-camera-after-pan')
-    d.tap('Pause')
-    paused = d.wait_for(lambda s: s['paused'])
+    d.tap('Shop')
+    shop = d.wait_for(lambda s: s['modal'])
     time.sleep(1.1)
-    frozen = d.telemetry()
-    d.record('pause freezes clocks and camera',
-             [p['secondsLeft'] for p in paused['match']['players']] ==
-             [p['secondsLeft'] for p in frozen['match']['players']] and
-             distance(paused['cameraPosition'], frozen['cameraPosition']) < .0001)
-    d.tap('Accept')
+    later = d.telemetry()
+    d.record('shop blocks camera input while the turn clock keeps running',
+             not later['paused'] and later['modal'] and
+             later['match']['players'][0]['secondsLeft'] < shop['match']['players'][0]['secondsLeft'] and
+             distance(shop['cameraPosition'], later['cameraPosition']) < .0001)
+    d.tap('Back')
     idle()
     d.collect_log('camera')
 
@@ -202,8 +201,6 @@ def performance():
     d.record('native smoke performance meets 30 FPS / p95 33.333 ms',
              data['meanFps'] >= 30 and data['p95FrameMs'] <= 1000 / 30, data)
     d.adb('shell', 'am', 'start', '-n', d.ACTIVITY)
-    d.wait_for(lambda s: s['paused'])
-    d.tap('Accept')
     idle()
 
 

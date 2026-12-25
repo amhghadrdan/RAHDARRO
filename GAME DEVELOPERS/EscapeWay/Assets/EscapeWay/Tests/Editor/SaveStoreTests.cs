@@ -49,6 +49,26 @@ namespace EscapeWay.Tests
             Assert.That(restored.Execute(new MatchCommand { id=2,turn=1,player=0,kind=CommandKind.Move,target=new Cell(4,1) }).accepted, Is.False);
             Assert.That(restored.State.turn, Is.EqualTo(2));
         }
+        [TestCase(MatchMode.Competitive)]
+        [TestCase(MatchMode.Arcade)]
+        public void SelectedArenaSurvivesResumeAndRematchWithoutChangingPlayerLevel(MatchMode mode)
+        {
+            for (int map = 0; map < 5; map++)
+            {
+                var config = new MatchConfig { mode = mode, arenaId = map + 1, progressionLevel = map * 2 };
+                Assert.False(MatchEngine.ValidConfig(config));
+                config.progressionLevel++;
+                Assert.True(MatchEngine.ValidConfig(config));
+                config.progressionLevel = 10;
+                Assert.True(store.Save(new MatchEngine(config).State));
+                var rematch = store.Load().config.Rematch();
+                Assert.AreEqual(map + 1, rematch.arenaId);
+                Assert.AreEqual(10, rematch.progressionLevel);
+            }
+            Assert.False(PlayerProgression.CanEnterDuel(-1, 10));
+            Assert.False(PlayerProgression.CanEnterDuel(5, 10));
+        }
+
         [Test] public void CompletedMatchHistoryIsWrittenOnceWithTelemetry()
         {
             var e = new MatchEngine(new MatchConfig());

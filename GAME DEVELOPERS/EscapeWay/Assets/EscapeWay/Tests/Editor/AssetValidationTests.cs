@@ -44,7 +44,7 @@ namespace EscapeWay.Tests
             Assert.That(names, Is.EqualTo(new[] { "Bootstrap", "MainMenu", "Match" }));
         }
         [TestCase("Arena")] [TestCase("Pawn")] [TestCase("Wall")] [TestCase("Dice")] [TestCase("MainMenuUI")] [TestCase("MatchUI")]
-        [TestCase("UI/Settings")] [TestCase("UI/Victory")] [TestCase("UI/Defeat")] [TestCase("UI/Pause")]
+        [TestCase("UI/Settings")] [TestCase("UI/Victory")] [TestCase("UI/Defeat")]
         [TestCase("UI/Rules")] [TestCase("UI/Credits")] [TestCase("UI/Loading")]
         [TestCase("UI/CampaignStages")] [TestCase("UI/CampaignCharacters")] [TestCase("UI/CampaignShop")] [TestCase("UI/CampaignResult")]
         [TestCase("V04/SoloMatch")]

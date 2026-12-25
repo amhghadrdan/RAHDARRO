@@ -37,8 +37,8 @@ def roll():
 
 def start(arcade):
  launch(label='arcade-menu' if arcade else 'competitive-menu');d.screenshot('01-menu')
- d.tap('StartSetup');d.tap('Arcade' if arcade else 'Competitive');d.tap('Character2','Player0Selection');d.tap('Character3','Player1Selection');d.screenshot('02-characters')
- d.tap('CharactersNext');d.tap('StartingPlayer');d.tap('Time');d.tap('Time');d.screenshot('03-settings');d.tap('StartMatch')
+ d.tap('StartSetup');d.tap('ViewStages');d.tap('Arcade' if arcade else 'Competitive');d.tap('Character2');d.tap('CharactersNext');d.tap('Character3');d.screenshot('02-characters')
+ d.tap('CharactersNext');d.tap('StartingPlayer');d.tap('Time');d.screenshot('03-settings');d.tap('StartMatch')
  if any(c['name']=='Accept' for c in read()['controls']):d.tap('Accept')
  return idle()
 
@@ -59,7 +59,7 @@ def move():
    if not blocked:options.append(b)
   if not options:return d.wait_for(lambda v:v['match']['phase']==3,330)
   recent=s['players'][0].get('recentPositions',[]);options.sort(key=lambda b:sum(c['x']==b[0] and c['y']==b[1] for c in recent)*10-b[1]);path=[options[0]]
- d.tap('Move');d.board_tap(*path[0]);d.tap('Confirm',pause=0)
+ d.tap('Move');d.board_tap(*path[0])
  d.wait_for(lambda v:v['match']['turn']>s['turn'] or v['match']['phase']==3)
  return idle()
 
@@ -75,7 +75,6 @@ def perf(label):
  value=json.loads(d.adb('exec-out','cat',d.DEVICE_FILES+'performance.json'));(d.OUTPUT/(label+'-performance.json')).write_text(json.dumps(value,indent=2))
  d.record(label+' at least 30 mean FPS and p95 <=33.333ms',value['meanFps']>=30 and value['p95FrameMs']<=1000/30,value)
  d.adb('shell','am','start','-n',d.ACTIVITY);time.sleep(1)
- if any(c['name']=='Accept' for c in read()['controls']) and read()['paused']:d.tap('Accept')
  return value
 
 def main(duration):
@@ -86,14 +85,16 @@ def main(duration):
  data=start(False);d.screenshot('04-competitive-start')
  d.record('solo starts facing respective goal with camera fixed to human',data['viewPlayer']==0 and data['facing'][0]['z']>.99 and data['facing'][1]['z']<-.99 and data['match']['config']['solo'])
  d.record('competitive hides bomb and has nine standard walls',not any(c['name']=='Bomb' for c in data['controls']) and data['match']['players'][0]['wallInventory']==[9,0,0,0])
- yaw=data['cameraYaw'];d.board_tap(3,0);d.tap('Confirm',pause=0);d.wait_for(lambda v:v['match']['turn']>=2);data=idle()
+ yaw=data['cameraYaw'];d.board_tap(3,0);d.wait_for(lambda v:v['match']['turn']>=2);data=idle()
  d.record('bot independently completes turn and human view never rotates',data['match']['turn']==3 and data['viewPlayer']==0 and abs(data['cameraYaw']-yaw)<.01 and data['match']['players'][1]['secondsLeft']<data['match']['config']['totalSeconds']/2)
  d.record('lateral walk faces actual movement',data['facing'][0]['x']<-.99)
  d.tap('Wall');d.tap('WallType0');d.tap('Rotate');d.tap('ColumnPlus');d.screenshot('05-wall-preview');before=read()['match'];d.tap('Cancel');after=read()['match']
  d.record('cancelled real-model wall preview spends nothing',before['turn']==after['turn'] and before['players'][0]['wallsLeft']==after['players'][0]['wallsLeft'])
- d.tap('Pause');data=read();banks=[p['secondsLeft'] for p in data['match']['players']];time.sleep(1.2);d.record('pause freezes both exact clocks',[p['secondsLeft'] for p in read()['match']['players']]==banks);d.screenshot('06-pause');d.tap('Accept')
- d.adb('shell','input','keyevent','KEYCODE_HOME');time.sleep(1);d.adb('shell','am','start','-n',d.ACTIVITY);d.wait_for(lambda v:v['paused']);d.record('background requires explicit continue',read()['paused']);d.tap('Accept')
- snapshot=idle();launch(label='restore');d.tap('ResumeMatch');d.wait_for(lambda v:v['paused']);restored=read();d.record('cold resume preserves turn/resources and waits paused',restored['match']['turn']==snapshot['match']['turn'] and restored['match']['players'][0]['wallInventory']==snapshot['match']['players'][0]['wallInventory'] and restored['viewPlayer']==0);d.tap('Accept');idle()
+ d.tap('Shop');before=read()['match']['players'][0]['secondsLeft'];time.sleep(1.2)
+ d.record('shop keeps the active clock running',not read()['paused'] and read()['match']['players'][0]['secondsLeft']<before);d.screenshot('06-shop');d.tap('Back')
+ d.adb('shell','input','keyevent','KEYCODE_HOME');time.sleep(1);d.adb('shell','am','start','-n',d.ACTIVITY)
+ snapshot=idle();launch(label='restore');d.tap('ResumeMatch');restored=idle()
+ d.record('cold resume preserves turn and resources without a pause overlay',restored['match']['turn']==snapshot['match']['turn'] and restored['match']['players'][0]['wallInventory']==snapshot['match']['players'][0]['wallInventory'] and restored['viewPlayer']==0 and not restored['modal'])
  result=finish('07-competitive');first=result['match']['config']['firstPlayer'];perf('competitive');d.tap('Accept');time.sleep(.25)
  fresh=d.wait_for(lambda v:v['match']['matchId']!=result['match']['matchId']);d.record('replay changes match identity and reverses starter',fresh['match']['config']['firstPlayer']==1-first and fresh['match']['players'][0]['wallsLeft']==9)
  data=start(True);d.screenshot('08-arcade-start');d.record('arcade equal typed inventory for human and bot',all(p['wallInventory']==[6,1,1,1] for p in data['match']['players']));finish('09-arcade');perf('arcade')

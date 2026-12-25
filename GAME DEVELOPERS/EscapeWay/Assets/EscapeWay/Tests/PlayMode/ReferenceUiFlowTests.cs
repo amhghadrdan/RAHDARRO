@@ -68,7 +68,12 @@ namespace EscapeWay.Tests
             Assert.AreEqual(0, QualitySettings.GetQualityLevel());
             Press("Language");
             Assert.NotNull(settings.transform.Find("LanguageSelection"));
-            settings.Back();
+            Press("Cancel");
+            Assert.AreEqual("English", Button("Language").GetComponentInChildren<TMPro.TMP_Text>().text);
+            Assert.AreEqual("Close settings", Button("CloseSettings").GetComponentInChildren<TMPro.TMP_Text>().text);
+            yield return null;
+            Press("Language");
+            Press("Accept");
             yield return null;
             Press("Tab1");
             Assert.That(settings.tabs[1].activeSelf, Is.True);
@@ -96,7 +101,7 @@ namespace EscapeWay.Tests
             Assert.That(GameAudio.Instance.MusicVolume, Is.EqualTo(.71f).Within(.001f));
             Press("CloseSettings");
             yield return null;
-            Press("StartSetup");
+            Press("StartSetup"); Press("ViewStages");
             Press("Arcade");
             Press("Character2");
             Assert.That(Button("Character2").transform.Find("SelectedMarker").gameObject.activeSelf, Is.True);

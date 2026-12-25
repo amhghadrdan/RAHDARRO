@@ -87,7 +87,7 @@ namespace EscapeWay.Tests
             session.NewMatch(duel);
             string duelId = session.Engine.State.matchId;
 
-            Press("StartSetup");
+            Press("StartSetup"); Press("ViewStages");
             OpenCompetitiveSetup();
             string time = session.catalog.balance.secondsPerPlayer == 180 ? "TimeChoice2" : "Time";
             Press(time);
@@ -150,7 +150,7 @@ namespace EscapeWay.Tests
                 return false;
             });
             Assert.That(previous, Is.EqualTo(1), "The ready state should be visible before scene activation.");
-            yield return Await(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.Paused);
+            yield return Await(() => SceneManager.GetActiveScene().name == "Match" && GameSession.Instance.ClockArmed);
             Assert.That(GameSession.Instance.Engine.State.matchId, Is.EqualTo(matchId));
         }
 

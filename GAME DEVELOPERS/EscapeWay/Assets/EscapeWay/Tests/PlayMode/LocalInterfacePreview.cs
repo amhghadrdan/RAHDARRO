@@ -96,8 +96,6 @@ namespace EscapeWay.Tests
             yield return view.Resize(540, 1200);
             yield return view.Capture(Path.Combine(directory, "Home-9x20.png"));
             Press("StartSetup");
-            yield return CaptureSettled(view, "Modes-9x20");
-            Press("Campaign");
             yield return CaptureSettled(view, "Environments-9x20");
             Press("MapRight");
             yield return new WaitForSecondsRealtime(.3f);
@@ -107,6 +105,8 @@ namespace EscapeWay.Tests
             yield return view.Resize(540, 960);
             yield return CaptureSettled(view, "Environments-9x16");
             Press("ViewStages");
+            yield return CaptureSettled(view, "Modes-9x20");
+            Press("Campaign");
             yield return CaptureSettled(view, "Stages-9x16");
             Press("Characters");
             yield return CaptureSettled(view, "CampaignCast-9x16");
@@ -128,8 +128,7 @@ namespace EscapeWay.Tests
             var next = new Cell(before.x, before.y + 1);
             yield return view.Capture(Path.Combine(directory, "Match-9x16.png"));
             presenter.Tap(presenter.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(next)));
-            yield return view.Capture(Path.Combine(directory, "Move-Preview-9x16.png"));
-            Press("Confirm");
+            yield return view.Capture(Path.Combine(directory, "Move-9x16.png"));
             Assert.That(GameSession.Instance.Engine.State.players[0].position, Is.EqualTo(next));
             yield return new WaitForSecondsRealtime(.40f);
             Assert.That(presenter.board.pawns[0].transform.position, Is.EqualTo(SoloBoardView.Position(next)));
@@ -143,8 +142,8 @@ namespace EscapeWay.Tests
             yield return view.Capture(Path.Combine(directory, "Match-16x9.png"));
             yield return view.Resize(540, 1200);
             Assert.That(items.anchorMin.x, Is.EqualTo(.620f).Within(.001f));
-            Press("Pause");
-            yield return CaptureSettled(view, "Pause-9x20");
+            Press("Shop");
+            yield return CaptureSettled(view, "Match-Shop-9x20");
         }
 
         [UnityTest]
@@ -183,6 +182,7 @@ namespace EscapeWay.Tests
             yield return ClickInGameView("Back");
             yield return null;
             yield return ClickInGameView("StartSetup");
+            yield return ClickInGameView("ViewStages");
             yield return CaptureSettled(view, "Modes-9x16");
             yield return view.Resize(1104, 720);
             yield return CaptureSettled(view, "Modes-Wide");
@@ -214,12 +214,6 @@ namespace EscapeWay.Tests
             var target = BoardRules.GoalPath(state, 0, false)[0];
             presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(target)));
             yield return null;
-            yield return ClickInGameView("Cancel");
-            yield return null;
-            Assert.That(GameObject.Find("EquipmentPreview"), Is.Null);
-            presenter.Tap(board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(target)));
-            yield return null;
-            yield return ClickInGameView("Confirm");
             yield return WaitFor(MatchReady);
             Assert.That(state.players[0].position, Is.EqualTo(target));
             yield return ClickInGameView("Wall");
@@ -232,14 +226,9 @@ namespace EscapeWay.Tests
             yield return ClickInGameView("Rotate");
             yield return CaptureSettled(view, "Wall-Rotated-9x20");
             yield return ClickInGameView("Cancel");
-            yield return ClickInGameView("Pause");
-            yield return CaptureSettled(view, "Competitive-Pause-9x20");
-            yield return ClickInGameView("Cancel");
-            yield return CaptureSettled(view, "SavedMatch-Confirmation-9x20");
-            yield return ClickInGameView("Accept");
-            yield return WaitFor(() => SceneManager.GetActiveScene().name == "MainMenu");
-            yield return ClickInGameView("ResumeMatch");
-            yield return WaitFor(() => SceneManager.GetActiveScene().name == "Match" && session.Paused);
+            yield return ClickInGameView("Shop");
+            yield return CaptureSettled(view, "Competitive-Shop-9x20");
+            yield return ClickInGameView("Back");
             Assert.That(session.Engine.State.players[0].position, Is.EqualTo(target));
         }
 
@@ -253,9 +242,9 @@ namespace EscapeWay.Tests
             yield return BootToMenu();
             yield return ClickInGameView("StartSetup");
             yield return null;
-            yield return ClickInGameView("Campaign");
             yield return null;
             yield return ClickInGameView("ViewStages");
+            yield return ClickInGameView("Campaign");
             yield return null;
             yield return ClickInGameView("Characters");
             yield return null;
@@ -280,7 +269,6 @@ namespace EscapeWay.Tests
                     Assert.That(engine.CanMove, Is.True);
                     presenter.Tap(presenter.board.boardCamera.WorldToScreenPoint(SoloBoardView.Position(target)));
                     yield return null;
-                    yield return ClickInGameView("Confirm");
                     if (++moves == 1) yield return CaptureMotion(view, "03-Move", .64f);
                 }
                 yield return WaitFor(() => state.phase == MatchPhase.Finished || MatchReady());
@@ -331,7 +319,6 @@ namespace EscapeWay.Tests
             yield return null;
             yield return ClickInGameView("StartSetup");
             yield return null;
-            yield return ClickInGameView("Campaign");
             yield return CaptureSettled(view, "Environment-Neon-9x16");
             Swipe("SwipeWorlds", -1);
             yield return CaptureMotion(view, "01-Environment", .65f);
@@ -341,6 +328,7 @@ namespace EscapeWay.Tests
                 yield return ClickInGameView("Map" + world);
                 yield return CaptureSettled(view, $"World-{world + 1}-9x16");
                 yield return ClickInGameView("ViewStages");
+                yield return ClickInGameView("Campaign");
                 yield return null;
                 for (int entry = 1; entry <= 2; entry++)
                 {
@@ -355,6 +343,7 @@ namespace EscapeWay.Tests
                 }
                 yield return CaptureSettled(view, $"StagePair-{world + 1}-9x16");
                 yield return ClickInGameView("Back");
+                yield return ClickInGameView("Back");
                 yield return null;
             }
             yield return ClickInGameView("Map3");
@@ -362,6 +351,7 @@ namespace EscapeWay.Tests
             yield return WaitFor(() => GameObject.Find("WorldPlaque").transform.Find("Environment")
                 .GetComponent<RTLTMPro.RTLTextMeshPro>().OriginalText == CampaignText.Environment(shadowStage));
             yield return ClickInGameView("ViewStages");
+            yield return ClickInGameView("Campaign");
             yield return null;
             yield return ClickInGameView("Stage7");
             yield return null;
@@ -489,7 +479,7 @@ namespace EscapeWay.Tests
             var startRect = (RectTransform)menu.startButton.transform;
             Assert.That(HitButton(startRect, startRect.rect.min + Vector2.one * 3), Is.Null);
             Assert.That(HitButton(startRect, startRect.rect.center), Is.SameAs(menu.startButton));
-            Press("StartSetup");
+            Press("StartSetup"); Press("ViewStages");
             yield return null;
 
             var arcade = menu.arcadeButton;
@@ -521,11 +511,12 @@ namespace EscapeWay.Tests
             Assert.That(menu.pages[1].activeSelf, Is.True);
             yield return new WaitForEndOfFrame();
             Press("Back");
+            Press("Back");
             Assert.That(menu.pages[0].activeSelf, Is.True);
             yield return null;
             yield return gameView.Capture(Path.Combine(directory, "ModeSelection-Back.png"));
 
-            Press("StartSetup");
+            Press("StartSetup"); Press("ViewStages");
             yield return new WaitForEndOfFrame();
             Press("QuickStart");
             Assert.That(Object.FindFirstObjectByType<MatchLoading>(), Is.Not.Null);
@@ -651,9 +642,9 @@ namespace EscapeWay.Tests
             Shot("Home");
             Press("Guide");yield return null;Shot("Rules");Press("Close");yield return null;
             Press("Shop");yield return null;Shot("Shop");Press("Back");yield return null;
-            Press("Stats");yield return null;Press("Accept");yield return null;Shot("Credits");Press("Close");yield return null;
+            Press("Credits");yield return null;Shot("Credits");Press("Close");yield return null;
             Press("Settings");yield return null;Shot("General");Press("Tab1");yield return null;Shot("Audio");Press("Tab2");yield return null;Shot("Controls");Press("CloseSettings");yield return null;
-            Press("StartSetup");yield return null;Shot("Mode");Press("Campaign");yield return null;Shot("Maps");Press("Back");yield return null;
+            Press("StartSetup");yield return null;Shot("Maps");Press("ViewStages");yield return null;Shot("Mode");yield return null;
             Press("Competitive");yield return null;Shot("Characters");
             Press("Character2");yield return null;Shot("CharacterSelected");
             Press("CharactersNext");yield return null;Shot("Opponent");
@@ -674,7 +665,7 @@ namespace EscapeWay.Tests
             Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Match"));
             Assert.That(Object.FindFirstObjectByType<SoloMatchPresenter>(), Is.Not.Null);
             yield return new WaitForSecondsRealtime(1);
-            Press("Pause");yield return null;Shot("Pause");Press("Accept");yield return null;
+            Press("Shop");yield return null;Shot("LiveShop");Press("Back");yield return null;
             Assert.False(GameSession.Instance.Paused);
         }
     }

@@ -424,6 +424,53 @@ namespace EscapeWay.Tests
         }
 
         [Test]
+        public void LivePurchaseCommitsProfileAndRunningSnapshotTogether()
+        {
+            string path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
+            try
+            {
+                var store = new CampaignStore(path);
+                var first = Engine(1);
+                Assert.True(store.Start(first.State));
+                Opening(first);
+                Ready(first);
+                first.State.players[0].position = new Cell(3, 7);
+                Assert.True(Send(first, CommandKind.Move, new Cell(3, 8)).accepted);
+                Assert.True(store.Save(first.State));
+                Assert.AreEqual(100, store.Profile.AccountExperience);
+                Assert.AreEqual(first.State.scores[0], store.Profile.bestScore);
+
+                var game = Engine(2);
+                Assert.True(store.Start(game.State));
+                Opening(game);
+                Assert.True(store.Save(game.State));
+                int sku = (int)CampaignItem.Shield;
+                double clock = game.State.players[0].secondsLeft;
+                var stale = MatchSnapshots.Copy(game.State);
+                Assert.False(store.Buy(-1, game.State));
+                Assert.False(store.Buy(CampaignRules.StockSize, game.State));
+                Assert.False(store.Buy(sku, first.State));
+                Assert.True(store.Buy(sku, game.State));
+                Assert.False(store.Buy(sku, stale));
+                Assert.AreEqual(clock, game.State.players[0].secondsLeft);
+                Assert.AreEqual(1, game.State.players[0].stock[sku]);
+                var reloaded = new CampaignStore(path);
+                Assert.AreEqual(30 - CampaignRules.Price(sku), reloaded.Profile.coins);
+                Assert.AreEqual(1, reloaded.ActiveMatch().players[0].stock[sku]);
+                Assert.False(reloaded.Buy((int)CampaignItem.Shock, game.State));
+                Ready(game);
+                Assert.True(Send(game, CommandKind.UseItem, item: CampaignItem.Shield).accepted);
+                Assert.True(reloaded.Save(game.State));
+                Assert.AreEqual(0, new CampaignStore(path).Profile.stock[sku]);
+                Assert.True(reloaded.Buy(0));
+                var resumed = new CampaignStore(path);
+                Assert.AreEqual(1, resumed.Profile.stock[0]);
+                Assert.AreEqual(1, resumed.ActiveMatch().players[0].stock[0]);
+            }
+            finally { if (Directory.Exists(path)) Directory.Delete(path, true); }
+        }
+
+        [Test]
         public void ShieldBlocksShockAndPortalCanReachTheGoal()
         {
             var stock = new int[CampaignRules.StockSize];
